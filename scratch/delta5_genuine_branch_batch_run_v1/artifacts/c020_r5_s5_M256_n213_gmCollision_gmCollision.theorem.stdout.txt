@@ -1,0 +1,2 @@
+false
+'WolframRule30CertificateSoundness.c020_r5_s5_M256_n213_gmCollision_gmCollision_result' depends on axioms: [propext]

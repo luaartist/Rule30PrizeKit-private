@@ -1,0 +1,110 @@
+{
+  "proposal_id": "delta5-genuine-split2-branch-batch-v1",
+  "status": "proposal_only_not_executed",
+  "immutable_inputs": {
+    "lean_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+    "train_v1_jsonl_sha256": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea",
+    "paired_semantic_smoke": "scratch/delta5_branching_smoke_r2_s7_v1/smoke_summary.json"
+  },
+  "scope": {
+    "train_roots_only": [1, 2, 3, 5],
+    "holdout_roots_excluded": [6, 7],
+    "training_or_fitting": false,
+    "proof_source_edits": false,
+    "original_export_use": false,
+    "commits_or_pushes": false
+  },
+  "fixed_generation_rule": {
+    "kind": "direct_split2_two_terminal_children",
+    "tree_template": ".split2 s M r (.leaf (s+1) (2*M) r leftReason) (.leaf (s+1) (2*M) (r+M) rightReason)",
+    "candidate_witness_pair_order": [["oddProbe", "oddProbe"], ["oddProbe", "gmCollision"], ["gmCollision", "oddProbe"], ["gmCollision", "gmCollision"]],
+    "exclude_rule": "Exclude a witness pair only when the resulting complete split2 subtree is structurally identical to the canonical train-v1 continuation at that parent.",
+    "per_candidate_certificate_size": {"node_count": 3, "leaf_count": 2, "max_stage": "s+1", "stage_delta": 1},
+    "no_child_probe_prepass": "Each full split2 continuation is checked directly. No separate child probe is counted as a candidate or used to infer a full-tree result.",
+    "no_retries": true
+  },
+  "runtime_caps_before_execution": {
+    "candidate_cap": 20,
+    "candidate_cap_per_parent": 4,
+    "per_candidate_aggregate_deadline_seconds": 8,
+    "one_time_scratch_module_setup_deadline_seconds": 60,
+    "total_wall_clock_deadline_seconds_including_setup": 240,
+    "maximum_lean_processes": 40,
+    "stop_rule": "Stop at the first reached runtime or candidate cap. Do not widen grammar, add parents, retry a candidate, or inspect holdout data."
+  },
+  "selected_parents_in_fixed_order": [
+    {
+      "record_id": "delta5_r3_s0_M8_n3",
+      "root": 3,
+      "parent": {"stage": 0, "modulus": 8, "residue": 3},
+      "selection_role": "shallow direct split with asymmetric canonical terminal reasons",
+      "canonical": {"action": "split2", "certificate_size": {"node_count": 3, "leaf_count": 2, "max_stage": 1}},
+      "excluded_exact_canonical_pair": ["gmCollision", "oddProbe"],
+      "include_witness_pairs": [["oddProbe", "oddProbe"], ["oddProbe", "gmCollision"], ["gmCollision", "gmCollision"]]
+    },
+    {
+      "record_id": "delta5_r1_s3_M64_n57",
+      "root": 1,
+      "parent": {"stage": 3, "modulus": 64, "residue": 57},
+      "selection_role": "mid-depth sibling branch with direct canonical closure",
+      "canonical": {"action": "split2", "certificate_size": {"node_count": 3, "leaf_count": 2, "max_stage": 4}},
+      "excluded_exact_canonical_pair": ["oddProbe", "gmCollision"],
+      "include_witness_pairs": [["oddProbe", "oddProbe"], ["gmCollision", "oddProbe"], ["gmCollision", "gmCollision"]]
+    },
+    {
+      "record_id": "delta5_r2_s3_M64_n34",
+      "root": 2,
+      "parent": {"stage": 3, "modulus": 64, "residue": 34},
+      "selection_role": "mid-depth branch whose canonical left continuation is deeper",
+      "canonical": {"action": "split2", "certificate_size": {"node_count": 5, "leaf_count": 3, "max_stage": 5}},
+      "excluded_exact_canonical_pair": null,
+      "include_witness_pairs": [["oddProbe", "oddProbe"], ["oddProbe", "gmCollision"], ["gmCollision", "oddProbe"], ["gmCollision", "gmCollision"]]
+    },
+    {
+      "record_id": "delta5_r5_s3_M64_n53",
+      "root": 5,
+      "parent": {"stage": 3, "modulus": 64, "residue": 53},
+      "selection_role": "different-root analogue of a mid-depth direct closure",
+      "canonical": {"action": "split2", "certificate_size": {"node_count": 3, "leaf_count": 2, "max_stage": 4}},
+      "excluded_exact_canonical_pair": ["oddProbe", "gmCollision"],
+      "include_witness_pairs": [["oddProbe", "oddProbe"], ["gmCollision", "oddProbe"], ["gmCollision", "gmCollision"]]
+    },
+    {
+      "record_id": "delta5_r2_s5_M256_n194",
+      "root": 2,
+      "parent": {"stage": 5, "modulus": 256, "residue": 194},
+      "selection_role": "deeper branch before the root-2 stage-7 paired comparison",
+      "canonical": {"action": "split2", "certificate_size": {"node_count": 6, "leaf_count": 3, "max_stage": 8}},
+      "excluded_exact_canonical_pair": null,
+      "include_witness_pairs": [["oddProbe", "oddProbe"], ["oddProbe", "gmCollision"], ["gmCollision", "oddProbe"], ["gmCollision", "gmCollision"]]
+    },
+    {
+      "record_id": "delta5_r5_s5_M256_n213",
+      "root": 5,
+      "parent": {"stage": 5, "modulus": 256, "residue": 213},
+      "selection_role": "deep direct canonical closure in a root distinct from root 2",
+      "canonical": {"action": "split2", "certificate_size": {"node_count": 3, "leaf_count": 2, "max_stage": 6}},
+      "excluded_exact_canonical_pair": ["oddProbe", "oddProbe"],
+      "include_witness_pairs": [["oddProbe", "gmCollision"], ["gmCollision", "oddProbe"], ["gmCollision", "gmCollision"]]
+    }
+  ],
+  "expected_candidate_count": 20,
+  "per_candidate_record_schema": {
+    "certificate_size": ["node_count", "leaf_count", "max_stage", "stage_delta"],
+    "candidate_generation_work": ["parent_record_id", "parent_coordinates", "parent_order", "pair_order", "left_reason", "right_reason", "serialized_tree", "canonical_duplicate_exclusion"],
+    "verification_cost": ["harness_sha256", "source_hash", "evaluation_exit_code", "evaluation_elapsed_ms", "theorem_exit_code", "theorem_elapsed_ms", "total_elapsed_ms", "stdout_path", "stderr_path", "axiom_report_path"],
+    "semantic_status": ["accepted", "checker_rejected", "timeout", "unresolved"]
+  },
+  "semantic_status_interpretation": {
+    "accepted": "The exact no-hypothesis theorem checkCertTree checkLeafSem candidateTree M r = true := by decide compiles.",
+    "checker_rejected": "The exact no-hypothesis theorem checkCertTree checkLeafSem candidateTree M r = false := by decide compiles. This concerns only that constructed continuation.",
+    "timeout": "The fixed deadline expires without a theorem result.",
+    "unresolved": "A non-definitive configuration, parse, unsupported-shape, or other execution failure occurs.",
+    "parent_summary": "For each parent, report accepted_count and either accepted_continuations_present or bounded_search_found_no_accepted_continuation. Never convert a zero accepted_count into action-level impossibility."
+  },
+  "preference_interpretation": {
+    "within_candidate_batch": "All constructed alternatives have the same 3-node, 2-leaf, s+1 certificate size. Multiple accepted alternatives are certificate-size ties, not a preference signal.",
+    "against_canonical": "Report size deltas descriptively only. Do not generate a learning label or claim a better action from this batch.",
+    "across_states": "Report the accepted-count distribution by parent. No cross-state preference is defined because parent states differ and all constructed alternatives have equal size."
+  }
+}

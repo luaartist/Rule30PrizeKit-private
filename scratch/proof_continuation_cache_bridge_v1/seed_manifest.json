@@ -1,0 +1,43 @@
+{
+  "best": "baseline_canonical_step1",
+  "claims": {
+    "lean_evidence": "two particular exact checker equations were proved in the embedded paired-smoke theorem artifacts",
+    "not_claimed": "the Python cache is not Lean-proved; external research physics and infinite-memory claims are not imported",
+    "python_tests": "finite cache serialization, integrity, key binding, invalidation, and ranking behavior"
+  },
+  "exact_state_key": {
+    "checker_module_sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+    "checker_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+    "feature_schema_sha256": "none",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "modulus": 1024,
+    "problem": "rule30-delta5",
+    "residue": 962,
+    "semantic_checker": "checkCertTree/checkLeafSem",
+    "stage": 7
+  },
+  "inserted": [
+    {
+      "continuation_id": "42022276809f357cbfe73df931f92b4ce956c03484230609426f1ae09f025b5c",
+      "name": "baseline_canonical_step1"
+    },
+    {
+      "continuation_id": "cd945ea1ce3331df0a55898ab8d2c1c05921e440275f913790b29096ddf64907",
+      "name": "assembled_split2_alternative"
+    }
+  ],
+  "key_id": "3c2951271c37507e396fe0a50b4fd4f7a3ea9bdfa86d2131bcee394d88063c92",
+  "rank_order": [
+    "baseline_canonical_step1",
+    "assembled_split2_alternative"
+  ],
+  "schema": "proof-continuation-cache-seed-v1.1",
+  "source_hashes": {
+    "checker_olean_executed": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+    "lean_checker": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+    "paired_smoke_results": "316fc1d3a90ffb90363daabb7e751d4e56af994b7f47fd4aca9a92496d740b7e",
+    "springboard_recurrent_launcher": "60e94571f4c5fb0ea76f6236aae0e17a15bf56b212164f4243f8cf4f63d92753",
+    "trans_planckian_simulator": "fdcf7c89d93e966457c71eedc1200369677b26c35a9cac0f74f0a092862c8462"
+  }
+}

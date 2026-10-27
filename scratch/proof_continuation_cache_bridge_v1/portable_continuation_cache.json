@@ -1,0 +1,301 @@
+{
+  "checker_module_sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+  "checker_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "groups": [
+    {
+      "continuations": [
+        {
+          "acceptance_expression": "checkCertTree checkLeafSem smokeTree 1024 962 = true",
+          "candidate_name": "baseline_canonical_step1",
+          "checker_boolean": true,
+          "checker_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+          "continuation_id": "42022276809f357cbfe73df931f92b4ce956c03484230609426f1ae09f025b5c",
+          "embedded_evidence_b64": {
+            "lean_theorem": "aW1wb3J0IFJ1bGUzMERlbHRhU2xpY2VDZXJ0aWZpY2F0ZUNoZWNrZXIKCm5hbWVzcGFjZSBXb2xmcmFtUnVsZTMwQ2VydGlmaWNhdGVTb3VuZG5lc3MKCi8tLSBTbW9rZS10ZXN0IHRyZWU7IG5vIGFzc3VtcHRpb25zIGFuZCBubyBhZGRlZCBheGlvbXMuIC0vCmRlZiBzbW9rZVRyZWUgOiBDZXJ0VHJlZSA6PSAuc3RlcDEgNyAxMDI0IDk2MiAoLmxlYWYgOCAxMDI0IDk2MiAuZ21Db2xsaXNpb24pCgojZXZhbCBjaGVja0NlcnRUcmVlIGNoZWNrTGVhZlNlbSBzbW9rZVRyZWUgMTAyNCA5NjIKCi8tLSBFeGFjdCBCb29sZWFuIHJlc3VsdCBvZiB0aGUgc2VtYW50aWMgY2hlY2tlci4gLS8KdGhlb3JlbSBiYXNlbGluZV9jYW5vbmljYWxfc3RlcDFfY2hlY2tlcl9yZXN1bHQgOgogICAgY2hlY2tDZXJ0VHJlZSBjaGVja0xlYWZTZW0gc21va2VUcmVlIDEwMjQgOTYyID0gdHJ1ZSA6PSBieQogIGRlY2lkZQoKI3ByaW50IGF4aW9tcyBiYXNlbGluZV9jYW5vbmljYWxfc3RlcDFfY2hlY2tlcl9yZXN1bHQKCmVuZCBXb2xmcmFtUnVsZTMwQ2VydGlmaWNhdGVTb3VuZG5lc3MK",
+            "theorem_stderr": "",
+            "theorem_stdout": "dHJ1ZQonV29sZnJhbVJ1bGUzMENlcnRpZmljYXRlU291bmRuZXNzLmJhc2VsaW5lX2Nhbm9uaWNhbF9zdGVwMV9jaGVja2VyX3Jlc3VsdCcgZGVwZW5kcyBvbiBheGlvbXM6IFtwcm9wZXh0XQo="
+          },
+          "evidence": [
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/baseline_canonical_step1.theorem.lean",
+              "role": "lean_theorem",
+              "sha256": "b6aea98d4b5846be76cf0deba26228b76149f0dce3d19f13408874bf3f66f77b"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/baseline_canonical_step1.theorem.stdout.txt",
+              "role": "theorem_stdout",
+              "sha256": "50df0f7f0588c382085c4b1c2926c531ab5acaf80810de705c3adb70c1c09eb2"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/baseline_canonical_step1.theorem.stderr.txt",
+              "role": "theorem_stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/baseline_canonical_step1.eval.stdout.txt",
+              "role": "checker_evaluation",
+              "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/Rule30DeltaSliceCertificateChecker.lean",
+              "role": "checker_source_snapshot",
+              "sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/Rule30DeltaSliceCertificateChecker.olean",
+              "role": "checker_module",
+              "sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50"
+            }
+          ],
+          "exact_state": {
+            "checker_module_sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+            "checker_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+            "feature_schema_sha256": "none",
+            "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "lean_version": "4.35.0",
+            "modulus": 1024,
+            "problem": "rule30-delta5",
+            "residue": 962,
+            "semantic_checker": "checkCertTree/checkLeafSem",
+            "stage": 7
+          },
+          "generation": {
+            "finite_scope": "one train parent; exact constructed continuation only",
+            "kind": "baseline",
+            "selected_child_witnesses": null,
+            "source": "delta5_branching_smoke_r2_s7_v1"
+          },
+          "recurrent_metadata": {
+            "bridge_role": "optional metadata only; not part of semantic acceptance",
+            "compatible_state_interface": "exact (problem, stage, modulus, residue, checker hash)",
+            "external_state_adapters": {
+              "springboard_reservoir": {
+                "source_sha256": "60e94571f4c5fb0ea76f6236aae0e17a15bf56b212164f4243f8cf4f63d92753",
+                "status": "metadata contract only"
+              },
+              "trans_planckian_state_machine": {
+                "required_resume_fields": [
+                  "adapter_schema_version",
+                  "step_index",
+                  "time",
+                  "dt",
+                  "temperature",
+                  "G_t",
+                  "energy",
+                  "entropy",
+                  "particles",
+                  "particle_dtype",
+                  "particle_shape",
+                  "numpy_bit_generator",
+                  "numpy_rng_state",
+                  "model_parameters",
+                  "history_policy",
+                  "state_payload_sha256"
+                ],
+                "source_sha256": "fdcf7c89d93e966457c71eedc1200369677b26c35a9cac0f74f0a092862c8462",
+                "status": "metadata contract only; physical claims not imported"
+              }
+            },
+            "suggested_resume_fields": [
+              "state_key_id",
+              "selected_continuation_id",
+              "stream_position",
+              "reservoir_state_digest",
+              "reservoir_parameters",
+              "component_hashes"
+            ]
+          },
+          "state_key_id": "3c2951271c37507e396fe0a50b4fd4f7a3ea9bdfa86d2131bcee394d88063c92",
+          "status": "accepted",
+          "structural_cost": {
+            "leaf_count": 1,
+            "max_stage": 8,
+            "node_count": 2
+          },
+          "theorem_name": "baseline_canonical_step1_checker_result",
+          "toolchain": {
+            "checker_module_sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+            "checker_source_snapshot_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+            "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "lean_version": "4.35.0"
+          },
+          "tree": {
+            "children": [
+              {
+                "kind": "leaf",
+                "modulus": 1024,
+                "reason": "gmCollision",
+                "residue": 962,
+                "stage": 8
+              }
+            ],
+            "kind": "step1",
+            "modulus": 1024,
+            "residue": 962,
+            "stage": 7
+          },
+          "verification_cost": {
+            "evaluation_ms": 1453,
+            "theorem_ms": 2296
+          }
+        },
+        {
+          "acceptance_expression": "checkCertTree checkLeafSem smokeTree 1024 962 = true",
+          "candidate_name": "assembled_split2_alternative",
+          "checker_boolean": true,
+          "checker_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+          "continuation_id": "cd945ea1ce3331df0a55898ab8d2c1c05921e440275f913790b29096ddf64907",
+          "embedded_evidence_b64": {
+            "lean_theorem": "aW1wb3J0IFJ1bGUzMERlbHRhU2xpY2VDZXJ0aWZpY2F0ZUNoZWNrZXIKCm5hbWVzcGFjZSBXb2xmcmFtUnVsZTMwQ2VydGlmaWNhdGVTb3VuZG5lc3MKCi8tLSBTbW9rZS10ZXN0IHRyZWU7IG5vIGFzc3VtcHRpb25zIGFuZCBubyBhZGRlZCBheGlvbXMuIC0vCmRlZiBzbW9rZVRyZWUgOiBDZXJ0VHJlZSA6PSAuc3BsaXQyIDcgMTAyNCA5NjIgKC5sZWFmIDggMjA0OCA5NjIgLmdtQ29sbGlzaW9uKSAoLmxlYWYgOCAyMDQ4IDE5ODYgLmdtQ29sbGlzaW9uKQoKI2V2YWwgY2hlY2tDZXJ0VHJlZSBjaGVja0xlYWZTZW0gc21va2VUcmVlIDEwMjQgOTYyCgovLS0gRXhhY3QgQm9vbGVhbiByZXN1bHQgb2YgdGhlIHNlbWFudGljIGNoZWNrZXIuIC0vCnRoZW9yZW0gYXNzZW1ibGVkX3NwbGl0Ml9hbHRlcm5hdGl2ZV9jaGVja2VyX3Jlc3VsdCA6CiAgICBjaGVja0NlcnRUcmVlIGNoZWNrTGVhZlNlbSBzbW9rZVRyZWUgMTAyNCA5NjIgPSB0cnVlIDo9IGJ5CiAgZGVjaWRlCgojcHJpbnQgYXhpb21zIGFzc2VtYmxlZF9zcGxpdDJfYWx0ZXJuYXRpdmVfY2hlY2tlcl9yZXN1bHQKCmVuZCBXb2xmcmFtUnVsZTMwQ2VydGlmaWNhdGVTb3VuZG5lc3MK",
+            "theorem_stderr": "",
+            "theorem_stdout": "dHJ1ZQonV29sZnJhbVJ1bGUzMENlcnRpZmljYXRlU291bmRuZXNzLmFzc2VtYmxlZF9zcGxpdDJfYWx0ZXJuYXRpdmVfY2hlY2tlcl9yZXN1bHQnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dF0K"
+          },
+          "evidence": [
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/assembled_split2_alternative.theorem.lean",
+              "role": "lean_theorem",
+              "sha256": "dc471faf0ba9508456fc5606ab445fe8f4c900df054ba49d90efb0949dda0800"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/assembled_split2_alternative.theorem.stdout.txt",
+              "role": "theorem_stdout",
+              "sha256": "94c48a5ccd62588e21fcd0f0809df938f83218d888007df6f23f496a7a8d701f"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/assembled_split2_alternative.theorem.stderr.txt",
+              "role": "theorem_stderr",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/artifacts/assembled_split2_alternative.eval.stdout.txt",
+              "role": "checker_evaluation",
+              "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/Rule30DeltaSliceCertificateChecker.lean",
+              "role": "checker_source_snapshot",
+              "sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"
+            },
+            {
+              "path": "scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/Rule30DeltaSliceCertificateChecker.olean",
+              "role": "checker_module",
+              "sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50"
+            }
+          ],
+          "exact_state": {
+            "checker_module_sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+            "checker_source_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+            "feature_schema_sha256": "none",
+            "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "lean_version": "4.35.0",
+            "modulus": 1024,
+            "problem": "rule30-delta5",
+            "residue": 962,
+            "semantic_checker": "checkCertTree/checkLeafSem",
+            "stage": 7
+          },
+          "generation": {
+            "finite_scope": "one train parent; exact constructed continuation only",
+            "kind": "assembled_split2",
+            "selected_child_witnesses": {
+              "child0": "child0_gmCollision",
+              "child1": "child1_gmCollision"
+            },
+            "source": "delta5_branching_smoke_r2_s7_v1"
+          },
+          "recurrent_metadata": {
+            "bridge_role": "optional metadata only; not part of semantic acceptance",
+            "compatible_state_interface": "exact (problem, stage, modulus, residue, checker hash)",
+            "external_state_adapters": {
+              "springboard_reservoir": {
+                "source_sha256": "60e94571f4c5fb0ea76f6236aae0e17a15bf56b212164f4243f8cf4f63d92753",
+                "status": "metadata contract only"
+              },
+              "trans_planckian_state_machine": {
+                "required_resume_fields": [
+                  "adapter_schema_version",
+                  "step_index",
+                  "time",
+                  "dt",
+                  "temperature",
+                  "G_t",
+                  "energy",
+                  "entropy",
+                  "particles",
+                  "particle_dtype",
+                  "particle_shape",
+                  "numpy_bit_generator",
+                  "numpy_rng_state",
+                  "model_parameters",
+                  "history_policy",
+                  "state_payload_sha256"
+                ],
+                "source_sha256": "fdcf7c89d93e966457c71eedc1200369677b26c35a9cac0f74f0a092862c8462",
+                "status": "metadata contract only; physical claims not imported"
+              }
+            },
+            "suggested_resume_fields": [
+              "state_key_id",
+              "selected_continuation_id",
+              "stream_position",
+              "reservoir_state_digest",
+              "reservoir_parameters",
+              "component_hashes"
+            ]
+          },
+          "state_key_id": "3c2951271c37507e396fe0a50b4fd4f7a3ea9bdfa86d2131bcee394d88063c92",
+          "status": "accepted",
+          "structural_cost": {
+            "leaf_count": 2,
+            "max_stage": 8,
+            "node_count": 3
+          },
+          "theorem_name": "assembled_split2_alternative_checker_result",
+          "toolchain": {
+            "checker_module_sha256": "3351e3df4ab71f1ad093ab36f38478de6e06ede5db46682a3d591995da308b50",
+            "checker_source_snapshot_sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+            "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+            "lean_version": "4.35.0"
+          },
+          "tree": {
+            "children": [
+              {
+                "kind": "leaf",
+                "modulus": 2048,
+                "reason": "gmCollision",
+                "residue": 962,
+                "stage": 8
+              },
+              {
+                "kind": "leaf",
+                "modulus": 2048,
+                "reason": "gmCollision",
+                "residue": 1986,
+                "stage": 8
+              }
+            ],
+            "kind": "split2",
+            "modulus": 1024,
+            "residue": 962,
+            "stage": 7
+          },
+          "verification_cost": {
+            "evaluation_ms": 1375,
+            "theorem_ms": 2313
+          }
+        }
+      ],
+      "key_id": "3c2951271c37507e396fe0a50b4fd4f7a3ea9bdfa86d2131bcee394d88063c92"
+    }
+  ],
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lean_version": "4.35.0",
+  "payload_sha256": "8c6355f83e1fa43045857b76f36375108c8c8d70a9eb3227e1298fcb746f5fa4",
+  "recurrent_metadata": {
+    "inspiration": "Springboard reservoir and Vessel multi-value persistent cache",
+    "semantic_boundary": "external/recurrent metadata never changes Lean acceptance",
+    "springboard_launcher_sha256": "60e94571f4c5fb0ea76f6236aae0e17a15bf56b212164f4243f8cf4f63d92753",
+    "trans_planckian_simulator_sha256": "fdcf7c89d93e966457c71eedc1200369677b26c35a9cac0f74f0a092862c8462"
+  },
+  "schema_version": "proof-continuation-cache-v1.1"
+}

@@ -1,0 +1,33 @@
+{
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "sample_seed": 20261103,
+  "sample_count": 1000,
+  "checks": {
+    "rotation_norm_1000": true,
+    "linear_projection_formula_1000": true,
+    "central_ray_collinearity_1000": true,
+    "scalar_hamiltonian_norm_and_projection_1000": true,
+    "non_scalar_counterexample_not_collinear": true,
+    "non_scalar_counterexample_norm_preserved": true,
+    "wolfram_all_checks_passed": true,
+    "wolfram_reports_no_source_bridge": true
+  },
+  "all_checks_passed": true,
+  "counterexample": {
+    "base_projected": [
+      "1.5",
+      "1.5",
+      "1.5"
+    ],
+    "evolved_projected": [
+      "(0.9999999999999999+0.5j)",
+      "(-3.0616169978683824e-17-0.5j)",
+      "(-1+0.4999999999999999j)"
+    ],
+    "minors": [
+      "(-1.4999999999999998-1.5j)",
+      "(-3-2.220446049250313e-16j)",
+      "(-1.5+1.4999999999999998j)"
+    ]
+  }
+}

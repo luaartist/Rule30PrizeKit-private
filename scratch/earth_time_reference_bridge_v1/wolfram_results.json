@@ -1,0 +1,139 @@
+{
+	"schema":"earth-time-wolfram-verification-v1",
+	"engine":{
+		"version":"14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)",
+		"system":"Microsoft Windows (64-bit)"
+	},
+	"arithmetic":"exact integer\/rational unless explicitly described as a reported rounded measurement",
+	"references":{
+		"BIPM_second":"https:\/\/bipm.org\/en\/si-base-units\/second",
+		"NASA_earth_fact_sheet":"https:\/\/nssdc.gsfc.nasa.gov\/planetary\/factsheet\/earthfact.html",
+		"USNO_leap_years":"https:\/\/aa.usno.navy.mil\/faq\/leap_years"
+	},
+	"checks":{
+		"gregorian_leaps_per_400":{
+			"method":"Exact enumeration",
+			"claim":"There are 97 leap years in a Gregorian 400-year block.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"observed":97
+			}
+		},
+		"gregorian_days_per_400":{
+			"method":"Exact integer sum",
+			"claim":"A Gregorian 400-year block contains 146097 civil days.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"observed":146097
+			}
+		},
+		"gregorian_mean_year":{
+			"method":"Exact rational arithmetic",
+			"claim":"The Gregorian mean is exactly 146097\/400 = 365.2425 nominal civil days.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"exact":"146097\/400"
+			}
+		},
+		"leap_rule_period_400":{
+			"method":"Complete residue system modulo 400",
+			"claim":"leapYearQ[y+400] = leapYearQ[y] for every positive integer y.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"residues_checked":400,
+				"reason":"Predicate depends only on divisibility by 4, 100, and 400."
+			}
+		},
+		"civil_day_interior_preservation":{
+			"method":"Complete Gregorian 400-year residue block",
+			"claim":"Every valid nonterminal civil day advances to another valid day.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"days_checked":145697
+			}
+		},
+		"civil_day_rollover_preservation":{
+			"method":"Complete Gregorian 400-year residue block",
+			"claim":"Every final day of a year advances to day 1 of the next year.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"years_checked":400
+			}
+		},
+		"serial_day_step_homomorphism":{
+			"method":"Complete Gregorian 400-year residue block plus period-400 rule",
+			"claim":"serialCivilDay[nextCivilDay[s]] = serialCivilDay[s] + 1 for every valid civil day s.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"states_checked":146097
+			}
+		},
+		"serial_day_400_year_shift":{
+			"method":"Complete residue system modulo 400",
+			"claim":"daysBeforeYear[y+400] - daysBeforeYear[y] = 146097 for every positive integer y.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"residues_checked":400
+			}
+		},
+		"angular_calendar_separation":{
+			"method":"Exact integer comparison",
+			"claim":"360 angular bins are neither a 365-day common year nor a 366-day leap year.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"angular_bins":360,
+				"civil_year_lengths":[
+					365,
+					366
+				]
+			}
+		},
+		"tropical_phase_at_365":{
+			"method":"Exact rational phase mapping",
+			"claim":"At 365 nominal days, a 365.242-day reference period has phase strictly between 359 and 360 degrees.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"exact_phase_degrees":"65700000\/182621"
+			}
+		},
+		"phase_wrap_at_period":{
+			"method":"Exact modular arithmetic",
+			"claim":"Phase wraps to zero at an explicitly supplied period.",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		},
+		"rotation_orbit_distinct":{
+			"method":"Exact comparison of reported rounded references",
+			"claim":"Nominal 24-hour day, sidereal rotation, tropical orbit, and sidereal orbit are distinct reference quantities.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"sidereal_rotation_hours":"47869\/2000",
+				"tropical_days":"182621\/500",
+				"sidereal_orbit_days":"45657\/125"
+			}
+		}
+	},
+	"all_passed":true,
+	"induction_corollary":{
+		"statement":"The civil-day validity and serial-increment properties were checked over a complete Gregorian 400-year residue block and lifted using the period-400 identities; natural-number induction then yields the civil-day result for every iterate.",
+		"status":"exact finite residue verification plus an explicit mathematical lifting argument; not a theorem-prover proof, not the full SI-second checkpoint invariant, and not a claim that calendar conventions prove physical time exists"
+	},
+	"claim_boundary":{
+		"formal":"Gregorian arithmetic and 360-degree phase arithmetic within the stated definitions",
+		"empirical":"NASA rounded Earth rotation\/orbit reference values",
+		"conventional":"SI\/civil units, Gregorian calendar, degree coordinate",
+		"not_established":"metaphysical existence of time, physical eternity, or a Rule-30 theorem"
+	}
+}

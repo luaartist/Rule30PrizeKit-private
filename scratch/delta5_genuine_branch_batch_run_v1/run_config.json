@@ -1,0 +1,28 @@
+{
+  "run_id": "delta5-genuine-split2-branch-batch-run-v1",
+  "approved_plan": {
+    "path": "scratch/delta5_genuine_branch_batch_proposal_v1/batch_plan.json",
+    "sha256": "0578cd40768cb54224cbe8032ccd86841cd5a97d3eae9d2267bd13e97b84e7d4",
+    "candidate_count": 20,
+    "parent_count": 6,
+    "candidate_order": "the exact selected_parents_in_fixed_order and include_witness_pairs in batch_plan.json"
+  },
+  "immutable_inputs": {
+    "lean_source": {"path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\Rule30DeltaSliceCertificateChecker.lean", "sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"},
+    "train_v1": {"path": "scratch/delta5_proof_attempt_dataset_v1/train_proof_attempts.jsonl", "sha256": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea"},
+    "paired_semantic_smoke": {"path": "scratch/delta5_branching_smoke_r2_s7_v1/smoke_summary.json", "sha256": "59f52a7f61ca182f63186258254266f35458e9d9f3ff17ff8783a40fa51510bb"},
+    "recovered_exports": {
+      "50forests": {"path": "D:\\00_MUTAGEN_GANK_CHALLENGE_1\\00_MUTAGEN_GANK_CHALLENGE_1\\evolved_challenge1_forest_50forests.py", "sha256": "00004d6dbc2e62df14cb30099a0116e1f1dbb5c9348b730630af1734ee0fc3d1"},
+      "2187forests": {"path": "D:\\00_MUTAGEN_GANK_CHALLENGE_1\\00_MUTAGEN_GANK_CHALLENGE_1\\evolved_challenge1_forest_2187forests.py", "sha256": "35a0c83992f2bd23f5b4741eff28400f84158b613cd2c6cde206fdfdd6f0e355"}
+    }
+  },
+  "runtime_caps_before_execution": {
+    "one_time_scratch_module_setup_deadline_seconds": 60,
+    "per_candidate_aggregate_deadline_seconds": 8,
+    "total_wall_clock_deadline_seconds_including_setup": 240,
+    "maximum_lean_processes": 40,
+    "retries": 0,
+    "automatic_follow_up": false
+  },
+  "scope": {"train_roots_only": [1, 2, 3, 5], "holdout_roots_excluded": [6, 7], "training_or_fitting": false, "proof_source_edits": false, "commits_or_pushes": false}
+}

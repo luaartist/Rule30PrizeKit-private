@@ -1,0 +1,184 @@
+{
+  "capability_assessment": {
+    "conclusion": "Each decision state has exactly one tested observed action. Dataset v1 supports canonical-certificate imitation only; it does not support action-choice improvement because it has no tested competing action at a decision state.",
+    "decision_states": 57,
+    "observed_actions": 57,
+    "ranking_restriction": "The v1 rule 'rank only tested actions' leaves one eligible action at each decision state. It is a safety gate, not a comparative action-selection signal.",
+    "untested_alternatives": 114
+  },
+  "dataset_v1": {
+    "artifact_hashes": {
+      "README.md": {
+        "bytes": 2107,
+        "sha256": "280f1e39f5f29e356949c9027a771a7bb9802fff3bb1313a03599fb6a7e881bc"
+      },
+      "extract_dataset.py": {
+        "bytes": 19472,
+        "sha256": "1593e52e99f7702a81d55aacb4f3409a0c01f53c80ec944896715236d217b780"
+      },
+      "holdout_proof_attempts.jsonl": {
+        "bytes": 177003,
+        "sha256": "e79f6712d4732d6216a8c3f1d110c5ba0d310ca6566fbad45ae77506e6c75e0f"
+      },
+      "manifest.json": {
+        "bytes": 6479,
+        "sha256": "499873b086b6d01d652e6ffb02d587293d1a5f0f6b16b9978b050f1cf3951400"
+      },
+      "train_proof_attempts.jsonl": {
+        "bytes": 143864,
+        "sha256": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea"
+      },
+      "validation.json": {
+        "bytes": 871,
+        "sha256": "eb6895d43f8334de94e97950f01e803a7d37abef0549b0413a41297e37316402"
+      }
+    },
+    "frozen_split": {
+      "holdout_roots": [
+        6,
+        7
+      ],
+      "train_roots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "location": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\delta5_proof_attempt_dataset_v1",
+    "record_count": 116
+  },
+  "delta6": "Not part of v1 or this sidecar. Any Delta=6 transfer task requires its own verified semantic-checker connection.",
+  "evidence_provenance": {
+    "prior_lean_kernel_checkpoint": {
+      "claim_boundary": "This is recorded prior kernel evidence, not an outcome produced by the Python extractor or this sidecar.",
+      "evidence": "Prior session evidence recorded Lean 4.35.0 EXIT=0 and SHA-256 before/after equal to the preserved checkpoint; this sidecar does not rerun the compilation.",
+      "scope": "Rule30DeltaSliceCertificateChecker.lean at the preserved checkpoint hash",
+      "source_hash": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"
+    },
+    "semantic_checkLeafSem_evidence": {
+      "claim_boundary": "No v1 row may report its Python local_replay_value as a Lean semantic result. The semantic evidence is forest-level source/kernel evidence and must be rerun or independently recorded per candidate for a future extension.",
+      "record_level_status_in_v1": "not attached",
+      "source_definitions": [
+        "checkLeafSem",
+        "checkLeafSem_sound",
+        "delta5_forest_sem_valid",
+        "delta5_slice_complete_exclusion"
+      ],
+      "source_statement": "delta5_forest_sem_valid proves checkMod8Forest checkLeafSem delta5Tree0 ... delta5Tree7 = true by decide; checkLeafSem_sound supplies the semantic leaf-soundness bridge."
+    },
+    "structural_python_replay": {
+      "claim_boundary": "This is a structural replay of source syntax and delta5TerminalLeafOk membership. It did not execute Lean and it did not execute checkLeafSem.",
+      "evidence": "Python parser/replayer checked parent expected (M,r) transitions, terminal membership in delta5TerminalLeafOk, all eight root subtrees, and equality of the Lean-tree and CSV state multisets.",
+      "outcome": "passed",
+      "producer": "scratch/delta5_proof_attempt_dataset_v1/extract_dataset.py",
+      "scope": "all 116 extracted CertTree nodes"
+    }
+  },
+  "root_statistics": {
+    "0": {
+      "decision_state_count": 0,
+      "max_stage": 0,
+      "node_records": 1,
+      "observed_action_counts": {
+        "terminal": 1
+      },
+      "partition": "train",
+      "terminal_leaf_count": 1
+    },
+    "1": {
+      "decision_state_count": 7,
+      "max_stage": 6,
+      "node_records": 15,
+      "observed_action_counts": {
+        "split2": 7,
+        "terminal": 8
+      },
+      "partition": "train",
+      "terminal_leaf_count": 8
+    },
+    "2": {
+      "decision_state_count": 10,
+      "max_stage": 8,
+      "node_records": 20,
+      "observed_action_counts": {
+        "split2": 9,
+        "step1": 1,
+        "terminal": 10
+      },
+      "partition": "train",
+      "terminal_leaf_count": 10
+    },
+    "3": {
+      "decision_state_count": 1,
+      "max_stage": 1,
+      "node_records": 3,
+      "observed_action_counts": {
+        "split2": 1,
+        "terminal": 2
+      },
+      "partition": "train",
+      "terminal_leaf_count": 2
+    },
+    "4": {
+      "decision_state_count": 0,
+      "max_stage": 0,
+      "node_records": 1,
+      "observed_action_counts": {
+        "terminal": 1
+      },
+      "partition": "train",
+      "terminal_leaf_count": 1
+    },
+    "5": {
+      "decision_state_count": 7,
+      "max_stage": 6,
+      "node_records": 15,
+      "observed_action_counts": {
+        "split2": 7,
+        "terminal": 8
+      },
+      "partition": "train",
+      "terminal_leaf_count": 8
+    },
+    "6": {
+      "decision_state_count": 17,
+      "max_stage": 12,
+      "node_records": 32,
+      "observed_action_counts": {
+        "split2": 11,
+        "split4": 1,
+        "step1": 5,
+        "terminal": 15
+      },
+      "partition": "holdout",
+      "terminal_leaf_count": 15
+    },
+    "7": {
+      "decision_state_count": 15,
+      "max_stage": 13,
+      "node_records": 29,
+      "observed_action_counts": {
+        "split2": 13,
+        "step1": 2,
+        "terminal": 14
+      },
+      "partition": "holdout",
+      "terminal_leaf_count": 14
+    }
+  },
+  "scope": "Provenance and preparation only. Dataset v1 remains immutable and is not rewritten.",
+  "sidecar_version": "delta5-v1-provenance-preparation-v1",
+  "source_hash_reconciliation": {
+    "all_equal": true,
+    "lean_hash_current_after_v1_extraction": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+    "lean_hash_recorded_before_v1_extraction": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+    "preserved_proof_checkpoint": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"
+  },
+  "stage_reconciliation": {
+    "correction": "The earlier statement that training roots reached only stage 5 is false for the frozen v1 split. Train root 1 reaches stage 6, root 2 reaches stage 8, and root 5 reaches stage 6. The stage-7 root-2 example is therefore consistent with v1; its observed step1 leads to a stage-8 terminal leaf.",
+    "holdout_depths": "Root 6 reaches stage 12 and root 7 reaches stage 13."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "path": "D:\\Grok_Research_Tool\\BiAuralEngine\\Wolfram_Components\\dali crosstrucutring-original.nb",
+      "bytes": 26157,
+      "sha256": "80bcb39f88f65d88945b41dd272b75364d02b23dda43ad0523adb6afd72abbd0"
+    },
+    {
+      "path": "D:\\Final_Workspace\\DynoFlux_AI_Implementation\\Quantum_Physics\\generate_5d_pointcloud.py",
+      "bytes": 7344,
+      "sha256": "16420f9d4890fdece01bf78e1f33db982c9deae7735f2a3a88486d412499c3bd"
+    },
+    {
+      "path": "D:\\RunPod_Storage\\muse-esp32-adapterWIP\\DynoFlux_AI_Implementation\\dali_tesseract_crossstructure.py",
+      "bytes": 8090,
+      "sha256": "869426274daf5688b146652900422497cb45236c5ec58b0c35f0a436d8a8a461"
+    },
+    {
+      "path": "D:\\RunPod_Storage\\muse-esp32-adapterWIP\\DynoFlux_AI_Implementation\\accurate_5d_dali_renderer.py",
+      "bytes": 9810,
+      "sha256": "f956803556915f817bb044708ea64c9f5310c9942613ce83766a8dc3b59b8210"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\SoftwareSystemModel\\consultations\\RC2J_ALL_133_CHUNKS_METRICS.json",
+      "bytes": 34541,
+      "sha256": "43b8640648c5e81494f9effb77d0aa24e5f28c64687f2874e71b7dd74bd1d01d"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\point_cloud_schrodinger_audit_v1\\wolfram_alignment_audit.wls",
+      "bytes": 5339,
+      "sha256": "f30519b293e4e1b65022f9b3430930db2acdb594f6754f86bae73a3e6e963e20"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\point_cloud_schrodinger_audit_v1\\wolfram_alignment_results.json",
+      "bytes": 2932,
+      "sha256": "626765af9043a99ffc7c481a6389f9118f4cf73f08b263a3d587df5cd36218a1"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\point_cloud_schrodinger_audit_v1\\verify_alignment_portability.py",
+      "bytes": 3109,
+      "sha256": "f0b339f394fa30453b67ebcd151bbdf8d3cdbf802d4c4eb985e63a3e69edca44"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\point_cloud_schrodinger_audit_v1\\python_portability_results.json",
+      "bytes": 974,
+      "sha256": "09df46b6210799e3c9d3f597b89b5abbe97572648d3b0d17aad59dc668e2c47e"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\point_cloud_schrodinger_audit_v1\\scan_minidump_strings.py",
+      "bytes": 2173,
+      "sha256": "41d517b1e53165279d4a544d1657d4803792bc4f7881f164248df9c45e9f3e49"
+    },
+    {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\point_cloud_schrodinger_audit_v1\\minidump_keyword_contexts.json",
+      "bytes": 377932,
+      "sha256": "fa1afa7b28b991fa5b0c90aaeca3421076785a689cda2d4e54361f9b67d9bb90"
+    },
+    {
+      "path": "C:\\ColdVault\\WolframNBPointCloudStudy.DMP",
+      "bytes": 5672913880,
+      "sha256": "f99b0a0fe9560aa81ef21adac1f6aca4051408fe7b9a808f5deb0de45d01ebfe",
+      "hash_source": "prior full Get-FileHash"
+    },
+    {
+      "path": "C:\\ColdVault\\WolframNBRender5dto6d.DMP",
+      "bytes": 5645321140,
+      "sha256": "27d985702c9fda1972630d9ce5b2e017f5586af115a41c43f801d080b8f4e665",
+      "hash_source": "prior full Get-FileHash"
+    }
+  ]
+}

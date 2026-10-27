@@ -986,4 +986,1561 @@ theorem delta5_full_116row_certificate_closure (Survives : Nat → Prop)
 #print axioms delta5_forest_valid
 #print axioms delta5_full_116row_certificate_closure
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §7. Concrete `Δ = 5` Survival Predicate, Coordinate Identity & Even-Column Forcing
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- Sub-diagonal `j` at boundary `M` and stage `s` (`reconLeft a (M + s) (s + j)`). -/
+def subDiag (a : Nat → Bool) (M j s : Nat) : Bool :=
+  reconLeft a (M + s) (s + j)
+
+/-- **Concrete `Δ = 5` Candidate-Survival Predicate (`Delta5CandidateSurvivesFor a n`)**:
+    A Branch-A candidate carrier `a : Nat → Bool` with first-one index `n` (`n ≥ 2`) survives on
+    the `Δ = 5` boundary (`M = 2 * n + 5`) iff:
+    1. `2 ≤ n` (Branch A domain),
+    2. `∀ i < n, a i = false` (leading zeros before `n`),
+    3. `a n = true` and `a (n + 1) = false` (first active carrier block `10`),
+    4. `∀ i : Nat, (a i && a (i + 1)) = false` (Golden-Mean / no adjacent `11` invariant),
+    5. `∀ s : Nat, subDiag a (2 * n + 5) 0 s = true ∧ subDiag a (2 * n + 5) 1 s = true`
+       (both boundary sub-diagonals `j = 0` and `j = 1` survive at all stages `s`). -/
+structure Delta5CandidateSurvivesFor (a : Nat → Bool) (n : Nat) : Prop where
+  hBranchA : 2 ≤ n
+  hLeadZero : ∀ i < n, a i = false
+  hFirstOne : a n = true
+  hSecondZero : a (n + 1) = false
+  hGoldenMean : ∀ i : Nat, (a i && a (i + 1)) = false
+  hBoundary : ∀ s : Nat,
+    subDiag a (2 * n + 5) 0 s = true ∧
+    subDiag a (2 * n + 5) 1 s = true
+
+/-- **Existential `Δ = 5` Slice-Survival Predicate (`Delta5SliceSurvives n`)**:
+    Index `n` survives in the `Δ = 5` slice iff there exists a carrier `a` satisfying
+    `Delta5CandidateSurvivesFor a n`. -/
+def Delta5SliceSurvives (n : Nat) : Prop :=
+  ∃ a : Nat → Bool, Delta5CandidateSurvivesFor a n
+
+/-- Relative 1-indexed carrier `u k = a (n + k - 1)` for `k ≥ 1`, with `u 0 = false`. -/
+def relCarrier (a : Nat → Bool) (n : Nat) : Nat → Bool
+  | 0 => false
+  | k + 1 => a (n + k)
+
+/-- In the leading-zero region `d + r ≤ 2 * n + 1`, `reconLeft a d r = decide (d % 2 = 1)` for all `d ≥ 1`. -/
+theorem reconLeft_leadZero_region (a : Nat → Bool) (n : Nat)
+    (hLeadZero : ∀ i < n, a i = false) :
+    ∀ (d r : Nat),
+      1 ≤ d → d + r ≤ 2 * n + 1 →
+      reconLeft a d r = decide (d % 2 = 1)
+  | 0, _, hd, _ => by omega
+  | 1, r, _, hBound => by
+      dsimp only [reconLeft]
+      by_cases hEven : r % 2 = 0
+      · simp [hEven]
+      · have hLt : r / 2 < n := by omega
+        simp [hEven, hLeadZero (r / 2) hLt]
+  | d + 2, r, _, hBound => by
+      dsimp only [reconLeft, recoverLeftBit]
+      have ih1 := reconLeft_leadZero_region a n hLeadZero (d + 1) (r + 1) (by omega) (by omega)
+      have ih2 := reconLeft_leadZero_region a n hLeadZero (d + 1) r (by omega) (by omega)
+      rw [ih1, ih2]
+      have hOrTrue : (decide ((d + 1) % 2 = 1) || reconLeft a d r) = true := by
+        cases d with
+        | zero =>
+            rfl
+        | succ d' =>
+            have ih3 := reconLeft_leadZero_region a n hLeadZero (d' + 1) r (by omega) (by omega)
+            rw [ih3]
+            rcases (by omega : (d' + 2) % 2 = 1 ∨ (d' + 1) % 2 = 1) with h1 | h2
+            · rw [decide_eq_true h1, Bool.true_or]
+            · rw [decide_eq_true h2, Bool.or_true]
+      rw [hOrTrue]
+      rcases (by omega : (d + 1) % 2 = 0 ∨ (d + 1) % 2 = 1) with hEven | hOdd
+      · have h1 : decide ((d + 1) % 2 = 1) = false := decide_eq_false (by omega)
+        have h2 : decide ((d + 2) % 2 = 1) = true := decide_eq_true (by omega)
+        rw [h1, h2]; rfl
+      · have h1 : decide ((d + 1) % 2 = 1) = true := decide_eq_true hOdd
+        have h2 : decide ((d + 2) % 2 = 1) = false := decide_eq_false (by omega)
+        rw [h1, h2]; rfl
+
+/-- **Coordinate Identity (`reconLeft_eq_rawWave`)**:
+    Under the leading-zero hypothesis `∀ i < n, a i = false`, whenever `d + r = 2 * n + delta`,
+    `reconLeft a d r = rawWave (relCarrier a n) delta d`. -/
+theorem reconLeft_eq_rawWave (a : Nat → Bool) (n : Nat)
+    (hLeadZero : ∀ i < n, a i = false) :
+    ∀ (delta d r : Nat),
+      d + r = 2 * n + delta →
+      reconLeft a d r = rawWave (relCarrier a n) delta d
+  | 0, 0, r, hCoord => by
+      dsimp only [reconLeft, rawWave]
+      exact decide_eq_true (by omega)
+  | 0, d + 1, r, hCoord => by
+      rw [reconLeft_leadZero_region a n hLeadZero (d + 1) r (by omega) (by omega)]
+      rfl
+  | 1, 0, r, hCoord => by
+      dsimp only [reconLeft, rawWave]
+      exact decide_eq_false (by omega)
+  | 1, d + 1, r, hCoord => by
+      rw [reconLeft_leadZero_region a n hLeadZero (d + 1) r (by omega) (by omega)]
+      rfl
+  | delta + 2, 0, r, hCoord => by
+      dsimp only [reconLeft, rawWave]
+      have hMod : (r % 2 = 0) ↔ ((delta + 2) % 2 = 0) := by omega
+      simp [hMod]
+  | delta + 2, 1, r, hCoord => by
+      dsimp only [reconLeft, rawWave]
+      by_cases hOdd : (delta + 2) % 2 = 1
+      · have hEvenR : r % 2 = 0 := by omega
+        simp only [hOdd, hEvenR, ↓reduceIte]
+      · have hOddR : ¬ (r % 2 = 0) := by omega
+        have hDivPos : (delta + 2) / 2 = delta / 2 + 1 := by omega
+        have hDivR : r / 2 = n + delta / 2 := by omega
+        simp only [hOdd, hOddR, ↓reduceIte, hDivPos, hDivR, relCarrier]
+  | delta + 2, d + 2, r, hCoord => by
+      dsimp only [reconLeft, rawWave]
+      have ih2 := reconLeft_eq_rawWave a n hLeadZero (delta + 2) (d + 1) (r + 1) (by omega)
+      have ih1 := reconLeft_eq_rawWave a n hLeadZero (delta + 1) (d + 1) r (by omega)
+      have ih0 := reconLeft_eq_rawWave a n hLeadZero delta d r (by omega)
+      rw [ih2, ih1, ih0]
+
+/-- **Prefix Locality for `rawWave` with Endpoint Included (`rawWave_prefix_locality`)**:
+    If `u k = v k` for all `1 ≤ k` with `2 * k ≤ delta`, then `rawWave u delta d = rawWave v delta d` for all `d`. -/
+theorem rawWave_prefix_locality (u v : Nat → Bool) :
+    ∀ (delta d : Nat),
+      (∀ k : Nat, 1 ≤ k → 2 * k ≤ delta → u k = v k) →
+      rawWave u delta d = rawWave v delta d
+  | 0, 0, _ => rfl
+  | 0, _ + 1, _ => rfl
+  | 1, d, _ => by cases d <;> rfl
+  | _ + 2, 0, _ => rfl
+  | delta + 2, 1, hEq => by
+      dsimp only [rawWave]
+      by_cases hOdd : (delta + 2) % 2 = 1
+      · simp only [hOdd, ↓reduceIte]
+      · simp only [hOdd, ↓reduceIte]
+        have h1 : 1 ≤ (delta + 2) / 2 := by omega
+        have h2 : 2 * ((delta + 2) / 2) ≤ delta + 2 := by omega
+        rw [hEq ((delta + 2) / 2) h1 h2]
+  | delta + 2, d + 2, hEq => by
+      dsimp only [rawWave]
+      have ih2 := rawWave_prefix_locality u v (delta + 2) (d + 1) hEq
+      have ih1 := rawWave_prefix_locality u v (delta + 1) (d + 1) (fun k hk1 hk2 => hEq k hk1 (by omega))
+      have ih0 := rawWave_prefix_locality u v delta d (fun k hk1 hk2 => hEq k hk1 (by omega))
+      rw [ih2, ih1, ih0]
+
+/-- Carrier with the top bit at index `m` zeroed out (`false`). -/
+def zeroTop (u : Nat → Bool) (m : Nat) : Nat → Bool :=
+  fun k => if k = m then false else u k
+
+theorem recoverLeftBit_xor_left (flip p q r : Bool) :
+    recoverLeftBit (xor flip p) q r = xor flip (recoverLeftBit p q r) := by
+  cases flip <;> cases p <;> cases q <;> cases r <;> rfl
+
+/-- **Even-Column Newest-Bit Forcing Lemma (`rawWave_even_col_top_bit_xor`)**:
+    On the exact domain `1 ≤ m` and `1 ≤ d`,
+    `rawWave u (2 * m) d = xor (u m) (rawWave (zeroTop u m) (2 * m) d)`. -/
+theorem rawWave_even_col_top_bit_xor (u : Nat → Bool) (m : Nat) (hm : 1 ≤ m) :
+    ∀ d : Nat, 1 ≤ d →
+      rawWave u (2 * m) d = xor (u m) (rawWave (zeroTop u m) (2 * m) d)
+  | 0, hd => by omega
+  | 1, _ => by
+      have hCol : 2 * m = (2 * m - 2) + 2 := by omega
+      rw [hCol]
+      dsimp only [rawWave, zeroTop]
+      have hEven : ¬ (((2 * m - 2) + 2) % 2 = 1) := by omega
+      have hDiv : ((2 * m - 2) + 2) / 2 = m := by omega
+      simp only [hEven, ↓reduceIte, hDiv]
+      cases u m <;> rfl
+  | d + 2, _ => by
+      have ih := rawWave_even_col_top_bit_xor u m hm (d + 1) (by omega)
+      have hCol : 2 * m = (2 * m - 2) + 2 := by omega
+      have hStepL : rawWave u (2 * m) (d + 2) =
+          recoverLeftBit (rawWave u (2 * m) (d + 1)) (rawWave u (2 * m - 1) (d + 1)) (rawWave u (2 * m - 2) d) := by
+        conv => lhs; rw [hCol]
+        dsimp only [rawWave]
+        have h1 : (2 * m - 2) + 2 = 2 * m := by omega
+        have h2 : (2 * m - 2) + 1 = 2 * m - 1 := by omega
+        rw [h1, h2]
+      have hStepR : rawWave (zeroTop u m) (2 * m) (d + 2) =
+          recoverLeftBit (rawWave (zeroTop u m) (2 * m) (d + 1)) (rawWave (zeroTop u m) (2 * m - 1) (d + 1)) (rawWave (zeroTop u m) (2 * m - 2) d) := by
+        conv => lhs; rw [hCol]
+        dsimp only [rawWave]
+        have h1 : (2 * m - 2) + 2 = 2 * m := by omega
+        have h2 : (2 * m - 2) + 1 = 2 * m - 1 := by omega
+        rw [h1, h2]
+      have hLoc1 : rawWave u (2 * m - 1) (d + 1) = rawWave (zeroTop u m) (2 * m - 1) (d + 1) := by
+        apply rawWave_prefix_locality
+        intro k _hk1 hk2
+        have hNe : k ≠ m := by omega
+        simp [zeroTop, hNe]
+      have hLoc0 : rawWave u (2 * m - 2) d = rawWave (zeroTop u m) (2 * m - 2) d := by
+        apply rawWave_prefix_locality
+        intro k _hk1 hk2
+        have hNe : k ≠ m := by omega
+        simp [zeroTop, hNe]
+      rw [hStepL, hStepR, ih, hLoc1, hLoc0]
+      exact recoverLeftBit_xor_left _ _ _ _
+
+theorem rawWave_even_col_depth0 (u v : Nat → Bool) (m : Nat) (hm : 1 ≤ m) :
+    rawWave u (2 * m) 0 = rawWave v (2 * m) 0 := by
+  have hCol : 2 * m = (2 * m - 2) + 2 := by omega
+  rw [hCol]
+  rfl
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §8. Verified `PTree` Periodic Column Evaluator, Regression Tests & Stage-13 Proof
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+def stepAlignedList : Bool → List Bool → List Bool → List Bool
+  | _, [], _ => []
+  | _, _, [] => []
+  | acc, b1 :: rest1, b0 :: rest0 =>
+      match xor acc (b1 || b0) with
+      | true => true :: stepAlignedList true rest1 rest0
+      | false => false :: stepAlignedList false rest1 rest0
+
+def lastBool : Bool → List Bool → Bool
+  | d, [] => d
+  | _, b :: bs => lastBool b bs
+
+inductive PTree where
+  | leaf : Bool → PTree
+  | node : PTree → PTree → PTree
+  deriving DecidableEq, Repr
+
+def PTree.toList : PTree → List Bool
+  | .leaf b => [b]
+  | .node l r => l.toList ++ r.toList
+
+def negPTree : PTree → PTree
+  | PTree.leaf true => PTree.leaf false
+  | PTree.leaf false => PTree.leaf true
+  | PTree.node l r => PTree.node (negPTree l) (negPTree r)
+
+def negList : List Bool → List Bool
+  | [] => []
+  | true :: bs => false :: negList bs
+  | false :: bs => true :: negList bs
+
+def stepPTree : Bool → PTree → PTree → (PTree × Bool)
+  | acc, PTree.leaf b1, PTree.leaf b0 =>
+      match xor acc (b1 || b0) with
+      | true => (PTree.leaf true, true)
+      | false => (PTree.leaf false, false)
+  | acc, PTree.node l1 r1, PTree.node l0 r0 =>
+      match stepPTree acc l1 l0 with
+      | (outL, true) =>
+          match stepPTree true r1 r0 with
+          | (outR, accEnd) => (PTree.node outL outR, accEnd)
+      | (outL, false) =>
+          match stepPTree false r1 r0 with
+          | (outR, accEnd) => (PTree.node outL outR, accEnd)
+  | acc, _, _ => (PTree.leaf acc, acc)
+
+def getPTree : PTree → Nat → Nat → Bool
+  | PTree.leaf b, _, _ => b
+  | PTree.node l r, half, idx =>
+      if idx < half then
+        getPTree l (half / 2) idx
+      else
+        getPTree r (half / 2) (idx - half)
+
+def listGetBool : List Bool → Nat → Bool
+  | [], _ => false
+  | b :: _, 0 => b
+  | _ :: bs, k + 1 => listGetBool bs k
+
+def stepPeriodicCol (delta2 p : Nat) (topBit : Bool)
+    (trans0 : List Bool) (per0 : PTree) (trans1 : List Bool) (per1 : PTree) :
+    (Nat × List Bool × PTree × List Bool × PTree) :=
+  let c0 := decide (delta2 % 2 = 0)
+  let c1 := if delta2 % 2 = 1 then true else !topBit
+  let transMid := stepAlignedList c1 trans1.tail trans0
+  let accStart := lastBool c1 transMid
+  let trans2 := c0 :: c1 :: transMid
+  let (rawPer2, accEnd) := stepPTree accStart per1 per0
+  if accEnd == accStart then
+    (p, trans1, per1, trans2, rawPer2)
+  else
+    (2 * p, trans1, PTree.node per1 per1, trans2, PTree.node rawPer2 (negPTree rawPer2))
+
+def buildPeriodicCols (u : Nat → Bool) : Nat → Nat → Nat →
+    List Bool → PTree → List Bool → PTree →
+    (Nat × List Bool × PTree × List Bool × PTree)
+  | 0, _, p, trans0, per0, trans1, per1 => (p, trans0, per0, trans1, per1)
+  | rem + 1, delta2, p, trans0, per0, trans1, per1 =>
+      match stepPeriodicCol delta2 p (u (delta2 / 2)) trans0 per0 trans1 per1 with
+      | (p', t0', p0', t1', p1') =>
+          buildPeriodicCols u rem (delta2 + 1) p' t0' p0' t1' p1'
+
+def initPeriodicCols12 (u : Nat → Bool) : (Nat × List Bool × PTree × List Bool × PTree) :=
+  let b1 := u 1
+  let nb1 := !b1
+  let per1 := PTree.node (PTree.leaf true) (PTree.leaf false)
+  let per2 := PTree.node (PTree.leaf b1) (PTree.leaf nb1)
+  (2, [false], per1, [true, nb1], per2)
+
+def evalPeriodicCol (delta p : Nat) (trans : List Bool) (per : PTree) (d : Nat) : Bool :=
+  if d < delta then
+    listGetBool trans d
+  else
+    getPTree per (p / 2) ((d - delta) % p)
+
+def flipColFrom1 (b : Bool) (trans : List Bool) (per : PTree) : (List Bool × PTree) :=
+  match b with
+  | false => (trans, per)
+  | true =>
+      match trans with
+      | [] => ([], negPTree per)
+      | c0 :: rest => (c0 :: negList rest, negPTree per)
+
+/-- Prefix `10` (`u 1 = true, u 2 = false`). -/
+def uPrefix10 : Nat → Bool
+  | 1 => true
+  | 2 => false
+  | _ => false
+
+/-- Differential regression test: Prefix `10` at depth `2` across columns `delta = 1 .. 6`. -/
+theorem test_diff_prefix10_depth2 :
+    let (p0, t1, p1, t2, p2) := initPeriodicCols12 uPrefix10
+    let (p3, _, _, t3, p3Tree) := buildPeriodicCols uPrefix10 1 3 p0 t1 p1 t2 p2
+    let (p4, _, _, t4, p4Tree) := buildPeriodicCols uPrefix10 2 3 p0 t1 p1 t2 p2
+    let (p5, _, _, t5, p5Tree) := buildPeriodicCols uPrefix10 3 3 p0 t1 p1 t2 p2
+    let (p6, _, _, t6, p6Tree) := buildPeriodicCols uPrefix10 4 3 p0 t1 p1 t2 p2
+    (evalPeriodicCol 1 p0 t1 p1 2 == rawWave uPrefix10 1 2) &&
+    (evalPeriodicCol 2 p0 t2 p2 2 == rawWave uPrefix10 2 2) &&
+    (evalPeriodicCol 3 p3 t3 p3Tree 2 == rawWave uPrefix10 3 2) &&
+    (evalPeriodicCol 4 p4 t4 p4Tree 2 == rawWave uPrefix10 4 2) &&
+    (evalPeriodicCol 5 p5 t5 p5Tree 2 == rawWave uPrefix10 5 2) &&
+    (evalPeriodicCol 6 p6 t6 p6Tree 2 == rawWave uPrefix10 6 2) = true := by
+  decide
+
+def checkColAgreementRange (u : Nat → Bool) (delta p : Nat) (trans : List Bool) (per : PTree) : Nat → Bool
+  | 0 => evalPeriodicCol delta p trans per 0 == rawWave u delta 0
+  | d + 1 =>
+      (evalPeriodicCol delta p trans per (d + 1) == rawWave u delta (d + 1)) &&
+      checkColAgreementRange u delta p trans per d
+
+/-- Differential regression test: Prefix `10` across all depths `0 ≤ d ≤ 16` for columns `1 .. 6`. -/
+theorem test_diff_prefix10_full_grid :
+    let (p0, t1, p1, t2, p2) := initPeriodicCols12 uPrefix10
+    let (p3, _, _, t3, p3Tree) := buildPeriodicCols uPrefix10 1 3 p0 t1 p1 t2 p2
+    let (p4, _, _, t4, p4Tree) := buildPeriodicCols uPrefix10 2 3 p0 t1 p1 t2 p2
+    let (p5, _, _, t5, p5Tree) := buildPeriodicCols uPrefix10 3 3 p0 t1 p1 t2 p2
+    let (p6, _, _, t6, p6Tree) := buildPeriodicCols uPrefix10 4 3 p0 t1 p1 t2 p2
+    checkColAgreementRange uPrefix10 1 p0 t1 p1 16 &&
+    checkColAgreementRange uPrefix10 2 p0 t2 p2 16 &&
+    checkColAgreementRange uPrefix10 3 p3 t3 p3Tree 16 &&
+    checkColAgreementRange uPrefix10 4 p4 t4 p4Tree 16 &&
+    checkColAgreementRange uPrefix10 5 p5 t5 p5Tree 16 &&
+    checkColAgreementRange uPrefix10 6 p6 t6 p6Tree 16 = true := by
+  decide
+
+def ValidPTree : PTree → Nat → Prop
+  | .leaf _, sz => sz = 1
+  | .node l r, sz => sz % 2 = 0 ∧ 0 < sz ∧ ValidPTree l (sz / 2) ∧ ValidPTree r (sz / 2)
+
+theorem ValidPTree.pos {t : PTree} {sz : Nat} (h : ValidPTree t sz) : 0 < sz := by
+  cases t with
+  | leaf _ => dsimp [ValidPTree] at h; omega
+  | node _ _ => exact h.2.1
+
+theorem ValidPTree.leaf (b : Bool) : ValidPTree (.leaf b) 1 := rfl
+
+theorem ValidPTree.node {l r : PTree} {half : Nat}
+    (hl : ValidPTree l half) (hr : ValidPTree r half) :
+    ValidPTree (.node l r) (2 * half) := by
+  have hPos : 0 < half := hl.pos
+  have hDiv : (2 * half) / 2 = half := by omega
+  refine ⟨by omega, by omega, ?_, ?_⟩
+  · rw [hDiv]; exact hl
+  · rw [hDiv]; exact hr
+
+theorem ValidPTree.toList_length {t : PTree} {sz : Nat} (h : ValidPTree t sz) :
+    t.toList.length = sz := by
+  induction t generalizing sz with
+  | leaf _ =>
+      dsimp [ValidPTree, PTree.toList] at h ⊢
+      omega
+  | node l r ihL ihR =>
+      rcases h with ⟨hEven, hPos, hl, hr⟩
+      dsimp [PTree.toList]
+      rw [List.length_append, ihL hl, ihR hr]
+      omega
+
+theorem listGetBool_append (l1 l2 : List Bool) (k : Nat) :
+    listGetBool (l1 ++ l2) k =
+      if k < l1.length then listGetBool l1 k else listGetBool l2 (k - l1.length) := by
+  induction l1 generalizing k with
+  | nil => simp
+  | cons b bs ih =>
+      cases k with
+      | zero => rfl
+      | succ k' =>
+          simp only [List.cons_append, listGetBool, List.length_cons]
+          rw [ih k']
+          by_cases h : k' < bs.length
+          · have h1 : k' + 1 < bs.length + 1 := by omega
+            simp [h, h1]
+          · have h1 : ¬ (k' + 1 < bs.length + 1) := by omega
+            have hSub : k' + 1 - (bs.length + 1) = k' - bs.length := by omega
+            simp [h, h1, hSub]
+
+theorem getPTree_eq_listGetBool {t : PTree} {sz : Nat} (h : ValidPTree t sz) :
+    ∀ idx < sz, getPTree t (sz / 2) idx = listGetBool t.toList idx := by
+  induction t generalizing sz with
+  | leaf b =>
+      intro idx hIdx
+      dsimp [ValidPTree] at h
+      have h0 : idx = 0 := by omega
+      subst h0; rfl
+  | node l r ihL ihR =>
+      rcases h with ⟨hEven, hPos, hl, hr⟩
+      intro idx hIdx
+      dsimp [getPTree, PTree.toList]
+      rw [listGetBool_append, hl.toList_length]
+      by_cases hLt : idx < sz / 2
+      · simp [hLt, ihL hl idx hLt]
+      · have hSubLt : idx - sz / 2 < sz / 2 := by omega
+        simp [hLt, ihR hr (idx - sz / 2) hSubLt]
+
+theorem negList_length (l : List Bool) : (negList l).length = l.length := by
+  induction l with
+  | nil => rfl
+  | cons b bs ih => cases b <;> simp [negList, ih]
+
+theorem listGetBool_negList (l : List Bool) (k : Nat) (hk : k < l.length) :
+    listGetBool (negList l) k = !(listGetBool l k) := by
+  induction l generalizing k with
+  | nil => contradiction
+  | cons b bs ih =>
+      cases k with
+      | zero => cases b <;> rfl
+      | succ k' =>
+          have hk' : k' < bs.length := by
+            simp only [List.length_cons] at hk; omega
+          cases b <;> exact ih k' hk'
+
+theorem ValidPTree.neg {t : PTree} {sz : Nat} (h : ValidPTree t sz) :
+    ValidPTree (negPTree t) sz := by
+  induction t generalizing sz with
+  | leaf b => cases b <;> exact h
+  | node l r ihL ihR =>
+      rcases h with ⟨hEven, hPos, hl, hr⟩
+      exact ⟨hEven, hPos, ihL hl, ihR hr⟩
+
+theorem negPTree_toList (t : PTree) : (negPTree t).toList = negList t.toList := by
+  induction t with
+  | leaf b => cases b <;> rfl
+  | node l r ihL ihR =>
+      dsimp [negPTree, PTree.toList]
+      rw [ihL, ihR]
+      clear ihL ihR
+      induction l.toList with
+      | nil => rfl
+      | cons b bs ih => cases b <;> simp [negList, ih]
+
+theorem listGetBool_tail (l : List Bool) (k : Nat) :
+    listGetBool l.tail k = listGetBool l (k + 1) := by
+  cases l with
+  | nil => rfl
+  | cons _ _ => rfl
+
+theorem stepAlignedList_cons (acc b1 b0 : Bool) (rest1 rest0 : List Bool) :
+    stepAlignedList acc (b1 :: rest1) (b0 :: rest0) =
+      let next := xor acc (b1 || b0)
+      next :: stepAlignedList next rest1 rest0 := by
+  dsimp [stepAlignedList]
+  cases xor acc (b1 || b0) <;> rfl
+
+theorem lastBool_append (d : Bool) (l1 l2 : List Bool) :
+    lastBool d (l1 ++ l2) = lastBool (lastBool d l1) l2 := by
+  induction l1 generalizing d with
+  | nil => rfl
+  | cons b bs ih => exact ih b
+
+theorem stepAlignedList_append (acc : Bool) (l1 r1 l0 r0 : List Bool)
+    (hLen : l1.length = l0.length) :
+    stepAlignedList acc (l1 ++ r1) (l0 ++ r0) =
+      let outL := stepAlignedList acc l1 l0
+      outL ++ stepAlignedList (lastBool acc outL) r1 r0 := by
+  induction l1 generalizing acc l0 with
+  | nil =>
+      cases l0 with
+      | nil => rfl
+      | cons _ _ => contradiction
+  | cons b1 bs1 ih =>
+      cases l0 with
+      | nil => contradiction
+      | cons b0 bs0 =>
+          simp only [List.length_cons, Nat.add_right_cancel_iff] at hLen
+          simp only [List.cons_append, stepAlignedList_cons, lastBool]
+          rw [ih (xor acc (b1 || b0)) bs0 hLen]
+
+theorem stepPTree_spec {t1 t0 : PTree} {sz : Nat} (h1 : ValidPTree t1 sz) (h0 : ValidPTree t0 sz)
+    (acc : Bool) :
+    ValidPTree (stepPTree acc t1 t0).1 sz ∧
+    (stepPTree acc t1 t0).1.toList = stepAlignedList acc t1.toList t0.toList ∧
+    (stepPTree acc t1 t0).2 = lastBool acc (stepPTree acc t1 t0).1.toList := by
+  induction t1 generalizing t0 sz acc with
+  | leaf b1 =>
+      dsimp [ValidPTree] at h1
+      cases t0 with
+      | leaf b0 =>
+          subst h1
+          dsimp [stepPTree, PTree.toList, stepAlignedList, lastBool, ValidPTree]
+          cases xor acc (b1 || b0) <;> exact ⟨rfl, rfl, rfl⟩
+      | node l0 r0 =>
+          rcases h0 with ⟨hEven, hPos, _⟩
+          omega
+  | node l1 r1 ihL ihR =>
+      rcases h1 with ⟨hEven, hPos, hl1, hr1⟩
+      cases t0 with
+      | leaf b0 =>
+          dsimp [ValidPTree] at h0
+          omega
+      | node l0 r0 =>
+          rcases h0 with ⟨_, _, hl0, hr0⟩
+          have hUnfold :
+              stepPTree acc (.node l1 r1) (.node l0 r0) =
+                let resL := stepPTree acc l1 l0
+                let resR := stepPTree resL.2 r1 r0
+                (PTree.node resL.1 resR.1, resR.2) := by
+            dsimp [stepPTree]
+            rcases stepPTree acc l1 l0 with ⟨outL, accMid⟩
+            cases accMid <;> rfl
+          rw [hUnfold]
+          dsimp only
+          have ⟨hValidL, hListL, hAccL⟩ := ihL hl1 hl0 acc
+          have ⟨hValidR, hListR, hAccR⟩ := ihR hr1 hr0 (stepPTree acc l1 l0).2
+          refine ⟨⟨hEven, hPos, hValidL, hValidR⟩, ?_, ?_⟩
+          · dsimp [PTree.toList]
+            rw [hListL, hListR, hAccL, hListL]
+            have hLen : l1.toList.length = l0.toList.length := by
+              rw [hl1.toList_length, hl0.toList_length]
+            exact (stepAlignedList_append acc l1.toList r1.toList l0.toList r0.toList hLen).symm
+          · dsimp [PTree.toList]
+            rw [lastBool_append, ← hAccL, hAccR]
+
+theorem stepAlignedList_rawWave (u : Nat → Bool) (delta : Nat) :
+    ∀ (l1 l0 : List Bool) (d₀ : Nat) (acc : Bool),
+      l1.length = l0.length →
+      acc = rawWave u (delta + 2) (d₀ + 1) →
+      (∀ k < l1.length, listGetBool l1 k = rawWave u (delta + 1) (d₀ + 1 + k)) →
+      (∀ k < l0.length, listGetBool l0 k = rawWave u delta (d₀ + k)) →
+      (stepAlignedList acc l1 l0).length = l1.length ∧
+      (∀ k < l1.length, listGetBool (stepAlignedList acc l1 l0) k = rawWave u (delta + 2) (d₀ + 2 + k)) ∧
+      lastBool acc (stepAlignedList acc l1 l0) = rawWave u (delta + 2) (d₀ + 1 + l1.length)
+  | [], [], d₀, acc, _, hAcc, _, _ => by
+      refine ⟨rfl, ?_, ?_⟩
+      · intro k hk; contradiction
+      · dsimp [stepAlignedList, lastBool]
+        have hEq : d₀ + 1 + 0 = d₀ + 1 := by omega
+        rw [hEq, hAcc]
+  | [], _ :: _, _, _, hLen, _, _, _ => by contradiction
+  | _ :: _, [], _, _, hLen, _, _, _ => by contradiction
+  | b1 :: rest1, b0 :: rest0, d₀, acc, hLen, hAcc, hl1, hl0 => by
+      simp only [List.length_cons, Nat.add_right_cancel_iff] at hLen
+      rw [stepAlignedList_cons]
+      dsimp only
+      have hb1 : b1 = rawWave u (delta + 1) (d₀ + 1) := by
+        have h0 := hl1 0 (by simp)
+        simpa [listGetBool] using h0
+      have hb0 : b0 = rawWave u delta d₀ := by
+        have h0 := hl0 0 (by simp)
+        simpa [listGetBool] using h0
+      have hNext : xor acc (b1 || b0) = rawWave u (delta + 2) ((d₀ + 1) + 1) := by
+        rw [hAcc, hb1, hb0]; rfl
+      have hl1' : ∀ k < rest1.length, listGetBool rest1 k = rawWave u (delta + 1) ((d₀ + 1) + 1 + k) := by
+        intro k hk
+        have hSucc := hl1 (k + 1) (by simp; omega)
+        have hIdx : d₀ + 1 + (k + 1) = (d₀ + 1) + 1 + k := by omega
+        rw [← hIdx]; exact hSucc
+      have hl0' : ∀ k < rest0.length, listGetBool rest0 k = rawWave u delta ((d₀ + 1) + k) := by
+        intro k hk
+        have hSucc := hl0 (k + 1) (by simp; omega)
+        have hIdx : d₀ + (k + 1) = (d₀ + 1) + k := by omega
+        rw [← hIdx]; exact hSucc
+      have ⟨ihLen, ihGet, ihLast⟩ :=
+        stepAlignedList_rawWave u delta rest1 rest0 (d₀ + 1) (xor acc (b1 || b0)) hLen hNext hl1' hl0'
+      refine ⟨by simp [ihLen], ?_, ?_⟩
+      · intro k hk
+        cases k with
+        | zero => dsimp [listGetBool]; exact hNext
+        | succ k' =>
+            dsimp [listGetBool]
+            have hk' : k' < rest1.length := by
+              simp only [List.length_cons] at hk; omega
+            have hEq := ihGet k' hk'
+            have hIdx : (d₀ + 1) + 2 + k' = d₀ + 2 + (k' + 1) := by omega
+            rw [← hIdx]; exact hEq
+      · dsimp [lastBool]
+        have hIdx : (d₀ + 1) + 1 + rest1.length = d₀ + 1 + (rest1.length + 1) := by omega
+        rw [← hIdx]; exact ihLast
+
+theorem rawWave_col_xor_shift (u : Nat → Bool) (delta p : Nat)
+    (hPer0 : ∀ d, delta ≤ d → rawWave u delta (d + p) = rawWave u delta d)
+    (hPer1 : ∀ d, delta + 1 ≤ d → rawWave u (delta + 1) (d + p) = rawWave u (delta + 1) d) :
+    ∀ k : Nat,
+      rawWave u (delta + 2) (delta + 1 + k + p) =
+        xor (xor (rawWave u (delta + 2) (delta + 1 + p)) (rawWave u (delta + 2) (delta + 1)))
+            (rawWave u (delta + 2) (delta + 1 + k))
+  | 0 => by
+      have h0 : delta + 1 + 0 = delta + 1 := by omega
+      rw [h0]
+      cases rawWave u (delta + 2) (delta + 1 + p) <;>
+      cases rawWave u (delta + 2) (delta + 1) <;> rfl
+  | k + 1 => by
+      have ih := rawWave_col_xor_shift u delta p hPer0 hPer1 k
+      have hL : delta + 1 + (k + 1) + p = (delta + k + p) + 2 := by omega
+      have hR : delta + 1 + (k + 1) = (delta + k) + 2 := by omega
+      have hL1 : (delta + k + p) + 1 = delta + 1 + k + p := by omega
+      have hR1 : (delta + k) + 1 = delta + 1 + k := by omega
+      have h0 : delta + k + p = (delta + k) + p := by omega
+      rw [hL, hR]
+      dsimp [rawWave]
+      rw [hL1, hR1, ih, hPer1 (delta + 1 + k) (by omega), h0, hPer0 (delta + k) (by omega)]
+      exact recoverLeftBit_xor_left _ _ _ _
+
+/-- **Formal Indexing Invariant for a Periodic Column (`ValidPeriodicCol`)**:
+    For column `delta ≥ 1` and period `p`:
+    1. `p` is even and `ValidPTree per p` (`per` has power-of-2 size `p > 0`),
+    2. `trans` has length `delta` and stores `rawWave u delta d` for `0 ≤ d < delta`,
+    3. `per.toList` has length `p` and stores `rawWave u delta (delta + k)` for `0 ≤ k < p`,
+    4. `rawWave u delta (d + p) = rawWave u delta d` for all `d ≥ delta`. -/
+structure ValidPeriodicCol (u : Nat → Bool) (delta p : Nat) (trans : List Bool) (per : PTree) : Prop where
+  hEven : p % 2 = 0
+  hTree : ValidPTree per p
+  hTransLen : trans.length = delta
+  hTransVal : ∀ d < delta, listGetBool trans d = rawWave u delta d
+  hPerVal : ∀ k < p, listGetBool per.toList k = rawWave u delta (delta + k)
+  hPeriodic : ∀ d, delta ≤ d → rawWave u delta (d + p) = rawWave u delta d
+
+theorem ValidPeriodicCol.congr_carrier {u v : Nat → Bool} {delta p : Nat} {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol u delta p trans per)
+    (hEq : ∀ k : Nat, 1 ≤ k → 2 * k ≤ delta → u k = v k) :
+    ValidPeriodicCol v delta p trans per := by
+  refine
+    { hEven := hValid.hEven
+      hTree := hValid.hTree
+      hTransLen := hValid.hTransLen
+      hTransVal := ?_
+      hPerVal := ?_
+      hPeriodic := ?_ }
+  · intro d hd
+    rw [hValid.hTransVal d hd, rawWave_prefix_locality u v delta d hEq]
+  · intro k hk
+    rw [hValid.hPerVal k hk, rawWave_prefix_locality u v delta (delta + k) hEq]
+  · intro d hd
+    rw [← rawWave_prefix_locality u v delta (d + p) hEq,
+        ← rawWave_prefix_locality u v delta d hEq]
+    exact hValid.hPeriodic d hd
+
+theorem ValidPeriodicCol.periodic_mul {u : Nat → Bool} {delta p : Nat} {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol u delta p trans per) (d : Nat) (hd : delta ≤ d) :
+    ∀ q : Nat, rawWave u delta (d + q * p) = rawWave u delta d
+  | 0 => by
+      have h0 : d + 0 * p = d := by omega
+      rw [h0]
+  | q + 1 => by
+      have ih := hValid.periodic_mul d hd q
+      have hSplit : d + (q + 1) * p = (d + q * p) + p := by
+        rw [Nat.add_mul, Nat.one_mul]; omega
+      rw [hSplit, hValid.hPeriodic (d + q * p) (by omega), ih]
+
+/-- **Main Evaluator Correspondence Theorem (`evalPeriodicCol_eq_rawWave`)**:
+    Whenever `ValidPeriodicCol u delta p trans per` holds, `evalPeriodicCol delta p trans per d`
+    equals `rawWave u delta d` for **every** depth `d : Nat`. -/
+theorem evalPeriodicCol_eq_rawWave {u : Nat → Bool} {delta p : Nat} {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol u delta p trans per) (d : Nat) :
+    evalPeriodicCol delta p trans per d = rawWave u delta d := by
+  unfold evalPeriodicCol
+  by_cases hLt : d < delta
+  · simp [hLt, hValid.hTransVal d hLt]
+  · simp only [hLt, ↓reduceIte]
+    have hPos : 0 < p := hValid.hTree.pos
+    have hModLt : (d - delta) % p < p := Nat.mod_lt (d - delta) hPos
+    rw [getPTree_eq_listGetBool hValid.hTree ((d - delta) % p) hModLt]
+    rw [hValid.hPerVal ((d - delta) % p) hModLt]
+    have hDivMod : d = (delta + (d - delta) % p) + ((d - delta) / p) * p := by
+      have h1 := Nat.div_add_mod (d - delta) p
+      have h2 : (d - delta) / p * p = p * ((d - delta) / p) := Nat.mul_comm _ _
+      omega
+    have hPeriod := hValid.periodic_mul (delta + (d - delta) % p) (by omega) ((d - delta) / p)
+    rw [← hDivMod] at hPeriod
+    exact hPeriod.symm
+
+theorem ValidPeriodicCol.doublePeriod {u : Nat → Bool} {delta p : Nat} {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol u delta p trans per) :
+    ValidPeriodicCol u delta (2 * p) trans (PTree.node per per) := by
+  refine
+    { hEven := by omega
+      hTree := ValidPTree.node hValid.hTree hValid.hTree
+      hTransLen := hValid.hTransLen
+      hTransVal := hValid.hTransVal
+      hPerVal := ?_
+      hPeriodic := ?_ }
+  · intro k hk
+    dsimp [PTree.toList]
+    rw [listGetBool_append, hValid.hTree.toList_length]
+    by_cases hLt : k < p
+    · simp [hLt, hValid.hPerVal k hLt]
+    · have hSubLt : k - p < p := by omega
+      simp only [hLt, ↓reduceIte, hValid.hPerVal (k - p) hSubLt]
+      have hShift : delta + k = (delta + (k - p)) + p := by omega
+      rw [hShift, hValid.hPeriodic (delta + (k - p)) (by omega)]
+  · intro d hd
+    have hSplit : d + 2 * p = (d + p) + p := by omega
+    rw [hSplit, hValid.hPeriodic (d + p) (by omega), hValid.hPeriodic d hd]
+
+structure ValidPeriodicPair (u : Nat → Bool) (delta : Nat)
+    (s : Nat × List Bool × PTree × List Bool × PTree) : Prop where
+  col0 : ValidPeriodicCol u delta s.1 s.2.1 s.2.2.1
+  col1 : ValidPeriodicCol u (delta + 1) s.1 s.2.2.2.1 s.2.2.2.2
+
+/-- **Soundness of `stepPeriodicCol` (`stepPeriodicCol_preserves_valid`)**:
+    Given valid periodic representations of columns `delta` and `delta + 1` with period `p`,
+    `stepPeriodicCol (delta + 2) p topBit trans0 per0 trans1 per1` produces valid periodic representations
+    of columns `delta + 1` and `delta + 2` with the updated period `p'`. -/
+theorem stepPeriodicCol_preserves_valid (u : Nat → Bool) (delta p : Nat) (topBit : Bool)
+    (trans0 : List Bool) (per0 : PTree) (trans1 : List Bool) (per1 : PTree)
+    (hTop : (delta + 2) % 2 = 0 → topBit = u ((delta + 2) / 2))
+    (h0 : ValidPeriodicCol u delta p trans0 per0)
+    (h1 : ValidPeriodicCol u (delta + 1) p trans1 per1) :
+    ValidPeriodicPair u (delta + 1) (stepPeriodicCol (delta + 2) p topBit trans0 per0 trans1 per1) := by
+  dsimp only [stepPeriodicCol]
+  let c0 := decide ((delta + 2) % 2 = 0)
+  let c1 := if (delta + 2) % 2 = 1 then true else !topBit
+  let transMid := stepAlignedList c1 trans1.tail trans0
+  let accStart := lastBool c1 transMid
+  let trans2 := c0 :: c1 :: transMid
+  have hc1 : c1 = rawWave u (delta + 2) 1 := by
+    dsimp only [c1, rawWave]
+    by_cases hOdd : (delta + 2) % 2 = 1
+    · simp only [hOdd, ↓reduceIte]
+    · have hEven : (delta + 2) % 2 = 0 := by omega
+      simp only [hOdd, ↓reduceIte, hTop hEven]
+  have hTailLen : trans1.tail.length = delta := by
+    simp [List.length_tail, h1.hTransLen]
+  have hTailVal : ∀ k < trans1.tail.length, listGetBool trans1.tail k = rawWave u (delta + 1) (0 + 1 + k) := by
+    intro k hk
+    rw [listGetBool_tail]
+    have hLt : k + 1 < delta + 1 := by omega
+    have hEq := h1.hTransVal (k + 1) hLt
+    have hIdx : 0 + 1 + k = k + 1 := by omega
+    rw [hIdx, hEq]
+  have hTrans0Val : ∀ k < trans0.length, listGetBool trans0 k = rawWave u delta (0 + k) := by
+    intro k hk
+    rw [h0.hTransLen] at hk
+    simpa using h0.hTransVal k hk
+  have ⟨hMidLen, hMidVal, hAccStart⟩ :=
+    stepAlignedList_rawWave u delta trans1.tail trans0 0 c1
+      (by rw [hTailLen, h0.hTransLen]) hc1 hTailVal hTrans0Val
+  have hMidLen' : transMid.length = delta := by
+    change (stepAlignedList c1 trans1.tail trans0).length = delta
+    rw [hMidLen, hTailLen]
+  have hAccStartEq : accStart = rawWave u (delta + 2) (delta + 1) := by
+    change lastBool c1 (stepAlignedList c1 trans1.tail trans0) = rawWave u (delta + 2) (delta + 1)
+    rw [hAccStart, hTailLen]
+    have hIdx : 0 + 1 + delta = delta + 1 := by omega
+    rw [hIdx]
+  have hTrans2Len : trans2.length = delta + 2 := by
+    change transMid.length + 2 = delta + 2
+    omega
+  have hTrans2Val : ∀ d < delta + 2, listGetBool trans2 d = rawWave u (delta + 2) d := by
+    intro d hd
+    cases d with
+    | zero => rfl
+    | succ d1 =>
+        cases d1 with
+        | zero => exact hc1
+        | succ k =>
+            dsimp [trans2, listGetBool]
+            have hk : k < trans1.tail.length := by omega
+            have hEq := hMidVal k hk
+            have hIdx : 0 + 2 + k = k + 2 := by omega
+            rw [← hIdx]
+            exact hEq
+  have ⟨hRawTree, hRawList, hAccEndList⟩ := stepPTree_spec h1.hTree h0.hTree accStart
+  have hPerLenEq : per1.toList.length = per0.toList.length := by
+    rw [h1.hTree.toList_length, h0.hTree.toList_length]
+  have hPer1Val : ∀ k < per1.toList.length, listGetBool per1.toList k = rawWave u (delta + 1) (delta + 1 + k) := by
+    intro k hk
+    rw [h1.hTree.toList_length] at hk
+    exact h1.hPerVal k hk
+  have hPer0Val : ∀ k < per0.toList.length, listGetBool per0.toList k = rawWave u delta (delta + k) := by
+    intro k hk
+    rw [h0.hTree.toList_length] at hk
+    exact h0.hPerVal k hk
+  have ⟨_, hPer2Val, hAccEndEq⟩ :=
+    stepAlignedList_rawWave u delta per1.toList per0.toList delta accStart
+      hPerLenEq hAccStartEq hPer1Val hPer0Val
+  rw [h1.hTree.toList_length] at hPer2Val hAccEndEq
+  have hRawPerVal : ∀ k < p, listGetBool (stepPTree accStart per1 per0).1.toList k = rawWave u (delta + 2) (delta + 2 + k) := by
+    intro k hk
+    rw [hRawList]
+    exact hPer2Val k hk
+  have hAccEndVal : (stepPTree accStart per1 per0).2 = rawWave u (delta + 2) (delta + 1 + p) := by
+    rw [hAccEndList, hRawList]
+    exact hAccEndEq
+  have hXorShift := rawWave_col_xor_shift u delta p h0.hPeriodic h1.hPeriodic
+  change
+    ValidPeriodicPair u (delta + 1)
+      (match stepPTree accStart per1 per0 with
+       | (rawPer2, accEnd) =>
+         if (accEnd == accStart) = true then (p, trans1, per1, trans2, rawPer2)
+         else (2 * p, trans1, PTree.node per1 per1, trans2, PTree.node rawPer2 (negPTree rawPer2)))
+  rcases hStepEq : stepPTree accStart per1 per0 with ⟨rawPer2, accEnd⟩
+  have hRawTree' : ValidPTree rawPer2 p := by simpa [hStepEq] using hRawTree
+  have hRawPerVal' : ∀ k < p, listGetBool rawPer2.toList k = rawWave u (delta + 2) (delta + 2 + k) := by
+    simpa [hStepEq] using hRawPerVal
+  have hAccEndVal' : accEnd = rawWave u (delta + 2) (delta + 1 + p) := by
+    simpa [hStepEq] using hAccEndVal
+  dsimp only
+  by_cases hEq : (accEnd == accStart) = true
+  · simp only [hEq, ↓reduceIte]
+    have hFlipFalse : xor (rawWave u (delta + 2) (delta + 1 + p)) (rawWave u (delta + 2) (delta + 1)) = false := by
+      rw [← hAccEndVal', ← hAccStartEq]
+      revert hEq
+      cases accEnd <;> cases accStart <;> decide
+    refine ⟨h1, ?_⟩
+    refine
+      { hEven := h0.hEven
+        hTree := hRawTree'
+        hTransLen := hTrans2Len
+        hTransVal := hTrans2Val
+        hPerVal := hRawPerVal'
+        hPeriodic := ?_ }
+    intro d hd
+    have hShift := hXorShift (d - (delta + 1))
+    rw [hFlipFalse] at hShift
+    have hIdx1 : delta + 1 + (d - (delta + 1)) + p = d + p := by omega
+    have hIdx2 : delta + 1 + (d - (delta + 1)) = d := by omega
+    rw [hIdx1, hIdx2] at hShift
+    simpa using hShift
+  · simp only [hEq, Bool.false_eq_true, ↓reduceIte]
+    have hFlipTrue : xor (rawWave u (delta + 2) (delta + 1 + p)) (rawWave u (delta + 2) (delta + 1)) = true := by
+      rw [← hAccEndVal', ← hAccStartEq]
+      revert hEq
+      cases accEnd <;> cases accStart <;> decide
+    have hNegShift : ∀ d, delta + 1 ≤ d → rawWave u (delta + 2) (d + p) = !(rawWave u (delta + 2) d) := by
+      intro d hd
+      have hShift := hXorShift (d - (delta + 1))
+      rw [hFlipTrue] at hShift
+      have hIdx1 : delta + 1 + (d - (delta + 1)) + p = d + p := by omega
+      have hIdx2 : delta + 1 + (d - (delta + 1)) = d := by omega
+      rw [hIdx1, hIdx2] at hShift
+      simpa using hShift
+    refine ⟨h1.doublePeriod, ?_⟩
+    refine
+      { hEven := by omega
+        hTree := ValidPTree.node hRawTree' hRawTree'.neg
+        hTransLen := hTrans2Len
+        hTransVal := hTrans2Val
+        hPerVal := ?_
+        hPeriodic := ?_ }
+    · intro k hk
+      dsimp [PTree.toList]
+      rw [listGetBool_append, hRawTree'.toList_length]
+      by_cases hLt : k < p
+      · simp [hLt, hRawPerVal' k hLt]
+      · have hSubLt : k - p < p := by omega
+        simp only [hLt, ↓reduceIte]
+        rw [negPTree_toList, listGetBool_negList rawPer2.toList (k - p) (by rw [hRawTree'.toList_length]; exact hSubLt)]
+        rw [hRawPerVal' (k - p) hSubLt]
+        have hIdx : delta + 2 + k = (delta + 2 + (k - p)) + p := by omega
+        rw [hIdx, hNegShift (delta + 2 + (k - p)) (by omega)]
+    · intro d hd
+      have hSplit : d + 2 * p = (d + p) + p := by omega
+      rw [hSplit, hNegShift (d + p) (by omega), hNegShift d (by omega), Bool.not_not]
+
+/-- Soundness of `flipColFrom1`: flipping depths `d ≥ 1` of a valid periodic column for `zeroTop u m`
+    by `b = u m` yields a valid periodic column for `u` at `delta = 2 * m`. -/
+theorem flipColFrom1_valid (u : Nat → Bool) (m p : Nat) (hm : 1 ≤ m)
+    (b : Bool) (hb : b = u m)
+    (tFalse : List Bool) (pFalse : PTree)
+    (hFalse : ValidPeriodicCol (zeroTop u m) (2 * m) p tFalse pFalse) :
+    ValidPeriodicCol u (2 * m) p (flipColFrom1 b tFalse pFalse).1 (flipColFrom1 b tFalse pFalse).2 := by
+  subst hb
+  cases hBit : u m with
+  | false =>
+      dsimp only [flipColFrom1]
+      apply hFalse.congr_carrier
+      intro k _hk1 _hk2
+      dsimp [zeroTop]
+      by_cases hEq : k = m
+      · subst hEq; simp [hBit]
+      · simp [hEq]
+  | true =>
+      have hXor : ∀ d, 1 ≤ d → rawWave u (2 * m) d = !(rawWave (zeroTop u m) (2 * m) d) := by
+        intro d hd
+        have h := rawWave_even_col_top_bit_xor u m hm d hd
+        rw [hBit] at h
+        simpa using h
+      cases hList : tFalse with
+      | nil =>
+          have hLen := hFalse.hTransLen
+          rw [hList] at hLen
+          dsimp at hLen
+          omega
+      | cons c0 rest =>
+          dsimp only [flipColFrom1]
+          have hRestLen : rest.length = 2 * m - 1 := by
+            have hLen := hFalse.hTransLen
+            rw [hList] at hLen
+            simp only [List.length_cons] at hLen
+            omega
+          refine
+            { hEven := hFalse.hEven
+              hTree := hFalse.hTree.neg
+              hTransLen := ?_
+              hTransVal := ?_
+              hPerVal := ?_
+              hPeriodic := ?_ }
+          · simp [negList_length, hRestLen]
+            omega
+          · intro d hd
+            cases d with
+            | zero =>
+                have h0 := hFalse.hTransVal 0 (by omega)
+                rw [hList] at h0
+                dsimp [listGetBool] at h0 ⊢
+                rw [h0, rawWave_even_col_depth0 (zeroTop u m) u m hm]
+            | succ k =>
+                dsimp [listGetBool]
+                have hk : k < rest.length := by omega
+                rw [listGetBool_negList rest k hk]
+                have hSucc := hFalse.hTransVal (k + 1) hd
+                rw [hList] at hSucc
+                dsimp [listGetBool] at hSucc
+                rw [hSucc, hXor (k + 1) (by omega)]
+          · intro k hk
+            rw [negPTree_toList, listGetBool_negList pFalse.toList k (by rw [hFalse.hTree.toList_length]; exact hk)]
+            rw [hFalse.hPerVal k hk, hXor (2 * m + k) (by omega)]
+          · intro d hd
+            rw [hXor (d + p) (by omega), hXor d (by omega), hFalse.hPeriodic d hd]
+
+/-- At `delta = 2`, every step `m + 2` negates `m + 1` (`rawWave u 2 (m + 2) = !(rawWave u 2 (m + 1))`). -/
+theorem rawWave_col2_step_neg (u : Nat → Bool) (m : Nat) :
+    rawWave u 2 (m + 2) = !(rawWave u 2 (m + 1)) := by
+  dsimp [rawWave, recoverLeftBit]
+  have hOne : (decide ((m + 1) % 2 = 1) || rawWave u 0 m) = true := by
+    cases m with
+    | zero => rfl
+    | succ m' =>
+        dsimp [rawWave]
+        rcases (by omega : (m' + 1) % 2 = 1 ∨ (m' + 2) % 2 = 1) with hOdd1 | hOdd2
+        · rw [decide_eq_true hOdd1, Bool.or_true]
+        · rw [decide_eq_true hOdd2, Bool.true_or]
+  rw [hOne]
+  cases rawWave u 2 (m + 1) <;> rfl
+
+/-- Base case: `initPeriodicCols12 u` satisfies `ValidPeriodicPair u 1`. -/
+theorem initPeriodicCols12_valid (u : Nat → Bool) :
+    ValidPeriodicPair u 1 (initPeriodicCols12 u) := by
+  refine ⟨?_, ?_⟩
+  · dsimp only [initPeriodicCols12]
+    refine
+      { hEven := rfl
+        hTree := ValidPTree.node (ValidPTree.leaf true) (ValidPTree.leaf false)
+        hTransLen := rfl
+        hTransVal := ?_
+        hPerVal := ?_
+        hPeriodic := ?_ }
+    · intro d hd
+      have h0 : d = 0 := by omega
+      subst h0; rfl
+    · intro k hk
+      rcases (by omega : k = 0 ∨ k = 1) with rfl | rfl <;> rfl
+    · intro d _hd
+      have h1 : rawWave u 1 (d + 2) = decide ((d + 2) % 2 = 1) := rfl
+      have h2 : rawWave u 1 d = decide (d % 2 = 1) := by cases d <;> rfl
+      have hMod : (d + 2) % 2 = d % 2 := by omega
+      rw [h1, h2, hMod]
+  · dsimp only [initPeriodicCols12]
+    refine
+      { hEven := rfl
+        hTree := ValidPTree.node (ValidPTree.leaf (u 1)) (ValidPTree.leaf (!(u 1)))
+        hTransLen := rfl
+        hTransVal := ?_
+        hPerVal := ?_
+        hPeriodic := ?_ }
+    · intro d hd
+      rcases (by omega : d = 0 ∨ d = 1) with rfl | rfl <;> rfl
+    · intro k hk
+      rcases (by omega : k = 0 ∨ k = 1) with rfl | rfl
+      · dsimp [PTree.toList, listGetBool, rawWave, recoverLeftBit]
+        cases u 1 <;> rfl
+      · dsimp [PTree.toList, listGetBool, rawWave, recoverLeftBit]
+        cases u 1 <;> rfl
+    · intro d hd
+      have h1 := rawWave_col2_step_neg u d
+      have h2 := rawWave_col2_step_neg u (d - 1)
+      have hIdx1 : (d - 1) + 2 = d + 1 := by omega
+      have hIdx2 : (d - 1) + 1 = d := by omega
+      rw [hIdx1, hIdx2] at h2
+      rw [h1, h2, Bool.not_not]
+
+def stepPeriodicColPair (u : Nat → Bool) (delta2 : Nat)
+    (s : Nat × List Bool × PTree × List Bool × PTree) :
+    (Nat × List Bool × PTree × List Bool × PTree) :=
+  stepPeriodicCol delta2 s.1 (u (delta2 / 2)) s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2
+
+def buildPeriodicColsPair (u : Nat → Bool) : Nat → Nat →
+    (Nat × List Bool × PTree × List Bool × PTree) →
+    (Nat × List Bool × PTree × List Bool × PTree)
+  | 0, _, s => s
+  | rem + 1, delta2, s =>
+      buildPeriodicColsPair u rem (delta2 + 1) (stepPeriodicColPair u delta2 s)
+
+theorem stepPeriodicColPair_preserves_valid (u : Nat → Bool) (delta : Nat)
+    (s : Nat × List Bool × PTree × List Bool × PTree)
+    (h : ValidPeriodicPair u delta s) :
+    ValidPeriodicPair u (delta + 1) (stepPeriodicColPair u (delta + 2) s) :=
+  stepPeriodicCol_preserves_valid u delta s.1 (u ((delta + 2) / 2))
+    s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2 (fun _ => rfl) h.col0 h.col1
+
+theorem buildPeriodicColsPair_preserves_valid (u : Nat → Bool) :
+    ∀ (rem delta : Nat) (s : Nat × List Bool × PTree × List Bool × PTree),
+      ValidPeriodicPair u delta s →
+      ValidPeriodicPair u (delta + rem) (buildPeriodicColsPair u rem (delta + 2) s)
+  | 0, delta, s, h => by
+      dsimp only [buildPeriodicColsPair]
+      have hEq0 : delta + 0 = delta := by omega
+      rw [hEq0]
+      exact h
+  | rem + 1, delta, s, h => by
+      dsimp only [buildPeriodicColsPair]
+      have hStep := stepPeriodicColPair_preserves_valid u delta s h
+      have ih := buildPeriodicColsPair_preserves_valid u rem (delta + 1) (stepPeriodicColPair u (delta + 2) s) hStep
+      have hIdx0 : (delta + 1) + rem = delta + (rem + 1) := by omega
+      have hIdx2 : (delta + 1) + 2 = delta + 2 + 1 := by omega
+      rw [hIdx0, hIdx2] at ih
+      exact ih
+
+def checkPeriodicPairCol1 (delta targetP probeD : Nat) (expected : Bool)
+    (s : Nat × List Bool × PTree × List Bool × PTree) : Bool :=
+  (s.1 == targetP) && (evalPeriodicCol delta s.1 s.2.2.2.1 s.2.2.2.2 probeD == expected)
+
+/-- General extraction lemma: from `ValidPeriodicPair u delta0 s` and
+    `checkPeriodicPairCol1 (delta0 + 1) targetP probeD expected s = true`,
+    concludes both the exact `rawWave u (delta0 + 1) probeD` value and the multi-period recurrence. -/
+theorem extract_probe_and_period {u : Nat → Bool} {delta0 targetP probeD : Nat} {expected : Bool}
+    {s : Nat × List Bool × PTree × List Bool × PTree}
+    (hPair : ValidPeriodicPair u delta0 s)
+    (hCheck : checkPeriodicPairCol1 (delta0 + 1) targetP probeD expected s = true) :
+    rawWave u (delta0 + 1) probeD = expected ∧
+    (∀ d, delta0 + 1 ≤ d → ∀ q : Nat, rawWave u (delta0 + 1) (d + q * targetP) = rawWave u (delta0 + 1) d) := by
+  have hValid := hPair.col1
+  dsimp [checkPeriodicPairCol1] at hCheck
+  have hSplit : (s.1 == targetP) = true ∧ (evalPeriodicCol (delta0 + 1) s.1 s.2.2.2.1 s.2.2.2.2 probeD == expected) = true := by
+    revert hCheck
+    cases (s.1 == targetP) <;> cases (evalPeriodicCol (delta0 + 1) s.1 s.2.2.2.1 s.2.2.2.2 probeD == expected) <;> decide
+  have hp : s.1 = targetP := of_decide_eq_true hSplit.1
+  have hEval : evalPeriodicCol (delta0 + 1) s.1 s.2.2.2.1 s.2.2.2.2 probeD = expected :=
+    of_decide_eq_true hSplit.2
+  refine ⟨?_, ?_⟩
+  · rw [← evalPeriodicCol_eq_rawWave hValid probeD]
+    exact hEval
+  · intro d hd q
+    rw [← hp]
+    exact hValid.periodic_mul d hd q
+
+/-- Exact 15-bit forced prefix along the path to Stage 13 (`r = 1031` and `r = 9223` in `delta5Tree7`). -/
+def uTest13 : Nat → Bool
+  | 1 => true | 2 => false | 3 => false | 4 => true | 5 => false
+  | 6 => false | 7 => true | 8 => false | 9 => false | 10 => false
+  | 11 => true | 12 => false | 13 => true | 14 => false | 15 => true
+  | _ => false
+
+def runStage13PTree (u : Nat → Bool) : (Nat × List Bool × PTree × List Bool × PTree) :=
+  buildPeriodicColsPair u 29 3 (initPeriodicCols12 u)
+
+theorem runStage13PTree_valid (u : Nat → Bool) :
+    ValidPeriodicPair u 30 (runStage13PTree u) :=
+  buildPeriodicColsPair_preserves_valid u 29 1 (initPeriodicCols12 u) (initPeriodicCols12_valid u)
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 400000
+
+/-- Kernel-checked (`decide`) evaluation of the Stage-13 column `delta = 31` (`5 + 2 * 13`):
+    verifies both `p = 16384` and `evalPeriodicCol 31 p t31 p31 2080 = false`. -/
+theorem test_stage13_ptree_speed :
+    checkPeriodicPairCol1 31 16384 2080 false (runStage13PTree uTest13) = true := by
+  decide
+
+/-- Direct corollary on `rawWave uTest13 31`:
+    1. `rawWave uTest13 31 2080 = false` (probe value at depth `2080`),
+    2. `∀ d ≥ 31, ∀ q : Nat, rawWave uTest13 31 (d + q * 16384) = rawWave uTest13 31 d` (period `16384`). -/
+theorem stage13_rawWave_2080_and_periodic :
+    rawWave uTest13 31 2080 = false ∧
+    (∀ d, 31 ≤ d → ∀ q : Nat, rawWave uTest13 31 (d + q * 16384) = rawWave uTest13 31 d) :=
+  extract_probe_and_period (runStage13PTree_valid uTest13) test_stage13_ptree_speed
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §9. Stage-Step Soundness, Leaf Soundness, and Unconditional `Δ = 5` Exclusion
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+theorem Delta5CandidateSurvivesFor.relCarrier_one {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) :
+    relCarrier a n 1 = true := by
+  exact hSurv.hFirstOne
+
+theorem Delta5CandidateSurvivesFor.relCarrier_two {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) :
+    relCarrier a n 2 = false :=
+  hSurv.hSecondZero
+
+theorem Delta5CandidateSurvivesFor.relCarrier_gm {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) (s : Nat) :
+    (relCarrier a n (2 + s) && relCarrier a n (3 + s)) = false := by
+  have h1 : 2 + s = (s + 1) + 1 := by omega
+  have h2 : 3 + s = (s + 2) + 1 := by omega
+  rw [h1, h2]
+  dsimp [relCarrier]
+  have hIdx : n + (s + 2) = (n + (s + 1)) + 1 := by omega
+  rw [hIdx]
+  exact hSurv.hGoldenMean (n + (s + 1))
+
+theorem Delta5CandidateSurvivesFor.rawWave_odd_probe {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) (s : Nat) :
+    rawWave (relCarrier a n) (5 + 2 * s) (2 * n + 5 + s) = true := by
+  have h1 := (hSurv.hBoundary s).1
+  unfold subDiag at h1
+  rw [reconLeft_eq_rawWave a n hSurv.hLeadZero (5 + 2 * s) (2 * n + 5 + s) (s + 0) (by omega)] at h1
+  exact h1
+
+theorem Delta5CandidateSurvivesFor.rawWave_even_probe {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) (s : Nat) :
+    rawWave (relCarrier a n) (6 + 2 * s) (2 * n + 5 + s) = true := by
+  have h2 := (hSurv.hBoundary s).2
+  unfold subDiag at h2
+  rw [reconLeft_eq_rawWave a n hSurv.hLeadZero (6 + 2 * s) (2 * n + 5 + s) (s + 1) (by omega)] at h2
+  exact h2
+
+theorem Delta5CandidateSurvivesFor.even_probe_forces_bit {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) (s : Nat) :
+    relCarrier a n (3 + s) =
+      !(rawWave (zeroTop (relCarrier a n) (3 + s)) (6 + 2 * s) (2 * n + 5 + s)) := by
+  have hEven := hSurv.rawWave_even_probe s
+  have hCol : 6 + 2 * s = 2 * (3 + s) := by omega
+  rw [hCol] at hEven ⊢
+  have hXor := rawWave_even_col_top_bit_xor (relCarrier a n) (3 + s) (by omega) (2 * n + 5 + s) (by omega)
+  rw [hXor] at hEven
+  revert hEven
+  cases relCarrier a n (3 + s) <;>
+  cases rawWave (zeroTop (relCarrier a n) (3 + s)) (2 * (3 + s)) (2 * n + 5 + s) <;>
+  decide
+
+theorem mul_div_exact_of_mod_eq_zero {a b : Nat} (h : a % b = 0) :
+    (a / b) * b = a := by
+  have h1 := Nat.div_add_mod a b
+  have h2 : b * (a / b) = (a / b) * b := Nat.mul_comm _ _
+  omega
+
+theorem ValidPeriodicCol.eval_at_progression {v : Nat → Bool} {delta p : Nat}
+    {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol v delta p trans per)
+    (s r M q : Nat)
+    (hBase : delta ≤ 2 * r + 5 + s)
+    (hDiv : (2 * M) % p = 0) :
+    rawWave v delta (2 * (r + q * M) + 5 + s) = evalPeriodicCol delta p trans per (2 * r + 5 + s) := by
+  have hMul : 2 * (r + q * M) = 2 * r + q * (2 * M) := by
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm 2 q, Nat.mul_assoc]
+  have hSplit : 2 * (r + q * M) + 5 + s = (2 * r + 5 + s) + (q * ((2 * M) / p)) * p := by
+    have hExact : ((2 * M) / p) * p = 2 * M := mul_div_exact_of_mod_eq_zero hDiv
+    calc
+      2 * (r + q * M) + 5 + s = (2 * r + 5 + s) + q * (2 * M) := by omega
+      _ = (2 * r + 5 + s) + q * (((2 * M) / p) * p) := by rw [hExact]
+      _ = (2 * r + 5 + s) + (q * ((2 * M) / p)) * p := by rw [Nat.mul_assoc]
+  rw [hSplit, hValid.periodic_mul (2 * r + 5 + s) hBase (q * ((2 * M) / p)),
+      evalPeriodicCol_eq_rawWave hValid (2 * r + 5 + s)]
+
+abbrev ColPairState := Nat × List Bool × PTree × List Bool × PTree
+abbrev StageState := ColPairState × Bool
+
+def stepPair (delta2 : Nat) (topBit : Bool) (s : ColPairState) : ColPairState :=
+  stepPeriodicCol delta2 s.1 topBit s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2
+
+def evalPairCol1 (delta1 : Nat) (s : ColPairState) (d : Nat) : Bool :=
+  evalPeriodicCol delta1 s.1 s.2.2.2.1 s.2.2.2.2 d
+
+def flipPairCol1 (b : Bool) (s : ColPairState) : ColPairState :=
+  let (t1, p1) := flipColFrom1 b s.2.2.2.1 s.2.2.2.2
+  (s.1, s.2.1, s.2.2.1, t1, p1)
+
+theorem ValidPeriodicPair.col1_eq {u : Nat → Bool} {delta delta1 : Nat} {s : ColPairState}
+    (hValid : ValidPeriodicPair u delta s)
+    (hEq : delta + 1 = delta1) :
+    ValidPeriodicCol u delta1 s.1 s.2.2.2.1 s.2.2.2.2 := by
+  rw [← hEq]
+  exact hValid.col1
+
+theorem ValidPeriodicPair.congr_carrier {u v : Nat → Bool} {delta : Nat} {s : ColPairState}
+    (hValid : ValidPeriodicPair u delta s)
+    (hEq : ∀ k : Nat, 1 ≤ k → 2 * k ≤ delta + 1 → u k = v k) :
+    ValidPeriodicPair v delta s :=
+  ⟨hValid.col0.congr_carrier (fun k hk1 hk2 => hEq k hk1 (by omega)),
+   hValid.col1.congr_carrier hEq⟩
+
+theorem stepPair_preserves_valid (u : Nat → Bool) (delta : Nat) (topBit : Bool) (s : ColPairState)
+    (hTop : (delta + 2) % 2 = 0 → topBit = u ((delta + 2) / 2))
+    (hValid : ValidPeriodicPair u delta s) :
+    ValidPeriodicPair u (delta + 1) (stepPair (delta + 2) topBit s) :=
+  stepPeriodicCol_preserves_valid u delta s.1 topBit s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2 hTop hValid.col0 hValid.col1
+
+theorem flipPairCol1_valid (u : Nat → Bool) (m : Nat) (hm : 1 ≤ m)
+    (b : Bool) (hb : b = u m) (s : ColPairState)
+    (hFalse : ValidPeriodicPair (zeroTop u m) (2 * m - 1) s) :
+    ValidPeriodicPair u (2 * m - 1) (flipPairCol1 b s) := by
+  dsimp only [flipPairCol1]
+  have hEq : 2 * m - 1 + 1 = 2 * m := by omega
+  have hCol1 : ValidPeriodicCol (zeroTop u m) (2 * m) s.1 s.2.2.2.1 s.2.2.2.2 :=
+    hFalse.col1_eq hEq
+  have hFlipped : ValidPeriodicCol u (2 * m) s.1 (flipColFrom1 b s.2.2.2.1 s.2.2.2.2).1 (flipColFrom1 b s.2.2.2.1 s.2.2.2.2).2 :=
+    flipColFrom1_valid u m s.1 hm b hb s.2.2.2.1 s.2.2.2.2 hCol1
+  refine ⟨?_, ?_⟩
+  · dsimp only
+    apply hFalse.col0.congr_carrier
+    intro k _hk1 hk2
+    have hNe : k ≠ m := by omega
+    simp [zeroTop, hNe]
+  · dsimp only
+    rw [hEq]
+    exact hFlipped
+
+def initPeriodicCols12Fixed : ColPairState :=
+  let per12 := PTree.node (PTree.leaf true) (PTree.leaf false)
+  (2, [false], per12, [true, false], per12)
+
+theorem initPeriodicCols12Fixed_valid (u : Nat → Bool) (hu1 : u 1 = true) :
+    ValidPeriodicPair u 1 initPeriodicCols12Fixed := by
+  refine ⟨?_, ?_⟩
+  · dsimp only [initPeriodicCols12Fixed]
+    refine
+      { hEven := rfl
+        hTree := ValidPTree.node (ValidPTree.leaf true) (ValidPTree.leaf false)
+        hTransLen := rfl
+        hTransVal := ?_
+        hPerVal := ?_
+        hPeriodic := ?_ }
+    · intro d hd
+      have h0 : d = 0 := by omega
+      subst h0; rfl
+    · intro k hk
+      rcases (by omega : k = 0 ∨ k = 1) with rfl | rfl <;> rfl
+    · intro d _hd
+      have h1 : rawWave u 1 (d + 2) = decide ((d + 2) % 2 = 1) := rfl
+      have h2 : rawWave u 1 d = decide (d % 2 = 1) := by cases d <;> rfl
+      have hMod : (d + 2) % 2 = d % 2 := by omega
+      rw [h1, h2, hMod]
+  · dsimp only [initPeriodicCols12Fixed]
+    refine
+      { hEven := rfl
+        hTree := ValidPTree.node (ValidPTree.leaf true) (ValidPTree.leaf false)
+        hTransLen := rfl
+        hTransVal := ?_
+        hPerVal := ?_
+        hPeriodic := ?_ }
+    · intro d hd
+      rcases (by omega : d = 0 ∨ d = 1) with rfl | rfl
+      · rfl
+      · dsimp [listGetBool, rawWave]
+        rw [hu1]; rfl
+    · intro k hk
+      rcases (by omega : k = 0 ∨ k = 1) with rfl | rfl
+      · dsimp [PTree.toList, listGetBool, rawWave, recoverLeftBit]
+        rw [hu1]; rfl
+      · dsimp [PTree.toList, listGetBool, rawWave, recoverLeftBit]
+        rw [hu1]; rfl
+    · intro d hd
+      have h1 := rawWave_col2_step_neg u d
+      have h2 := rawWave_col2_step_neg u (d - 1)
+      have hIdx1 : (d - 1) + 2 = d + 1 := by omega
+      have hIdx2 : (d - 1) + 1 = d := by omega
+      rw [hIdx1, hIdx2] at h2
+      rw [h1, h2, Bool.not_not]
+
+def initStage0State : ColPairState :=
+  let s12 := initPeriodicCols12Fixed
+  let s23 := stepPair 3 false s12
+  let s34 := stepPair 4 false s23
+  stepPair 5 false s34
+
+theorem initStage0State_valid (u : Nat → Bool) (hu1 : u 1 = true) (hu2 : u 2 = false) :
+    ValidPeriodicPair u 4 initStage0State := by
+  have h12 : ValidPeriodicPair u 1 initPeriodicCols12Fixed := initPeriodicCols12Fixed_valid u hu1
+  have h23 : ValidPeriodicPair u 2 (stepPair 3 false initPeriodicCols12Fixed) :=
+    stepPair_preserves_valid u 1 false initPeriodicCols12Fixed (by omega) h12
+  have h34 : ValidPeriodicPair u 3 (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed)) :=
+    stepPair_preserves_valid u 2 false _ (fun _ => hu2.symm) h23
+  exact stepPair_preserves_valid u 3 false _ (by omega) h34
+
+structure ValidStageState (u : Nat → Bool) (s : Nat) (st : StageState) : Prop where
+  pair : ValidPeriodicPair u (4 + 2 * s) st.1
+  hPrev : st.2 = u (2 + s)
+
+def initStage0FullState : StageState :=
+  (initStage0State, false)
+
+theorem initStage0FullState_valid {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a n) :
+    ValidStageState (relCarrier a n) 0 initStage0FullState :=
+  ⟨initStage0State_valid (relCarrier a n) hSurv.relCarrier_one hSurv.relCarrier_two,
+   hSurv.relCarrier_two.symm⟩
+
+def advanceStageStatePair (s M r : Nat) (st : StageState) : Option StageState :=
+  let deltaEven := 6 + 2 * s
+  let dBase := 2 * r + 5 + s
+  let sEvenFalse := stepPair deltaEven false st.1
+  if decide (deltaEven ≤ dBase) && ((2 * M) % sEvenFalse.1 == 0) then
+    let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+    if !(st.2 && bNext) then
+      let sEvenTrue := flipPairCol1 bNext sEvenFalse
+      let sNext := stepPair (7 + 2 * s) false sEvenTrue
+      some (sNext, bNext)
+    else
+      none
+  else
+    none
+
+def checkTerminalStageStatePair (s M r : Nat) (reason : TerminalReason) (st : StageState) : Bool :=
+  match reason with
+  | .oddProbe =>
+      let deltaOdd := 5 + 2 * s
+      let dBase := 2 * r + 5 + s
+      decide (deltaOdd ≤ dBase) && ((2 * M) % st.1.1 == 0) &&
+      (evalPairCol1 deltaOdd st.1 dBase == false)
+  | .gmCollision =>
+      let deltaEven := 6 + 2 * s
+      let dBase := 2 * r + 5 + s
+      let sEvenFalse := stepPair deltaEven false st.1
+      let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+      decide (deltaEven ≤ dBase) && ((2 * M) % sEvenFalse.1 == 0) &&
+      st.2 && bNext
+
+theorem bool_and2_eq_true {a b : Bool} (h : (a && b) = true) :
+    a = true ∧ b = true := by
+  revert h
+  cases a <;> cases b <;> decide
+
+theorem bool_and3_eq_true {a b c : Bool} (h : (a && b && c) = true) :
+    a = true ∧ b = true ∧ c = true := by
+  revert h
+  cases a <;> cases b <;> cases c <;> decide
+
+theorem sEvenFalse_valid (u : Nat → Bool) (s : Nat) (pair : ColPairState)
+    (hPair : ValidPeriodicPair u (4 + 2 * s) pair) :
+    ValidPeriodicPair (zeroTop u (3 + s)) (5 + 2 * s) (stepPair (6 + 2 * s) false pair) := by
+  have hPair0 : ValidPeriodicPair (zeroTop u (3 + s)) (4 + 2 * s) pair := by
+    apply hPair.congr_carrier
+    intro k _hk1 hk2
+    have hNe : k ≠ 3 + s := by omega
+    simp [zeroTop, hNe]
+  have hStep := stepPair_preserves_valid (zeroTop u (3 + s)) (4 + 2 * s) false pair
+    (fun _ => by
+      have hDiv : (4 + 2 * s + 2) / 2 = 3 + s := by omega
+      rw [hDiv]
+      simp [zeroTop])
+    hPair0
+  have hEq1 : 4 + 2 * s + 1 = 5 + 2 * s := by omega
+  have hEq2 : 4 + 2 * s + 2 = 6 + 2 * s := by omega
+  rw [hEq1, hEq2] at hStep
+  exact hStep
+
+theorem even_probe_forces_bNext {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a (r + q * M))
+    (pair : ColPairState)
+    (hPair : ValidPeriodicPair (relCarrier a (r + q * M)) (4 + 2 * s) pair)
+    (hBase : 6 + 2 * s ≤ 2 * r + 5 + s)
+    (hDiv : (2 * M) % (stepPair (6 + 2 * s) false pair).1 = 0) :
+    (!evalPairCol1 (6 + 2 * s) (stepPair (6 + 2 * s) false pair) (2 * r + 5 + s)) =
+      relCarrier a (r + q * M) (3 + s) := by
+  have hFalsePair := sEvenFalse_valid (relCarrier a (r + q * M)) s pair hPair
+  have hCol1 := hFalsePair.col1_eq (by omega : 5 + 2 * s + 1 = 6 + 2 * s)
+  have hEval := hCol1.eval_at_progression s r M q hBase hDiv
+  unfold evalPairCol1
+  rw [← hEval]
+  exact (hSurv.even_probe_forces_bit s).symm
+
+/-- **Stage-Step Soundness (`advanceStageStatePair_sound`)**:
+    If candidate `a` survives at `n = r + q * M` and `advanceStageStatePair s M r st = some st'`,
+    then survival forces the next relative bit `u (3 + s) = bNext` and preserves `ValidStageState` at `s + 1`. -/
+theorem advanceStageStatePair_sound {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a (r + q * M))
+    (st st' : StageState)
+    (hValid : ValidStageState (relCarrier a (r + q * M)) s st)
+    (hAdv : advanceStageStatePair s M r st = some st') :
+    ValidStageState (relCarrier a (r + q * M)) (s + 1) st' := by
+  unfold advanceStageStatePair at hAdv
+  dsimp only at hAdv
+  split at hAdv
+  · rename_i hCond1
+    split at hAdv
+    · injection hAdv with hSt'
+      subst hSt'
+      have hSplit1 := bool_and2_eq_true hCond1
+      have hBase : 6 + 2 * s ≤ 2 * r + 5 + s := of_decide_eq_true hSplit1.1
+      have hDiv : (2 * M) % (stepPair (6 + 2 * s) false st.1).1 = 0 := of_decide_eq_true hSplit1.2
+      let bNext := !(evalPairCol1 (6 + 2 * s) (stepPair (6 + 2 * s) false st.1) (2 * r + 5 + s))
+      have hbNext : bNext = relCarrier a (r + q * M) (3 + s) :=
+        even_probe_forces_bNext hSurv st.1 hValid.pair hBase hDiv
+      have hFalsePair := sEvenFalse_valid (relCarrier a (r + q * M)) s st.1 hValid.pair
+      have hFlip : ValidPeriodicPair (relCarrier a (r + q * M)) (5 + 2 * s)
+          (flipPairCol1 bNext (stepPair (6 + 2 * s) false st.1)) := by
+        have hEqOdd : 2 * (3 + s) - 1 = 5 + 2 * s := by omega
+        rw [← hEqOdd] at hFalsePair ⊢
+        exact flipPairCol1_valid (relCarrier a (r + q * M)) (3 + s) (by omega) bNext hbNext
+          (stepPair (6 + 2 * s) false st.1) hFalsePair
+      have hNextPair := stepPair_preserves_valid (relCarrier a (r + q * M)) (5 + 2 * s) false
+        (flipPairCol1 bNext (stepPair (6 + 2 * s) false st.1)) (by omega) hFlip
+      have hEq6 : 5 + 2 * s + 1 = 4 + 2 * (s + 1) := by omega
+      have hEq7 : 5 + 2 * s + 2 = 7 + 2 * s := by omega
+      rw [hEq6, hEq7] at hNextPair
+      refine ⟨hNextPair, ?_⟩
+      dsimp only
+      have hIdx : 2 + (s + 1) = 3 + s := by omega
+      rw [hIdx]
+      exact hbNext
+    · contradiction
+  · contradiction
+
+/-- **Terminal Contradiction Soundness (`checkTerminalStageStatePair_sound`)**:
+    Whether a leaf terminates by `.oddProbe` or `.gmCollision`, `checkTerminalStageStatePair s M r reason st = true`
+    refutes `Delta5CandidateSurvivesFor a (r + q * M)`. -/
+theorem checkTerminalStageStatePair_sound {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a (r + q * M))
+    (reason : TerminalReason) (st : StageState)
+    (hValid : ValidStageState (relCarrier a (r + q * M)) s st)
+    (hTerm : checkTerminalStageStatePair s M r reason st = true) :
+    False := by
+  cases reason with
+  | oddProbe =>
+      unfold checkTerminalStageStatePair at hTerm
+      dsimp only at hTerm
+      have hSplit := bool_and3_eq_true hTerm
+      have hBase : 5 + 2 * s ≤ 2 * r + 5 + s := of_decide_eq_true hSplit.1
+      have hDiv : (2 * M) % st.1.1 = 0 := of_decide_eq_true hSplit.2.1
+      have hEvalFalse : evalPairCol1 (5 + 2 * s) st.1 (2 * r + 5 + s) = false :=
+        bool_eq_false_of_beq _ hSplit.2.2
+      have hCol1 := hValid.pair.col1_eq (by omega : 4 + 2 * s + 1 = 5 + 2 * s)
+      have hEval := hCol1.eval_at_progression s r M q hBase hDiv
+      have hTrue := hSurv.rawWave_odd_probe s
+      unfold evalPairCol1 at hEvalFalse
+      rw [hEval, hEvalFalse] at hTrue
+      contradiction
+  | gmCollision =>
+      unfold checkTerminalStageStatePair at hTerm
+      dsimp only at hTerm
+      have hSplit := bool_and4_eq_true _ _ _ _ hTerm
+      have hBase : 6 + 2 * s ≤ 2 * r + 5 + s := of_decide_eq_true hSplit.1
+      have hDiv : (2 * M) % (stepPair (6 + 2 * s) false st.1).1 = 0 := of_decide_eq_true hSplit.2.1
+      have hbNext : (!evalPairCol1 (6 + 2 * s) (stepPair (6 + 2 * s) false st.1) (2 * r + 5 + s)) =
+          relCarrier a (r + q * M) (3 + s) :=
+        even_probe_forces_bNext hSurv st.1 hValid.pair hBase hDiv
+      have hGM := hSurv.relCarrier_gm s
+      rw [← hValid.hPrev, ← hbNext, hSplit.2.2.1, hSplit.2.2.2] at hGM
+      contradiction
+
+def runStagesToLeaf (M r : Nat) : Nat → Nat → StageState → Option StageState
+  | 0, _, st => some st
+  | rem + 1, k, st =>
+      match advanceStageStatePair k M r st with
+      | some st' => runStagesToLeaf M r rem (k + 1) st'
+      | none => none
+
+def checkLeafSem (s M r : Nat) (reason : TerminalReason) : Bool :=
+  match runStagesToLeaf M r s 0 initStage0FullState with
+  | some st => checkTerminalStageStatePair s M r reason st
+  | none => false
+
+theorem runStagesToLeaf_sound {a : Nat → Bool} {M r q : Nat}
+    (hSurv : Delta5CandidateSurvivesFor a (r + q * M)) :
+    ∀ (rem k : Nat) (st stFinal : StageState),
+      ValidStageState (relCarrier a (r + q * M)) k st →
+      runStagesToLeaf M r rem k st = some stFinal →
+      ValidStageState (relCarrier a (r + q * M)) (k + rem) stFinal
+  | 0, k, st, stFinal, hValid, hRun => by
+      dsimp only [runStagesToLeaf] at hRun
+      injection hRun with hEq
+      subst hEq
+      have hAdd : k + 0 = k := by omega
+      rw [hAdd]
+      exact hValid
+  | rem + 1, k, st, stFinal, hValid, hRun => by
+      dsimp only [runStagesToLeaf] at hRun
+      cases hAdv : advanceStageStatePair k M r st with
+      | none =>
+          rw [hAdv] at hRun
+          contradiction
+      | some st' =>
+          rw [hAdv] at hRun
+          have hValid' := advanceStageStatePair_sound hSurv st st' hValid hAdv
+          have ih := runStagesToLeaf_sound hSurv rem (k + 1) st' stFinal hValid' hRun
+          have hAdd : (k + 1) + rem = k + (rem + 1) := by omega
+          rw [hAdd] at ih
+          exact ih
+
+/-- **Concrete Leaf Soundness (`checkLeafSem_sound`)**:
+    Every leaf `(s, M, r, reason)` accepted by `checkLeafSem` unconditionally excludes
+    `Delta5SliceSurvives (r + q * M)` for all `q : Nat`. -/
+theorem checkLeafSem_sound :
+    ∀ (s M r : Nat) (reason : TerminalReason),
+      checkLeafSem s M r reason = true →
+      ∀ q : Nat, ¬ Delta5SliceSurvives (r + q * M) := by
+  intro s M r reason hLeaf q ⟨a, hSurv⟩
+  unfold checkLeafSem at hLeaf
+  cases hRun : runStagesToLeaf M r s 0 initStage0FullState with
+  | none =>
+      rw [hRun] at hLeaf
+      contradiction
+  | some stFinal =>
+      rw [hRun] at hLeaf
+      have hInit : ValidStageState (relCarrier a (r + q * M)) 0 initStage0FullState :=
+        initStage0FullState_valid hSurv
+      have hFinal0 := runStagesToLeaf_sound hSurv s 0 initStage0FullState stFinal hInit hRun
+      have hZeroAdd : 0 + s = s := by omega
+      rw [hZeroAdd] at hFinal0
+      exact checkTerminalStageStatePair_sound hSurv reason stFinal hFinal0 hLeaf
+
+set_option maxHeartbeats 1600000
+
+/-- Kernel-checked (`decide`) verification that all 68 terminal leaves across the 8 trees
+    (`delta5Tree0 .. delta5Tree7`) pass the semantic leaf checker `checkLeafSem`. -/
+theorem delta5_forest_sem_valid :
+    checkMod8Forest checkLeafSem
+      delta5Tree0 delta5Tree1 delta5Tree2 delta5Tree3
+      delta5Tree4 delta5Tree5 delta5Tree6 delta5Tree7 = true := by
+  decide
+
+/-- **Unconditional `Δ = 5` Slice Exclusion (`delta5_slice_complete_exclusion`)**:
+    Instantiating `reusable_slice_certificate_sound` with `delta5_forest_sem_valid` and
+    `checkLeafSem_sound` proves that **no `n : Nat` satisfies `Delta5SliceSurvives n`**,
+    with zero leaf-soundness hypotheses. -/
+theorem delta5_slice_complete_exclusion :
+    ∀ n : Nat, ¬ Delta5SliceSurvives n :=
+  reusable_slice_certificate_sound Delta5SliceSurvives checkLeafSem
+    delta5Tree0 delta5Tree1 delta5Tree2 delta5Tree3
+    delta5Tree4 delta5Tree5 delta5Tree6 delta5Tree7
+    delta5_forest_sem_valid checkLeafSem_sound
+
+/-- **Unconditional `Δ = 5` Branch-A Exclusion (`delta5_branch_a_complete_exclusion`)**:
+    For every carrier `a : Nat → Bool` and every leading-one index `n : Nat`,
+    `¬ Delta5CandidateSurvivesFor a n`. -/
+theorem delta5_branch_a_complete_exclusion (a : Nat → Bool) (n : Nat) :
+    ¬ Delta5CandidateSurvivesFor a n :=
+  fun hSurv => delta5_slice_complete_exclusion n ⟨a, hSurv⟩
+
+#print axioms reconLeft_eq_rawWave
+#print axioms rawWave_prefix_locality
+#print axioms rawWave_even_col_top_bit_xor
+#print axioms test_diff_prefix10_depth2
+#print axioms test_diff_prefix10_full_grid
+#print axioms evalPeriodicCol_eq_rawWave
+#print axioms test_stage13_ptree_speed
+#print axioms stage13_rawWave_2080_and_periodic
+#print axioms checkLeafSem_sound
+#print axioms delta5_forest_sem_valid
+#print axioms delta5_slice_complete_exclusion
+#print axioms delta5_branch_a_complete_exclusion
+
 end WolframRule30CertificateSoundness

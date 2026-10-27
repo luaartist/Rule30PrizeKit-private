@@ -1,0 +1,57 @@
+{
+  "smoke_test_id": "delta5-r2-s7-M1024-r962-split2-smoke-v1",
+  "scope": {
+    "train_root": 2,
+    "parent": {"stage": 7, "modulus": 1024, "residue": 962},
+    "child_states": [
+      {"stage": 8, "modulus": 2048, "residue": 962},
+      {"stage": 8, "modulus": 2048, "residue": 1986}
+    ],
+    "holdout_access": false,
+    "training_or_fitting": false,
+    "proof_source_edits": false,
+    "commits_or_pushes": false
+  },
+  "immutable_inputs": {
+    "lean_source": {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\Rule30DeltaSliceCertificateChecker.lean",
+      "sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"
+    },
+    "train_dataset_record": {
+      "id": "delta5_r2_s7_M1024_n962",
+      "train_jsonl_sha256": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea"
+    },
+    "direct_terminal_sanity_run": {
+      "path": "scratch/delta5_semantic_candidate_extension_v1/candidate_results.jsonl",
+      "sha256": "2d4204f236eb9d83e8d9ed9698aa3915809113559bd8ddc442d9e299f5af0486"
+    }
+  },
+  "canonical_baseline": {
+    "source_definition": "delta5Tree2",
+    "parent": {"stage": 7, "modulus": 1024, "residue": 962},
+    "serialized_tree": {
+      "kind": "step1",
+      "stage": 7,
+      "modulus": 1024,
+      "residue": 962,
+      "children": [{"kind": "leaf", "stage": 8, "modulus": 1024, "residue": 962, "reason": "gmCollision"}]
+    },
+    "lean_tree_expression": ".step1 7 1024 962 (.leaf 8 1024 962 .gmCollision)",
+    "structural_cost": {"node_count": 2, "leaf_count": 1, "max_stage": 8},
+    "semantic_evidence": "The exact baseline theorem uses checkCertTree checkLeafSem canonicalTree 1024 962 = true := by decide."
+  },
+  "fixed_child_probe_order": [
+    {"id": "child0_oddProbe", "stage": 8, "modulus": 2048, "residue": 962, "reason": "oddProbe"},
+    {"id": "child0_gmCollision", "stage": 8, "modulus": 2048, "residue": 962, "reason": "gmCollision"},
+    {"id": "child1_oddProbe", "stage": 8, "modulus": 2048, "residue": 1986, "reason": "oddProbe"},
+    {"id": "child1_gmCollision", "stage": 8, "modulus": 2048, "residue": 1986, "reason": "gmCollision"}
+  ],
+  "assembly_rule": "After all four probes, choose the first accepted witness per child in the listed order. If both children have an accepted witness, construct exactly one split2 at the parent. Otherwise do not assemble and record the prerequisite failure without retrying.",
+  "runtime_limits_before_execution": {
+    "baseline_aggregate_deadline_seconds": 10,
+    "per_child_probe_aggregate_deadline_seconds": 10,
+    "assembled_alternative_aggregate_deadline_seconds": 10,
+    "total_wall_clock_deadline_seconds": 60,
+    "attempt_limits": {"baseline_checks": 1, "child_terminal_probes": 4, "assembled_split2_alternatives": 1, "automatic_retries": 0}
+  }
+}

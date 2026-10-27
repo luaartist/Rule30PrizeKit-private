@@ -1,0 +1,26 @@
+{
+  "assembly_attempted": true,
+  "assembly_status": "accepted",
+  "baseline_status": "accepted",
+  "child_probe_statuses": {
+    "child0_gmCollision": "accepted",
+    "child0_oddProbe": "checker_rejected",
+    "child1_gmCollision": "accepted",
+    "child1_oddProbe": "checker_rejected"
+  },
+  "counts": {
+    "assembled_split2_alternatives": 1,
+    "baseline_checks": 1,
+    "child_terminal_probes": 4
+  },
+  "direct_terminal_run_hash_after": "2d4204f236eb9d83e8d9ed9698aa3915809113559bd8ddc442d9e299f5af0486",
+  "direct_terminal_run_hash_before": "2d4204f236eb9d83e8d9ed9698aa3915809113559bd8ddc442d9e299f5af0486",
+  "elapsed_ms": 21828,
+  "holdout_access": false,
+  "smoke_test_id": "delta5-r2-s7-M1024-r962-split2-smoke-v1",
+  "source_hash_after": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "source_hash_before": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "train_dataset_hash_after": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea",
+  "train_dataset_hash_before": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea",
+  "training_or_fitting_performed": false
+}
