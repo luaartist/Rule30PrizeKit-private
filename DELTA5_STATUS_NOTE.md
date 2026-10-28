@@ -22,14 +22,15 @@ The theorem says no carrier `a` and index `n` satisfy all of these. Proof chain:
 ## Verification status
 
 - The commit message reports Lean 4.35.0 with EXIT=0, from the committer's local run (assisted by an AI coding agent). This was not independently re-run when this note was written.
+- **Independent re-run completed 2026-10-28 (this working session):** `lake env lean Rule30DeltaSliceCertificateChecker.lean` exited `0` with empty stderr on the current working-tree file (SHA-256 `B4F4E9811801C6A33EC9A2E270593B1278B89CFC6631AD7408BFFF20BEBC0BE1`, i.e. checkpoint `98263c4` plus the one-line 59-leaf docstring correction below). The `#print axioms` output lists only `propext`, `Classical.choice` and `Quot.sound`; a tool scan for `sorry|native_decide|bv_decide|^axiom` matched only the header docstring line stating that none are used. Wolfram Engine 14.2.0 also re-ran `scripts/VerifyDelta5AndSlicesCertificate.wls`: all regression fixtures passed, Delta=5 closed at stage 13 with 116 rows exported, Fixture E passed, and the Delta=5..11 two-depth state-return table reproduced (Delta=5 s=13, 6 s=2, 7 s=12, 8 s=9, 9 s=11, 10 s=8, 11 s=13). Certificate CSV hashes were unchanged by the re-run. Logs are preserved in `scratch/delta5_reverification_20261028_v1/`.
 - A read-through of the committed Section 5-9 source was done on GitHub. In the added lines no `sorry`, `native_decide` or `axiom` declaration was seen. This was a manual read, not a tool scan.
 - The structure agrees with the earlier survivor lists in `THEOREM_MAP_1_TO_173.md` (residues 7, 135, 198, 263, 391, 450, 454 mod 512; 1031 mod 2048; 1222 mod 4096): each is closed by a leaf in the trees.
 
 ## Corrections found on review (documentation only)
 
-1. The docstring on `delta5_forest_sem_valid` says "all 68 terminal leaves". The trees contain 59 leaves (1+8+10+2+1+8+15+14 for trees 0..7 by hand count), which matches the Section 6 docstring ("59 terminal leaves") and the 116-node count proved by `delta5_forest_node_count_eq_116`. Suggested one-line fix, to be applied locally and recompiled: replace "68" with "59" in that docstring.
+1. The docstring on `delta5_forest_sem_valid` says "all 68 terminal leaves". The trees contain 59 leaves (1+8+10+2+1+8+15+14 for trees 0..7 by hand count), which matches the Section 6 docstring ("59 terminal leaves") and the 116-node count proved by `delta5_forest_node_count_eq_116`. **Applied locally 2026-10-28:** "68" replaced with "59" in that docstring and the file recompiled with EXIT=0 (see re-run log).
 2. The commit message says "Section 7". The work spans Sections 7-9: Section 7 (survival predicate, coordinate identity, even-column forcing), Section 8 (periodic-column evaluator and its correctness), Section 9 (stage-step soundness, leaf soundness, exclusion theorems).
-3. `THEOREM_MAP_1_TO_173.md` still lists Delta=5 as having surviving residue families. Within this framework those are superseded by `delta5_branch_a_complete_exclusion`, pending re-verification. The map has not been edited.
+3. `THEOREM_MAP_1_TO_173.md` still lists Delta=5 as having surviving residue families. Within this framework those are superseded by `delta5_branch_a_complete_exclusion`; the map was reconciled on 2026-10-28 after the independent re-run (the Delta=5 sieve history is retained, marked superseded by the standalone checker, with the official-`cell` bridge caveat kept explicit).
 4. `scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/` and `scratch/delta5_genuine_branch_batch_run_v1/LeanSource/` contain older 2546-line copies of the checker. They are not the checkpoint file and must not be used for verification.
 
 ## Not claimed
@@ -56,4 +57,5 @@ If any result differs, treat this note as superseded and record the new result i
 | Date | Who or what ran it | Lean version | Commit | Result | Notes |
 |---|---|---|---|---|---|
 | 2026-10-27 | committer's local run (reported, not independently seen) | 4.35.0 | `235eae0` | EXIT=0 (reported) | |
+| 2026-10-28 | this working session (independent local re-run) | 4.35.0 | `98263c4` + local 59-leaf docstring fix | EXIT=0 | stderr empty; `#print axioms` only `propext`, `Classical.choice`, `Quot.sound`; forbidden-construct scan matched only the header docstring; Wolfram 14.2.0 re-run passed all fixtures and the Delta=5..11 closure table; certificate CSV hashes unchanged. Logs in `scratch/delta5_reverification_20261028_v1/`; checker SHA-256 `B4F4E9811801C6A33EC9A2E270593B1278B89CFC6631AD7408BFFF20BEBC0BE1`. |
 | | | | | | |

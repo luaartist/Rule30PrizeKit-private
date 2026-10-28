@@ -2504,7 +2504,7 @@ theorem checkLeafSem_sound :
 
 set_option maxHeartbeats 1600000
 
-/-- Kernel-checked (`decide`) verification that all 68 terminal leaves across the 8 trees
+/-- Kernel-checked (`decide`) verification that all 59 terminal leaves across the 8 trees
     (`delta5Tree0 .. delta5Tree7`) pass the semantic leaf checker `checkLeafSem`. -/
 theorem delta5_forest_sem_valid :
     checkMod8Forest checkLeafSem
