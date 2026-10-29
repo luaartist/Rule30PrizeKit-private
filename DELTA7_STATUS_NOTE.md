@@ -34,7 +34,7 @@ Development blockers found and fixed without weakening statements: a 1,600,000-h
 ## Not claimed
 
 - This is a standalone-framework exclusion. The file has no imports and defines its own `reconLeft`/`subDiag`; it does not reference the kit's `cell` or `Problem1`. A bridge lemma (or differential validation) showing these survival predicates faithfully encode the official Rule 30 dynamics is still to do.
-- Delta=8 remains a Wolfram computational certificate only; its Lean port has not been done. All Delta>=9 and Branch C remain open in Lean.
+- Delta=8 was subsequently promoted as a standalone Lean exclusion in `Rule30Delta8SliceCertificateChecker.lean` (see `DELTA8_STATUS_NOTE.md`). All Delta>=9 and Branch C remain open in Lean.
 - This is not a solution of Prize Problem 1 or Prize Problem 2. At most it is a partial result, at the same verification level as the Delta=5 checker.
 
 ## How to re-verify
