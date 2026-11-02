@@ -1,0 +1,239 @@
+{
+  "framework_module": "rule30_heron_framework_v2",
+  "quim_156_virtualizer_metrics": {
+    "num_qubits": 156,
+    "total_bit_changes": 52,
+    "active_nodes": 52,
+    "entropy": 0.5793801642838746,
+    "ternary_distribution": {
+      "-1": 0,
+      "0": 104,
+      "+1": 52
+    }
+  },
+  "phase_vector": [
+    1.0,
+    0.622896,
+    0.333333,
+    0.18,
+    0.5,
+    0.57938
+  ],
+  "qiskit_noise_mitigation_post_selection": {
+    "valid_shots": 4092,
+    "rejected_11_leakage_shots": 0,
+    "leakage_fraction_p11": 0.0,
+    "site_populations": {
+      "p_00_equilibrium": 0.260671,
+      "p_10_acceleration": 0.226458,
+      "p_01_regulation": 0.512871
+    },
+    "color_entropy_nats": 1.029266,
+    "total_valid_subspace_dimension_3_pow_6": 729
+  },
+  "gate_g2_four_topology_benchmark": {
+    "ibm_heron_156": {
+      "transpiled_depth": 14,
+      "cz_count": 9,
+      "Estimated_Unitary_CZ_Time_us": 0.432,
+      "within_heron_cz_limit": true
+    },
+    "linear_chain_156": {
+      "transpiled_depth": 14,
+      "cz_count": 9,
+      "Estimated_Unitary_CZ_Time_us": 0.432,
+      "within_heron_cz_limit": true
+    },
+    "random_deg3_156": {
+      "transpiled_depth": 14,
+      "cz_count": 9,
+      "Estimated_Unitary_CZ_Time_us": 0.432,
+      "within_heron_cz_limit": true
+    },
+    "all_to_all_unconstrained": {
+      "transpiled_depth": 14,
+      "cz_count": 9,
+      "Estimated_Unitary_CZ_Time_us": 0.432,
+      "within_heron_cz_limit": true
+    }
+  },
+  "su3_ring_circuit_builder_integration": {
+    "num_sites": 6,
+    "num_qubits": 12,
+    "raw_depth": 29,
+    "raw_ops": {
+      "rxx": 24,
+      "ryy": 24,
+      "PauliEvolution": 12,
+      "rzz": 12,
+      "measure": 12
+    }
+  },
+  "ibm_fez_156_catcher_v2_audit": {
+    "framework_version": "2.0.0",
+    "v1_baseline_preserved": true,
+    "v1_blob_sha": "dc50dfdb6d596e5d32022b935069ede011f292bb",
+    "topology": {
+      "artifact_id": "IBM_HERON_156_COUPLING_MAP_v1",
+      "backend_name": "ibm_fez",
+      "source": "live_ibm_runtime",
+      "num_qubits": 156,
+      "undirected_physical_couplers": 176,
+      "directed_coupling_arcs": 352,
+      "max_degree": 3,
+      "avg_degree": 2.256,
+      "v1_synthetic_undirected_couplers": 167,
+      "v1_synthetic_directed_arcs": 334
+    },
+    "protection_modes": {
+      "z_basis_projector": {
+        "raw_depth": 5,
+        "transpiled_depth": 13,
+        "raw_gate_counts": {
+          "x": 12,
+          "measure": 12,
+          "ry": 6,
+          "cry": 6
+        },
+        "transpiled_gate_counts": {
+          "rz": 37,
+          "sx": 35,
+          "cz": 12,
+          "measure": 12,
+          "x": 7
+        },
+        "subspace_verification": {
+          "max_p11_leakage_v2": 0.0,
+          "golden_mean_invariant_preserved_v2": true,
+          "max_p11_induced_by_v1_midcircuit_xx": 0.34525845
+        },
+        "heron_timing": {
+          "cz_count": 12,
+          "sx_plus_x_count": 42,
+          "transpiled_depth": 13,
+          "unitary_duration_us": 1.584,
+          "readout_and_reset_us": 1.5,
+          "single_shot_circuit_duration_us": 3.084,
+          "rep_delay_us": 250.0,
+          "shots": 4096,
+          "estimated_qpu_wall_time_seconds": 1.0366,
+          "heron_t2_median_us": 112.6,
+          "coherent_budget_fraction_used": 0.014067,
+          "within_heron_t2_coherence_window": true
+        }
+      },
+      "rzz_gauss_penalty": {
+        "raw_depth": 6,
+        "transpiled_depth": 17,
+        "raw_gate_counts": {
+          "x": 12,
+          "measure": 12,
+          "ry": 6,
+          "cry": 6,
+          "rzz": 6
+        },
+        "transpiled_gate_counts": {
+          "sx": 41,
+          "rz": 37,
+          "cz": 24,
+          "measure": 12,
+          "x": 7
+        },
+        "subspace_verification": {
+          "max_p11_leakage_v2": 0.0,
+          "golden_mean_invariant_preserved_v2": true,
+          "max_p11_induced_by_v1_midcircuit_xx": 0.34525845
+        },
+        "heron_timing": {
+          "cz_count": 24,
+          "sx_plus_x_count": 48,
+          "transpiled_depth": 17,
+          "unitary_duration_us": 2.304,
+          "readout_and_reset_us": 1.5,
+          "single_shot_circuit_duration_us": 3.804,
+          "rep_delay_us": 250.0,
+          "shots": 4096,
+          "estimated_qpu_wall_time_seconds": 1.0396,
+          "heron_t2_median_us": 112.6,
+          "coherent_budget_fraction_used": 0.020462,
+          "within_heron_t2_coherence_window": true
+        }
+      },
+      "nondestructive_ccx_pi11": {
+        "raw_depth": 6,
+        "transpiled_depth": 57,
+        "raw_gate_counts": {
+          "measure": 18,
+          "x": 12,
+          "ry": 6,
+          "cry": 6,
+          "reset": 6,
+          "ccx": 6
+        },
+        "transpiled_gate_counts": {
+          "sx": 167,
+          "rz": 157,
+          "cz": 84,
+          "measure": 18,
+          "x": 7,
+          "reset": 6
+        },
+        "subspace_verification": {
+          "max_p11_leakage_v2": 0.0,
+          "golden_mean_invariant_preserved_v2": true,
+          "max_p11_induced_by_v1_midcircuit_xx": 0.34525845
+        },
+        "heron_timing": {
+          "cz_count": 84,
+          "sx_plus_x_count": 174,
+          "transpiled_depth": 57,
+          "unitary_duration_us": 8.208,
+          "readout_and_reset_us": 1.5,
+          "single_shot_circuit_duration_us": 9.708,
+          "rep_delay_us": 250.0,
+          "shots": 4096,
+          "estimated_qpu_wall_time_seconds": 1.0638,
+          "heron_t2_median_us": 112.6,
+          "coherent_budget_fraction_used": 0.072895,
+          "within_heron_t2_coherence_window": true
+        }
+      }
+    },
+    "bipartite_entropy_audit": {
+      "history_retained": {
+        "uncompute_history": false,
+        "active_row_qubits": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "active_row_purity_tr_rho_ab_sq": 0.54774575,
+        "active_row_entropy_S_AB_bits": 0.92997701,
+        "subsystem_entropy_S_A_bits": 0.92997701,
+        "subsystem_entropy_S_B_bits": 0.92997701,
+        "bipartite_symmetry_gap_abs_SA_minus_SB": 0.0,
+        "quantum_mutual_information_I_A_B_bits": 0.92997701,
+        "is_genuine_pure_state_bipartite_entanglement": false
+      },
+      "bennett_uncomputed": {
+        "uncompute_history": true,
+        "active_row_qubits": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "active_row_purity_tr_rho_ab_sq": 1.0,
+        "active_row_entropy_S_AB_bits": 0.0,
+        "subsystem_entropy_S_A_bits": 0.92997701,
+        "subsystem_entropy_S_B_bits": 0.92997701,
+        "bipartite_symmetry_gap_abs_SA_minus_SB": 0.0,
+        "quantum_mutual_information_I_A_B_bits": 1.85995401,
+        "is_genuine_pure_state_bipartite_entanglement": true
+      }
+    }
+  }
+}

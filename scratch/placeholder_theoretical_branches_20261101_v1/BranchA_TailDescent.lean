@@ -106,6 +106,25 @@ theorem branch_a_left_shift_plus_four_descent
         subDiag_shift_carrier b hb0 (2 * n + Delta) 1 s]
     exact hSub (s + 2)
 
+/-- **PROVED (Zero `sorry`)**:
+    The carrier-shift transformation `(n, Delta) ↦ (n - 1, Delta + 4)` strictly preserves
+    the invariant quantity `J(n, Delta) = Delta + 4 * n`. -/
+theorem branch_a_carrier_shift_invariant (n Delta : Nat) (hn : 1 ≤ n) :
+    (Delta + 4) + 4 * (n - 1) = Delta + 4 * n := by
+  omega
+
+/-- **PROVED (Zero `sorry`)**:
+    Multi-step reduction: normalizing any candidate `(n, Delta)` with `2 ≤ n` to the canonical
+    initial position `n = 2` sets `Delta' = Delta + 4 * (n - 2)` and preserves the invariant:
+    `J(2, Delta') = (Delta + 4 * (n - 2)) + 4 * 2 = Delta + 4 * n = J(n, Delta)`.
+    
+    *Important Structural Note*: This transformation reduces `n` down to `n = 2`, but increases
+    `Delta' = Delta + 4 * (n - 2)`. It standardizes the candidate family at `n = 2` rather than
+    descending into the certified `Delta ≤ 11` window. -/
+theorem branch_a_normalized_delta_invariant (n Delta : Nat) (_hn : 2 ≤ n) :
+    (Delta + 4 * (n - 2)) + 4 * 2 = Delta + 4 * n := by
+  omega
+
 /-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/

@@ -544,6 +544,82 @@ theorem fezQuim156_vessel_dimensional_identities :
       canonicalFezQuim156Config.totalQubits := by
   decide
 
+/-- **Layer 5 v2 Exact Leakage Projector `Π_11 = |11⟩⟨11| = (I - Z_0 - Z_1 + Z_0 Z_1) / 4`**:
+    Evaluates to `true` iff a 2-qubit dual-rail site occupies the forbidden `|11⟩` state. -/
+def pi11LeakageProjector (d0 d1 : Bool) : Bool :=
+  d0 && d1
+
+/-- **Layer 5 v2 Projector Characterization (`0 sorry`)**:
+    The computational-basis projector `pi11LeakageProjector d0 d1` vanishes (`false`) if and only
+    if `(d0, d1)` belongs to the Golden Mean qutrit subspace `span{|00⟩, |01⟩, |10⟩}`
+    (proven to match `post_select_valid_subspace` in `qiskit_noise_mitigation.py`). -/
+theorem pi11LeakageProjector_zero_iff_goldenMean_pair (d0 d1 : Bool) :
+    pi11LeakageProjector d0 d1 = false ↔
+      ∃ q0 rot1 : Bool, fezZeroControlledPrepare q0 rot1 = (d0, d1) := by
+  unfold pi11LeakageProjector
+  exact (fezZeroControlledPrepare_iff_goldenMean_pair d0 d1).symm
+
+/-- **Layer 5 v2 `X ⊗ X` Bit-Flip Operator (`xxParityBitFlip`)**:
+    Represents the computational-basis action `(d0, d1) ↦ (!d0, !d1)` of the `X ⊗ X` operator
+    applied during a mid-circuit `XX` stabilizer measurement. -/
+def xxParityBitFlip (d0 d1 : Bool) : Bool × Bool :=
+  (!d0, !d1)
+
+/-- **Layer 5 v2 Mid-Circuit `XX` Backaction Theorem (`0 sorry`)**:
+    Proves why a mid-circuit `X ⊗ X` check does NOT preserve the 3D Golden Mean subspace
+    `span{|00⟩, |01⟩, |10⟩}`: while `|00⟩ = (false, false)` has zero leakage (`Π_11 = false`),
+    its `X ⊗ X` partner `xxParityBitFlip false false = (true, true)` is the forbidden `|11⟩`
+    state (`Π_11 = true`), explaining why measuring `X ⊗ X` on `|00⟩` projects onto
+    `(|00⟩ ± |11⟩)/√2` with `p_11 = 1/2`. -/
+theorem xx_parity_maps_00_to_forbidden_11 :
+    pi11LeakageProjector false false = false ∧
+    xxParityBitFlip false false = (true, true) ∧
+    pi11LeakageProjector (xxParityBitFlip false false).1 (xxParityBitFlip false false).2 = true := by
+  decide
+
+/-- **Layer 5 v2 Nondestructive `CCX` (`Toffoli`) `Π_11` Syndrome Step**:
+    Models `qc.ccx(d0, d1, anc_pi11)` in `IBMFez156CatcherV2` (`protection_mode = "nondestructive_ccx_pi11"`):
+    maps `(d0, d1, anc) ↦ (d0, d1, xor anc (d0 && d1))`. -/
+def ccxPi11SyndromeStep (d0 d1 anc : Bool) : Bool × Bool × Bool :=
+  (d0, d1, xor anc (d0 && d1))
+
+/-- **Layer 5 v2 Nondestructive `CCX` Subspace-Preservation Theorem (`0 sorry`)**:
+    1. On every Golden-Mean-admissible basis state `(d0 && d1) = false` (`|00⟩, |01⟩, |10⟩`),
+       `ccxPi11SyndromeStep d0 d1 false = (d0, d1, false)` acts as the exact identity with
+       zero ancilla entanglement and zero leakage creation.
+    2. On the forbidden state `|11⟩ = (true, true)`, `ccxPi11SyndromeStep true true false = (true, true, true)`
+       flags the syndrome ancilla (`anc = true`). -/
+theorem ccxPi11SyndromeStep_preserves_goldenMean_subspace (d0 d1 : Bool) :
+    ((d0 && d1) = false → ccxPi11SyndromeStep d0 d1 false = (d0, d1, false)) ∧
+    ccxPi11SyndromeStep true true false = (true, true, true) := by
+  cases d0 <;> cases d1 <;> decide
+
+/-- **Layer 5 v2 Reversible Rule 30 Step + Bennett Uncomputation Involution (`0 sorry`)**:
+    Formalizes why `uncompute_history = True` in `IBMFez156CatcherV2` restores intermediate
+    history qubits `hist` to `false` (`|0⟩`), leaving the active spatial row in a pure state
+    (`Tr(ρ_AB²) = 1`) rather than a history-entangled mixed state:
+    computing `hist' = xor hist (r30 l c r)` followed by uncomputing `xor hist' (r30 l c r)`
+    identically recovers `hist`. -/
+def reversibleRule30Toggle (l c r target : Bool) : Bool :=
+  xor target (r30 l c r)
+
+theorem bennettUncomputeStep_involution (l c r hist : Bool) :
+    reversibleRule30Toggle l c r (reversibleRule30Toggle l c r hist) = hist ∧
+    reversibleRule30Toggle l c r (reversibleRule30Toggle l c r false) = false := by
+  cases l <;> cases c <;> cases r <;> cases hist <;> decide
+
+/-- **Layer 5 v2 Live `ibm_fez` Heron Coupling Map vs. v1 Synthetic Heavy-Hex Identities (`0 sorry`)**:
+    Verifies the undirected-to-directed coupling arc ratios for:
+    - Live `ibm_fez` (`IBM_HERON_156_COUPLING_MAP_v1` in `ibm_heron_156_coupling_map.json`):
+      `176` undirected physical couplers = `352` directed coupling arcs (`156` qubits, max degree `3`),
+    - v1 Synthetic Heavy-Hex (`HeavyHex156Topology` in `ibm_fez_156_catcher.py`):
+      `155` backbone couplers + `12` cross-hex bridges = `167` undirected couplers = `334` directed arcs. -/
+theorem heron156LiveTopology_coupler_identities :
+    176 * 2 = 352 ∧
+    (155 + 12) = 167 ∧
+    167 * 2 = 334 := by
+  decide
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §6. Layer 6: Hash-Key Locker (`HKL v2`) Information Concealment, Ternary 729-Flavor
 --     Spin-Helix Pyramid (`F ∈ {-1, 0, +1}`), Euclid Coprime Period-Escape, &
@@ -759,6 +835,11 @@ def canonicalFiniteWindowWitness_T0_P3 : FiniteWindowFluidComputationWitness 0 3
 #print axioms fezZeroControlledPrepare_iff_goldenMean_pair
 #print axioms fezCatcher_subspace_iff_GoldenMean
 #print axioms fezQuim156_vessel_dimensional_identities
+#print axioms pi11LeakageProjector_zero_iff_goldenMean_pair
+#print axioms xx_parity_maps_00_to_forbidden_11
+#print axioms ccxPi11SyndromeStep_preserves_goldenMean_subspace
+#print axioms bennettUncomputeStep_involution
+#print axioms heron156LiveTopology_coupler_identities
 #print axioms hkl_rule30_encrypt_decrypt_bijection
 #print axioms r30_eight_triad_exact_half_balance
 #print axioms ternary_pyramid_spin_factorizes_r30

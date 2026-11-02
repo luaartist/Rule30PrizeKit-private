@@ -11,7 +11,7 @@ This module decomposes `branch_c_bare_separator_exclusion` into:
    - `branch_c_subdiag_bounded_pinch` (PROVED without `sorry`)
    - `no_adjacent_ones_of_golden_mean` (PROVED without `sorry`)
 2. **Three Pluggable Theoretical Sub-Routes** (in case one proof route ducks):
-   - **Route C-A (`WavefrontParityPinch`)**: Tracks the separator fault line `d + r = 2 * k0 + 2`
+   - **Route C-A (`WavefrontParityPinch`)**: Tracks the separator fault line `d + r = 2 * k0 + 4`
      across stages `s ≤ branchCHorizon M k0`, forcing two adjacent `true` bits in the tail `b`,
      contradicting `GoldenMean b`.
    - **Route C-B (`TransferMatrixDefectObstruction`)**: Tracks the stage-by-stage state vector
@@ -28,7 +28,7 @@ def alternatingTriangleValue (d r : Nat) : Bool :=
   reconLeft alternatingPrefixCarrier d r
 
 def separatorFaultDepth (k0 s : Nat) : Nat :=
-  2 * k0 + 2 + s
+  2 * k0 + 4 + s
 
 def branchCHorizon (M k0 : Nat) : Nat :=
   (M - 2 * k0) + k0 + 1
