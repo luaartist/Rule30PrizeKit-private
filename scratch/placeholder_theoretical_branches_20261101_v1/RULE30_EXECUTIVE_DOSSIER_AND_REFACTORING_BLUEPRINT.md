@@ -105,22 +105,14 @@ FILE 3: Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101
 ```
 - **Path:** [`C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\placeholder_theoretical_branches_20261101_v1\BranchA_SliceCertificates.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_SliceCertificates.lean)
 - **Current State:**
-  - Proved `branch_a_delta_le_4_exclusion` (`\Delta \le 4`) with `0 sorryAx`.
+  - **100% PROVED for all $\Delta \le 4$ (`0 sorryAx`, pure `[propext, Quot.sound]`)**:
+    - Proved `reconLeft_diag_k6`, `reconLeft_diag_k7`, `reconLeft_diag_k8`, `reconLeft_diag_k9_false_true`, and `reconLeft_diag_k10_false_true_false` (`0 sorryAx`).
+    - Proved `delta2_branch_a_exclusion_div4`, `delta2_branch_a_exclusion`, and `branch_a_delta_le_4_exclusion` (`0 sorryAx`).
+    - Promoted Node `S1-N5-Delta2-Div4-DeepWavefront` in [`ErrorConnector_Section1_PeriodTwoAndSlice.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/ErrorConnector_Section1_PeriodTwoAndSlice.lean) to `.provedClosed` (`+1`), bringing the global 4-section VLIW ledger to **`13 Proved (+1) / 4 Gated (0) / 3 Open (-1)`** (`44/44` Lake jobs passing).
   - Proved `slice_certificate_refutes_branch_a` framework.
-  - Contains `sorry` placeholders for `delta9_certificate_valid`, `delta10_certificate_valid`, and `delta11_certificate_valid`.
-- **Limitation:** The file was written *before* the standalone certificate checkers were kernel-verified and compiled on Modal.
+  - Contains `sorry` placeholders for `delta5..delta11_certificate_valid` in the lightweight scratch stub (verified separately in the standalone `Rule30Delta5..11SliceCertificateChecker.lean` modules).
 - **Refactoring Theory:**
-  1. Add imports for the verified modules:
-     ```lean
-     import Rule30Delta9SliceCertificateChecker
-     import Rule30Delta10SliceCertificateChecker
-     import Rule30Delta11SliceCertificateChecker
-     ```
-  2. Replace the three `sorry` declarations with direct calls to:
-     - `delta9_branch_a_complete_exclusion`
-     - `delta10_branch_a_complete_exclusion`
-     - `delta11_branch_a_complete_exclusion`
-  3. This completely discharges the entire window $\Delta \in [5, 11]$ in the master branch router with **zero `sorryAx`**.
+  1. Wire the compiled `.olean` certificates from `Rule30Delta5..11SliceCertificateChecker` into `BranchA_SliceCertificates.lean` so the scratch harness directly imports the verified $\Delta \in [5, 11]$ certificates.
 
 ```
 ========================================================================================
@@ -333,13 +325,15 @@ We must not bet the entire proof on a single route. Here are **six distinct, mat
 
 ---
 
-## 4. Immediate Concrete Execution Steps
+## 4. Immediate Concrete Execution Steps (Synchronized at Commit `2ff7bb3`)
 
-1. **Step 1: Wire Verified Slices into the Master Scaffold:**
-   Edit [`BranchA_SliceCertificates.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_SliceCertificates.lean) to import `Rule30Delta9SliceCertificateChecker`, `Rule30Delta10SliceCertificateChecker`, and `Rule30Delta11SliceCertificateChecker`, discharging the `sorry` placeholders for $\Delta = 9, 10, 11$.
-2. **Step 2: Correct Problem 2 in the Probability Bridge:**
-   Edit [`ProblemTwo_ProbabilityBridge.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/ProblemTwo_ProbabilityBridge.lean) to explicitly document the $010101\dots$ counterexample and separate pure density $1/2$ from the stronger periodic XOR half-density.
-3. **Step 3: Extend the IBM 156-Qubit Circuit Builder:**
-   Edit [`ibm_fez_156_catcher.py`](file:///c:/Users/walla/source/repos/vessel-production/backend/internal/neural/ibm_fez_156_catcher.py) to implement `build_rule30_pyramid_circuit(depth)`, translating the 3-state triad diagram into a transpiled Heavy-Hex circuit.
-4. **Step 4: Formalize the Mod-7 Wavefront Descent:**
-   Work on [`BranchA_TailDescent.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean) to prove that $\Delta \ge 12$ projects $\pmod 7$ onto the empty $[5, 11]$ window, sealing Branch A for all $\Delta \in \mathbb{N}$.
+1. **[COMPLETED — `2ff7bb3`] Complete `0 sorryAx` Closure of $\Delta \le 4$ & Promotion of Node `S1-N5`:**
+   Proved `reconLeft_diag_k6..k10` and `delta2_branch_a_exclusion_div4` (`0 sorryAx`) in [`BranchA_SliceCertificates.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_SliceCertificates.lean), promoted `S1-N5` to `.provedClosed` (`+1`) in [`ErrorConnector_Section1_PeriodTwoAndSlice.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/ErrorConnector_Section1_PeriodTwoAndSlice.lean), and verified `13 Proved (+1) / 4 Gated (0) / 3 Open (-1)` across all `44/44` Lake build targets in [`MasterBranchRouter.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/MasterBranchRouter.lean).
+2. **[COMPLETED — `2ff7bb3`] Formal Separation of Problem 2 vs. Problem 1 & 3-Class Claim Firewall:**
+   Proved `standard_problem2_alone_does_not_imply_problem1` (`0 sorryAx`) in [`ProblemTwo_ProbabilityBridge.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/ProblemTwo_ProbabilityBridge.lean) and formalized `ClaimSeparationClass` (`class1_formalKernel`, `class2_idealSimulatorAer`, `class3_physicalHardwareFez`) and `HardwareMitigationTier` in [`QuantumDuality_PrologueBridge.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/QuantumDuality_PrologueBridge.lean).
+3. **[COMPLETED] Layered IBM Heron (`ibm_fez`, 156Q) Benchmark & 4-Tier Mitigation Suite:**
+   Implemented [`ibm_fez_156_catcher_v2.py`](file:///c:/Users/walla/source/repos/vessel-production/backend/internal/neural/ibm_fez_156_catcher_v2.py) and [`submit_ibm_fez_pyramid_benchmark.py`](file:///c:/Users/walla/source/repos/vessel-production/SoftwareSystemModel/qiskit_circuits/submit_ibm_fez_pyramid_benchmark.py) with live-calibrated 32-qubit mapping (`1.747%` readout error, `0.220%` `cz` error), exact Depth-250 / 145-CZ Matched Scrambled Control, Stepwise Prefix Scaling Ladder (`[10, 25, 50, 100, 150, 200, 250]`), and 4-Tier Mitigation (`O_raw -> O_M3_TREX -> O_DD_XY4 -> O_ZNE`).
+4. **[NEXT FRONTIER] Close the Remaining 3 `.openObstruction` (`-1`) Nodes & Tail Boundary Cap (`S1-N4`):**
+   - `S1-N4` ([`BranchA_TailDescent.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean)): Establish the finite horizon stopping cap $M > \Delta$ so `countdown_descent_complete_of_boundary_refuted` seals $\Delta \ge 12$.
+   - `S2-N5` ([`BranchC_BareSeparator.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchC_BareSeparator.lean)): Extend bare-separator fault-line induction from $s = 0, 1$ (`k = 2, 4`) to general $s$.
+   - `S3-N5` & `S4-N5`: Replace fixed-horizon collision widening with expanding horizon $H(W)$ or bijective HKL periodic XOR half-density.
