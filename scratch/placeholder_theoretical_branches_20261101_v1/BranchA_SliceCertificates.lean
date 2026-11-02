@@ -1444,4 +1444,14 @@ theorem branch_a_delta_le_11_exclusion
   · exact branch_a_delta_le_4_exclusion b n Delta h4 hSurv
   · exact branch_a_window_5_to_11_exclusion b n Delta (by omega) hHi hSurv
 
+#print axioms delta5_branch_a_complete_exclusion
+#print axioms delta6_branch_a_complete_exclusion
+#print axioms delta7_branch_a_complete_exclusion
+#print axioms delta8_branch_a_complete_exclusion
+#print axioms delta9_branch_a_complete_exclusion
+#print axioms delta10_branch_a_complete_exclusion
+#print axioms delta11_branch_a_complete_exclusion
+#print axioms branch_a_window_5_to_11_exclusion
+#print axioms branch_a_delta_le_11_exclusion
+
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

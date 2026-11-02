@@ -373,17 +373,53 @@ theorem stepTwoShiftedCarrier_survives_all_stages_ge_two
       hMEq]
   exact hSub (s - 2)
 
-theorem stepTwoShiftedCarrier_subDiag_survives
-    (b : Nat → Bool) (n Delta : Nat) (h_ge7 : 7 ≤ Delta)
+/-- **PROVED (Zero `sorry`)**:
+    Even at base stage `s = 1, j = 1` (row `1 + 1 = 2`), `stepTwoShiftedCarrier` reduces directly
+    via `reconLeft_shift_carrier` to `reconLeft b (M + 1) 0`! -/
+theorem stepTwoShiftedCarrier_stage1_j1_eq
+    (b : Nat → Bool) (n M : Nat) (hPref : ∀ i : Nat, i < n → b i = false) :
+    subDiag (stepTwoShiftedCarrier b n) M 1 1 = reconLeft b (M + 1) 0 := by
+  unfold subDiag
+  have hb0 : stepTwoShiftedCarrier b n 0 = false :=
+    stepTwoShiftedCarrier_prefix_zero b n 0 (Nat.succ_pos n)
+  have hShift := reconLeft_shift_carrier (stepTwoShiftedCarrier b n) hb0 (M + 1) 0
+  rw [stepTwoShiftedCarrier_shift_left_eq b n hPref] at hShift
+  exact hShift
+
+/-- Exact 4-probe base-stage obligation (`s = 0` and `s = 1`) for the step-four descent
+    `Delta ↦ Delta - 4` at alignment `M - 2 = 2 * (n + 1) + (Delta - 4)`. -/
+theorem stepTwoShiftedCarrier_base_stages_0_and_1
+    (b : Nat → Bool) (n Delta : Nat) (h_ge8 : 8 ≤ Delta)
     (hSurv : BranchACandidateSurvives b n Delta) :
-    SubDiagSurvives (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 2)) := by
+    (subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 0 = true ∧
+     subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 0 = true) ∧
+    (subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 1 = true ∧
+     subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 1 = true) := by
   sorry
 
+/-- **PROVED COMBINATOR (Zero `sorry` modulo `stepTwoShiftedCarrier_base_stages_0_and_1`)**:
+    Combines the proved `s ≥ 2` survival theorem `stepTwoShiftedCarrier_survives_all_stages_ge_two`
+    with the 4 base probes at `s ∈ {0, 1}` at alignment `2 * (n + 1) + (Delta - 4)`. -/
+theorem stepTwoShiftedCarrier_subDiag_survives
+    (b : Nat → Bool) (n Delta : Nat) (h_ge8 : 8 ≤ Delta)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    SubDiagSurvives (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) := by
+  intro s
+  by_cases hs0 : s = 0
+  · subst hs0
+    exact (stepTwoShiftedCarrier_base_stages_0_and_1 b n Delta h_ge8 hSurv).1
+  · by_cases hs1 : s = 1
+    · subst hs1
+      exact (stepTwoShiftedCarrier_base_stages_0_and_1 b n Delta h_ge8 hSurv).2
+    · exact stepTwoShiftedCarrier_survives_all_stages_ge_two b n Delta (by omega) hSurv s (by omega)
+
+/-- **Step-Four Descent (`Delta ↦ Delta - 4`, `n ↦ n + 1`)**:
+    Re-anchored from `Delta - 2` to `Delta - 4` to match `M - 2 = 2 * (n + 1) + (Delta - 4)`. -/
 theorem branch_a_step_two_descent
-    (b : Nat → Bool) (n Delta : Nat) (h_ge7 : 7 ≤ Delta)
+    (b : Nat → Bool) (n Delta : Nat) (h_ge8 : 8 ≤ Delta)
     (hSurv : BranchACandidateSurvives b n Delta) :
     ∃ (b' : Nat → Bool),
-      BranchACandidateSurvives b' (n + 1) (Delta - 2) := by
+      BranchACandidateSurvives b' (n + 1) (Delta - 4) := by
   refine ⟨stepTwoShiftedCarrier b n, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · have hn : 2 ≤ n := hSurv.1
     omega
@@ -391,11 +427,11 @@ theorem branch_a_step_two_descent
   · exact stepTwoShiftedCarrier_at_first_one b n hSurv.2.2.1
   · exact stepTwoShiftedCarrier_after_first_one b n hSurv.2.2.2.1
   · exact stepTwoShiftedCarrier_golden_mean b n hSurv.2.2.2.2.1
-  · exact stepTwoShiftedCarrier_subDiag_survives b n Delta h_ge7 hSurv
+  · exact stepTwoShiftedCarrier_subDiag_survives b n Delta h_ge8 hSurv
 
 /-- **PROVED STRONG-INDUCTION COMBINATOR FOR ROUTE A-2 (Zero `sorry` in induction)**:
-    Given `branch_a_step_two_descent`, strong induction on `Delta` reduces ALL `Delta : Nat`
-    to `Delta ≤ 4`, `Delta = 5`, or `Delta = 6`! -/
+    Given `branch_a_step_two_descent` (`Delta ↦ Delta - 4`), strong induction on `Delta` reduces
+    ALL `Delta : Nat` directly to the proved base window `Delta ≤ 11` (`branch_a_delta_le_11_exclusion`)! -/
 theorem branch_a_all_delta_exclusion_via_route_a2 :
     ∀ (Delta : Nat) (b : Nat → Bool) (n : Nat),
       ¬ BranchACandidateSurvives b n Delta := by
@@ -403,15 +439,11 @@ theorem branch_a_all_delta_exclusion_via_route_a2 :
   induction Delta using Nat.strongRecOn with
   | ind d ih =>
     intro b n hSurv
-    by_cases h4 : d ≤ 4
-    · exact branch_a_delta_le_4_exclusion b n d h4 hSurv
-    · by_cases h5 : d = 5
-      · subst h5; exact delta5_branch_a_complete_exclusion b n hSurv
-      · by_cases h6 : d = 6
-        · subst h6; exact delta6_branch_a_complete_exclusion b n hSurv
-        · have hge7 : 7 ≤ d := by omega
-          obtain ⟨b', hDesc⟩ := branch_a_step_two_descent b n d hge7 hSurv
-          exact ih (d - 2) (by omega) b' (n + 1) hDesc
+    by_cases h11 : d ≤ 11
+    · exact branch_a_delta_le_11_exclusion b n d h11 hSurv
+    · have hge8 : 8 ≤ d := by omega
+      obtain ⟨b', hDesc⟩ := branch_a_step_two_descent b n d hge8 hSurv
+      exact ih (d - 4) (by omega) b' (n + 1) hDesc
 
 /-!
 ### Backup Route A-3 (If Routes A-1 and A-2 Duck): Direct Zero-Cone / Sub-Diagonal Collision

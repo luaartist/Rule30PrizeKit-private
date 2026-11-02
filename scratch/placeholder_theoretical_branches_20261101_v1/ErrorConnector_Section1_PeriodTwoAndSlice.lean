@@ -169,6 +169,7 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms stepTwoShiftedCarrier_shift_left_eq
 #print axioms stepTwoShiftedCarrier_subDiag_stage_plus_two
 #print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
+#print axioms stepTwoShiftedCarrier_stage1_j1_eq
 #print axioms section1ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

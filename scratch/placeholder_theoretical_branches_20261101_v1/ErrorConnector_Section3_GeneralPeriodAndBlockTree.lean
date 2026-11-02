@@ -203,6 +203,212 @@ theorem bandAgree_implies_col_minus_one_sameWindow {T P N L m n : Nat}
       exact hband d (by omega))
   exact hshrink 0 (by omega)
 
+/-- **Section 3 Proof-Mined Lemma 10a (`0 sorry`)**:
+    Any two phase-aligned times `t, u ≥ T` (`t % P = u % P`) under a `P`-periodic center have
+    identical center bits `cell (t + k) 0 = cell (u + k) 0` for all future offsets `k : Nat`. -/
+theorem periodic_center_eq_of_phase_aligned {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P) (k : Nat) :
+    cell (t + k) 0 = cell (u + k) 0 := by
+  have hmod : (t + k) % P = (u + k) % P := by
+    rw [Nat.add_mod, hphase, ← Nat.add_mod]
+  by_cases hle : t + k ≤ u + k
+  · have hdiv1 := Nat.div_add_mod (u + k) P
+    have hdiv2 := Nat.div_add_mod (t + k) P
+    have hmul_le : P * ((t + k) / P) ≤ P * ((u + k) / P) := by omega
+    have hsub : P * ((u + k) / P - (t + k) / P) = P * ((u + k) / P) - P * ((t + k) / P) :=
+      Nat.mul_sub_left_distrib P ((u + k) / P) ((t + k) / P)
+    have hcomm : ((u + k) / P - (t + k) / P) * P = P * ((u + k) / P - (t + k) / P) :=
+      Nat.mul_comm _ _
+    have hid : (t + k) + ((u + k) / P - (t + k) / P) * P = u + k := by omega
+    have hper := periodic_mul (f := fun s => cell s 0) (T := T) (P := P)
+      hcenter ((u + k) / P - (t + k) / P) (t + k) (by omega)
+    rw [hid] at hper
+    exact hper.symm
+  · have hdiv1 := Nat.div_add_mod (t + k) P
+    have hdiv2 := Nat.div_add_mod (u + k) P
+    have hmul_le : P * ((u + k) / P) ≤ P * ((t + k) / P) := by omega
+    have hsub : P * ((t + k) / P - (u + k) / P) = P * ((t + k) / P) - P * ((u + k) / P) :=
+      Nat.mul_sub_left_distrib P ((t + k) / P) ((u + k) / P)
+    have hcomm : ((t + k) / P - (u + k) / P) * P = P * ((t + k) / P - (u + k) / P) :=
+      Nat.mul_comm _ _
+    have hid : (u + k) + ((t + k) / P - (u + k) / P) * P = t + k := by omega
+    have hper := periodic_mul (f := fun s => cell s 0) (T := T) (P := P)
+      hcenter ((t + k) / P - (u + k) / P) (u + k) (by omega)
+    rw [hid] at hper
+    exact hper
+
+/-- **Section 3 Proof-Mined Theorem 10 (`0 sorry`)**:
+    General phase-aligned multi-step cone shrinkage (`t, u ≥ T`, `t % P = u % P`):
+    if `BandAgree (W + k) t u` holds, then `BandAgree W (t + k) (u + k)` holds after `k` steps. -/
+theorem bandAgree_cone_shrink_phase_aligned {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P) :
+    ∀ (k W : Nat),
+      BandAgree (W + k) t u →
+      BandAgree W (t + k) (u + k)
+  | 0, _W, hband => by simpa using hband
+  | k + 1, W, hband => by
+      have hprev := bandAgree_cone_shrink_phase_aligned hcenter ht hu hphase k (W + 1)
+        (fun d hd => hband d (by omega))
+      have hc := periodic_center_eq_of_phase_aligned hcenter ht hu hphase k
+      have hstep := bandAgree_succ_shrink_step hprev hc
+      simpa only [Nat.add_assoc] using hstep
+
+/-- **Section 3 Proof-Mined Theorem 11 (`0 sorry`)**:
+    Multi-step bijective outer-inflow propagation along the light-cone boundary:
+    given `BandAgree (d + k) t u` at phase-aligned times `t, u ≥ T` (`t % P = u % P`),
+    agreement at depth `-(d + 1)` after `k` steps is **100% logically equivalent (`↔`)**
+    to outer-inflow agreement at depth `-(d + k + 1)` at the initial step `(t, u)`. -/
+theorem outer_inflow_multi_step_edge_iff {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P) :
+    ∀ (k d : Nat),
+      BandAgree (d + k) t u →
+      (cell (t + k) (-((d + 1 : Nat) : Int)) = cell (u + k) (-((d + 1 : Nat) : Int)) ↔
+        cell t (-((d + k + 1 : Nat) : Int)) = cell u (-((d + k + 1 : Nat) : Int)))
+  | 0, d, _hband => by
+      simp
+  | k + 1, d, hband => by
+      have hband_k : BandAgree (d + 1) (t + k) (u + k) :=
+        bandAgree_cone_shrink_phase_aligned hcenter ht hu hphase k (d + 1)
+          (fun i hi => hband i (by omega))
+      have hc_k : cell (t + k) 0 = cell (u + k) 0 :=
+        periodic_center_eq_of_phase_aligned hcenter ht hu hphase k
+      have hedge := bandAgree_outer_inflow_iff_next_edge hband_k hc_k
+      have ih := outer_inflow_multi_step_edge_iff hcenter ht hu hphase k (d + 1)
+        (fun i hi => hband i (by omega))
+      have hidx : -((d + 1 + k + 1 : Nat) : Int) = -((d + (k + 1) + 1 : Nat) : Int) := by omega
+      rw [hidx] at ih
+      simpa only [Nat.add_assoc] using hedge.trans ih
+
+/-- **Section 3 Proof-Mined Theorem 12 (`0 sorry`) — Exact Continuation Law**:
+    Under a `P`-periodic center at phase-aligned times `t, u ≥ T` (`t % P = u % P`) with
+    spatial agreement `BandAgree L t u`:
+    1. The temporal window of length `L` on column `-1` agrees (`SameWindow (col -1) L t u`), and
+    2. Extending the matched temporal window by **one step** (`cell (t + L) (-1) = cell (u + L) (-1)`)
+       is **100% logically equivalent (`↔`)** to the outer-inflow hypothesis
+       `cell t (-((L + 1 : Nat) : Int)) = cell u (-((L + 1 : Nat) : Int))`! -/
+theorem phase_aligned_window_continuation_iff_outer_inflow {T P L t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P)
+    (hband : BandAgree L t u) :
+    SameWindow (fun s => cell s (-1)) L t u ∧
+    (cell (t + L) (-1) = cell (u + L) (-1) ↔
+      cell t (-((L + 1 : Nat) : Int)) = cell u (-((L + 1 : Nat) : Int))) := by
+  refine ⟨?_, ?_⟩
+  · intro k hk
+    have hshrink := bandAgree_cone_shrink_phase_aligned hcenter ht hu hphase k (L - k)
+      (fun d hd => hband d (by omega))
+    exact hshrink 0 (by omega)
+  · have hiff := outer_inflow_multi_step_edge_iff hcenter ht hu hphase L 0
+      (by simpa using hband)
+    simpa using hiff
+
+/-- **Section 3 Proof-Mined Theorem 13 (`0 sorry`) — Full Spatial-Temporal Equivalence**:
+    For any two phase-aligned times `t, u ≥ T` (`t % P = u % P`) under a `P`-periodic center,
+    spatial band agreement `BandAgree L t u` of width `L` is **two-way logically equivalent (`↔`)**
+    to temporal window agreement `SameWindow (fun s => cell s (-1)) L t u` of length `L`. -/
+theorem bandAgree_iff_col_minus_one_sameWindow {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P) :
+    ∀ (L : Nat),
+      BandAgree L t u ↔ SameWindow (fun s => cell s (-1)) L t u
+  | 0 => by
+      constructor
+      · intro _ k hk; omega
+      · intro _ d hd; omega
+  | L + 1 => by
+      have ih := bandAgree_iff_col_minus_one_sameWindow hcenter ht hu hphase L
+      constructor
+      · intro hband k hk
+        have hbandL : BandAgree L t u := fun d hd => hband d (by omega)
+        by_cases hkL : k < L
+        · exact (ih.mp hbandL) k hkL
+        · have hkEq : k = L := by omega
+          rw [hkEq]
+          have hcont := (phase_aligned_window_continuation_iff_outer_inflow
+            hcenter ht hu hphase hbandL).2
+          exact hcont.mpr (hband L (by omega))
+      · intro hwin d hd
+        have hbandL : BandAgree L t u := ih.mpr (fun k hk => hwin k (by omega))
+        by_cases hdL : d < L
+        · exact hbandL d hdL
+        · have hdEq : d = L := by omega
+          rw [hdEq]
+          have hcont := (phase_aligned_window_continuation_iff_outer_inflow
+            hcenter ht hu hphase hbandL).2
+          exact hcont.mp (hwin L (by omega))
+
+/-- **Section 3 Proof-Mined Theorem 14 (`0 sorry`) — Why Periodic Center Alone Does Not Supply Continuation**:
+    Under a hypothetical `P`-periodic center (`0 < P`), for EVERY onset `N ≥ T` and EVERY positive
+    width `0 < L`, there exist phase-aligned times `t, u ≥ N` (`t % P = u % P`) where both the
+    width-`L` spatial band and length-`L` temporal window match, yet **both** the outer inflow at
+    `-(L + 1)` and the next temporal bit at `t + L` **fail to match**. Thus periodic-center
+    assumptions alone never supply universal fixed-width continuation; an initial-cone invariant is required. -/
+theorem periodic_center_forces_simultaneous_inflow_and_window_branching {T P N L : Nat}
+    (hP : 0 < P) (hL : 0 < L)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hN : T ≤ N) :
+    ∃ t u : Nat,
+      N ≤ t ∧ N ≤ u ∧ t % P = u % P ∧
+      BandAgree L t u ∧
+      SameWindow (fun s => cell s (-1)) L t u ∧
+      cell t (-((L + 1 : Nat) : Int)) ≠ cell u (-((L + 1 : Nat) : Int)) ∧
+      cell (t + L) (-1) ≠ cell (u + L) (-1) := by
+  obtain ⟨t, u, ht, hu, hphase, hband, hne_inflow⟩ :=
+    collision_under_center_period hP hL hcenter hN
+  have hcont := phase_aligned_window_continuation_iff_outer_inflow
+    hcenter (by omega) (by omega) hphase hband
+  refine ⟨t, u, ht, hu, hphase, hband, hcont.1, hne_inflow, ?_⟩
+  intro hnext
+  exact hne_inflow (hcont.2.mp hnext)
+
+/-- **Section 3 Proof-Mined Theorem 15 (`0 sorry`) — How the Single-Seed Sub-Cone Invariant Supplies Infinite Continuation**:
+    If two distinct phase-aligned times `T ≤ t < u` (`t % P = u % P`) under a `P`-periodic center
+    agree on a temporal window of length `L ≥ u` on column `-1` (`SameWindow (col -1) L t u`, or
+    equivalently `BandAgree L t u`), then the **single-seed exterior invariant** (`cell_eq_false_of_lt`)
+    supplies outer-inflow agreement `cell t -(d + 1) = false = cell u -(d + 1)` for **all** `d ≥ L`,
+    forcing `cell (t + k) (-1) = cell (u + k) (-1)` for **all** `k : Nat` and immediately refuting
+    the periodic center via `not_adjacent (-1)`! -/
+theorem subcone_window_match_supplies_infinite_continuation_and_refutes_period {T P L t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (huL : u ≤ L)
+    (hphase : t % P = u % P)
+    (hwin : SameWindow (fun s => cell s (-1)) L t u) :
+    False := by
+  have hu : T ≤ u := by omega
+  have hbandL : BandAgree L t u :=
+    (bandAgree_iff_col_minus_one_sameWindow hcenter ht hu hphase L).mpr hwin
+  have hband_all : ∀ W : Nat, BandAgree W t u := by
+    intro W d hd
+    by_cases hdL : d < L
+    · exact hbandL d hdL
+    · have hf1 := cell_eq_false_of_lt t (-((d + 1 : Nat) : Int)) (by omega)
+      have hf2 := cell_eq_false_of_lt u (-((d + 1 : Nat) : Int)) (by omega)
+      exact hf1.trans hf2.symm
+  have hfuture : ∀ k : Nat, cell (t + k) (-1) = cell (u + k) (-1) := by
+    intro k
+    have hwin_k := (bandAgree_iff_col_minus_one_sameWindow hcenter ht hu hphase (k + 1)).mp
+      (hband_all (k + 1))
+    exact hwin_k k (by omega)
+  have hleft : EventuallyPeriodic (fun s => cell s (-1)) := by
+    refine ⟨t, u - t, by omega, fun s hs => ?_⟩
+    have h := hfuture (s - t)
+    have hid1 : t + (s - t) = s := by omega
+    have hid2 : u + (s - t) = s + (u - t) := by omega
+    rw [hid1, hid2] at h
+    exact h.symm
+  have hP_pos : 0 < u - t := by omega
+  have hright : EventuallyPeriodic (fun s => cell s ((-1 : Int) + 1)) := by
+    refine ⟨t, u - t, hP_pos, fun s hs => ?_⟩
+    have hc := periodic_center_eq_of_phase_aligned hcenter ht hu hphase (s - t)
+    have hid1 : t + (s - t) = s := by omega
+    have hid2 : u + (s - t) = s + (u - t) := by omega
+    rw [hid1, hid2] at hc
+    exact hc.symm
+  exact not_adjacent (-1) hleft hright
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -272,6 +478,13 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms bandAgree_outer_inflow_iff_next_edge
 #print axioms bandAgree_cone_shrink_steps
 #print axioms bandAgree_implies_col_minus_one_sameWindow
+#print axioms periodic_center_eq_of_phase_aligned
+#print axioms bandAgree_cone_shrink_phase_aligned
+#print axioms outer_inflow_multi_step_edge_iff
+#print axioms phase_aligned_window_continuation_iff_outer_inflow
+#print axioms bandAgree_iff_col_minus_one_sameWindow
+#print axioms periodic_center_forces_simultaneous_inflow_and_window_branching
+#print axioms subcone_window_match_supplies_infinite_continuation_and_refutes_period
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
