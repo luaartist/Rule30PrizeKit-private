@@ -1,4 +1,8 @@
 import CorePredicates
+import Rule30Delta8SliceCertificateChecker
+import Rule30Delta9SliceCertificateChecker
+import Rule30Delta10SliceCertificateChecker
+import Rule30Delta11SliceCertificateChecker
 
 namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
 
@@ -1172,9 +1176,6 @@ theorem delta6_model_refutes_all :
       delta6SubDiagModel21 b2 b3 b4 m.1 = false := by
   decide
 
-theorem delta5_certificate_valid : SliceCertificateValid 5 delta5CertificateSpec := by
-  sorry
-
 /-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
     Complete slice certificate validity for $\Delta = 6$ (`rootModulus = 32, stageHorizon = 2`)
     via wavefront diagonals $k = 6, 7, 8, 9, 10, 11$. -/
@@ -1225,24 +1226,46 @@ theorem delta6_certificate_valid : SliceCertificateValid 6 delta6CertificateSpec
   · exact ⟨2, by decide, Or.inl (by rw [h20, c20])⟩
   · exact ⟨2, by decide, Or.inr (by rw [h21, c21])⟩
 
-theorem delta7_certificate_valid : SliceCertificateValid 7 delta7CertificateSpec := by
-  sorry
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    Equivalence between `CorePredicates.reconLeft` and `WolframRule30CertificateSoundness.reconLeft`. -/
+theorem reconLeft_eq_wolfram_reconLeft (b : Nat → Bool) :
+    ∀ (d r : Nat),
+      reconLeft b d r = WolframRule30CertificateSoundness.reconLeft b d r
+  | 0, _r => rfl
+  | 1, r => by
+      dsimp [reconLeft, recoverLeftBit, WolframRule30CertificateSoundness.reconLeft]
+      by_cases hEven : r % 2 = 0
+      · have hOdd : (r + 1) % 2 = 1 := by omega
+        simp [hEven, hOdd]
+      · have hOdd : r % 2 = 1 := by omega
+        have hNextEven : (r + 1) % 2 = 0 := by omega
+        simp [hOdd, hNextEven]
+  | d + 2, r => by
+      have ih1 := reconLeft_eq_wolfram_reconLeft b (d + 1) r
+      have ih2 := reconLeft_eq_wolfram_reconLeft b (d + 1) (r + 1)
+      have ih3 := reconLeft_eq_wolfram_reconLeft b d r
+      rw [reconLeft_succ_succ b d r, ih1, ih2, ih3]
+      rfl
 
-theorem delta8_certificate_valid : SliceCertificateValid 8 delta8CertificateSpec := by
-  sorry
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    Equivalence between `CorePredicates.subDiag` and `WolframRule30CertificateSoundness.subDiag`. -/
+theorem subDiag_eq_wolfram_subDiag (b : Nat → Bool) (M j s : Nat) :
+    subDiag b M j s = WolframRule30CertificateSoundness.subDiag b M j s := by
+  unfold subDiag WolframRule30CertificateSoundness.subDiag
+  exact reconLeft_eq_wolfram_reconLeft b (M + s) (s + j)
 
-theorem delta9_certificate_valid : SliceCertificateValid 9 delta9CertificateSpec := by
-  sorry
-
-theorem delta10_certificate_valid : SliceCertificateValid 10 delta10CertificateSpec := by
-  sorry
-
-theorem delta11_certificate_valid : SliceCertificateValid 11 delta11CertificateSpec := by
-  sorry
-
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 5$ is unconditionally excluded for all $n$ via the verified 116-row `PTree` certificate forest. -/
 theorem delta5_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
-    ¬ BranchACandidateSurvives b n 5 :=
-  slice_certificate_refutes_branch_a delta5CertificateSpec delta5_certificate_valid b n
+    ¬ BranchACandidateSurvives b n 5 := by
+  rintro ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, hSurv⟩
+  apply WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion b n
+  refine ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, ?_⟩
+  intro s
+  have h := hSurv s
+  rw [subDiag_eq_wolfram_subDiag b (2 * n + 5) 0 s,
+      subDiag_eq_wolfram_subDiag b (2 * n + 5) 1 s] at h
+  exact h
 
 /-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
     $\Delta = 6$ is unconditionally excluded for all $n$. -/
@@ -1250,25 +1273,142 @@ theorem delta6_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 6 :=
   slice_certificate_refutes_branch_a delta6CertificateSpec delta6_certificate_valid b n
 
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 7$ is unconditionally excluded for all $n$ via the verified 185-row `PTree` certificate forest. -/
 theorem delta7_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
-    ¬ BranchACandidateSurvives b n 7 :=
-  slice_certificate_refutes_branch_a delta7CertificateSpec delta7_certificate_valid b n
+    ¬ BranchACandidateSurvives b n 7 := by
+  rintro ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, hSurv⟩
+  apply WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion b n
+  refine ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, ?_⟩
+  intro s
+  have h := hSurv s
+  rw [subDiag_eq_wolfram_subDiag b (2 * n + 7) 0 s,
+      subDiag_eq_wolfram_subDiag b (2 * n + 7) 1 s] at h
+  exact h
 
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 8$ is unconditionally excluded for all $n$ via the verified 222-row `PTree` certificate forest. -/
 theorem delta8_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
-    ¬ BranchACandidateSurvives b n 8 :=
-  slice_certificate_refutes_branch_a delta8CertificateSpec delta8_certificate_valid b n
+    ¬ BranchACandidateSurvives b n 8 := by
+  rintro ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, hSurv⟩
+  apply WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion b n
+  refine ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, ?_⟩
+  intro s
+  have h := hSurv s
+  rw [subDiag_eq_wolfram_subDiag b (2 * n + 8) 0 s,
+      subDiag_eq_wolfram_subDiag b (2 * n + 8) 1 s] at h
+  exact h
 
+theorem reconLeft_eq_wolfram_reconLeft_d9 (b : Nat → Bool) :
+    ∀ (d r : Nat),
+      reconLeft b d r = WolframRule30CertificateSoundnessD9.reconLeft b d r
+  | 0, _r => rfl
+  | 1, r => by
+      dsimp [reconLeft, recoverLeftBit, WolframRule30CertificateSoundnessD9.reconLeft]
+      by_cases hEven : r % 2 = 0
+      · have hOdd : (r + 1) % 2 = 1 := by omega
+        simp [hEven, hOdd]
+      · have hOdd : r % 2 = 1 := by omega
+        have hNextEven : (r + 1) % 2 = 0 := by omega
+        simp [hOdd, hNextEven]
+  | d + 2, r => by
+      have ih1 := reconLeft_eq_wolfram_reconLeft_d9 b (d + 1) r
+      have ih2 := reconLeft_eq_wolfram_reconLeft_d9 b (d + 1) (r + 1)
+      have ih3 := reconLeft_eq_wolfram_reconLeft_d9 b d r
+      rw [reconLeft_succ_succ b d r, ih1, ih2, ih3]
+      rfl
+
+theorem subDiag_eq_wolfram_subDiag_d9 (b : Nat → Bool) (M j s : Nat) :
+    subDiag b M j s = WolframRule30CertificateSoundnessD9.subDiag b M j s := by
+  unfold subDiag WolframRule30CertificateSoundnessD9.subDiag
+  exact reconLeft_eq_wolfram_reconLeft_d9 b (M + s) (s + j)
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 9$ is unconditionally excluded for all $n$ via the verified 485-row `PTree` certificate forest. -/
 theorem delta9_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
-    ¬ BranchACandidateSurvives b n 9 :=
-  slice_certificate_refutes_branch_a delta9CertificateSpec delta9_certificate_valid b n
+    ¬ BranchACandidateSurvives b n 9 := by
+  rintro ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, hSurv⟩
+  apply WolframRule30CertificateSoundnessD9.delta9_branch_a_complete_exclusion b n
+  refine ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, ?_⟩
+  intro s
+  have h := hSurv s
+  rw [subDiag_eq_wolfram_subDiag_d9 b (2 * n + 9) 0 s,
+      subDiag_eq_wolfram_subDiag_d9 b (2 * n + 9) 1 s] at h
+  exact h
 
+theorem reconLeft_eq_wolfram_reconLeft_d10 (b : Nat → Bool) :
+    ∀ (d r : Nat),
+      reconLeft b d r = WolframRule30CertificateSoundnessD10.reconLeft b d r
+  | 0, _r => rfl
+  | 1, r => by
+      dsimp [reconLeft, recoverLeftBit, WolframRule30CertificateSoundnessD10.reconLeft]
+      by_cases hEven : r % 2 = 0
+      · have hOdd : (r + 1) % 2 = 1 := by omega
+        simp [hEven, hOdd]
+      · have hOdd : r % 2 = 1 := by omega
+        have hNextEven : (r + 1) % 2 = 0 := by omega
+        simp [hOdd, hNextEven]
+  | d + 2, r => by
+      have ih1 := reconLeft_eq_wolfram_reconLeft_d10 b (d + 1) r
+      have ih2 := reconLeft_eq_wolfram_reconLeft_d10 b (d + 1) (r + 1)
+      have ih3 := reconLeft_eq_wolfram_reconLeft_d10 b d r
+      rw [reconLeft_succ_succ b d r, ih1, ih2, ih3]
+      rfl
+
+theorem subDiag_eq_wolfram_subDiag_d10 (b : Nat → Bool) (M j s : Nat) :
+    subDiag b M j s = WolframRule30CertificateSoundnessD10.subDiag b M j s := by
+  unfold subDiag WolframRule30CertificateSoundnessD10.subDiag
+  exact reconLeft_eq_wolfram_reconLeft_d10 b (M + s) (s + j)
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 10$ is unconditionally excluded for all $n$ via the verified 373-row `PTree` certificate forest. -/
 theorem delta10_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
-    ¬ BranchACandidateSurvives b n 10 :=
-  slice_certificate_refutes_branch_a delta10CertificateSpec delta10_certificate_valid b n
+    ¬ BranchACandidateSurvives b n 10 := by
+  rintro ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, hSurv⟩
+  apply WolframRule30CertificateSoundnessD10.delta10_branch_a_complete_exclusion b n
+  refine ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, ?_⟩
+  intro s
+  have h := hSurv s
+  rw [subDiag_eq_wolfram_subDiag_d10 b (2 * n + 10) 0 s,
+      subDiag_eq_wolfram_subDiag_d10 b (2 * n + 10) 1 s] at h
+  exact h
 
+theorem reconLeft_eq_wolfram_reconLeft_d11 (b : Nat → Bool) :
+    ∀ (d r : Nat),
+      reconLeft b d r = WolframRule30CertificateSoundnessD11.reconLeft b d r
+  | 0, _r => rfl
+  | 1, r => by
+      dsimp [reconLeft, recoverLeftBit, WolframRule30CertificateSoundnessD11.reconLeft]
+      by_cases hEven : r % 2 = 0
+      · have hOdd : (r + 1) % 2 = 1 := by omega
+        simp [hEven, hOdd]
+      · have hOdd : r % 2 = 1 := by omega
+        have hNextEven : (r + 1) % 2 = 0 := by omega
+        simp [hOdd, hNextEven]
+  | d + 2, r => by
+      have ih1 := reconLeft_eq_wolfram_reconLeft_d11 b (d + 1) r
+      have ih2 := reconLeft_eq_wolfram_reconLeft_d11 b (d + 1) (r + 1)
+      have ih3 := reconLeft_eq_wolfram_reconLeft_d11 b d r
+      rw [reconLeft_succ_succ b d r, ih1, ih2, ih3]
+      rfl
+
+theorem subDiag_eq_wolfram_subDiag_d11 (b : Nat → Bool) (M j s : Nat) :
+    subDiag b M j s = WolframRule30CertificateSoundnessD11.subDiag b M j s := by
+  unfold subDiag WolframRule30CertificateSoundnessD11.subDiag
+  exact reconLeft_eq_wolfram_reconLeft_d11 b (M + s) (s + j)
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 11$ is unconditionally excluded for all $n$ via the verified 1,367-row `PTree` certificate forest. -/
 theorem delta11_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
-    ¬ BranchACandidateSurvives b n 11 :=
-  slice_certificate_refutes_branch_a delta11CertificateSpec delta11_certificate_valid b n
+    ¬ BranchACandidateSurvives b n 11 := by
+  rintro ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, hSurv⟩
+  apply WolframRule30CertificateSoundnessD11.delta11_branch_a_complete_exclusion b n
+  refine ⟨hn, hLeadZero, hFirstOne, hSecondZero, hGM, ?_⟩
+  intro s
+  have h := hSurv s
+  rw [subDiag_eq_wolfram_subDiag_d11 b (2 * n + 11) 0 s,
+      subDiag_eq_wolfram_subDiag_d11 b (2 * n + 11) 1 s] at h
+  exact h
 
 /-- **PROVED WINDOW DISPATCH (Zero `sorry` in dispatch)**:
     Dispatches any $\Delta \in [5, 11]$ to its corresponding slice exclusion theorem. -/
@@ -1291,5 +1431,17 @@ theorem branch_a_window_5_to_11_exclusion
             · subst h10; exact delta10_branch_a_complete_exclusion b n hSurv
             · have h11 : Delta = 11 := by omega
               subst h11; exact delta11_branch_a_complete_exclusion b n hSurv
+
+/-- **PROVED COMPLETE EXCLUSION FOR ALL $\Delta \le 11$ (Zero `sorryAx`, Zero `native_decide`)**:
+    Combines `branch_a_delta_le_4_exclusion` ($\Delta \in \{0..4\}$) and
+    `branch_a_window_5_to_11_exclusion` ($\Delta \in \{5..11\}$) to unconditionally exclude
+    every Branch-A candidate with $\Delta \le 11$ across all $n \in \mathbb{N}$. -/
+theorem branch_a_delta_le_11_exclusion
+    (b : Nat → Bool) (n Delta : Nat) (hHi : Delta ≤ 11) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  by_cases h4 : Delta ≤ 4
+  · exact branch_a_delta_le_4_exclusion b n Delta h4 hSurv
+  · exact branch_a_window_5_to_11_exclusion b n Delta (by omega) hHi hSurv
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

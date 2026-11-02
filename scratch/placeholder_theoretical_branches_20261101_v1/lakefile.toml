@@ -36,6 +36,22 @@ name = "Rule30FiniteBand"
 srcDir = "../general_period_proof_20261030_v1"
 
 [[lean_lib]]
+name = "Rule30Delta8SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Rule30Delta9SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Rule30Delta10SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Rule30Delta11SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
 name = "CorePredicates"
 
 [[lean_lib]]

@@ -3,7 +3,7 @@
 Pure Lean 4 Core Prelude (`leanprover/lean4:v4.35.0`, Zero External Dependencies, Zero Custom Axioms, Zero `sorry`, Zero `native_decide`).
 -/
 
-namespace WolframRule30CertificateSoundness
+namespace WolframRule30CertificateSoundnessD11
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §1. Core Backward Reconstruction & Unwrapped Anti-Diagonal Wave Recurrence
@@ -4453,4 +4453,4 @@ theorem delta11_branch_a_complete_exclusion (a : Nat → Bool) (n : Nat) :
 #print axioms delta11_slice_complete_exclusion
 #print axioms delta11_branch_a_complete_exclusion
 
-end WolframRule30CertificateSoundness
+end WolframRule30CertificateSoundnessD11

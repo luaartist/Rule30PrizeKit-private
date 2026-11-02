@@ -136,7 +136,15 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms reconLeft_diag_k10
 #print axioms reconLeft_diag_k11
 #print axioms delta6_certificate_valid
+#print axioms delta5_branch_a_complete_exclusion
 #print axioms delta6_branch_a_complete_exclusion
+#print axioms delta7_branch_a_complete_exclusion
+#print axioms delta8_branch_a_complete_exclusion
+#print axioms delta9_branch_a_complete_exclusion
+#print axioms delta10_branch_a_complete_exclusion
+#print axioms delta11_branch_a_complete_exclusion
+#print axioms branch_a_window_5_to_11_exclusion
+#print axioms branch_a_delta_le_11_exclusion
 #print axioms delta2_div4_forces_bn2
 #print axioms delta2_mod8_zero_forces_bn2_true_bn3_false
 #print axioms delta2_branch_a_exclusion_div4
