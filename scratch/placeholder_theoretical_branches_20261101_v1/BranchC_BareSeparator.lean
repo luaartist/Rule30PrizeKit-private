@@ -40,19 +40,27 @@ def BranchCTailPinchedUpTo (b : Nat → Bool) (M _k0 S : Nat) : Prop :=
 def TailForcesAdjacentOnes (b : Nat → Bool) (k0 S : Nat) : Prop :=
   ∃ i : Nat, k0 + 2 ≤ i ∧ i ≤ k0 + 2 + S ∧ b i = true ∧ b (i + 1) = true
 
-/-- **PROVED (Zero `sorry`)**: Inside the upper-left triangle `d + r ≤ 2 * k0 + 1`,
+/-- **PROVED (Zero `sorry`)**: Inside the upper-left triangle `d + r ≤ 2 * k0 + 3`
+    (including index `k0` since `k0` is even and `b k0 = false = decide (k0 % 2 = 1)`),
     every Branch C carrier `b` agrees identically with `alternatingTriangleValue d r`. -/
 theorem branch_c_alternating_triangle_rigidity
     (b : Nat → Bool) (M k0 : Nat)
     (hSurv : BranchCSurvives b M k0) :
-    ∀ d r : Nat, d + r ≤ 2 * k0 + 1 →
+    ∀ d r : Nat, d + r ≤ 2 * k0 + 3 →
       reconLeft b d r = alternatingTriangleValue d r := by
   intro d r hdr
   unfold alternatingTriangleValue
   apply reconLeft_cone_locality b alternatingPrefixCarrier d r
   intro i hi
-  have hik0 : i < k0 := by omega
-  exact hSurv.2.2.2.1 i hik0
+  by_cases hik0 : i < k0
+  · exact hSurv.2.2.2.1 i hik0
+  · have hiEq : i = k0 := by omega
+    rw [hiEq]
+    unfold alternatingPrefixCarrier
+    have hEven : k0 % 2 = 0 := hSurv.2.1
+    have hbk0 : b k0 = false := hSurv.2.2.2.2.1
+    rw [hbk0]
+    simp [hEven]
 
 /-- **PROVED (Zero `sorry`)**: Global sub-diagonal survival restricts to any finite horizon `S`. -/
 theorem branch_c_subdiag_bounded_pinch
@@ -75,29 +83,42 @@ theorem no_adjacent_ones_of_golden_mean
 /-!
 ### Pluggable Route C-A: Fault-Wavefront Parity Pinch
 Decomposes `branch_c_fault_wavefront_forces_adjacent_ones` into:
-1. `fault_line_initial_defect`: The bare `001` separator at `k0` creates a non-periodic
-   defect at depth `d + r = 2 * k0 + 2`.
-2. `defect_propagation_step`: Each sub-diagonal stage `s` transfers the defect outward
-   along `d = M + s`, pinning the next tail bit `b (k0 + 2 + s)` until a `11` pair is forced.
+1. `fault_line_initial_defect` (**PROVED, Zero `sorry`**): Since `k0` is even, `b k0 = false`
+   still matches `decide (k0 % 2 = 1) = false`, so the bare `001` separator first breaks
+   alternation at the odd index `k0 + 1` (`b (k0 + 1) = false ≠ true = decide ((k0 + 1) % 2 = 1)`),
+   creating a proved initial defect at `(d, r) = (1, 2 * k0 + 3)` (`d + r = 2 * k0 + 4`).
+2. `defect_propagation_forces_adjacent_ones`: Each sub-diagonal stage `s` transfers the defect
+   outward along `d = M + s`, pinning the next tail bit `b (k0 + 2 + s)` until a `11` pair is forced.
 -/
 
 def FaultLineDefectAt (b : Nat → Bool) (k0 d r : Nat) : Prop :=
-  d + r = 2 * k0 + 2 ∧
+  d + r = 2 * k0 + 4 ∧
   reconLeft b d r ≠ alternatingTriangleValue d r
 
+/-- **PROVED (Zero `sorry`)**:
+    The bare separator `b (k0 + 1) = false` at odd index `k0 + 1` creates a strict defect
+    `reconLeft b 1 (2 * k0 + 3) = true ≠ false = alternatingTriangleValue 1 (2 * k0 + 3)`
+    along the fault wavefront `d + r = 2 * k0 + 4`. -/
 theorem fault_line_initial_defect
     (b : Nat → Bool) (k0 : Nat)
-    (hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0)
-    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 1 → reconLeft b d r = alternatingTriangleValue d r)
-    (hz0 : b k0 = false) :
-    FaultLineDefectAt b k0 1 (2 * k0 + 1) := by
-  sorry
+    (_hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0)
+    (_hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (_hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) :
+    FaultLineDefectAt b k0 1 (2 * k0 + 3) := by
+  refine ⟨by omega, ?_⟩
+  unfold alternatingTriangleValue alternatingPrefixCarrier
+  dsimp [reconLeft, recoverLeftBit]
+  have hOdd : (2 * k0 + 3) % 2 = 1 := by omega
+  have hEvenNext : (2 * k0 + 3 + 1) % 2 = 0 := by omega
+  have hDiv : (2 * k0 + 3) / 2 = k0 + 1 := by omega
+  have hk1Odd : (k0 + 1) % 2 = 1 := by omega
+  simp [hOdd, hEvenNext, hDiv, hz1, hk1Odd]
 
 theorem defect_propagation_forces_adjacent_ones
     (b : Nat → Bool) (M k0 : Nat)
     (hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0) (hlt : 2 * k0 < M)
     (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 + 2) = true)
-    (hDefect : FaultLineDefectAt b k0 1 (2 * k0 + 1))
+    (hDefect : FaultLineDefectAt b k0 1 (2 * k0 + 3))
     (hPinch : BranchCTailPinchedUpTo b M k0 (branchCHorizon M k0)) :
     TailForcesAdjacentOnes b k0 (branchCHorizon M k0) := by
   sorry
@@ -107,10 +128,10 @@ theorem branch_c_fault_wavefront_forces_adjacent_ones
     (hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0) (hlt : 2 * k0 < M)
     (_hAlt : ∀ i : Nat, i < k0 → b i = decide (i % 2 = 1))
     (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 + 2) = true)
-    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 1 → reconLeft b d r = alternatingTriangleValue d r)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
     (hPinch : BranchCTailPinchedUpTo b M k0 (branchCHorizon M k0)) :
     TailForcesAdjacentOnes b k0 (branchCHorizon M k0) := by
-  have hDefect := fault_line_initial_defect b k0 hk0 hEven hTri hz0
+  have hDefect := fault_line_initial_defect b k0 hk0 hEven hTri hz0 hz1
   exact defect_propagation_forces_adjacent_ones b M k0 hk0 hEven hlt hz0 hz1 hz2 hDefect hPinch
 
 /-- **Primary Branch C Exclusion (via Route C-A)** -/

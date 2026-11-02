@@ -22,11 +22,6 @@ This module provides **three pluggable theoretical routes** for excluding Branch
      zero-prefix Pascal/Sierpinski cone (`d + r ≤ 2 * n + 1`) against the diagonal `d = 2 * n + Delta + s`.
 -/
 
-def zeroPrefixCarrier (_i : Nat) : Bool := false
-
-def zeroConeValue (d r : Nat) : Bool :=
-  reconLeft zeroPrefixCarrier d r
-
 /-- **PROVED (Zero `sorry`)**: For any Branch A candidate with zero-prefix length `n`,
     `reconLeft b d r` agrees with `zeroConeValue d r` throughout `d + r ≤ 2 * n + 1`. -/
 theorem branch_a_zero_prefix_cone_rigidity
@@ -40,6 +35,76 @@ theorem branch_a_zero_prefix_cone_rigidity
   intro i hi
   have hin : i < n := by omega
   exact hSurv.2.1 i hin
+
+/-!
+### Proved Exact Carrier-Shift Invariance & Prefix / `GoldenMean` Preservation (`0 sorry`)
+-/
+
+/-- **PROVED (Zero `sorry`)**:
+    For any carrier `b` with `b 0 = false`, shifting row `r ↦ r + 2` in `reconLeft b d (r + 2)`
+    is identically equal to `reconLeft (fun i => b (i + 1)) d r`. -/
+theorem reconLeft_shift_carrier (b : Nat → Bool) (hb0 : b 0 = false) :
+    ∀ (d r : Nat), reconLeft b d (r + 2) = reconLeft (fun i => b (i + 1)) d r
+  | 0, r => by
+      dsimp [reconLeft]
+      have hMod : (r + 2) % 2 = r % 2 := Nat.add_mod_right r 2
+      rw [hMod]
+  | 1, r => by
+      dsimp [reconLeft]
+      have hMod : (r + 2) % 2 = r % 2 := Nat.add_mod_right r 2
+      have hMod1 : (r + 3) % 2 = (r + 1) % 2 := by
+        change ((r + 1) + 2) % 2 = (r + 1) % 2
+        exact Nat.add_mod_right (r + 1) 2
+      have hDiv : (r + 2) / 2 = r / 2 + 1 := by omega
+      by_cases hEven : r % 2 = 0
+      · simp [hMod, hMod1, hEven]
+      · simp [hMod, hMod1, hEven, hDiv]
+  | d + 2, r => by
+      rw [reconLeft_succ_succ, reconLeft_succ_succ]
+      have ih1 := reconLeft_shift_carrier b hb0 (d + 1) r
+      have ih2 := reconLeft_shift_carrier b hb0 (d + 1) (r + 1)
+      have ih3 := reconLeft_shift_carrier b hb0 d r
+      rw [ih1, ih2, ih3]
+
+/-- **PROVED (Zero `sorry`)**:
+    Shifting the carrier left by `1` (`i ↦ b (i + 1)`) and increasing `M ↦ M + 2` shifts
+    the sub-diagonal stage by `s ↦ s + 2`. -/
+theorem subDiag_shift_carrier (b : Nat → Bool) (hb0 : b 0 = false) (M j s : Nat) :
+    subDiag (fun i => b (i + 1)) (M + 2) j s = subDiag b M j (s + 2) := by
+  unfold subDiag
+  have hCol : M + 2 + s = M + (s + 2) := by omega
+  have hRow : s + 2 + j = (s + j) + 2 := by omega
+  rw [hCol, hRow]
+  exact (reconLeft_shift_carrier b hb0 (M + (s + 2)) (s + j)).symm
+
+/-- **PROVED (Zero `sorry`)**:
+    Whenever `3 ≤ n`, shifting `b` left by `1` (`fun i => b (i + 1)`) maps a surviving candidate
+    at `(n, Delta)` to a surviving candidate at `(n - 1, Delta + 4)` with zero `sorry`. -/
+theorem branch_a_left_shift_plus_four_descent
+    (b : Nat → Bool) (n Delta : Nat) (hn : 3 ≤ n)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    BranchACandidateSurvives (fun i => b (i + 1)) (n - 1) (Delta + 4) := by
+  rcases hSurv with ⟨_h2, hPref, hbn, hbn1, hGM, hSub⟩
+  have hb0 : b 0 = false := hPref 0 (by omega)
+  refine ⟨by omega, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i hi
+    exact hPref (i + 1) (by omega)
+  · dsimp
+    have hIdx : (n - 1) + 1 = n := by omega
+    rw [hIdx]
+    exact hbn
+  · dsimp
+    have hIdx : (n - 1) + 1 + 1 = n + 1 := by omega
+    rw [hIdx]
+    exact hbn1
+  · intro i
+    exact hGM (i + 1)
+  · intro s
+    have hM : 2 * (n - 1) + (Delta + 4) = (2 * n + Delta) + 2 := by omega
+    rw [hM]
+    rw [subDiag_shift_carrier b hb0 (2 * n + Delta) 0 s,
+        subDiag_shift_carrier b hb0 (2 * n + Delta) 1 s]
+    exact hSub (s + 2)
 
 /-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
@@ -58,12 +123,76 @@ def descendBranchACarrier (b : Nat → Bool) (n Delta : Nat) (i : Nat) : Bool :=
   let shift := (Delta - dSlice) / 2
   if i < n + shift then false else b (i - shift)
 
+/-- **PROVED (Zero `sorry`)**: Prefix-zero property of `descendBranchACarrier`. -/
+theorem descendBranchACarrier_prefix_zero (b : Nat → Bool) (n Delta : Nat) :
+    let shift := (Delta - canonicalSliceIndex Delta) / 2
+    ∀ i : Nat, i < n + shift → descendBranchACarrier b n Delta i = false := by
+  intro shift i hi
+  dsimp [descendBranchACarrier]
+  exact if_pos hi
+
+/-- **PROVED (Zero `sorry`)**: First-one index property of `descendBranchACarrier`. -/
+theorem descendBranchACarrier_at_first_one (b : Nat → Bool) (n Delta : Nat)
+    (hbn : b n = true) :
+    let shift := (Delta - canonicalSliceIndex Delta) / 2
+    descendBranchACarrier b n Delta (n + shift) = true := by
+  intro shift
+  dsimp [descendBranchACarrier]
+  have hNotLt : ¬ (n + shift < n + shift) := Nat.lt_irrefl _
+  have hSub : n + shift - shift = n := by omega
+  rw [if_neg hNotLt, hSub, hbn]
+
+/-- **PROVED (Zero `sorry`)**: Post-first-one zero property of `descendBranchACarrier`. -/
+theorem descendBranchACarrier_after_first_one (b : Nat → Bool) (n Delta : Nat)
+    (hbn1 : b (n + 1) = false) :
+    let shift := (Delta - canonicalSliceIndex Delta) / 2
+    descendBranchACarrier b n Delta (n + shift + 1) = false := by
+  intro shift
+  dsimp [descendBranchACarrier]
+  have hNotLt : ¬ (n + shift + 1 < n + shift) := by omega
+  have hSub : n + shift + 1 - shift = n + 1 := by omega
+  rw [if_neg hNotLt, hSub, hbn1]
+
+/-- **PROVED (Zero `sorry`)**: `GoldenMean` preservation of `descendBranchACarrier`. -/
+theorem descendBranchACarrier_golden_mean (b : Nat → Bool) (n Delta : Nat)
+    (hGM : GoldenMean b) :
+    GoldenMean (descendBranchACarrier b n Delta) := by
+  intro i
+  dsimp [descendBranchACarrier]
+  by_cases h1 : i < n + (Delta - canonicalSliceIndex Delta) / 2
+  · rw [if_pos h1]
+    rfl
+  · by_cases h2 : i + 1 < n + (Delta - canonicalSliceIndex Delta) / 2
+    · omega
+    · rw [if_neg h1, if_neg h2]
+      have hSub :
+          i + 1 - (Delta - canonicalSliceIndex Delta) / 2 =
+            (i - (Delta - canonicalSliceIndex Delta) / 2) + 1 := by omega
+      rw [hSub]
+      exact hGM (i - (Delta - canonicalSliceIndex Delta) / 2)
+
+theorem descendBranchACarrier_subDiag_survives
+    (b : Nat → Bool) (n Delta : Nat) (h_ge12 : 12 ≤ Delta)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    let shift := (Delta - canonicalSliceIndex Delta) / 2
+    SubDiagSurvives (descendBranchACarrier b n Delta)
+      (2 * (n + shift) + canonicalSliceIndex Delta) := by
+  sorry
+
 theorem branch_a_tail_wavefront_descent
     (b : Nat → Bool) (n Delta : Nat) (h_ge12 : 12 ≤ Delta)
     (hSurv : BranchACandidateSurvives b n Delta) :
     ∃ (b' : Nat → Bool) (n' : Nat),
       BranchACandidateSurvives b' n' (canonicalSliceIndex Delta) := by
-  sorry
+  let shift := (Delta - canonicalSliceIndex Delta) / 2
+  refine ⟨descendBranchACarrier b n Delta, n + shift, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · have hn : 2 ≤ n := hSurv.1
+    omega
+  · exact descendBranchACarrier_prefix_zero b n Delta
+  · exact descendBranchACarrier_at_first_one b n Delta hSurv.2.2.1
+  · exact descendBranchACarrier_after_first_one b n Delta hSurv.2.2.2.1
+  · exact descendBranchACarrier_golden_mean b n Delta hSurv.2.2.2.2.1
+  · exact descendBranchACarrier_subDiag_survives b n Delta h_ge12 hSurv
 
 theorem branch_a_tail_exclusion_ge_twelve
     (b : Nat → Bool) (n Delta : Nat) (h_ge12 : 12 ≤ Delta) :
@@ -95,12 +224,67 @@ By strong induction on $\Delta$, every $\Delta \ge 7$ descends to $\Delta \in \{
 def stepTwoShiftedCarrier (b : Nat → Bool) (n : Nat) (i : Nat) : Bool :=
   if i < n + 1 then false else b (i - 1)
 
+/-- **PROVED (Zero `sorry`)**: Prefix-zero property of `stepTwoShiftedCarrier`. -/
+theorem stepTwoShiftedCarrier_prefix_zero (b : Nat → Bool) (n : Nat) :
+    ∀ i : Nat, i < n + 1 → stepTwoShiftedCarrier b n i = false := by
+  intro i hi
+  dsimp [stepTwoShiftedCarrier]
+  exact if_pos hi
+
+/-- **PROVED (Zero `sorry`)**: First-one index property of `stepTwoShiftedCarrier`. -/
+theorem stepTwoShiftedCarrier_at_first_one (b : Nat → Bool) (n : Nat)
+    (hbn : b n = true) :
+    stepTwoShiftedCarrier b n (n + 1) = true := by
+  dsimp [stepTwoShiftedCarrier]
+  have hNotLt : ¬ (n + 1 < n + 1) := Nat.lt_irrefl _
+  rw [if_neg hNotLt]
+  exact hbn
+
+/-- **PROVED (Zero `sorry`)**: Post-first-one zero property of `stepTwoShiftedCarrier`. -/
+theorem stepTwoShiftedCarrier_after_first_one (b : Nat → Bool) (n : Nat)
+    (hbn1 : b (n + 1) = false) :
+    stepTwoShiftedCarrier b n (n + 1 + 1) = false := by
+  dsimp [stepTwoShiftedCarrier]
+  have hNotLt : ¬ (n + 1 + 1 < n + 1) := by omega
+  rw [if_neg hNotLt]
+  exact hbn1
+
+/-- **PROVED (Zero `sorry`)**: `GoldenMean` preservation of `stepTwoShiftedCarrier`. -/
+theorem stepTwoShiftedCarrier_golden_mean (b : Nat → Bool) (n : Nat)
+    (hGM : GoldenMean b) :
+    GoldenMean (stepTwoShiftedCarrier b n) := by
+  intro i
+  dsimp [stepTwoShiftedCarrier]
+  by_cases h1 : i < n + 1
+  · rw [if_pos h1]
+    rfl
+  · by_cases h2 : i + 1 < n + 1
+    · omega
+    · rw [if_neg h1, if_neg h2]
+      have hgm := hGM (i - 1)
+      have hSub : (i - 1) + 1 = i := by omega
+      rw [hSub] at hgm
+      exact hgm
+
+theorem stepTwoShiftedCarrier_subDiag_survives
+    (b : Nat → Bool) (n Delta : Nat) (h_ge7 : 7 ≤ Delta)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    SubDiagSurvives (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 2)) := by
+  sorry
+
 theorem branch_a_step_two_descent
     (b : Nat → Bool) (n Delta : Nat) (h_ge7 : 7 ≤ Delta)
     (hSurv : BranchACandidateSurvives b n Delta) :
     ∃ (b' : Nat → Bool),
       BranchACandidateSurvives b' (n + 1) (Delta - 2) := by
-  sorry
+  refine ⟨stepTwoShiftedCarrier b n, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · have hn : 2 ≤ n := hSurv.1
+    omega
+  · exact stepTwoShiftedCarrier_prefix_zero b n
+  · exact stepTwoShiftedCarrier_at_first_one b n hSurv.2.2.1
+  · exact stepTwoShiftedCarrier_after_first_one b n hSurv.2.2.2.1
+  · exact stepTwoShiftedCarrier_golden_mean b n hSurv.2.2.2.2.1
+  · exact stepTwoShiftedCarrier_subDiag_survives b n Delta h_ge7 hSurv
 
 /-- **PROVED STRONG-INDUCTION COMBINATOR FOR ROUTE A-2 (Zero `sorry` in induction)**:
     Given `branch_a_step_two_descent`, strong induction on `Delta` reduces ALL `Delta : Nat`

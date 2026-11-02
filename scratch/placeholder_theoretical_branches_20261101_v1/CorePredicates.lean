@@ -58,6 +58,105 @@ theorem subDiag_cone_locality (a b : Nat → Bool) (M j s : Nat)
   unfold subDiag
   exact reconLeft_cone_locality a b (M + s) (s + j) (fun i hi => hEq i (by omega))
 
+def zeroPrefixCarrier (_i : Nat) : Bool := false
+
+def zeroConeValue (d r : Nat) : Bool :=
+  reconLeft zeroPrefixCarrier d r
+
+theorem reconLeft_succ_succ (a : Nat → Bool) (d r : Nat) :
+    reconLeft a (d + 2) r =
+      recoverLeftBit (reconLeft a (d + 1) r) (reconLeft a d r) (reconLeft a (d + 1) (r + 1)) := rfl
+
+theorem zeroCone_one (r : Nat) :
+    reconLeft zeroPrefixCarrier 1 r = true := by
+  dsimp [reconLeft, recoverLeftBit, zeroPrefixCarrier]
+  by_cases h : r % 2 = 0
+  · have h1 : (r + 1) % 2 = 1 := by omega
+    simp [h, h1]
+  · have h0 : r % 2 = 1 := by omega
+    have h1 : (r + 1) % 2 = 0 := by omega
+    simp [h0, h1]
+
+theorem zeroCone_two (r : Nat) :
+    reconLeft zeroPrefixCarrier 2 r = false := by
+  dsimp [reconLeft, recoverLeftBit, zeroPrefixCarrier]
+  by_cases h : r % 2 = 0
+  · have h1 : (r + 1) % 2 = 1 := by omega
+    have h2 : (r + 2) % 2 = 0 := by omega
+    simp [h, h1, h2]
+  · have h0 : r % 2 = 1 := by omega
+    have h1 : (r + 1) % 2 = 0 := by omega
+    have h2 : (r + 2) % 2 = 1 := by omega
+    simp [h0, h1, h2]
+
+theorem zeroCone_step (d : Nat)
+    (hPrev0 : ∀ r : Nat, reconLeft zeroPrefixCarrier d r = false)
+    (hPrev1 : ∀ r : Nat, reconLeft zeroPrefixCarrier (d + 1) r = true) :
+    (∀ r : Nat, reconLeft zeroPrefixCarrier (d + 2) r = false) ∧
+    (∀ r : Nat, reconLeft zeroPrefixCarrier (d + 3) r = true) := by
+  have h2 : ∀ r : Nat, reconLeft zeroPrefixCarrier (d + 2) r = false := by
+    intro r
+    rw [reconLeft_succ_succ]
+    dsimp [recoverLeftBit]
+    rw [hPrev1 r, hPrev0 r, hPrev1 (r + 1)]
+    rfl
+  have h3 : ∀ r : Nat, reconLeft zeroPrefixCarrier (d + 3) r = true := by
+    intro r
+    have hD3 : d + 3 = (d + 1) + 2 := by omega
+    rw [hD3, reconLeft_succ_succ]
+    dsimp [recoverLeftBit]
+    rw [h2 r, hPrev1 r, h2 (r + 1)]
+    rfl
+  exact ⟨h2, h3⟩
+
+theorem zeroCone_three (r : Nat) :
+    reconLeft zeroPrefixCarrier 3 r = true := by
+  have h3 : 3 = 1 + 2 := rfl
+  rw [h3, reconLeft_succ_succ]
+  dsimp [recoverLeftBit]
+  rw [zeroCone_two r, zeroCone_one r, zeroCone_two (r + 1)]
+  rfl
+
+theorem zeroCone_parity (k : Nat) :
+    (∀ r : Nat, reconLeft zeroPrefixCarrier (2 * k + 2) r = false) ∧
+    (∀ r : Nat, reconLeft zeroPrefixCarrier (2 * k + 3) r = true) := by
+  induction k with
+  | zero =>
+      have h2 : 2 * 0 + 2 = 2 := by omega
+      have h3 : 2 * 0 + 3 = 3 := by omega
+      rw [h2, h3]
+      exact ⟨zeroCone_two, zeroCone_three⟩
+  | succ k ih =>
+      obtain ⟨ih0, ih1⟩ := ih
+      have hEq2 : 2 * (k + 1) + 2 = (2 * k + 2) + 2 := by omega
+      have hEq3 : 2 * (k + 1) + 3 = (2 * k + 2) + 3 := by omega
+      have hStep := zeroCone_step (2 * k + 2) ih0 ih1
+      rw [hEq2, hEq3]
+      exact hStep
+
+theorem zeroCone_closed_form (d r : Nat) (hd : 1 ≤ d) :
+    reconLeft zeroPrefixCarrier d r = decide (d % 2 = 1) := by
+  by_cases hEven : d % 2 = 0
+  · obtain ⟨k, hk⟩ : ∃ k, d = 2 * k := Nat.dvd_of_mod_eq_zero hEven
+    have hkPos : 1 ≤ k := by omega
+    obtain ⟨k', hk'⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    have hdEq : d = 2 * k' + 2 := by omega
+    rw [hdEq, (zeroCone_parity k').1 r]
+    have hMod : (2 * k' + 2) % 2 = 0 := by omega
+    simp [hMod]
+  · have hOdd : d % 2 = 1 := by omega
+    by_cases h1 : d = 1
+    · subst h1
+      rw [zeroCone_one r]
+      rfl
+    · have hGe3 : 3 ≤ d := by omega
+      obtain ⟨k, hk⟩ : ∃ k, d = 2 * k + 1 := ⟨d / 2, by omega⟩
+      obtain ⟨k', hk'⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+      have hdEq : d = 2 * k' + 3 := by omega
+      rw [hdEq, (zeroCone_parity k').2 r]
+      have hMod : (2 * k' + 3) % 2 = 1 := by omega
+      simp [hMod]
+
 def zeroFirst (k : Nat) (a : Nat → Bool) (i : Nat) : Bool :=
   if i < k then false else a i
 

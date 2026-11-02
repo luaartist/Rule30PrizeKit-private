@@ -13,25 +13,355 @@ This module isolates:
    and the concrete slice exclusions for $\Delta = 5..11$.
 -/
 
+/-- **PROVED (Zero `sorry`)**:
+    Inside the zero-prefix cone `d + r ≤ 2 * n + 1`, `reconLeft b d r = decide (d % 2 = 1)` for all `1 ≤ d`. -/
+theorem reconLeft_zero_prefix_val (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (d r : Nat) (hd : 1 ≤ d) (hCone : d + r ≤ 2 * n + 1) :
+    reconLeft b d r = decide (d % 2 = 1) := by
+  have hConeLoc : reconLeft b d r = reconLeft zeroPrefixCarrier d r := by
+    apply reconLeft_cone_locality b zeroPrefixCarrier d r
+    intro i hi
+    have hiLt : i < n := by omega
+    rw [hPrefix i hiLt]
+    rfl
+  rw [hConeLoc]
+  exact zeroCone_closed_form d r hd
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 0$ is excluded at stage $s = 0$ because $M = 2 n$ is even, so the zero-prefix
+    cone forces `subDiag b (2 * n) 0 0 = reconLeft zeroPrefixCarrier (2 * n) 0 = false`. -/
 theorem delta0_branch_a_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 0 := by
-  sorry
+  rintro ⟨hn, hZero, _hOne, _hNext, _hGM, hSurv⟩
+  have hS0 := (hSurv 0).1
+  unfold subDiag at hS0
+  have hVal := reconLeft_zero_prefix_val b n hZero (2 * n + 0 + 0) (0 + 0) (by omega) (by omega)
+  have hEven : (2 * n + 0 + 0) % 2 = 0 := by omega
+  rw [hVal] at hS0
+  simp [hEven] at hS0
 
+/-- **PROVED (Zero `sorry`)**:
+    Along the $k = 2$ wavefront diagonal `d + r = 2 * n + 2`, `reconLeft b d r = decide (d % 2 = 0)`. -/
+theorem reconLeft_diag_k2 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 2 →
+      reconLeft b d r = decide (d % 2 = 0)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 1 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 1) % 2 = 1 := by omega
+      have hEven : (2 * n + 1 + 1) % 2 = 0 := by omega
+      have hDiv : (2 * n + 1) / 2 = n := by omega
+      simp [hOdd, hEven, hDiv, hbn]
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n := by omega
+      subst hr
+      have hq := reconLeft_zero_prefix_val b n hPrefix 1 (2 * n) (by omega) (by omega)
+      have hnq := reconLeft_diag_k2 b n hPrefix hbn 1 (by omega) (2 * n + 1) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n), hq, hnq]
+      dsimp [recoverLeftBit]
+      cases reconLeft b 0 (2 * n) <;> rfl
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_zero_prefix_val b n hPrefix (d + 2) r (by omega) (by omega)
+      have hnq := reconLeft_diag_k2 b n hPrefix hbn (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_zero_prefix_val b n hPrefix (d + 1) r (by omega) (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      dsimp [recoverLeftBit]
+      rcases Nat.mod_two_eq_zero_or_one d with h0 | h1
+      · have hm1 : (d + 1) % 2 = 1 := by omega
+        have hm2 : (d + 2) % 2 = 0 := by omega
+        have hm3 : (d + 3) % 2 = 1 := by omega
+        simp [hm1, hm2, hm3]
+      · have hm1 : (d + 1) % 2 = 0 := by omega
+        have hm2 : (d + 2) % 2 = 1 := by omega
+        have hm3 : (d + 3) % 2 = 0 := by omega
+        simp [hm1, hm2, hm3]
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 1$ is excluded at stage $s = 0, j = 1$ because $(2 n + 1) + 1 = 2 n + 2$ lies on the
+    $k = 2$ wavefront where odd column $d = 2 n + 1$ has `reconLeft b (2 * n + 1) 1 = false`. -/
 theorem delta1_branch_a_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 1 := by
+  rintro ⟨_hn, hZero, hOne, _hNext, _hGM, hSurv⟩
+  have hS01 := (hSurv 0).2
+  unfold subDiag at hS01
+  have hVal := reconLeft_diag_k2 b n hZero hOne (2 * n + 1 + 0) (by omega) (0 + 1) (by omega)
+  have hOdd : (2 * n + 1 + 0) % 2 = 1 := by omega
+  rw [hVal] at hS01
+  simp [hOdd] at hS01
+
+/-- **PROVED (Zero `sorry`)**:
+    Along the $k = 3$ wavefront diagonal `d + r = 2 * n + 3`,
+    `reconLeft b d r = decide (d % 4 = 1 ∨ d % 4 = 2)`. -/
+theorem reconLeft_diag_k3 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 3 →
+      reconLeft b d r = decide (d % 4 = 1 ∨ d % 4 = 2)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 2 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hEven : (2 * n + 2) % 2 = 0 := by omega
+      have hOdd : (2 * n + 2 + 1) % 2 = 1 := by omega
+      simp [hEven, hOdd]
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n + 1 := by omega
+      subst hr
+      have hq := reconLeft_diag_k2 b n hPrefix hbn 1 (by omega) (2 * n + 1) (by omega)
+      have hnq := reconLeft_diag_k3 b n hPrefix hbn 1 (by omega) (2 * n + 2) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n + 1), hq, hnq]
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 1) % 2 = 1 := by omega
+      simp [hOdd]
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_diag_k2 b n hPrefix hbn (d + 2) (by omega) r (by omega)
+      have hnq := reconLeft_diag_k3 b n hPrefix hbn (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_zero_prefix_val b n hPrefix (d + 1) r (by omega) (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      dsimp [recoverLeftBit]
+      have hMod4 : d % 4 = 0 ∨ d % 4 = 1 ∨ d % 4 = 2 ∨ d % 4 = 3 := by omega
+      rcases hMod4 with h0 | h1 | h2 | h3
+      · have hm1 : (d + 1) % 2 = 1 := by omega
+        have hm2 : (d + 2) % 2 = 0 := by omega
+        have hd2_4 : (d + 2) % 4 = 2 := by omega
+        have hd3_4 : (d + 3) % 4 = 3 := by omega
+        simp [hm1, hm2, hd2_4, hd3_4]
+      · have hm1 : (d + 1) % 2 = 0 := by omega
+        have hm2 : (d + 2) % 2 = 1 := by omega
+        have hd2_4 : (d + 2) % 4 = 3 := by omega
+        have hd3_4 : (d + 3) % 4 = 0 := by omega
+        simp [hm1, hm2, hd2_4, hd3_4]
+      · have hm1 : (d + 1) % 2 = 1 := by omega
+        have hm2 : (d + 2) % 2 = 0 := by omega
+        have hd2_4 : (d + 2) % 4 = 0 := by omega
+        have hd3_4 : (d + 3) % 4 = 1 := by omega
+        simp [hm1, hm2, hd2_4, hd3_4]
+      · have hm1 : (d + 1) % 2 = 0 := by omega
+        have hm2 : (d + 2) % 2 = 1 := by omega
+        have hd2_4 : (d + 2) % 4 = 1 := by omega
+        have hd3_4 : (d + 3) % 4 = 2 := by omega
+        simp [hm1, hm2, hd2_4, hd3_4]
+
+/-- **PROVED (Zero `sorry`)**:
+    Along the $k = 4$ wavefront diagonal `d + r = 2 * n + 4`,
+    `reconLeft b d r = decide (d % 8 = 0 ∨ d % 8 = 1 ∨ d % 8 = 3 ∨ d % 8 = 6)`. -/
+theorem reconLeft_diag_k4 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true)
+    (hbn1 : b (n + 1) = false) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 4 →
+      reconLeft b d r = decide (d % 8 = 0 ∨ d % 8 = 1 ∨ d % 8 = 3 ∨ d % 8 = 6)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 3 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 3) % 2 = 1 := by omega
+      have hEven : (2 * n + 3 + 1) % 2 = 0 := by omega
+      have hDiv : (2 * n + 3) / 2 = n + 1 := by omega
+      simp [hOdd, hEven, hDiv, hbn1]
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n + 2 := by omega
+      subst hr
+      have hq := reconLeft_diag_k3 b n hPrefix hbn 1 (by omega) (2 * n + 2) (by omega)
+      have hnq := reconLeft_diag_k4 b n hPrefix hbn hbn1 1 (by omega) (2 * n + 3) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n + 2), hq, hnq]
+      dsimp [reconLeft, recoverLeftBit]
+      have hEven : (2 * n + 2) % 2 = 0 := by omega
+      simp [hEven]
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_diag_k3 b n hPrefix hbn (d + 2) (by omega) r (by omega)
+      have hnq := reconLeft_diag_k4 b n hPrefix hbn hbn1 (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_diag_k2 b n hPrefix hbn (d + 1) (by omega) r (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      dsimp [recoverLeftBit]
+      have hMod8 :
+          d % 8 = 0 ∨ d % 8 = 1 ∨ d % 8 = 2 ∨ d % 8 = 3 ∨
+          d % 8 = 4 ∨ d % 8 = 5 ∨ d % 8 = 6 ∨ d % 8 = 7 := by omega
+      rcases hMod8 with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7
+      · have a1 : (d + 1) % 2 = 1 := by omega
+        have a2 : (d + 2) % 4 = 2 := by omega
+        have a3 : (d + 2) % 8 = 2 := by omega
+        have a4 : (d + 3) % 8 = 3 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 0 := by omega
+        have a2 : (d + 2) % 4 = 3 := by omega
+        have a3 : (d + 2) % 8 = 3 := by omega
+        have a4 : (d + 3) % 8 = 4 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 1 := by omega
+        have a2 : (d + 2) % 4 = 0 := by omega
+        have a3 : (d + 2) % 8 = 4 := by omega
+        have a4 : (d + 3) % 8 = 5 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 0 := by omega
+        have a2 : (d + 2) % 4 = 1 := by omega
+        have a3 : (d + 2) % 8 = 5 := by omega
+        have a4 : (d + 3) % 8 = 6 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 1 := by omega
+        have a2 : (d + 2) % 4 = 2 := by omega
+        have a3 : (d + 2) % 8 = 6 := by omega
+        have a4 : (d + 3) % 8 = 7 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 0 := by omega
+        have a2 : (d + 2) % 4 = 3 := by omega
+        have a3 : (d + 2) % 8 = 7 := by omega
+        have a4 : (d + 3) % 8 = 0 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 1 := by omega
+        have a2 : (d + 2) % 4 = 0 := by omega
+        have a3 : (d + 2) % 8 = 0 := by omega
+        have a4 : (d + 3) % 8 = 1 := by omega
+        simp [a1, a2, a3, a4]
+      · have a1 : (d + 1) % 2 = 0 := by omega
+        have a2 : (d + 2) % 4 = 1 := by omega
+        have a3 : (d + 2) % 8 = 1 := by omega
+        have a4 : (d + 3) % 8 = 2 := by omega
+        simp [a1, a2, a3, a4]
+
+/-- **PROVED (Zero `sorry`)**:
+    Along the $k = 5$ wavefront diagonal `d + r = 2 * n + 5`,
+    `reconLeft b d r = decide (d % 8 = 1 ∨ d % 8 = 3 ∨ d % 8 = 7)`. -/
+theorem reconLeft_diag_k5 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true)
+    (hbn1 : b (n + 1) = false) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 5 →
+      reconLeft b d r = decide (d % 8 = 1 ∨ d % 8 = 3 ∨ d % 8 = 7)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 4 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hEven : (2 * n + 4) % 2 = 0 := by omega
+      have hOdd : (2 * n + 4 + 1) % 2 = 1 := by omega
+      simp [hEven, hOdd]
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n + 3 := by omega
+      subst hr
+      have hq := reconLeft_diag_k4 b n hPrefix hbn hbn1 1 (by omega) (2 * n + 3) (by omega)
+      have hnq := reconLeft_diag_k5 b n hPrefix hbn hbn1 1 (by omega) (2 * n + 4) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n + 3), hq, hnq]
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 3) % 2 = 1 := by omega
+      simp [hOdd]
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_diag_k4 b n hPrefix hbn hbn1 (d + 2) (by omega) r (by omega)
+      have hnq := reconLeft_diag_k5 b n hPrefix hbn hbn1 (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_diag_k3 b n hPrefix hbn (d + 1) (by omega) r (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      dsimp [recoverLeftBit]
+      have hMod8 :
+          d % 8 = 0 ∨ d % 8 = 1 ∨ d % 8 = 2 ∨ d % 8 = 3 ∨
+          d % 8 = 4 ∨ d % 8 = 5 ∨ d % 8 = 6 ∨ d % 8 = 7 := by omega
+      rcases hMod8 with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7
+      · have a1 : (d + 1) % 4 = 1 := by omega
+        have a2 : (d + 2) % 8 = 2 := by omega
+        have a3 : (d + 3) % 8 = 3 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 2 := by omega
+        have a2 : (d + 2) % 8 = 3 := by omega
+        have a3 : (d + 3) % 8 = 4 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 3 := by omega
+        have a2 : (d + 2) % 8 = 4 := by omega
+        have a3 : (d + 3) % 8 = 5 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 0 := by omega
+        have a2 : (d + 2) % 8 = 5 := by omega
+        have a3 : (d + 3) % 8 = 6 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 1 := by omega
+        have a2 : (d + 2) % 8 = 6 := by omega
+        have a3 : (d + 3) % 8 = 7 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 2 := by omega
+        have a2 : (d + 2) % 8 = 7 := by omega
+        have a3 : (d + 3) % 8 = 0 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 3 := by omega
+        have a2 : (d + 2) % 8 = 0 := by omega
+        have a3 : (d + 3) % 8 = 1 := by omega
+        simp [a1, a2, a3]
+      · have a1 : (d + 1) % 4 = 0 := by omega
+        have a2 : (d + 2) % 8 = 1 := by omega
+        have a3 : (d + 3) % 8 = 2 := by omega
+        simp [a1, a2, a3]
+
+/-- **PROVED (Zero `sorry`)**:
+    Every even column $d \ge 2$ on the $k = 5$ wavefront diagonal `d + r = 2 * n + 5` evaluates to `false`. -/
+theorem reconLeft_diag_k5_even_false (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true)
+    (hbn1 : b (n + 1) = false)
+    (d r : Nat) (hd : 1 ≤ d) (hEven : d % 2 = 0) (hSum : d + r = 2 * n + 5) :
+    reconLeft b d r = false := by
+  rw [reconLeft_diag_k5 b n hPrefix hbn hbn1 d hd r hSum]
+  have hNot : ¬ (d % 8 = 1 ∨ d % 8 = 3 ∨ d % 8 = 7) := by omega
+  simp [hNot]
+
+/-- **PROVED (Zero `sorry`)**:
+    For $\Delta = 2$, every $n \not\equiv 0 \pmod 4$ is deterministically excluded by the $k = 3$
+    (for odd $n$) or $k = 4$ (for $n \equiv 2 \pmod 4$) wavefront diagonal. -/
+theorem delta2_branch_a_exclusion_non_div4 (b : Nat → Bool) (n : Nat)
+    (hNotMod4 : n % 4 ≠ 0) :
+    ¬ BranchACandidateSurvives b n 2 := by
+  rintro ⟨_hn, hPref, hbn, hbn1, _hGM, hSub⟩
+  by_cases hOdd : n % 2 = 1
+  · have h01 := (hSub 0).2
+    unfold subDiag at h01
+    have hVal := reconLeft_diag_k3 b n hPref hbn (2 * n + 2 + 0) (by omega) (0 + 1) (by omega)
+    have hNot : ¬ ((2 * n + 2 + 0) % 4 = 1 ∨ (2 * n + 2 + 0) % 4 = 2) := by omega
+    rw [hVal] at h01
+    simp [hNot] at h01
+  · have h10 := (hSub 1).1
+    unfold subDiag at h10
+    have hVal := reconLeft_diag_k4 b n hPref hbn hbn1 (2 * n + 2 + 1) (by omega) (1 + 0) (by omega)
+    have hNot :
+        ¬ ((2 * n + 2 + 1) % 8 = 0 ∨ (2 * n + 2 + 1) % 8 = 1 ∨
+           (2 * n + 2 + 1) % 8 = 3 ∨ (2 * n + 2 + 1) % 8 = 6) := by omega
+    rw [hVal] at h10
+    simp [hNot] at h10
+
+theorem delta2_branch_a_exclusion_div4 (b : Nat → Bool) (n : Nat)
+    (hMod4 : n % 4 = 0) :
+    ¬ BranchACandidateSurvives b n 2 := by
   sorry
 
 theorem delta2_branch_a_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 2 := by
-  sorry
+  by_cases hMod4 : n % 4 = 0
+  · exact delta2_branch_a_exclusion_div4 b n hMod4
+  · exact delta2_branch_a_exclusion_non_div4 b n hMod4
 
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 3$ is excluded at stage $s = 1, j = 0$ because $d = 2 n + 4$ is even and
+    $d + r = (2 n + 4) + 1 = 2 n + 5$ lies on the $k = 5$ wavefront where all even columns are `false`. -/
 theorem delta3_branch_a_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 3 := by
-  sorry
+  rintro ⟨_hn, hPref, hbn, hbn1, _hGM, hSub⟩
+  have h10 := (hSub 1).1
+  unfold subDiag at h10
+  have hVal := reconLeft_diag_k5_even_false b n hPref hbn hbn1
+    (2 * n + 3 + 1) (1 + 0) (by omega) (by omega) (by omega)
+  rw [hVal] at h10
+  contradiction
 
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 4$ is excluded at stage $s = 0, j = 1$ because $d = 2 n + 4$ is even and
+    $d + r = (2 n + 4) + 1 = 2 n + 5$ lies on the $k = 5$ wavefront where all even columns are `false`. -/
 theorem delta4_branch_a_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 4 := by
-  sorry
+  rintro ⟨_hn, hPref, hbn, hbn1, _hGM, hSub⟩
+  have h01 := (hSub 0).2
+  unfold subDiag at h01
+  have hVal := reconLeft_diag_k5_even_false b n hPref hbn hbn1
+    (2 * n + 4 + 0) (0 + 1) (by omega) (by omega) (by omega)
+  rw [hVal] at h01
+  contradiction
 
 /-- **PROVED DISPATCH (Zero `sorry` in dispatch)**:
     Combines $\Delta = 0, 1, 2, 3, 4$ into `branch_a_delta_le_4_exclusion`. -/

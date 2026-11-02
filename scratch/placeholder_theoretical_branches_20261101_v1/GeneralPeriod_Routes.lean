@@ -63,6 +63,50 @@ theorem center_not_eventually_period_ge_three_via_route_g1
     collision_refinement_same_horizon T P hP_pos hCellPer w (max t u) (by omega) hc)
 
 /-!
+### Route G-1b: Linear Light-Cone Causal Horizon vs. Exponential Recurrence Gap
+(`ExpandingHorizonRecurrenceGap` — Addressing the Fixed-Horizon Pigeonhole Barrier)
+
+As documented in `RULE30_EXECUTIVE_DOSSIER_AND_REFACTORING_BLUEPRINT.md` (Section 1.2 & Section 4 Step 2),
+holding the horizon $H$ fixed while refining width $W \mapsto W + 1$ (`Route G-1` above) requires
+squeezing a $2^{(W+1)P}$-state pigeonhole collision into a fixed time interval $[T, H]$.
+Instead, by `collision_requires_outer_reach` (`Rule30FiniteBand.lean`), any width-$W$ band collision
+$(t, u)$ must occur at time $\max(t, u) \ge W$ (causal light-cone speed $c = 1$).
+If a periodic center column with period $P \ge 3$ forces a collision within the **linear causal
+horizon** $H_{\text{causal}}(T, P, W) = W - 1$ for sufficiently large width $W = T + P + 1$,
+then `collision_requires_outer_reach` (`W ≤ max t u`) directly contradicts `t ≤ W - 1 ∧ u ≤ W - 1`!
+-/
+
+/-- Linear causal horizon below the light-cone reach threshold `W`. -/
+def causalSubConeHorizon (W : Nat) : Nat :=
+  W - 1
+
+/-- **PROVED (Zero `sorry`)**:
+    No width-`W` band collision can ever occur within `causalSubConeHorizon W = W - 1`,
+    because `no_bounded_collision_at_horizon` (`collision_requires_outer_reach`) forces `W < max t u`. -/
+theorem no_band_collision_within_causal_subcone
+    (T P W : Nat) :
+    ¬ BoundedCollision T P W (causalSubConeHorizon W) :=
+  no_bounded_collision_at_horizon (by unfold causalSubConeHorizon; omega)
+
+/-- Leaf hypothesis for Route G-1b: a periodic center with $P \ge 3$ forces a sub-cone band
+    collision at canonical width `W = T + P + 1`. -/
+theorem periodic_center_forces_subcone_collision
+    (T P : Nat) (hP : 3 ≤ P)
+    (hcenter : ∀ t : Nat, T ≤ t → cell (t + P) 0 = cell t 0) :
+    BoundedCollision T P (T + P + 1) (causalSubConeHorizon (T + P + 1)) := by
+  sorry
+
+/-- **PROVED ROUTER (Zero `sorry` modulo `periodic_center_forces_subcone_collision`)**:
+    Refutes $P \ge 3$ periodicity by colliding `periodic_center_forces_subcone_collision`
+    against the proved light-cone reach barrier `no_band_collision_within_causal_subcone`. -/
+theorem center_not_eventually_period_ge_three_via_route_g1b
+    (T P : Nat) (hP : 3 ≤ P) :
+    ¬ (∀ t : Nat, T ≤ t → center (t + P) = center t) := by
+  intro hPer
+  have hSub := periodic_center_forces_subcone_collision T P hP hPer
+  exact no_band_collision_within_causal_subcone T P (T + P + 1) hSub
+
+/-!
 ### Route G-2: Canonical Closed Left-Band Construction (`BandClosed (T + P) P (2^P)`)
 -/
 

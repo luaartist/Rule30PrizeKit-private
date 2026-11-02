@@ -110,6 +110,53 @@ theorem not_eventually_constant_of_halfDensity {b : Nat → Bool} (hHalf : HalfD
       seqBlackCount_eq_of_eventually_true b T hConst m
     omega
 
+/-- Alternating bit sequence $0, 1, 0, 1, \dots$ used to prove that Problem 2 does not imply Problem 1. -/
+def altSeq (t : Nat) : Bool := decide (t % 2 = 1)
+
+theorem altSeq_periodic_two (t : Nat) : altSeq (t + 2) = altSeq t := by
+  unfold altSeq
+  have hMod : (t + 2) % 2 = t % 2 := Nat.add_mod_right t 2
+  rw [hMod]
+
+theorem seqBlackCount_altSeq (n : Nat) :
+    seqBlackCount altSeq n = n / 2 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      rw [seqBlackCount_succ, ih]
+      unfold altSeq
+      by_cases h : n % 2 = 1
+      · simp [h]
+        omega
+      · have h0 : n % 2 = 0 := by omega
+        simp [h0]
+        omega
+
+theorem altSeq_half_density : HalfDensity altSeq := by
+  intro k hk
+  refine ⟨k, fun n hn => ?_⟩
+  rw [seqBlackCount_altSeq]
+  have hMod : n % 2 = 0 ∨ n % 2 = 1 := by omega
+  rcases hMod with h0 | h1
+  · have hInt0 : 2 * ((n / 2 : Nat) : Int) - (n : Int) = 0 := by omega
+    rw [hInt0]
+    simp
+  · have hInt1 : 2 * ((n / 2 : Nat) : Int) - (n : Int) = -1 := by omega
+    rw [hInt1]
+    simp
+    omega
+
+/-- **THE CRITICAL COUNTEREXAMPLE THEOREM (`0 sorry`)**:
+    Standard Problem 2 (`HalfDensity s`) does NOT imply Problem 1 (`¬ EventuallyPeriodic s`).
+    The alternating sequence $s(t) = t \bmod 2$ has strict asymptotic density $1/2$ (discrepancy $\le 1$),
+    yet is strictly periodic with period $P = 2$.
+    This mathematically proves why proving Problem 2 alone is insufficient to conclude Problem 1,
+    and why the Warning Exchange Connector requires the strictly stronger `PeriodicXorHalfDensity` (Route P2-B)
+    or `ProgressionHalfDensity` (Route P2-A). -/
+theorem standard_problem2_alone_does_not_imply_problem1 :
+    ∃ s : Nat → Bool, HalfDensity s ∧ (∃ T P : Nat, 0 < P ∧ ∀ t : Nat, T ≤ t → s (t + P) = s t) := by
+  refine ⟨altSeq, altSeq_half_density, 0, 2, by omega, fun t _ => altSeq_periodic_two t⟩
+
 /-- Arithmetic-progression half-density hypothesis: for every period `P > 0` and start `T`,
     the decimated sequence `m ↦ b (T + m * P)` satisfies the `Problem2` half-density bound. -/
 def ProgressionHalfDensity (b : Nat → Bool) : Prop :=
@@ -271,5 +318,7 @@ theorem problem2_via_route_p2a : Problem2 :=
     `Problem1 ∧ Problem2` via Route P2-B (`PeriodicXorHalfDensity`). -/
 theorem problem1_and_problem2_via_route_p2b : Problem1 ∧ Problem2 :=
   problem1_and_problem2_of_periodic_xor_half_density center_periodic_xor_half_density
+
+#print axioms standard_problem2_alone_does_not_imply_problem1
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
