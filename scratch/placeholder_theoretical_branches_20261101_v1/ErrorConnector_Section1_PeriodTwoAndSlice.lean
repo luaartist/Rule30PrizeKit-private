@@ -166,6 +166,13 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms branch_a_left_shift_iterated_descent
 #print axioms branch_a_reduces_to_canonical_n2
 #print axioms branch_a_exclusion_of_canonical_n2_exclusion
+#print axioms delta12_canonical_n2_exclusion
+#print axioms branch_a_invariant_12_exclusion
+#print axioms delta14_canonical_n2_exclusion
+#print axioms branch_a_invariant_14_exclusion
+#print axioms delta16_canonical_n2_exclusion
+#print axioms branch_a_invariant_16_exclusion
+#print axioms zeroFirst_succ_survives_stages_ge
 #print axioms stepTwoShiftedCarrier_shift_left_eq
 #print axioms stepTwoShiftedCarrier_subDiag_stage_plus_two
 #print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
