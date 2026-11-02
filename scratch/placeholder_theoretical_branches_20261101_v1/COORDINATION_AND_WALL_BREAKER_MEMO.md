@@ -70,12 +70,16 @@
   - `forcedContRefutes` and `forcedContRefutes_sound` (`0 sorryAx`):
     **Verified Forced-Continuation Checker & Soundness Theorem**.
     Formalizes the deterministic stage-by-stage continuation checker (`m = (M - 1) / 2 + s`, computing the uniquely forced bit from probe `j = 0` for even `M` and `j = 1` for odd `M`, then checking Golden Mean at `(m - 1, m)` and the remaining survival probe) and proves its universal soundness for all $M \ge 3$ (`forcedContRefutes_sound`).
-  - `delta15_canonical_n2_exclusion`, `delta17_canonical_n2_exclusion`, `delta18_canonical_n2_exclusion`, `delta19_canonical_n2_exclusion`, `delta20_canonical_n2_exclusion` (and invariant-orbit corollaries `branch_a_invariant_15_exclusion` .. `branch_a_invariant_20_exclusion`, plus contiguous window theorems `branch_a_canonical_n2_window_12_to_20_exclusion` and `branch_a_invariant_window_12_to_20_exclusion`, all `0 sorryAx`):
-    Closes the previously missing $\Delta = 15$ slice (13 Golden-Mean 5-bit seeds `b 4 .. b 8`, eliminated by stage $s = 9$) as well as $\Delta = 17, 18, 19, 20$, establishing complete contiguous exclusion for all canonical $\Delta \in [12, 20]$ (and thus $\Delta \in [0, 20]$ at $n = 2$ when combined with `branch_a_delta_le_11_exclusion`).
+  - `delta15_canonical_n2_exclusion` .. `delta24_canonical_n2_exclusion` (and invariant-orbit corollaries `branch_a_invariant_15_exclusion` .. `branch_a_invariant_24_exclusion`, plus contiguous window theorems `branch_a_canonical_n2_window_12_to_20_exclusion`, `branch_a_invariant_window_12_to_20_exclusion`, `branch_a_canonical_n2_window_12_to_24_exclusion`, `branch_a_invariant_window_12_to_24_exclusion`, `branch_a_canonical_n2_window_0_to_24_exclusion`, and `branch_a_invariant_window_0_to_24_exclusion`, all `0 sorryAx`):
+    Closes all canonical slices through $\Delta = 24$ (and thus the entire contiguous window $D = \Delta + 4(n - 2) \in [0, 24]$ via `branch_a_invariant_window_0_to_24_exclusion`).
+  - `PointwiseForcedRefutation`, `ParamBoundForcedRefutation`, `ConstantBoundForcedRefutation`, `constantBound_implies_paramBound`, `paramBound_implies_pointwise`, `branch_a_all_excluded_of_pointwise_forced_refutation`, and `branch_a_all_excluded_of_param_bound_forced_refutation` (`0 sorryAx`):
+    Formalizes the three quantifier levels of termination and proves that even the weakest pointwise termination statement ($\forall D\ \forall b\ \exists k$) suffices to exclude all Branch A candidates across all $(n, \Delta)$.
+  - `reconLeft_antidiag_succ_congr`, `SameAntidiagState`, `antidiag_state_sufficiency_forced_bit`, and `antidiag_state_sufficiency_step` (`0 sorryAx`):
+    Proves the sufficient-state anti-diagonal Markov property: agreement on $b(m - 1)$ and the two adjacent anti-diagonals $(2m, 2m + 1)$ uniquely determines the forced next bit $b(m)$, the stage-$s$ Golden-Mean and probe decisions, and the successor state at $m + 1$.
   - `subDiag_zeroFirst_stage_ge` and `zeroFirst_succ_survives_stages_ge` (`0 sorryAx`): proves that fixed-$M$ prefix extension `zeroFirst (n + 1) b` (at the same alignment $M = 2n + \Delta = 2(n+1) + (\Delta - 2)$) preserves `subDiag` for all stages $s \ge 2(n + 1)$.
-  - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two`, and `stepTwoShiftedCarrier_stage1_j1_eq` (`0 sorryAx`): re-anchors `stepTwoShiftedCarrier` to $(n, \Delta) \mapsto (n + 1, \Delta - 4)$ at depth $M - 2 = 2(n+1) + (\Delta - 4)$, proving all stages $s \ge 2$ and rewriting the fourth base probe $(s=1, j=1)$ to `reconLeft b (M - 1) 0`. (Note: `stepTwoShiftedCarrier_base_stages_0_and_1` remains an admitted theorem for all 4 base probes and is kept strictly separate from the direct canonical exclusions above.)
+  - `step_four_preserves_canonical_index`, `stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion`, `stepTwoShiftedCarrier_base_stages_window_0_to_24`, `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two`, and `stepTwoShiftedCarrier_stage1_j1_eq` (`0 sorryAx`): re-anchors `stepTwoShiftedCarrier` to $(n, \Delta) \mapsto (n + 1, \Delta - 4)$ at depth $M - 2 = 2(n+1) + (\Delta - 4)$, proving all stages $s \ge 2$, proving canonical-index invariance $(Delta - 4) + 4((n + 1) - 2) = \Delta + 4(n - 2)$, and proving the full-survival base-stage helper across all $D \le 24$. (Diagnostic distinction: the 2-stage local implication `SurvivesThroughStage1 b → BaseStagesHold (T b)` is refuted by finite counterexamples at $(2, 13)$, whereas the full-survival helper `BranchACandidateSurvives b n Delta → BaseStagesHold (T b)` remains unresolved in general and is kept strictly separate from the direct canonical exclusions.)
 
-### Wall 3: Branch C Bare Separator ($k_0 \ge 4$) — **TOROIDAL CRYSTAL & FAULT-WAVEFRONT EXCLUSIONS PROVED (`0 sorryAx`)**
+### Wall 3: Branch C Bare Separator ($k_0 \ge 4$) — **TOROIDAL CRYSTAL, FAULT-WAVEFRONT & `diag5Wave` PERIOD-28 EXCLUSIONS PROVED (`0 sorryAx`)**
 * **Proved in `BranchC_BareSeparator.lean` (`0 sorryAx`)**:
   - `reconLeft_shift_any`, `alternatingTriangleValue_row_add_four`, `alternatingTriangleValue_row_mod_four`, `alternatingTriangleValue_depth_add_seven_pair`
   - `alternatingTriangleValue_mod_seven_four` (exact $7 \times 4$ toroidal crystal periodicity)
@@ -83,10 +87,12 @@
 * **Proved in `ErrorConnector_Section2_BareSeparator.lean` (`0 sorryAx`)**:
   - `fault_line_exact_complement_all_d`, `fault_line_defect_all_d`, `branch_c_bottom_edge_fault_defect`
   - `branch_c_diag5_tail_free_rigidity` (tail-free rigidity on the entire triangle $d + r \le 2 k_0 + 5$)
+  - `branch_c_unique_tail_of_le_five`: **Zero-Free-Seed Uniqueness for all $M \le 2 k_0 + 5$ ($\Delta_C \in \{1..5\}$)** — since $m_0 = \lfloor (M - 1) / 2 \rfloor \le k_0 + 2$, every surviving Branch C candidate has zero free seed bits and at most one unique infinite continuation!
+  - `diag5StepTerm`, `diag5Wave`, `diag5Wave_eq_reconLeft`, `diag5Wave_row_add_four`, `diag5Wave_depth_add_28`, and `diag5Wave_depth_add_56`: proves the closed-form diagonal-5 wave along $d + r = 2 k_0 + 5$ and its exact depth-28 anti-periodicity `diag5Wave (d + 28) r = !diag5Wave d r` ($1 \le d$).
   - `branch_c_delta1_complete_exclusion`: **100% unconditional exclusion of $M = 2 k_0 + 1$ across all $k_0$**
-  - `branch_c_delta2_non_mod7_1_exclusion`: **stage-0 exclusion of $M = 2 k_0 + 2$ across all 6/7 residue classes $(2 k_0 + 2) \bmod 7 \ne 1$**
+  - `branch_c_delta2_non_mod7_1_exclusion`, `branch_c_delta2_mod28_24_exclusion`, and `branch_c_delta2_non_mod28_10_exclusion`: **13/14 exclusion of even $k_0$ at $M = 2 k_0 + 2$ ($k_0 \not\equiv 10 \pmod{28}$)**
   - `branch_c_delta3_stage0_exclusion`: **stage-0 fault-line exclusion of $M = 2 k_0 + 3$ for $(2 k_0 + 3) \bmod 7 \in \{1, 2\}$**
-  - `branch_c_delta4_non_mod7_2_exclusion`: **stage-0 fault-line exclusion of $M = 2 k_0 + 4$ across all 6/7 residue classes $(2 k_0 + 4) \bmod 7 \ne 2$**
+  - `branch_c_delta4_non_mod7_2_exclusion`, `branch_c_delta4_mod28_6_exclusion`, and `branch_c_delta4_non_mod28_20_exclusion`: **13/14 exclusion of even $k_0$ at $M = 2 k_0 + 4$ ($k_0 \not\equiv 20 \pmod{28}$)**
 
 ### Wall 4: General Period $P \ge 3$ — **SPATIAL-TO-TEMPORAL EQUIVALENCE & SUBCONE CONTINUATION PROVED (`0 sorryAx`)**
 * **Proved in `ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean` and `GeneralPeriod_Routes.lean` (`0 sorryAx`)**:
@@ -107,8 +113,8 @@
 ### The Three Distinct Deliverables (Strictly Separated)
 | Deliverable | Current Proved Status | Next Useful Work |
 | :--- | :--- | :--- |
-| **1. Direct Canonical Exclusions** | $D = 0, \ldots, 14$ and $D = 16$ proved (`0 sorryAx`) | Investigate $D = 15$ or test structural conjectures |
-| **2. Universal Branch A Descent** | Step-4 descent proved for $s \ge 2$; base-stage preservation admitted helper (`stepTwoShiftedCarrier_base_stages_0_and_1`) | Prove base-stage preservation implication—or establish precisely why this carrier transformation cannot supply it |
+| **1. Direct Canonical Exclusions** | $D = \Delta + 4(n-2) \in [0, 24]$ proved (`0 sorryAx`) via `branch_a_invariant_window_0_to_24_exclusion` | Batch 2 ($D \in [25, 28]$) or structural termination proof (`PointwiseForcedRefutation`) |
+| **2. Universal Branch A Descent** | Step-4 descent proved for $s \ge 2$; `step_four_preserves_canonical_index` and `stepTwoShiftedCarrier_base_stages_window_0_to_24` proved (`0 sorryAx`); general base-stage preservation helper (`stepTwoShiftedCarrier_base_stages_0_and_1`) remains open | Close `PointwiseForcedRefutation` via the sufficient-state anti-diagonal Markov abstraction (`SameAntidiagState`) |
 | **3. General-Period Proof** | Sufficient-condition theorems proved (`subcone_window_match_or_discrepancy_refutes_period`, `0 sorryAx`) | Construct required witness $(L, t, u)$ with time–depth inequality ($u \le L$ or $\max(t, u) \le L$) |
 
 ### The New Forced-Continuation Research Frontier

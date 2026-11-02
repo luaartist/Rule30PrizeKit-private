@@ -1,5 +1,6 @@
 import CorePredicates
 import BranchC_BareSeparator
+import BranchA_TailDescent
 import WarningExchangeConnector
 
 namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
@@ -245,6 +246,226 @@ theorem branch_c_delta4_non_mod7_2_exclusion
   · rw [h00, hm6] at hs0; revert hs0; decide
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1B. Track C: Zero-Free-Seed Uniqueness & `diag5Wave` Period-28 Anti-Periodicity (`0 sorryAx`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Section 2 Proof-Mined Theorem 10 (`0 sorry`) — Branch C Zero-Free-Seed Uniqueness**:
+    For every `M ≤ 2 * k0 + 5` (covering all `Δ_C ∈ {1, 2, 3, 4, 5}` where `M = 2 * k0 + Δ_C`),
+    the initial seed bound `m_0 = (M - 1) / 2` satisfies `m_0 ≤ k0 + 2`. Since `BranchCSurvives`
+    completely fixes all carrier bits `b i` for `i < k0 + 2` (with **zero free seed bits**),
+    any two surviving carriers `a, b` at `(M, k0)` are identical across all `i : Nat`! -/
+theorem branch_c_unique_tail_of_le_five
+    (a b : Nat → Bool) (M k0 : Nat)
+    (hLe : M ≤ 2 * k0 + 5)
+    (hSurvA : BranchCSurvives a M k0)
+    (hSurvB : BranchCSurvives b M k0) :
+    ∀ i : Nat, a i = b i := by
+  have h1M : 1 ≤ M := by
+    have := hSurvA.1
+    have := hSurvA.2.2.1
+    omega
+  apply subDiagSurvives_unique_tail_of_seed_eq a b M h1M
+    hSurvA.2.2.2.2.2.2.2.2 hSurvB.2.2.2.2.2.2.2.2
+  intro i hi
+  have hiBound : i < k0 + 2 := by omega
+  by_cases hik0 : i < k0
+  · rw [hSurvA.2.2.2.1 i hik0, hSurvB.2.2.2.1 i hik0]
+  · by_cases hiEq0 : i = k0
+    · rw [hiEq0, hSurvA.2.2.2.2.1, hSurvB.2.2.2.2.1]
+    · have hiEq1 : i = k0 + 1 := by omega
+      rw [hiEq1, hSurvA.2.2.2.2.2.1, hSurvB.2.2.2.2.2.1]
+
+/-- Universal step-source term along the `d + r = 2 * k0 + 5` diagonal:
+    combines the fault-line value `!(alternatingTriangleValue (d + 1) r)` on `d + 1 + r = 2 * k0 + 4`
+    with the alternating-triangle value `alternatingTriangleValue d r` on `d + r = 2 * k0 + 3`. -/
+def diag5StepTerm (d r : Nat) : Bool :=
+  (!(alternatingTriangleValue (d + 1) r)) || alternatingTriangleValue d r
+
+/-- Universal closed-form recurrence for `reconLeft b d r` along the tail-free diagonal
+    `d + r = 2 * k0 + 5` (`1 ≤ d`). -/
+def diag5Wave : Nat → Nat → Bool
+  | 0, r => decide (r % 2 = 0)
+  | 1, _ => true
+  | d + 2, r => xor (diag5Wave (d + 1) (r + 1)) (diag5StepTerm d r)
+
+/-- **Section 2 Proof-Mined Theorem 11 (`0 sorry`) — Exact Closed-Form Wave Along `d + r = 2 * k0 + 5`**:
+    For any carrier `b` satisfying the Branch C prefix hypotheses up to `k0 + 1`, every cell `(d, r)`
+    with `1 ≤ d` and `d + r = 2 * k0 + 5` satisfies `reconLeft b d r = diag5Wave d r`. -/
+theorem diag5Wave_eq_reconLeft
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * k0 + 5 →
+      reconLeft b d r = diag5Wave d r
+  | 1, _, r, hSum => by
+      have hr : r = 2 * k0 + 4 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit, diag5Wave]
+      have hEvenR : (2 * k0 + 4) % 2 = 0 := by omega
+      have hOddNext : ¬ (2 * k0 + 4 + 1) % 2 = 0 := by omega
+      simp [hEvenR, hOddNext]
+  | d + 2, _, r, hSum => by
+      rw [reconLeft_succ_succ b d r]
+      have hq := fault_line_exact_complement_all_d b k0 hEven hTri hz1 (d + 1) (by omega) r (by omega)
+      have hright := hTri d r (by omega)
+      have hnq := diag5Wave_eq_reconLeft b k0 hEven hTri hz1 (d + 1) (by omega) (r + 1) (by omega)
+      rw [hq, hright, hnq]
+      rfl
+
+theorem diag5StepTerm_row_add_four (d r : Nat) :
+    diag5StepTerm d (r + 4) = diag5StepTerm d r := by
+  unfold diag5StepTerm
+  rw [alternatingTriangleValue_row_add_four (d + 1) r,
+      alternatingTriangleValue_row_add_four d r]
+
+theorem diag5StepTerm_add_28 (d r : Nat) :
+    diag5StepTerm (d + 28) r = diag5StepTerm d r := by
+  unfold diag5StepTerm
+  rw [alternatingTriangleValue_mod_seven_four (d + 28 + 1) r,
+      alternatingTriangleValue_mod_seven_four (d + 1) r,
+      alternatingTriangleValue_mod_seven_four (d + 28) r,
+      alternatingTriangleValue_mod_seven_four d r]
+  have h1 : (d + 28 + 1) % 7 = (d + 1) % 7 := by omega
+  have h0 : (d + 28) % 7 = d % 7 := by omega
+  rw [h1, h0]
+
+/-- **Section 2 Proof-Mined Lemma 12 (`0 sorry`) — Row Period 4 of `diag5Wave`**: -/
+theorem diag5Wave_row_add_four :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), diag5Wave d (r + 4) = diag5Wave d r
+  | 1, _, _ => rfl
+  | d + 2, _, r => by
+      dsimp [diag5Wave]
+      have hIH := diag5Wave_row_add_four (d + 1) (by omega) (r + 1)
+      have hR : r + 4 + 1 = (r + 1) + 4 := by omega
+      rw [hR, hIH, diag5StepTerm_row_add_four d r]
+
+theorem diag5Wave_row_mod_four (d r : Nat) (hd : 1 ≤ d) :
+    diag5Wave d r = diag5Wave d (r % 4) := by
+  have hStep : ∀ (q r0 : Nat), diag5Wave d (r0 + 4 * q) = diag5Wave d r0 := by
+    intro q
+    induction q with
+    | zero => intro r0; rfl
+    | succ q ih =>
+        intro r0
+        have hAdd : r0 + 4 * (q + 1) = (r0 + 4 * q) + 4 := by omega
+        rw [hAdd, diag5Wave_row_add_four d hd (r0 + 4 * q), ih r0]
+  have hDecomp : r = r % 4 + 4 * (r / 4) := (Nat.mod_add_div r 4).symm
+  conv => lhs; rw [hDecomp]
+  exact hStep (r / 4) (r % 4)
+
+theorem diag5Wave_succ_succ (d r : Nat) :
+    diag5Wave (d + 2) r = xor (diag5Wave (d + 1) (r + 1)) (diag5StepTerm d r) := rfl
+
+/-- **Section 2 Proof-Mined Theorem 13 (`0 sorry`) — Depth-28 Anti-Periodicity of `diag5Wave`**:
+    Shifting depth `d` by `28` (`lcm(7, 4)`) along `diag5Wave` unconditionally negates the wave value
+    for all `1 ≤ d` and all `r`: `diag5Wave (d + 28) r = !(diag5Wave d r)`! -/
+theorem diag5Wave_depth_add_28 :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), diag5Wave (d + 28) r = !(diag5Wave d r)
+  | 1, _, r => by
+      rw [diag5Wave_row_mod_four 29 r (by omega), diag5Wave_row_mod_four 1 r (by omega)]
+      have hRem : r % 4 = 0 ∨ r % 4 = 1 ∨ r % 4 = 2 ∨ r % 4 = 3 := by omega
+      rcases hRem with h0 | h1 | h2 | h3
+      · rw [h0]; decide
+      · rw [h1]; decide
+      · rw [h2]; decide
+      · rw [h3]; decide
+  | d + 2, _, r => by
+      have hL : (d + 2) + 28 = (d + 28) + 2 := by omega
+      rw [hL, diag5Wave_succ_succ (d + 28) r, diag5Wave_succ_succ d r]
+      have hIH := diag5Wave_depth_add_28 (d + 1) (by omega) (r + 1)
+      have hMid : d + 28 + 1 = (d + 1) + 28 := by omega
+      rw [hMid, hIH, diag5StepTerm_add_28 d r]
+      cases diag5Wave (d + 1) (r + 1) <;> cases diag5StepTerm d r <;> rfl
+
+/-- **Section 2 Proof-Mined Corollary 14 (`0 sorry`) — Depth-56 Periodicity of `diag5Wave`**: -/
+theorem diag5Wave_depth_add_56 (d r : Nat) (hd : 1 ≤ d) :
+    diag5Wave (d + 56) r = diag5Wave d r := by
+  have hL : d + 56 = (d + 28) + 28 := by omega
+  rw [hL, diag5Wave_depth_add_28 (d + 28) (by omega) r, diag5Wave_depth_add_28 d hd r, Bool.not_not]
+
+theorem diag5Wave_add_56_mul (d0 r : Nat) (hd0 : 1 ≤ d0) :
+    ∀ (q : Nat), diag5Wave (d0 + 56 * q) r = diag5Wave d0 r
+  | 0 => rfl
+  | q + 1 => by
+      have hAdd : d0 + 56 * (q + 1) = (d0 + 56 * q) + 56 := by omega
+      rw [hAdd, diag5Wave_depth_add_56 (d0 + 56 * q) r (by omega), diag5Wave_add_56_mul d0 r hd0 q]
+
+/-- **Section 2 Proof-Mined Theorem 15 (`0 sorry`) — Exceptional Sub-Family `k0 % 28 = 6` Exclusion at `M = 2 * k0 + 4`**:
+    In the unique mod-7 class `k0 % 7 = 6` (`(2 * k0 + 4) % 7 = 2`) where stage `s = 0, j = 0` is `true`,
+    every even `k0` with `k0 % 28 = 6` has `subDiag b (2 * k0 + 4) 1 0 = diag5Wave 16 1 = false` at
+    stage `s = 0, j = 1`! -/
+theorem branch_c_delta4_mod28_6_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod28 : k0 % 28 = 6) :
+    ¬ BranchCSurvives b (2 * k0 + 4) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 4) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have h10 : subDiag b (2 * k0 + 4) 1 0 = diag5Wave 16 1 := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.zero_add]
+    rw [diag5Wave_eq_reconLeft b k0 hEven hTri hz1 (2 * k0 + 4) (by omega) 1 (by omega)]
+    have hDecomp : 2 * k0 + 4 = 16 + 56 * (k0 / 28) := by omega
+    rw [hDecomp]
+    exact diag5Wave_add_56_mul 16 1 (by omega) (k0 / 28)
+  have hs0_1 := (hSurv.2.2.2.2.2.2.2.2 0).2
+  rw [h10] at hs0_1
+  revert hs0_1; decide
+
+/-- **Section 2 Proof-Mined Corollary 16 (`0 sorry`) — 13/14 Exclusion of Even `k0` at `M = 2 * k0 + 4`**:
+    Combines `branch_c_delta4_non_mod7_2_exclusion` and `branch_c_delta4_mod28_6_exclusion`:
+    at `M = 2 * k0 + 4`, EVERY `k0` with `k0 % 28 ≠ 20` is unconditionally excluded at stage `s = 0`! -/
+theorem branch_c_delta4_non_mod28_20_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod28 : k0 % 28 ≠ 20) :
+    ¬ BranchCSurvives b (2 * k0 + 4) k0 := by
+  intro hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  by_cases h7 : (2 * k0 + 4) % 7 = 2
+  · have h6 : k0 % 28 = 6 := by omega
+    exact branch_c_delta4_mod28_6_exclusion b k0 h6 hSurv
+  · exact branch_c_delta4_non_mod7_2_exclusion b k0 h7 hSurv
+
+/-- **Section 2 Proof-Mined Theorem 17 (`0 sorry`) — Exceptional Sub-Family `k0 % 28 = 24` Exclusion at `M = 2 * k0 + 2`**:
+    In the unique mod-7 class `k0 % 7 = 3` (`(2 * k0 + 2) % 7 = 1`) where stage `s = 0` is `true`,
+    every `k0` with `k0 % 28 = 24` has `subDiag b (2 * k0 + 2) 1 1 = diag5Wave 51 2 = false` at
+    stage `s = 1, j = 1` (`d = 2 * k0 + 3, r = 2`, `d + r = 2 * k0 + 5`)! -/
+theorem branch_c_delta2_mod28_24_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod28 : k0 % 28 = 24) :
+    ¬ BranchCSurvives b (2 * k0 + 2) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 2) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have h11 : subDiag b (2 * k0 + 2) 1 1 = !(diag5Wave 23 2) := by
+    unfold subDiag
+    rw [diag5Wave_eq_reconLeft b k0 hEven hTri hz1 (2 * k0 + 2 + 1) (by omega) (1 + 1) (by omega)]
+    have hDecomp : 2 * k0 + 2 + 1 = (23 + 28) + 56 * (k0 / 28) := by omega
+    have hR : 1 + 1 = 2 := rfl
+    rw [hDecomp, hR, diag5Wave_add_56_mul (23 + 28) 2 (by omega) (k0 / 28)]
+    exact diag5Wave_depth_add_28 23 (by omega) 2
+  have hs1_1 := (hSurv.2.2.2.2.2.2.2.2 1).2
+  rw [h11] at hs1_1
+  revert hs1_1; decide
+
+/-- **Section 2 Proof-Mined Corollary 18 (`0 sorry`) — 13/14 Exclusion of Even `k0` at `M = 2 * k0 + 2`**:
+    Combines `branch_c_delta2_non_mod7_1_exclusion` and `branch_c_delta2_mod28_24_exclusion`:
+    at `M = 2 * k0 + 2`, EVERY `k0` with `k0 % 28 ≠ 10` is unconditionally excluded within stage `s ≤ 1`! -/
+theorem branch_c_delta2_non_mod28_10_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod28 : k0 % 28 ≠ 10) :
+    ¬ BranchCSurvives b (2 * k0 + 2) k0 := by
+  intro hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  by_cases h7 : (2 * k0 + 2) % 7 = 1
+  · have h24 : k0 % 28 = 24 := by omega
+    exact branch_c_delta2_mod28_24_exclusion b k0 h24 hSurv
+  · exact branch_c_delta2_non_mod7_1_exclusion b k0 h7 hSurv
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 2 Modular Error Connector Manifest (`section2ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -312,6 +533,15 @@ theorem section2ErrorConnectorManifest_counts :
 #print axioms branch_c_delta2_non_mod7_1_exclusion
 #print axioms branch_c_delta3_stage0_exclusion
 #print axioms branch_c_delta4_non_mod7_2_exclusion
+#print axioms branch_c_unique_tail_of_le_five
+#print axioms diag5Wave_eq_reconLeft
+#print axioms diag5Wave_row_add_four
+#print axioms diag5Wave_depth_add_28
+#print axioms diag5Wave_depth_add_56
+#print axioms branch_c_delta4_mod28_6_exclusion
+#print axioms branch_c_delta4_non_mod28_20_exclusion
+#print axioms branch_c_delta2_mod28_24_exclusion
+#print axioms branch_c_delta2_non_mod28_10_exclusion
 #print axioms section2ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

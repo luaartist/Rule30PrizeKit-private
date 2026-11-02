@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Reproducible Forced-Continuation & Two-Candidate Bit-Forcing Verification Script
-for Canonical n = 2 Branch A Slices (Delta = 12 .. 27).
+Reproducible Forced-Continuation, Sufficient-State & Failure-Channel Telemetry Script
+for Canonical n = 2 Branch A Slices (Delta = 12 .. 28).
 
 Verifies:
 1. Direct two-candidate test (`cand in (False, True)`) at every stage without assuming
@@ -9,8 +9,11 @@ Verifies:
    survival probes at every stage, and records the exact elimination stage bound.
 2. Exact agreement with the Lean 4 `forcedContRefutes` deterministic checker in
    `BranchA_TailDescent.lean`.
+3. Per-slice Option B telemetry: failure channel counts (`GM_11` vs `Other_Probe`),
+   first-failure stage distribution, and checker fuel `k`.
 """
 
+from collections import Counter
 from functools import lru_cache
 from itertools import product
 
@@ -68,6 +71,8 @@ def verify_delta(delta: int) -> dict:
 
     max_stage_reached = 0
     max_branching_factor = 0
+    channel_counts: Counter[str] = Counter()
+    stage_hist: Counter[int] = Counter()
 
     for seed in gm_seeds:
         cur = prefix_base + seed
@@ -86,23 +91,37 @@ def verify_delta(delta: int) -> dict:
             assert len(valid_next) <= 1, (
                 f"Non-unique continuation at Delta={delta}, s={s}: {valid_next}"
             )
-            if not valid_next:
-                max_stage_reached = max(max_stage_reached, s)
-                break
-            # Exactly one bit survives: verify it matches the XOR-forced bit
             zero_pad = cur + (False,)
             if M % 2 == 0:
                 forced_bit = not recon_left(zero_pad, M + s, s)
+                cand_forced = cur + (forced_bit,)
+                gm_viol = cur[-1] and forced_bit
+                probe_viol = not recon_left(cand_forced, M + s, s + 1)
             else:
+                probe_viol = not recon_left(zero_pad, M + s, s)
                 forced_bit = not recon_left(zero_pad, M + s, s + 1)
+                gm_viol = (not probe_viol) and (cur[-1] and forced_bit)
+
+            if not valid_next:
+                max_stage_reached = max(max_stage_reached, s)
+                stage_hist[s] += 1
+                if gm_viol and not probe_viol:
+                    channel_counts["GM_11"] += 1
+                elif probe_viol and not gm_viol:
+                    channel_counts["Other_Probe"] += 1
+                else:
+                    channel_counts["Both_GM_and_Probe"] += 1
+                break
+
             assert valid_next[0] == forced_bit, (
                 f"Forced bit mismatch at Delta={delta}, s={s}"
             )
             cur = cur + (valid_next[0],)
             s += 1
 
-        # Also verify the Lean `forcedContRefutes` checker with k = max_stage_reached + 1
-        assert forced_cont_refutes_lean(M, max_stage_reached + 1, 0, prefix_base + seed)
+    fuel_k = max_stage_reached + 1
+    for seed in gm_seeds:
+        assert forced_cont_refutes_lean(M, fuel_k, 0, prefix_base + seed)
 
     return {
         "delta": delta,
@@ -110,22 +129,27 @@ def verify_delta(delta: int) -> dict:
         "free_bits": free_bits,
         "gm_seeds": len(gm_seeds),
         "eliminated_by_stage": max_stage_reached,
+        "fuel_k": fuel_k,
         "max_branching": max_branching_factor,
+        "gm_11": channel_counts["GM_11"] + channel_counts["Both_GM_and_Probe"],
+        "other_probe": channel_counts["Other_Probe"],
+        "stage_hist": dict(sorted(stage_hist.items())),
     }
 
 
 def main() -> None:
     print(
-        f"{'Delta':>5} | {'M':>3} | {'Free bits':>9} | {'GM seeds':>8} | "
-        f"{'Elim by stage':>13} | {'Max next bits':>13}"
+        f"{'Delta':>5} | {'M':>3} | {'Free':>4} | {'GM seeds':>8} | "
+        f"{'Max s':>5} | {'Fuel k':>6} | {'GM_11':>5} | {'Probe':>5} | {'Stage Histogram'}"
     )
-    print("-" * 66)
-    for delta in range(12, 28):
+    print("-" * 92)
+    for delta in range(12, 29):
         res = verify_delta(delta)
         print(
-            f"{res['delta']:5d} | {res['M']:3d} | {res['free_bits']:9d} | "
-            f"{res['gm_seeds']:8d} | {res['eliminated_by_stage']:13d} | "
-            f"{res['max_branching']:13d}"
+            f"{res['delta']:5d} | {res['M']:3d} | {res['free_bits']:4d} | "
+            f"{res['gm_seeds']:8d} | {res['eliminated_by_stage']:5d} | "
+            f"{res['fuel_k']:6d} | {res['gm_11']:5d} | {res['other_probe']:5d} | "
+            f"{res['stage_hist']}"
         )
 
 

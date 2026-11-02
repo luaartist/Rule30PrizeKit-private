@@ -1105,6 +1105,495 @@ theorem branch_a_invariant_window_12_to_20_exclusion (b : Nat → Bool) (n Delta
   exact branch_a_canonical_n2_window_12_to_20_exclusion _ (Delta + 4 * (n - 2)) hLo hHi h2
 
 /-!
+### Bounded Option A Sprint — Batch 1: Canonical Exclusions $\Delta \in \{21, 22, 23, 24\}$ (`0 sorry`)
+-/
+
+/-- Initial 12-bit seed prefix (`i < 12`) for canonical `n = 2, Delta ∈ {21, 22}`
+    (`M ∈ {25, 26}, m_0 = 12`, 8 free bits `b 4 .. b 11`, 55 Golden-Mean seeds). -/
+def seedVec12 (b4 b5 b6 b7 b8 b9 b10 b11 : Bool) (i : Nat) : Bool :=
+  match i with
+  | 0 => false
+  | 1 => false
+  | 2 => true
+  | 3 => false
+  | 4 => b4
+  | 5 => b5
+  | 6 => b6
+  | 7 => b7
+  | 8 => b8
+  | 9 => b9
+  | 10 => b10
+  | 11 => b11
+  | _ => false
+
+/-- Initial 13-bit seed prefix (`i < 13`) for canonical `n = 2, Delta ∈ {23, 24}`
+    (`M ∈ {27, 28}, m_0 = 13`, 9 free bits `b 4 .. b 12`, 89 Golden-Mean seeds). -/
+def seedVec13 (b4 b5 b6 b7 b8 b9 b10 b11 b12 : Bool) (i : Nat) : Bool :=
+  match i with
+  | 0 => false
+  | 1 => false
+  | 2 => true
+  | 3 => false
+  | 4 => b4
+  | 5 => b5
+  | 6 => b6
+  | 7 => b7
+  | 8 => b8
+  | 9 => b9
+  | 10 => b10
+  | 11 => b11
+  | 12 => b12
+  | _ => false
+
+set_option maxHeartbeats 1600000 in
+set_option maxRecDepth 200000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 21` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 21` (`M = 25`, `m_0 = 12`), all 55 Golden-Mean 8-bit seeds `b 4 .. b 11`
+    are deterministically refuted within stages `s ∈ {0..7}` (`k = 8`). -/
+theorem delta21_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 21 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (25 - 1) / 2 + 0 →
+      seedVec12 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 => rfl
+    | k + 12 => omega
+  have hSeedZero : ∀ i : Nat, (25 - 1) / 2 + 0 ≤ i →
+      seedVec12 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 => omega
+    | _ + 12 => rfl
+  apply forcedContRefutes_sound b 25 (by omega) hGM hSub 8 0
+    (seedVec12 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  have hGM9 : (b 9 && b 10) = false := hGM 9
+  have hGM10 : (b 10 && b 11) = false := hGM 10
+  revert hGM10 hGM9 hGM8 hGM7 hGM6 hGM5 hGM4
+  cases b 4 <;> cases b 5 <;> (try decide) <;>
+    cases b 6 <;> (try decide) <;>
+    cases b 7 <;> (try decide) <;>
+    cases b 8 <;> (try decide) <;>
+    cases b 9 <;> (try decide) <;>
+    cases b 10 <;> (try decide) <;>
+    cases b 11 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 21`
+    (i.e. `(n, Delta) ∈ {(2, 21), (3, 17), (4, 13), (5, 9), (6, 5), (7, 1)}`). -/
+theorem branch_a_invariant_21_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 21) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta21_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 1600000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 22` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 22` (`M = 26`, `m_0 = 12`), all 55 Golden-Mean 8-bit seeds `b 4 .. b 11`
+    are deterministically refuted within stages `s ∈ {0..5}` (`k = 6`). -/
+theorem delta22_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 22 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (26 - 1) / 2 + 0 →
+      seedVec12 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 => rfl
+    | k + 12 => omega
+  have hSeedZero : ∀ i : Nat, (26 - 1) / 2 + 0 ≤ i →
+      seedVec12 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 => omega
+    | _ + 12 => rfl
+  apply forcedContRefutes_sound b 26 (by omega) hGM hSub 6 0
+    (seedVec12 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  have hGM9 : (b 9 && b 10) = false := hGM 9
+  have hGM10 : (b 10 && b 11) = false := hGM 10
+  revert hGM10 hGM9 hGM8 hGM7 hGM6 hGM5 hGM4
+  cases b 4 <;> cases b 5 <;> (try decide) <;>
+    cases b 6 <;> (try decide) <;>
+    cases b 7 <;> (try decide) <;>
+    cases b 8 <;> (try decide) <;>
+    cases b 9 <;> (try decide) <;>
+    cases b 10 <;> (try decide) <;>
+    cases b 11 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 22`
+    (i.e. `(n, Delta) ∈ {(2, 22), (3, 18), (4, 14), (5, 10), (6, 6), (7, 2)}`). -/
+theorem branch_a_invariant_22_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 22) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta22_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 1600000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 23` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 23` (`M = 27`, `m_0 = 13`), all 89 Golden-Mean 9-bit seeds `b 4 .. b 12`
+    are deterministically refuted within stages `s ∈ {0..4}` (`k = 5`). -/
+theorem delta23_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 23 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (27 - 1) / 2 + 0 →
+      seedVec13 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) (b 12) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 => rfl
+    | k + 13 => omega
+  have hSeedZero : ∀ i : Nat, (27 - 1) / 2 + 0 ≤ i →
+      seedVec13 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) (b 12) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 => omega
+    | _ + 13 => rfl
+  apply forcedContRefutes_sound b 27 (by omega) hGM hSub 5 0
+    (seedVec13 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) (b 12)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  have hGM9 : (b 9 && b 10) = false := hGM 9
+  have hGM10 : (b 10 && b 11) = false := hGM 10
+  have hGM11 : (b 11 && b 12) = false := hGM 11
+  revert hGM11 hGM10 hGM9 hGM8 hGM7 hGM6 hGM5 hGM4
+  cases b 4 <;> cases b 5 <;> (try decide) <;>
+    cases b 6 <;> (try decide) <;>
+    cases b 7 <;> (try decide) <;>
+    cases b 8 <;> (try decide) <;>
+    cases b 9 <;> (try decide) <;>
+    cases b 10 <;> (try decide) <;>
+    cases b 11 <;> (try decide) <;>
+    cases b 12 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 23`
+    (i.e. `(n, Delta) ∈ {(2, 23), (3, 19), (4, 15), (5, 11), (6, 7), (7, 3)}`). -/
+theorem branch_a_invariant_23_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 23) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta23_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 1600000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 24` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 24` (`M = 28`, `m_0 = 13`), all 89 Golden-Mean 9-bit seeds `b 4 .. b 12`
+    are deterministically refuted within stages `s ∈ {0..4}` (`k = 5`). -/
+theorem delta24_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 24 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (28 - 1) / 2 + 0 →
+      seedVec13 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) (b 12) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 => rfl
+    | k + 13 => omega
+  have hSeedZero : ∀ i : Nat, (28 - 1) / 2 + 0 ≤ i →
+      seedVec13 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) (b 12) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 => omega
+    | _ + 13 => rfl
+  apply forcedContRefutes_sound b 28 (by omega) hGM hSub 5 0
+    (seedVec13 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) (b 11) (b 12)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  have hGM9 : (b 9 && b 10) = false := hGM 9
+  have hGM10 : (b 10 && b 11) = false := hGM 10
+  have hGM11 : (b 11 && b 12) = false := hGM 11
+  revert hGM11 hGM10 hGM9 hGM8 hGM7 hGM6 hGM5 hGM4
+  cases b 4 <;> cases b 5 <;> (try decide) <;>
+    cases b 6 <;> (try decide) <;>
+    cases b 7 <;> (try decide) <;>
+    cases b 8 <;> (try decide) <;>
+    cases b 9 <;> (try decide) <;>
+    cases b 10 <;> (try decide) <;>
+    cases b 11 <;> (try decide) <;>
+    cases b 12 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 24`
+    (i.e. `(n, Delta) ∈ {(2, 24), (3, 20), (4, 16), (5, 12), (6, 8), (7, 4), (8, 0)}`). -/
+theorem branch_a_invariant_24_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 24) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta24_canonical_n2_exclusion _ h2
+
+/-- **PROVED (Zero `sorry`) — Complete Canonical `n = 2` Window `Delta ∈ [12, 24]` Exclusion**:
+    No Branch A candidate survives at canonical onset `n = 2` for any `12 ≤ Delta ≤ 24`. -/
+theorem branch_a_canonical_n2_window_12_to_24_exclusion (b : Nat → Bool) (Delta : Nat)
+    (hLo : 12 ≤ Delta) (hHi : Delta ≤ 24) :
+    ¬ BranchACandidateSurvives b 2 Delta := by
+  by_cases h20 : Delta ≤ 20
+  · exact branch_a_canonical_n2_window_12_to_20_exclusion b Delta hLo h20
+  · have hCases : Delta = 21 ∨ Delta = 22 ∨ Delta = 23 ∨ Delta = 24 := by omega
+    rcases hCases with rfl | rfl | rfl | rfl
+    · exact delta21_canonical_n2_exclusion b
+    · exact delta22_canonical_n2_exclusion b
+    · exact delta23_canonical_n2_exclusion b
+    · exact delta24_canonical_n2_exclusion b
+
+/-- **PROVED (Zero `sorry`) — Complete Invariant Window `12 ≤ Delta + 4 * (n - 2) ≤ 24` Exclusion**:
+    No Branch A candidate survives for any `(n, Delta)` whose canonical normalized index
+    `Delta + 4 * (n - 2)` lies in `[12, 24]`. -/
+theorem branch_a_invariant_window_12_to_24_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hLo : 12 ≤ Delta + 4 * (n - 2)) (hHi : Delta + 4 * (n - 2) ≤ 24) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  exact branch_a_canonical_n2_window_12_to_24_exclusion _ (Delta + 4 * (n - 2)) hLo hHi h2
+
+/-- **PROVED (Zero `sorry`) — Complete Canonical `n = 2` Contiguous Window `Delta ∈ [0, 24]` Exclusion**:
+    Combines `branch_a_delta_le_11_exclusion` (`[0, 11]`) and `branch_a_canonical_n2_window_12_to_24_exclusion`
+    (`[12, 24]`) into a single contiguous `0 sorryAx` theorem at `n = 2`. -/
+theorem branch_a_canonical_n2_window_0_to_24_exclusion (b : Nat → Bool) (Delta : Nat)
+    (hHi : Delta ≤ 24) :
+    ¬ BranchACandidateSurvives b 2 Delta := by
+  by_cases h11 : Delta ≤ 11
+  · exact branch_a_delta_le_11_exclusion b 2 Delta h11
+  · exact branch_a_canonical_n2_window_12_to_24_exclusion b Delta (by omega) hHi
+
+/-- **PROVED (Zero `sorry`) — Complete Invariant Window `Delta + 4 * (n - 2) ≤ 24` Exclusion**:
+    No Branch A candidate survives for any `(n, Delta)` whose normalized canonical index
+    `D = Delta + 4 * (n - 2)` satisfies `D ≤ 24`. -/
+theorem branch_a_invariant_window_0_to_24_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hHi : Delta + 4 * (n - 2) ≤ 24) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  exact branch_a_canonical_n2_window_0_to_24_exclusion _ (Delta + 4 * (n - 2)) hHi h2
+
+/-!
+### Option B Main Mathematical Track: Quantifier Separation & Sufficient-State Abstraction (`0 sorry`)
+-/
+
+/-- Generic finite prefix truncation of carrier `b` at index `m0`:
+    agrees with `b` on `i < m0` and vanishes (`false`) on `i ≥ m0`. -/
+def truncPrefix (m0 : Nat) (b : Nat → Bool) (i : Nat) : Bool :=
+  if i < m0 then b i else false
+
+theorem truncPrefix_lt (m0 : Nat) (b : Nat → Bool) (i : Nat) (hi : i < m0) :
+    truncPrefix m0 b i = b i := by
+  simp [truncPrefix, hi]
+
+theorem truncPrefix_ge (m0 : Nat) (b : Nat → Bool) (i : Nat) (hi : m0 ≤ i) :
+    truncPrefix m0 b i = false := by
+  have hNot : ¬ i < m0 := by omega
+  simp [truncPrefix, hNot]
+
+/-- **Quantifier Level (1) — Pointwise Canonical Seed Termination**:
+    For every canonical slice `D` and every carrier `b` with canonical `n = 2` prefix and Golden Mean,
+    there exists some stage fuel `k` at which `forcedContRefutes` refutes `truncPrefix ((D + 3) / 2) b`. -/
+def PointwiseForcedRefutation : Prop :=
+  ∀ (D : Nat) (b : Nat → Bool),
+    b 0 = false → b 1 = false → b 2 = true → b 3 = false → GoldenMean b →
+    ∃ k : Nat, forcedContRefutes (D + 4) k 0 (truncPrefix ((D + 3) / 2) b) = true
+
+/-- **Quantifier Level (2) — Parameter-Dependent Uniform Bound `K(D)`**:
+    For every canonical slice `D`, there exists a stage bound `K` such that every Golden-Mean carrier
+    with canonical `n = 2` prefix is refuted within `K` stages. -/
+def ParamBoundForcedRefutation : Prop :=
+  ∀ (D : Nat), ∃ K : Nat, ∀ (b : Nat → Bool),
+    b 0 = false → b 1 = false → b 2 = true → b 3 = false → GoldenMean b →
+    forcedContRefutes (D + 4) K 0 (truncPrefix ((D + 3) / 2) b) = true
+
+/-- **Quantifier Level (3) — Universal Constant Bound `K`**:
+    There exists a single constant `K` refuting all canonical slices `D` and all Golden-Mean seeds. -/
+def ConstantBoundForcedRefutation : Prop :=
+  ∃ K : Nat, ∀ (D : Nat) (b : Nat → Bool),
+    b 0 = false → b 1 = false → b 2 = true → b 3 = false → GoldenMean b →
+    forcedContRefutes (D + 4) K 0 (truncPrefix ((D + 3) / 2) b) = true
+
+theorem constantBound_implies_paramBound (h : ConstantBoundForcedRefutation) :
+    ParamBoundForcedRefutation := by
+  rcases h with ⟨K, hK⟩
+  intro D
+  exact ⟨K, hK D⟩
+
+theorem paramBound_implies_pointwise (h : ParamBoundForcedRefutation) :
+    PointwiseForcedRefutation := by
+  intro D b hb0 hb1 hb2 hb3 hGM
+  rcases h D with ⟨K, hK⟩
+  exact ⟨K, hK b hb0 hb1 hb2 hb3 hGM⟩
+
+/-- **PROVED (Zero `sorry`) — Pointwise Termination Suffices for Universal Branch A Exclusion**:
+    Even the weakest quantifier level `PointwiseForcedRefutation` (`∀ D ∀ b ∃ k`) suffices via
+    `forcedContRefutes_sound` and `branch_a_reduces_to_canonical_n2` to exclude all Branch A
+    candidates across all `(n, Delta)`. -/
+theorem branch_a_all_excluded_of_pointwise_forced_refutation
+    (hTerm : PointwiseForcedRefutation) (b : Nat → Bool) (n Delta : Nat) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have hCan := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rcases hCan with ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  let D := Delta + 4 * (n - 2)
+  let c : Nat → Bool := fun i => b (i + (n - 2))
+  have hb0 : c 0 = false := hPref 0 (by omega)
+  have hb1 : c 1 = false := hPref 1 (by omega)
+  rcases hTerm D c hb0 hb1 hb2 hb3 hGM with ⟨k, hk⟩
+  have hPrefTrunc : ∀ i : Nat, i < (D + 4 - 1) / 2 + 0 →
+      truncPrefix ((D + 3) / 2) c i = c i := by
+    intro i hi
+    exact truncPrefix_lt ((D + 3) / 2) c i (by omega)
+  have hZeroTrunc : ∀ i : Nat, (D + 4 - 1) / 2 + 0 ≤ i →
+      truncPrefix ((D + 3) / 2) c i = false := by
+    intro i hi
+    exact truncPrefix_ge ((D + 3) / 2) c i (by omega)
+  have hSub' : SubDiagSurvives c (D + 4) := by
+    have hEq : 2 * 2 + D = D + 4 := by omega
+    rwa [hEq] at hSub
+  exact forcedContRefutes_sound c (D + 4) (by omega) hGM hSub' k 0
+    (truncPrefix ((D + 3) / 2) c) hPrefTrunc hZeroTrunc hk
+
+/-- **PROVED (Zero `sorry`) — Parameter-Dependent Bound `K(D)` Suffices for Universal Branch A Exclusion**: -/
+theorem branch_a_all_excluded_of_param_bound_forced_refutation
+    (hParam : ParamBoundForcedRefutation) (b : Nat → Bool) (n Delta : Nat) :
+    ¬ BranchACandidateSurvives b n Delta :=
+  branch_a_all_excluded_of_pointwise_forced_refutation
+    (paramBound_implies_pointwise hParam) b n Delta
+
+/-- **PROVED (Zero `sorry`) — Sufficient-State Anti-Diagonal Congruence**:
+    If two carriers `a, b` agree on anti-diagonals `k` and `k + 1` (for all `d + r = k` and `d + r = k + 1`)
+    and agree at the base `d = 1` cell `(1, k + 1)` of anti-diagonal `k + 2`, then they agree on the
+    ENTIRE anti-diagonal `k + 2` (`∀ d r, d + r = k + 2 → reconLeft a d r = reconLeft b d r`)! -/
+theorem reconLeft_antidiag_succ_congr (a b : Nat → Bool) (k : Nat)
+    (hDiag0 : ∀ d r : Nat, d + r = k → reconLeft a d r = reconLeft b d r)
+    (hDiag1 : ∀ d r : Nat, d + r = k + 1 → reconLeft a d r = reconLeft b d r)
+    (hBase1 : reconLeft a 1 (k + 1) = reconLeft b 1 (k + 1)) :
+    ∀ (d r : Nat), d + r = k + 2 → reconLeft a d r = reconLeft b d r
+  | 0, _r, _hSum => rfl
+  | 1, r, hSum => by
+      have hr : r = k + 1 := by omega
+      subst hr
+      exact hBase1
+  | d + 2, r, _hSum => by
+      rw [reconLeft_succ_succ a d r, reconLeft_succ_succ b d r]
+      have hSame := reconLeft_antidiag_succ_congr a b k hDiag0 hDiag1 hBase1 (d + 1) (r + 1) (by omega)
+      have hPrev1 := hDiag1 (d + 1) r (by omega)
+      have hPrev0 := hDiag0 d r (by omega)
+      rw [hSame, hPrev1, hPrev0]
+
+/-- Sufficient-state equivalence at stage index `m = (M - 1) / 2 + s`:
+    Two carriers `a, b` share the same abstract state at index `m` iff they share the previous bit
+    `a (m - 1) = b (m - 1)` and agree along the two adjacent anti-diagonals `d + r = 2 * m` and
+    `d + r = 2 * m + 1`. -/
+def SameAntidiagState (m : Nat) (a b : Nat → Bool) : Prop :=
+  a (m - 1) = b (m - 1) ∧
+  (∀ d r : Nat, d + r = 2 * m → reconLeft a d r = reconLeft b d r) ∧
+  (∀ d r : Nat, d + r = 2 * m + 1 → reconLeft a d r = reconLeft b d r)
+
+/-- **PROVED (Zero `sorry`) — Sufficient-State Theorem Part 1 (Forced Next Bit Agreement)**:
+    If `SameAntidiagState m a b` holds, then `zeroAt m a` and `zeroAt m b` agree across the entire
+    even anti-diagonal `d + r = 2 * m + 2`, and therefore determine the exact same forced next bit
+    `!reconLeft (zeroAt m a) d r = !reconLeft (zeroAt m b) d r`! -/
+theorem antidiag_state_sufficiency_forced_bit (m : Nat) (a b : Nat → Bool)
+    (hState : SameAntidiagState m a b) :
+    ∀ d r : Nat, d + r = 2 * m + 2 →
+      (!reconLeft (zeroAt m a) d r) = (!reconLeft (zeroAt m b) d r) := by
+  intro d r hSum
+  have hDiag0 : ∀ d0 r0 : Nat, d0 + r0 = 2 * m →
+      reconLeft (zeroAt m a) d0 r0 = reconLeft (zeroAt m b) d0 r0 := by
+    intro d0 r0 h0
+    have hA : reconLeft (zeroAt m a) d0 r0 = reconLeft a d0 r0 := by
+      apply reconLeft_cone_locality
+      intro i hi
+      have hne : i ≠ m := by omega
+      simp [zeroAt, hne]
+    have hB : reconLeft (zeroAt m b) d0 r0 = reconLeft b d0 r0 := by
+      apply reconLeft_cone_locality
+      intro i hi
+      have hne : i ≠ m := by omega
+      simp [zeroAt, hne]
+    rw [hA, hB, hState.2.1 d0 r0 h0]
+  have hDiag1 : ∀ d1 r1 : Nat, d1 + r1 = 2 * m + 1 →
+      reconLeft (zeroAt m a) d1 r1 = reconLeft (zeroAt m b) d1 r1 := by
+    intro d1 r1 h1
+    have hA : reconLeft (zeroAt m a) d1 r1 = reconLeft a d1 r1 := by
+      apply reconLeft_cone_locality
+      intro i hi
+      have hne : i ≠ m := by omega
+      simp [zeroAt, hne]
+    have hB : reconLeft (zeroAt m b) d1 r1 = reconLeft b d1 r1 := by
+      apply reconLeft_cone_locality
+      intro i hi
+      have hne : i ≠ m := by omega
+      simp [zeroAt, hne]
+    rw [hA, hB, hState.2.2 d1 r1 h1]
+  have hBase1 : reconLeft (zeroAt m a) 1 (2 * m + 1) = reconLeft (zeroAt m b) 1 (2 * m + 1) := by
+    dsimp [reconLeft, zeroAt]
+    have hDiv : (2 * m + 1) / 2 = m := by omega
+    simp [hDiv]
+  have hEq := reconLeft_antidiag_succ_congr (zeroAt m a) (zeroAt m b) (2 * m)
+    hDiag0 hDiag1 hBase1 d r hSum
+  rw [hEq]
+
+/-- **PROVED (Zero `sorry`) — Sufficient-State Theorem Part 2 (Decision & Successor State Closure)**:
+    If `SameAntidiagState m a b` holds (`1 ≤ m`) and `a m = b m`, then:
+    1. `(a (m - 1) && a m) = (b (m - 1) && b m)` (matching Golden-Mean decision),
+    2. `reconLeft a d r = reconLeft b d r` across all of `d + r = 2 * m + 2` and `d + r = 2 * m + 3`
+       (matching survival probe decisions), and
+    3. `SameAntidiagState (m + 1) a b` holds at the next stage `m + 1`! -/
+theorem antidiag_state_sufficiency_step (m : Nat) (_hm : 1 ≤ m) (a b : Nat → Bool)
+    (hState : SameAntidiagState m a b) (hbm : a m = b m) :
+    (a (m - 1) && a m) = (b (m - 1) && b m) ∧
+    SameAntidiagState (m + 1) a b := by
+  have hEven : ∀ d r : Nat, d + r = 2 * m + 2 → reconLeft a d r = reconLeft b d r := by
+    apply reconLeft_antidiag_succ_congr a b (2 * m) hState.2.1 hState.2.2
+    dsimp [reconLeft]
+    have hDiv : (2 * m + 1) / 2 = m := by omega
+    rw [hDiv, hbm]
+  have hOdd : ∀ d r : Nat, d + r = 2 * m + 3 → reconLeft a d r = reconLeft b d r := by
+    apply reconLeft_antidiag_succ_congr a b (2 * m + 1) hState.2.2 hEven
+    dsimp [reconLeft]
+    have hEvenR : (2 * m + 1 + 1) % 2 = 0 := by omega
+    simp [hEvenR]
+  refine ⟨by rw [hState.1, hbm], ?_⟩
+  refine ⟨by simpa using hbm, ?_, ?_⟩
+  · intro d r hSum
+    exact hEven d r (by omega)
+  · intro d r hSum
+    exact hOdd d r (by omega)
+
+/-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
 
@@ -1323,12 +1812,52 @@ theorem stepTwoShiftedCarrier_stage1_j1_eq
   rw [stepTwoShiftedCarrier_shift_left_eq b n hPref] at hShift
   exact hShift
 
+/-- **PROVED (Zero `sorry`) — Canonical-Index Invariance of Step-Four Descent**:
+    The step-four parameter shift `(n, Delta) ↦ (n + 1, Delta - 4)` decreases `Delta` by `4`
+    while preserving the canonical index `D = Delta + 4 * (n - 2)`:
+    `(Delta - 4) + 4 * ((n + 1) - 2) = Delta + 4 * (n - 2)`. -/
+theorem step_four_preserves_canonical_index (n Delta : Nat) (hn : 2 ≤ n) (hDelta : 4 ≤ Delta) :
+    (Delta - 4) + 4 * ((n + 1) - 2) = Delta + 4 * (n - 2) := by
+  omega
+
+/-- **PROVED (Zero `sorry`) — Full-Survival Base-Stage Implication from Canonical Exclusion**:
+    Whenever the canonical index `D = Delta + 4 * (n - 2)` is excluded at canonical onset `n = 2`,
+    the full-survival base-stage helper implication holds at `(n, Delta)` by `branch_a_exclusion_of_canonical_n2_exclusion`.
+    (In particular, this shows why finite-prefix tests at `(n, Delta) = (2, 13)` refute only the 2-stage
+    implication `SurvivesThroughStage1 b → BaseStagesHold (T b)` and do not refute the full-survival
+    implication `BranchACandidateSurvives b n Delta → BaseStagesHold (T b)`.) -/
+theorem stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion
+    (b : Nat → Bool) (n Delta : Nat)
+    (hCanExcl : ∀ c : Nat → Bool, ¬ BranchACandidateSurvives c 2 (Delta + 4 * (n - 2)))
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    (subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 0 = true ∧
+     subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 0 = true) ∧
+    (subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 1 = true ∧
+     subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 1 = true) :=
+  False.elim (hCanExcl (fun i => b (i + (n - 2))) (branch_a_reduces_to_canonical_n2 b n Delta hSurv))
+
+/-- **PROVED (Zero `sorry`) — Unconditional Full-Survival Base-Stage Helper for All `Delta + 4 * (n - 2) ≤ 24`**: -/
+theorem stepTwoShiftedCarrier_base_stages_window_0_to_24
+    (b : Nat → Bool) (n Delta : Nat)
+    (hHi : Delta + 4 * (n - 2) ≤ 24)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    (subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 0 = true ∧
+     subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 0 = true) ∧
+    (subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 1 = true ∧
+     subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 1 = true) :=
+  stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion b n Delta
+    (fun c => branch_a_canonical_n2_window_0_to_24_exclusion c (Delta + 4 * (n - 2)) hHi) hSurv
+
 /-- **ADMITTED BASE-STAGE HELPER (`sorry`)**:
     Exact 4-probe base-stage truth obligation (`s = 0` and `s = 1`) for the step-four descent
-    `Delta ↦ Delta - 4` at alignment `M - 2 = 2 * (n + 1) + (Delta - 4)`.
-    Note: Direct canonical exclusions (`delta12_canonical_n2_exclusion`,
-    `delta14_canonical_n2_exclusion`, `delta16_canonical_n2_exclusion`) are independent
-    `0 sorryAx` theorems and do not depend on this admitted descent helper. -/
+    `Delta ↦ Delta - 4` at alignment `M - 2 = 2 * (n + 1) + (Delta - 4)` under full survival
+    (`BranchACandidateSurvives b n Delta`).
+    Diagnostic Note: The tested finite-prefix information (`SurvivesThroughStage1 b`) does not
+    imply the transformed base probes (`BaseStagesHold (T b)`), and `stepTwoShiftedCarrier_subDiag_stage_plus_two`
+    alone supplies only `s ≥ 2`. Because `(n, Delta) ↦ (n + 1, Delta - 4)` preserves the canonical
+    index `D = Delta + 4 * (n - 2)` (`step_four_preserves_canonical_index`), this full-survival
+    helper remains unresolved in general (though proved for all `D ≤ 24` in
+    `stepTwoShiftedCarrier_base_stages_window_0_to_24`). Direct canonical exclusions do not depend on this helper. -/
 theorem stepTwoShiftedCarrier_base_stages_0_and_1
     (b : Nat → Bool) (n Delta : Nat) (h_ge8 : 8 ≤ Delta)
     (hSurv : BranchACandidateSurvives b n Delta) :
@@ -1446,6 +1975,26 @@ theorem branch_a_tail_exclusion_via_route_a3
 #print axioms branch_a_invariant_20_exclusion
 #print axioms branch_a_canonical_n2_window_12_to_20_exclusion
 #print axioms branch_a_invariant_window_12_to_20_exclusion
+#print axioms delta21_canonical_n2_exclusion
+#print axioms branch_a_invariant_21_exclusion
+#print axioms delta22_canonical_n2_exclusion
+#print axioms branch_a_invariant_22_exclusion
+#print axioms delta23_canonical_n2_exclusion
+#print axioms branch_a_invariant_23_exclusion
+#print axioms delta24_canonical_n2_exclusion
+#print axioms branch_a_invariant_24_exclusion
+#print axioms branch_a_canonical_n2_window_12_to_24_exclusion
+#print axioms branch_a_invariant_window_12_to_24_exclusion
+#print axioms branch_a_canonical_n2_window_0_to_24_exclusion
+#print axioms branch_a_invariant_window_0_to_24_exclusion
+#print axioms branch_a_all_excluded_of_pointwise_forced_refutation
+#print axioms branch_a_all_excluded_of_param_bound_forced_refutation
+#print axioms reconLeft_antidiag_succ_congr
+#print axioms antidiag_state_sufficiency_forced_bit
+#print axioms antidiag_state_sufficiency_step
+#print axioms step_four_preserves_canonical_index
+#print axioms stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion
+#print axioms stepTwoShiftedCarrier_base_stages_window_0_to_24
 #print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
 #print axioms stepTwoShiftedCarrier_stage1_j1_eq
 

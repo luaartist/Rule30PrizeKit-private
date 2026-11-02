@@ -1,0 +1,165 @@
+# Rule 30 Problem 1 — Master Research Priorities, Checklist & Roadmap
+
+**Source Guidance:** Peer-Review Mathematical Audit of Commit `35227f1` (`chair-ladder-2026-10-23`)  
+**Scope:** Bounded Option A Sprint ($\Delta \in \{21 \dots 24\}$, then $\{25 \dots 28\}$), Option B Structural Termination & Sufficient-State Track (Main Mathematical Track), Option C Exceptional Congruence Families in Branch C ($k_0 \equiv 3 \pmod 7$ for $M = 2k_0 + 2$, $k_0 \equiv 6 \pmod 7$ for $M = 2k_0 + 4$), and Diagnostic Correction for `stepTwoShiftedCarrier_base_stages_0_and_1`.
+
+---
+
+## 0. Master Actionable Checklist & Roadmap Status
+
+### Phase 1 — Immediate Diagnostic & Handoff Correction
+- [x] **1.1 Correct the Step-4 Descent Obstruction Diagnosis**:
+  Replace any claim that *"the helper [`stepTwoShiftedCarrier_base_stages_0_and_1`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean) cannot be proved as stated"* with the exact distinction between:
+  - **Refuted local 2-stage implication**: $\operatorname{SurvivesThroughStage1}(b) \not\Longrightarrow \operatorname{BaseStagesHold}(Tb)$ (refuted by finite prefixes at $(n, \Delta) = (2, 13)$).
+  - **Unresolved full-survival helper**: $\operatorname{BranchACandidateSurvives}(b, n, \Delta) \Longrightarrow \operatorname{BaseStagesHold}(Tb, n, \Delta)$ (assumes infinite survival across all stages $s \ge 0$; at $(n, \Delta) = (2, 13)$, [`delta13_canonical_n2_exclusion`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean) already proves no infinite survivor exists, making the implication vacuously true at $(2, 13)$).
+- [x] **1.2 Formalize Canonical-Index Invariance of Step-Four Descent (`0 sorryAx`)**:
+  Prove in [`BranchA_TailDescent.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean) that $(n, \Delta) \mapsto (n + 1, \Delta - 4)$ preserves the canonical index $D = \Delta + 4(n - 2)$ (`step_four_preserves_canonical_index`), and prove that `stepTwoShiftedCarrier_base_stages_0_and_1` holds for every $(n, \Delta)$ whose canonical index $D = \Delta + 4(n - 2)$ is excluded at $n = 2$ (`stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion`).
+
+### Phase 2 — Track A: Bounded Canonical Slice Certification ($\Delta = 21 \dots 24$, then $25 \dots 28$)
+- [x] **2.1 Batch 1 Canonical Exclusions ($D = \Delta \in \{21, 22, 23, 24\}$ at $n = 2$, `0 sorryAx`)**:
+  - Formalize `seedVec12` ($m_0 = 12$, 8 free bits `b 4 .. b 11`, 55 GM seeds) and `seedVec13` ($m_0 = 13$, 9 free bits `b 4 .. b 12`, 89 GM seeds).
+  - Prove `delta21_canonical_n2_exclusion` & `branch_a_invariant_21_exclusion` ($M = 25, m_0 = 12$, 55 GM seeds, eliminated by stage $s \le 7$, fuel $k = 8$).
+  - Prove `delta22_canonical_n2_exclusion` & `branch_a_invariant_22_exclusion` ($M = 26, m_0 = 12$, 55 GM seeds, eliminated by stage $s \le 5$, fuel $k = 6$).
+  - Prove `delta23_canonical_n2_exclusion` & `branch_a_invariant_23_exclusion` ($M = 27, m_0 = 13$, 89 GM seeds, eliminated by stage $s \le 4$, fuel $k = 5$).
+  - Prove `delta24_canonical_n2_exclusion` & `branch_a_invariant_24_exclusion` ($M = 28, m_0 = 13$, 89 GM seeds, eliminated by stage $s \le 4$, fuel $k = 5$).
+  - Prove contiguous window theorems `branch_a_canonical_n2_window_12_to_24_exclusion`, `branch_a_invariant_window_12_to_24_exclusion`, `branch_a_canonical_n2_window_0_to_24_exclusion`, and `branch_a_invariant_window_0_to_24_exclusion` (`0 sorryAx`), and audit with `#print axioms`.
+- [x] **2.2 Retain Complete Failure-Channel & First-Failure Evidence for Option B**:
+  - Record per-slice seed counts, exact first-failure stage histograms, contradiction channel breakdown (`GM_11` vs `Other_Probe`), and sufficient checker fuel $k$ across $\Delta \in [12, 28]$ in [`verify_forced_continuation_checker.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scripts/verify_forced_continuation_checker.py).
+- [x] **2.3 Batch 2 Assessment & Telemetry ($D = \Delta \in \{25, 26, 27, 28\}$)**:
+  - Verify $\Delta \in \{25, 26, 27, 28\}$ in [`verify_forced_continuation_checker.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scripts/verify_forced_continuation_checker.py) (`144, 144, 233, 233` GM seeds, eliminated by stages `6, 5, 5, 7`, fuels `7, 6, 6, 8`), and measure Batch 1 kernel build time (`BranchA_TailDescent` builds in ~112s with `0` errors).
+
+### Phase 3 — Track B (Main Mathematical Track): Structural Termination & Sufficient-State Theory
+- [x] **3.1 Formalize Quantifier Separation & Reduction to Pointwise Termination (`0 sorryAx`)**:
+  Explicitly separate the three quantifier levels in [`BranchA_TailDescent.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean):
+  1. **Pointwise Seed Termination** (`PointwiseForcedRefutation`): $\forall D\ \forall b\ \exists k,\ \operatorname{Refutes}(D, b, k)$
+  2. **Parameter-Dependent Bound** (`ParamBoundForcedRefutation`): $\forall D\ \exists K(D)\ \forall b,\ \operatorname{Refutes}(D, b, K(D))$
+  3. **Universal Constant Bound** (`ConstantBoundForcedRefutation`): $\exists K\ \forall D\ \forall b,\ \operatorname{Refutes}(D, b, K)$
+  Prove (`0 sorryAx`) in `branch_a_all_excluded_of_pointwise_forced_refutation` and `branch_a_all_excluded_of_param_bound_forced_refutation` that even **Level (1)** and **Level (2)** suffice via `forcedContRefutes_sound` and `branch_a_reduces_to_canonical_n2` to exclude all Branch A candidates across all $(n, \Delta)$.
+- [x] **3.2 Prove Sufficient-State Abstraction Theorem (`0 sorryAx`)**:
+  Formalize the anti-diagonal state abstraction `SameAntidiagState m a b` ($\alpha_s(b) = (b(m-1), V_{2m}, V_{2m+1})$ where $V_k(d) = \operatorname{reconLeft}\ b\ d\ (k - d)$) and prove (`0 sorryAx`) in [`BranchA_TailDescent.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean) via `reconLeft_antidiag_succ_congr`, `antidiag_state_sufficiency_forced_bit`, and `antidiag_state_sufficiency_step`:
+  $$\alpha_s(a) = \alpha_s(b) \implies \text{matching forced bit } a(m) = b(m),\ \text{matching stage-}s\text{ probe/GM decisions, and } \alpha_{s+1}(a) = \alpha_{s+1}(b).$$
+- [x] **3.3 Failure-Channel & Stage Histogram Classification**:
+  Generate complete failure-channel telemetry (`GM_11` vs `Other_Probe`) and stage histograms across $D \in [12, 28]$ in [`verify_forced_continuation_checker.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scripts/verify_forced_continuation_checker.py) without assuming global affinity of `reconLeft`.
+
+### Phase 4 — Track C: Independent Branch C Exceptional Congruence Families
+- [x] **4.1 Audit & State Exact Residual Theorems (`ErrorConnector_Section2_BareSeparator.lean`)**:
+  - Residual Family 1 ($\Delta_C = 2, M = 2k_0 + 2$): $(2k_0 + 2) \equiv 1 \pmod 7 \iff k_0 \equiv 3 \pmod 7$ (with $k_0 \ge 4$ even $\iff k_0 \equiv 10 \pmod{14}$).
+  - Residual Family 2 ($\Delta_C = 4, M = 2k_0 + 4$): $(2k_0 + 4) \equiv 2 \pmod 7 \iff k_0 \equiv 6 \pmod 7$ (with $k_0 \ge 4$ even $\iff k_0 \equiv 6 \pmod{14}$).
+- [x] **4.2 Prove Zero-Free-Seed Uniqueness & Infinite Exceptional Sub-Family Exclusions in Branch C (`0 sorryAx`)**:
+  - Prove in [`ErrorConnector_Section2_BareSeparator.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/ErrorConnector_Section2_BareSeparator.lean) that for all $\Delta_C \in \{1, 2, 3, 4, 5\}$ ($M = 2k_0 + \Delta_C$), since $m_0 = \lfloor (M - 1) / 2 \rfloor \le k_0 + 2$ and `BranchCSurvives b M k0` fixes all bits $i < k_0 + 2$, **every Branch C candidate has 0 free seed bits** and at most one unique infinite continuation (`branch_c_unique_tail_of_le_five`, `0 sorryAx`).
+  - Formalize the closed-form diagonal-5 wave `diag5Wave d r` along $d + r = 2k_0 + 5$ (`diag5Wave_eq_reconLeft`, `0 sorryAx`) and prove its exact depth-28 anti-periodicity `diag5Wave (d + 28) r = !diag5Wave d r` (`diag5Wave_depth_add_28`, `0 sorryAx`) and depth-56 periodicity (`diag5Wave_depth_add_56`, `0 sorryAx`).
+  - Prove unconditional exclusions for the infinite exceptional sub-families $k_0 \equiv 6 \pmod{28}$ at $M = 2k_0 + 4$ (`branch_c_delta4_mod28_6_exclusion`, `branch_c_delta4_non_mod28_20_exclusion`, excluding $13/14$ of all even $k_0$ at $M = 2k_0 + 4$ with `0 sorryAx`) and $k_0 \equiv 24 \pmod{28}$ at $M = 2k_0 + 2$ (`branch_c_delta2_mod28_24_exclusion`, `branch_c_delta2_non_mod28_10_exclusion`, excluding $13/14$ of all even $k_0$ at $M = 2k_0 + 2$ with `0 sorryAx`).
+
+---
+
+## 1. Executive Guidance Summary
+
+Prioritize a bounded **Option A** sprint for canonical $\Delta = 21, \dots, 24$, but make **Option B** the main mathematical research track. Before dispatching either, correct the diagnosis of [`stepTwoShiftedCarrier_base_stages_0_and_1`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean): the finite-prefix experiment does not establish that the admitted base-stage theorem is false, because that theorem assumes survival at every stage—not merely stages $0$ and $1$. The committed declaration explicitly contains that stronger hypothesis.
+
+There is substantial usable structure here. The strongest next move is to turn the existing checker and uniqueness theorem into a precise research program, rather than choosing between "more slices" and an unspecified search for an invariant.
+
+---
+
+## 2. What the Source Establishes (Commit `35227f1`)
+
+At commit `35227f1`, [`BranchA_TailDescent.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_TailDescent.lean) contains:
+1. The even-antidiagonal top-bit forcing theorem (`reconLeft_even_antidiag_top_bit_xor`, `reconLeft_even_antidiag_forces_top_bit`).
+2. Infinite-tail uniqueness from a finite seed (`subDiagSurvives_unique_tail_of_seed_eq`, `branch_a_unique_tail_of_seed_eq`).
+3. A soundness proof for `forcedContRefutes` (`forcedContRefutes_sound`).
+4. Canonical exclusions through $\Delta = 20$ (`branch_a_canonical_n2_window_12_to_20_exclusion`).
+5. The reduction from arbitrary onset $n$ to canonical onset $n = 2$ (`branch_a_reduces_to_canonical_n2`).
+
+The same file still contains admitted obligations for the proposed mod-7 descent, the step-four base stages (`stepTwoShiftedCarrier_base_stages_0_and_1`), and the direct wavefront collision route; consequently, the universal dispatch theorems must not be confused with the independently proved finite-window declarations.
+
+---
+
+## 3. Correcting the Obstruction Claim for Step-Four Descent
+
+The distinction between a failed local preservation rule and a false theorem under infinite survival matters enormously:
+* **Admitted Helper Statement**:
+  $$\operatorname{BranchACandidateSurvives}(b, n, \Delta) \implies \operatorname{BaseStagesHold}(Tb, n, \Delta),$$
+  where $T$ is `stepTwoShiftedCarrier`; its hypothesis includes the entire predicate `SubDiagSurvives`, not just a finite initial segment.
+* **What the Finite-Prefix Experiment Shows**:
+  $$\operatorname{SurvivesThroughStage1}(b) \quad \text{and} \quad \neg \operatorname{BaseStagesHold}(Tb).$$
+  That refutes a proposed implication from two-stage survival to transformed base-stage survival. It does **not** refute the committed implication from infinite survival.
+* **Why $(n, \Delta) = (2, 13)$ Cannot Refute the Full-Survival Helper**:
+  The same committed file already contains `delta13_canonical_n2_exclusion`, which proves that no carrier satisfies the helper's full survival hypothesis at $(2, 13)$. Thus, at that slice, the helper's conclusion holds vacuously by contradiction from the existing exclusion.
+* **Defensible Diagnosis**:
+  > *The carrier does not preserve the required base probes from the tested finite survival information. Its exact stage-shift identity does not supply those probes. The experiment does not establish that the full-survival helper is false.*
+
+### Why Descent Remains Difficult: Canonical Index Invariance
+The stage-shift identity
+$$\operatorname{subDiag}(Tb, M', j, s + 2) = \operatorname{subDiag}(b, M' + 2, j, s)$$
+proves that old survival supplies transformed survival starting at stage $2$ (`stepTwoShiftedCarrier_survives_all_stages_ge_two`), but supplies nothing directly for stages $0$ and $1$.
+
+Moreover, for the canonical index $D = \Delta + 4(n - 2)$, the step-four transformation $(n, \Delta) \mapsto (n + 1, \Delta - 4)$ satisfies:
+$$(\Delta - 4) + 4((n + 1) - 2) = \Delta + 4(n - 2) = D.$$
+Thus this route decreases $\Delta$, but **preserves the canonical index $D$**: it moves within the same canonical family, making the missing boundary argument a backward-extension compatibility condition that is potentially goal-equivalent to excluding canonical family $D$.
+
+---
+
+## 4. Comparison of the Three Research Tracks
+
+| Path | What it can deliver | Main limitation | Recommended role |
+| :--- | :--- | :--- | :--- |
+| **A: Extend slices** | Additional explicit, kernel-checkable exclusions | Finite coverage does not establish a universal mechanism | **Bounded near-term sprint** ($\Delta = 21 \dots 24$, then $25 \dots 28$) |
+| **B: Structural termination** | A theorem covering arbitrary canonical indices | Requires a new argument beyond deterministic continuation | **Main mathematical track** |
+| **C: Residual families** | Potentially independent Branch C progress | Remaining congruence families exhibit 2-adic period doubling across post-fault diagonals | **Separate, theorem-scoped track** |
+
+---
+
+## 5. Track A Guidelines: Bounded Canonical Sprint
+
+For canonical onset $n = 2$, the checker starts from
+$$M = D + 4, \qquad m_0 = \left\lfloor \frac{D + 3}{2} \right\rfloor,$$
+with fixed prefix $b(0 \dots 3) = (0, 0, 1, 0)$ and free seed bits $b(4 \dots m_0 - 1)$:
+
+| Canonical $D$ | Alignment $M$ | Initial Index $m_0$ | Free Seed Bits | Golden Mean Seeds | Eliminated by Stage | Sufficient Fuel $k$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $21$ | $25$ | $12$ | $8$ | $55$ | $s \le 7$ | $8$ |
+| $22$ | $26$ | $12$ | $8$ | $55$ | $s \le 5$ | $6$ |
+| $23$ | $27$ | $13$ | $9$ | $89$ | $s \le 4$ | $5$ |
+| $24$ | $28$ | $13$ | $9$ | $89$ | $s \le 4$ | $5$ |
+| $25$ | $29$ | $14$ | $10$ | $144$ | $s \le 6$ | $7$ |
+| $26$ | $30$ | $14$ | $10$ | $144$ | $s \le 5$ | $6$ |
+| $27$ | $31$ | $15$ | $11$ | $233$ | $s \le 5$ | $6$ |
+| $28$ | $32$ | $15$ | $11$ | $233$ | $s \le 7$ | $8$ |
+
+* **Coordinate Honesty Rule**: Extending canonical coverage at $n = 2$ to $D \le 24$ (or $D \le 28$) excludes all pairs $(n, \Delta)$ whose **normalized canonical index** $D = \Delta + 4(n - 2)$ satisfies $D \le 24$ (or $D \le 28$). Do not conflate the normalized index bound $D \le K$ with the unnormalized slice bound $\Delta \le K$ for arbitrary $n > 2$.
+
+---
+
+## 6. Track B Guidelines: Structural Termination & Sufficient State
+
+1. **Fundamental Question**:
+   > *What property of every admissible canonical seed forces its unique continuation to violate either Golden Mean or the remaining survival probe?*
+2. **Quantifier Separation**:
+   - **(1) Pointwise Termination**: $\forall D\ \forall u\ \exists k,\ \operatorname{Refutes}(D, u, k)$
+   - **(2) Parameter-Dependent Bound**: $\forall D\ \exists K(D)\ \forall u,\ \operatorname{Refutes}(D, u, K(D))$
+   - **(3) Universal Constant Bound**: $\exists K\ \forall D\ \forall u,\ \operatorname{Refutes}(D, u, K)$
+   Note that by `forcedContRefutes_sound`, even **(1)** or **(2)** is 100% sufficient to close Branch A for all $(n, \Delta)$; a constant 7-stage bound is not required.
+3. **Failure-Channel Telemetry**:
+   Separate and record the two contradiction channels at each stage $s$:
+   - **Channel 1 (`GM_11`)**: $b(m - 1) \land b_{\text{forced}}(m) = \text{true}$ (forced bit creates forbidden `11`).
+   - **Channel 2 (`Other_Probe`)**: The non-forcing probe at stage $s$ ($j = 1$ for even $M$, $j = 0$ for odd $M$) evaluates to `false`.
+4. **Sufficient-State Milestone**:
+   Prove that the stage-$s$ state abstraction $\alpha_s(b) = (b(m-1), V_{2m}, V_{2m+1})$ (where $V_k(d) = \operatorname{reconLeft}\ b\ d\ (k - d)$) satisfies:
+   $$\alpha_s(a) = \alpha_s(b) \implies \text{matching next forced bit, matching stage-}s\text{ refutation decision, and } \alpha_{s+1}(a) = \alpha_{s+1}(b).$$
+5. **Avoid the Linearity Leap**:
+   `reconLeft_even_antidiag_top_bit_xor` proves that the **newest** bit $b(m)$ on even anti-diagonal $d + r = 2m + 2$ enters linearly via XOR. It does **not** make `reconLeft` globally affine in earlier seed bits $b(4 \dots m - 1)$ (which pass through `||` gates in `recoverLeftBit`).
+
+---
+
+## 7. Track C Guidelines: Branch C Exceptional Congruence Families
+
+1. **Exact Arithmetic Reduction of Residual Congruence Families**:
+   - For $\Delta_C = 2$ ($M = 2k_0 + 2$, $k_0 \ge 4$ even):
+     $$(2k_0 + 2) \equiv 1 \pmod 7 \iff k_0 \equiv 3 \pmod 7 \iff k_0 \equiv 10 \pmod{14}.$$
+   - For $\Delta_C = 4$ ($M = 2k_0 + 4$, $k_0 \ge 4$ even):
+     $$(2k_0 + 4) \equiv 2 \pmod 7 \iff k_0 \equiv 6 \pmod 7 \iff k_0 \equiv 6 \pmod{14}.$$
+2. **Zero-Free-Seed Uniqueness & 2-Adic Period Doubling**:
+   - Because `BranchCSurvives b M k0` fixes all bits $i < k_0 + 2$, and $m_0 = \lfloor (M - 1) / 2 \rfloor \le k_0 + 2$ for all $\Delta_C \le 5$, there are **zero free seed bits** in Branch C for $\Delta_C \in \{1, 2, 3, 4, 5\}$.
+   - Each post-fault diagonal $d + r = 2k_0 + 4 + m$ accumulates an XOR along the diagonal over the previous two diagonals, doubling the period in $d$ from $28$ (on the fault line $d + r = 2k_0 + 4$) to $56$ (on $d + r = 2k_0 + 5$, i.e. period $28$ in $k_0$), $112$ (on $d + r = 2k_0 + 6$, period $56$ in $k_0$), etc.
+   - Consequently:
+     - For $\Delta_C = 2, k_0 \equiv 10 \pmod{14}$: every member is refuted by stage $s \le 3$ according to $k_0 \bmod 56 \in \{10, 24, 38, 52\}$ ($24, 52 \mapsto s = 1$; $10 \mapsto s = 2$; $38 \mapsto s = 3$).
+     - For $\Delta_C = 4, k_0 \equiv 6 \pmod{14}$: subfamilies split 2-adically ($k_0 \equiv 6, 34 \pmod{56}$ refuted at $s = 0$; $k_0 \equiv 48 \pmod{56}$ refuted at $s = 1$; $k_0 \equiv 20 \pmod{56}$ splits mod $112, 224, \dots$).
