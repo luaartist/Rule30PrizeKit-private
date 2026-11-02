@@ -38,39 +38,146 @@ image = (
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 
 
-@app.function(image=image, volumes={"/work": volume}, timeout=3600, cpu=8.0, memory=16384)
-def lean_check(name: str = "Delta7PortScratch.lean") -> dict:
+def _run_lean_verbose(
+    cmd: list[str],
+    cwd: str = "/work",
+    env: dict | None = None,
+    heartbeat_sec: float = 5.0,
+    label: str = "lean",
+) -> tuple[int, float, int, str, str]:
+    """Run a Lean command with live stdout/stderr streaming and periodic
+    /proc/<pid> CPU/thread/RSS telemetry heartbeats printed to Modal logs."""
     import resource
     import subprocess
+    import threading
     import time
     from pathlib import Path
 
+    print(f"[{label}:START] cmd={' '.join(cmd)} cwd={cwd}", flush=True)
+    start = time.time()
+    proc = subprocess.Popen(
+        cmd,
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+
+    stdout_lines: list[str] = []
+    stderr_lines: list[str] = []
+
+    def _reader(pipe, sink: list[str], stream_tag: str):
+        try:
+            for line in iter(pipe.readline, ""):
+                sink.append(line)
+                print(f"[{label}:{stream_tag}] {line.rstrip()}", flush=True)
+        finally:
+            pipe.close()
+
+    t_out = threading.Thread(target=_reader, args=(proc.stdout, stdout_lines, "OUT"), daemon=True)
+    t_err = threading.Thread(target=_reader, args=(proc.stderr, stderr_lines, "ERR"), daemon=True)
+    t_out.start()
+    t_err.start()
+
+    last_cpu_ticks: int | None = None
+    last_check_time: float = start
+
+    while proc.poll() is None:
+        time.sleep(heartbeat_sec)
+        if proc.poll() is not None:
+            break
+        now = time.time()
+        elapsed = now - start
+        dt = max(now - last_check_time, 1e-3)
+        try:
+            stat_parts = Path(f"/proc/{proc.pid}/stat").read_text().split()
+            utime_ticks = int(stat_parts[13])
+            stime_ticks = int(stat_parts[14])
+            total_ticks = utime_ticks + stime_ticks
+            status_map = {}
+            for sline in Path(f"/proc/{proc.pid}/status").read_text().splitlines():
+                if ":" in sline:
+                    k, v = sline.split(":", 1)
+                    status_map[k.strip()] = v.strip()
+            cores_active = (
+                (total_ticks - last_cpu_ticks) / 100.0 / dt
+                if last_cpu_ticks is not None
+                else (total_ticks / 100.0 / max(elapsed, 1e-3))
+            )
+            last_cpu_ticks = total_ticks
+            last_check_time = now
+            print(
+                f"[{label}:HEARTBEAT +{elapsed:6.1f}s] pid={proc.pid} "
+                f"state={status_map.get('State', '?')} "
+                f"threads={status_map.get('Threads', '?')} "
+                f"active_cores={cores_active:.2f} "
+                f"cpu_user={utime_ticks / 100.0:.1f}s "
+                f"cpu_sys={stime_ticks / 100.0:.1f}s "
+                f"rss={status_map.get('VmRSS', '?')}",
+                flush=True,
+            )
+        except Exception as exc:
+            print(f"[{label}:HEARTBEAT +{elapsed:6.1f}s] pid={proc.pid} running ({exc})", flush=True)
+
+    rc = proc.wait()
+    t_out.join(timeout=5.0)
+    t_err.join(timeout=5.0)
+    elapsed = time.time() - start
+    peak_kb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    stdout_str = "".join(stdout_lines)
+    stderr_str = "".join(stderr_lines)
+    print(
+        f"[{label}:DONE] exit={rc} elapsed={elapsed:.1f}s peak_rss={peak_kb / 1024.0:.1f}MB",
+        flush=True,
+    )
+    return rc, elapsed, peak_kb, stdout_str, stderr_str
+
+
+@app.function(image=image, volumes={"/work": volume}, timeout=3600, cpu=8.0, memory=16384)
+def lean_check(
+    name: str = "Delta7PortScratch.lean",
+    source_text: str | None = None,
+    heartbeat_sec: float = 5.0,
+) -> dict:
+    import hashlib
+    from pathlib import Path
+
     src = Path("/work") / name
-    if not src.exists():
+    if source_text is not None:
+        src.write_text(source_text, encoding="utf-8")
+        volume.commit()
+    elif not src.exists():
         return {"ok": False, "error": f"{src} not found in volume", "files": sorted(p.name for p in Path('/work').iterdir())}
     lean_bin = "/work/lean-toolchain-v4.35.0/bin/lean"
     if not Path(lean_bin).exists():
         lean_bin = "/root/.elan/bin/lean"
-    start = time.time()
-    proc = subprocess.run(
-        [lean_bin, str(src)],
-        capture_output=True, text=True, cwd="/work",
+    sha = hashlib.sha256(src.read_bytes()).hexdigest()
+    print(
+        f"[lean_check:INFO] file={src} bytes={src.stat().st_size} sha256={sha} toolchain={lean_bin}",
+        flush=True,
     )
-    elapsed = time.time() - start
-    peak_kb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-    (Path("/work") / f"{name}.modal.stdout.log").write_text(proc.stdout, encoding="utf-8")
-    (Path("/work") / f"{name}.modal.stderr.log").write_text(proc.stderr, encoding="utf-8")
+    rc, elapsed, peak_kb, stdout_str, stderr_str = _run_lean_verbose(
+        [lean_bin, str(src)],
+        cwd="/work",
+        heartbeat_sec=heartbeat_sec,
+        label=f"lean_check:{name}",
+    )
+    (Path("/work") / f"{name}.modal.stdout.log").write_text(stdout_str, encoding="utf-8")
+    (Path("/work") / f"{name}.modal.stderr.log").write_text(stderr_str, encoding="utf-8")
     (Path("/work") / f"{name}.modal.meta.txt").write_text(
-        f"exit={proc.returncode} elapsed_s={elapsed:.1f} peak_rss_kb={peak_kb} toolchain={TOOLCHAIN}\n",
+        f"exit={rc} elapsed_s={elapsed:.1f} peak_rss_kb={peak_kb} sha256={sha} toolchain={TOOLCHAIN}\n",
         encoding="utf-8")
     volume.commit()
     return {
-        "ok": proc.returncode == 0,
-        "exit": proc.returncode,
+        "ok": rc == 0,
+        "exit": rc,
         "elapsed_s": round(elapsed, 1),
         "peak_rss_mb": round(peak_kb / 1024, 1),
-        "stdout_tail": proc.stdout[-3000:],
-        "stderr_tail": proc.stderr[-3000:],
+        "source_sha256": sha,
+        "stdout_tail": stdout_str[-3000:],
+        "stderr_tail": stderr_str[-3000:],
     }
 
 
@@ -117,18 +224,23 @@ def bootstrap_volume_toolchain() -> dict:
 
 
 @app.function(image=image, volumes={"/work": volume}, timeout=3600, cpu=8.0, memory=16384)
-def build_olean(name: str = "Delta7PortScratch.lean") -> dict:
+def build_olean(
+    name: str = "Delta7PortScratch.lean",
+    source_text: str | None = None,
+    heartbeat_sec: float = 5.0,
+) -> dict:
     """Compile /work/<name> once and store .olean/.ilean build artifacts in
     /work/build/ so later runs can `import` the module for rapid audits.
-    Records the source SHA-256 the olean was built from."""
+    Records the source SHA-256 the olean was built from and streams live
+    telemetry heartbeats every `heartbeat_sec` seconds."""
     import hashlib
-    import resource
-    import subprocess
-    import time
     from pathlib import Path
 
     src = Path("/work") / name
-    if not src.exists():
+    if source_text is not None:
+        src.write_text(source_text, encoding="utf-8")
+        volume.commit()
+    elif not src.exists():
         return {"ok": False, "error": f"{src} not found in volume"}
     lean_bin = "/work/lean-toolchain-v4.35.0/bin/lean"
     if not Path(lean_bin).exists():
@@ -137,21 +249,26 @@ def build_olean(name: str = "Delta7PortScratch.lean") -> dict:
     build.mkdir(exist_ok=True)
     module = src.stem
     sha = hashlib.sha256(src.read_bytes()).hexdigest()
-    start = time.time()
-    proc = subprocess.run(
+    print(
+        f"[build_olean:INFO] module={module} file={src} bytes={src.stat().st_size} sha256={sha} toolchain={lean_bin}",
+        flush=True,
+    )
+    rc, elapsed, peak_kb, stdout_str, stderr_str = _run_lean_verbose(
         [lean_bin, "-o", str(build / f"{module}.olean"),
          "-i", str(build / f"{module}.ilean"), str(src)],
-        capture_output=True, text=True, cwd="/work")
-    elapsed = time.time() - start
+        cwd="/work",
+        heartbeat_sec=heartbeat_sec,
+        label=f"build_olean:{module}",
+    )
     (build / f"{module}.source.sha256").write_text(sha + "\n", encoding="utf-8")
-    (build / f"{module}.build.stdout.log").write_text(proc.stdout, encoding="utf-8")
-    (build / f"{module}.build.stderr.log").write_text(proc.stderr, encoding="utf-8")
+    (build / f"{module}.build.stdout.log").write_text(stdout_str, encoding="utf-8")
+    (build / f"{module}.build.stderr.log").write_text(stderr_str, encoding="utf-8")
     volume.commit()
-    return {"ok": proc.returncode == 0, "exit": proc.returncode,
+    return {"ok": rc == 0, "exit": rc,
             "elapsed_s": round(elapsed, 1),
-            "peak_rss_mb": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024, 1),
+            "peak_rss_mb": round(peak_kb / 1024, 1),
             "module": module, "source_sha256": sha,
-            "stdout_tail": proc.stdout[-2000:], "stderr_tail": proc.stderr[-2000:]}
+            "stdout_tail": stdout_str[-2000:], "stderr_tail": stderr_str[-2000:]}
 
 
 @app.function(image=image, volumes={"/work": volume}, timeout=900, cpu=4.0, memory=8192)
@@ -159,42 +276,61 @@ def quick_audit(module: str = "Delta7PortScratch") -> dict:
     """Rapid-start check: import the prebuilt olean (no recompile of the big
     file) and re-run the #print axioms audit in seconds."""
     import os
-    import subprocess
-    import time
+    import re
     from pathlib import Path
 
+    module = Path(module).stem
     lean_bin = "/work/lean-toolchain-v4.35.0/bin/lean"
     if not Path(lean_bin).exists():
         lean_bin = "/root/.elan/bin/lean"
-    audit = Path("/work/build/Audit.lean")
+    m = re.search(r"Delta(\d+)", module)
+    delta_num = m.group(1) if m else "7"
+    audit = Path(f"/work/build/Audit_{module}.lean")
     audit.write_text(
         f"import {module}\n"
         "open WolframRule30CertificateSoundness\n"
-        "#print axioms delta7_slice_complete_exclusion\n"
-        "#print axioms delta7_branch_a_complete_exclusion\n"
-        "#print axioms delta7_forestF_sem_valid\n"
-        "#print axioms delta7_forestT_sem_valid\n",
+        f"#print axioms delta{delta_num}_slice_complete_exclusion\n"
+        f"#print axioms delta{delta_num}_branch_a_complete_exclusion\n",
         encoding="utf-8")
     env = dict(os.environ)
     env["LEAN_PATH"] = "/work/build"
-    start = time.time()
-    proc = subprocess.run([lean_bin, str(audit)], capture_output=True, text=True,
-                          cwd="/work/build", env=env)
-    return {"ok": proc.returncode == 0, "exit": proc.returncode,
-            "elapsed_s": round(time.time() - start, 1),
-            "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()}
+    rc, elapsed, peak_kb, stdout_str, stderr_str = _run_lean_verbose(
+        [lean_bin, str(audit)],
+        cwd="/work/build",
+        env=env,
+        heartbeat_sec=2.0,
+        label=f"quick_audit:{module}",
+    )
+    return {"ok": rc == 0, "exit": rc,
+            "elapsed_s": round(elapsed, 1),
+            "peak_rss_mb": round(peak_kb / 1024, 1),
+            "module": module,
+            "stdout": stdout_str.strip(), "stderr": stderr_str.strip()}
 
 
 @app.local_entrypoint()
 def main(name: str = "Delta7PortScratch.lean", smoke_only: bool = False,
-         bootstrap: bool = False, build: bool = False, audit: bool = False):
+         bootstrap: bool = False, build: bool = False, audit: bool = False,
+         heartbeat_sec: float = 5.0):
+    from pathlib import Path
+
+    repo_root = Path(__file__).resolve().parents[2]
+    local_candidates = [Path(name), repo_root / name, Path(__file__).resolve().parent / name]
+    source_text = None
+    for cand in local_candidates:
+        if cand.is_file():
+            source_text = cand.read_text(encoding="utf-8")
+            print(f"[local-sync] Uploading {cand} ({len(source_text)} chars) -> /work/{Path(name).name}")
+            name = Path(name).name
+            break
+
     if bootstrap:
         print(bootstrap_volume_toolchain.remote())
     elif build:
-        print(build_olean.remote(name))
+        print(build_olean.remote(name, source_text=source_text, heartbeat_sec=heartbeat_sec))
     elif audit:
-        print(quick_audit.remote())
+        print(quick_audit.remote(Path(name).stem))
     elif smoke_only:
         print(smoke.remote())
     else:
-        print(lean_check.remote(name))
+        print(lean_check.remote(name, source_text=source_text, heartbeat_sec=heartbeat_sec))

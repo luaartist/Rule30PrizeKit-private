@@ -30,11 +30,102 @@ image = (
 volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 
 
-@app.function(image=image, volumes={"/work": volume}, timeout=3600, cpu=8.0, memory=16384)
-def upload_and_build_olean(name: str, content: str) -> dict:
+def _run_lean_verbose(
+    cmd: list[str],
+    cwd: str = "/work",
+    env: dict | None = None,
+    heartbeat_sec: float = 5.0,
+    label: str = "lean",
+) -> tuple[int, float, int, str, str]:
     import resource
     import subprocess
+    import threading
     import time
+    from pathlib import Path
+
+    print(f"[{label}:START] cmd={' '.join(cmd)} cwd={cwd}", flush=True)
+    start = time.time()
+    proc = subprocess.Popen(
+        cmd,
+        cwd=cwd,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        bufsize=1,
+    )
+    stdout_lines: list[str] = []
+    stderr_lines: list[str] = []
+
+    def _reader(pipe, sink: list[str], stream_tag: str):
+        try:
+            for line in iter(pipe.readline, ""):
+                sink.append(line)
+                print(f"[{label}:{stream_tag}] {line.rstrip()}", flush=True)
+        finally:
+            pipe.close()
+
+    t_out = threading.Thread(target=_reader, args=(proc.stdout, stdout_lines, "OUT"), daemon=True)
+    t_err = threading.Thread(target=_reader, args=(proc.stderr, stderr_lines, "ERR"), daemon=True)
+    t_out.start()
+    t_err.start()
+
+    last_cpu_ticks: int | None = None
+    last_check_time: float = start
+
+    while proc.poll() is None:
+        time.sleep(heartbeat_sec)
+        if proc.poll() is not None:
+            break
+        now = time.time()
+        elapsed = now - start
+        dt = max(now - last_check_time, 1e-3)
+        try:
+            stat_parts = Path(f"/proc/{proc.pid}/stat").read_text().split()
+            utime_ticks = int(stat_parts[13])
+            stime_ticks = int(stat_parts[14])
+            total_ticks = utime_ticks + stime_ticks
+            status_map = {}
+            for sline in Path(f"/proc/{proc.pid}/status").read_text().splitlines():
+                if ":" in sline:
+                    k, v = sline.split(":", 1)
+                    status_map[k.strip()] = v.strip()
+            cores_active = (
+                (total_ticks - last_cpu_ticks) / 100.0 / dt
+                if last_cpu_ticks is not None
+                else (total_ticks / 100.0 / max(elapsed, 1e-3))
+            )
+            last_cpu_ticks = total_ticks
+            last_check_time = now
+            print(
+                f"[{label}:HEARTBEAT +{elapsed:6.1f}s] pid={proc.pid} "
+                f"state={status_map.get('State', '?')} "
+                f"threads={status_map.get('Threads', '?')} "
+                f"active_cores={cores_active:.2f} "
+                f"cpu_user={utime_ticks / 100.0:.1f}s "
+                f"cpu_sys={stime_ticks / 100.0:.1f}s "
+                f"rss={status_map.get('VmRSS', '?')}",
+                flush=True,
+            )
+        except Exception as exc:
+            print(f"[{label}:HEARTBEAT +{elapsed:6.1f}s] pid={proc.pid} running ({exc})", flush=True)
+
+    rc = proc.wait()
+    t_out.join(timeout=5.0)
+    t_err.join(timeout=5.0)
+    elapsed = time.time() - start
+    peak_kb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    stdout_str = "".join(stdout_lines)
+    stderr_str = "".join(stderr_lines)
+    print(
+        f"[{label}:DONE] exit={rc} elapsed={elapsed:.1f}s peak_rss={peak_kb / 1024.0:.1f}MB",
+        flush=True,
+    )
+    return rc, elapsed, peak_kb, stdout_str, stderr_str
+
+
+@app.function(image=image, volumes={"/work": volume}, timeout=3600, cpu=8.0, memory=16384)
+def upload_and_build_olean(name: str, content: str, heartbeat_sec: float = 5.0) -> dict:
     from pathlib import Path
 
     volume.reload()
@@ -49,9 +140,12 @@ def upload_and_build_olean(name: str, content: str) -> dict:
     build.mkdir(exist_ok=True)
     module = src.stem
     sha = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    print(
+        f"[upload_and_build_olean:INFO] module={module} bytes={len(content)} sha256={sha}",
+        flush=True,
+    )
 
-    start = time.time()
-    proc = subprocess.run(
+    rc, elapsed, peak_kb, stdout_str, stderr_str = _run_lean_verbose(
         [
             lean_bin,
             "-o",
@@ -60,30 +154,28 @@ def upload_and_build_olean(name: str, content: str) -> dict:
             str(build / f"{module}.ilean"),
             str(src),
         ],
-        capture_output=True,
-        text=True,
         cwd="/work",
+        heartbeat_sec=heartbeat_sec,
+        label=f"build_olean:{module}",
     )
-    elapsed = time.time() - start
-    peak_kb = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
 
     (build / f"{module}.source.sha256").write_text(sha + "\n", encoding="utf-8")
-    (build / f"{module}.build.stdout.log").write_text(proc.stdout, encoding="utf-8")
-    (build / f"{module}.build.stderr.log").write_text(proc.stderr, encoding="utf-8")
-    (Path("/work") / f"{name}.modal.stdout.log").write_text(proc.stdout, encoding="utf-8")
-    (Path("/work") / f"{name}.modal.stderr.log").write_text(proc.stderr, encoding="utf-8")
+    (build / f"{module}.build.stdout.log").write_text(stdout_str, encoding="utf-8")
+    (build / f"{module}.build.stderr.log").write_text(stderr_str, encoding="utf-8")
+    (Path("/work") / f"{name}.modal.stdout.log").write_text(stdout_str, encoding="utf-8")
+    (Path("/work") / f"{name}.modal.stderr.log").write_text(stderr_str, encoding="utf-8")
     volume.commit()
 
     return {
         "name": name,
         "module": module,
-        "ok": proc.returncode == 0,
-        "exit": proc.returncode,
+        "ok": rc == 0,
+        "exit": rc,
         "elapsed_s": round(elapsed, 1),
         "peak_rss_mb": round(peak_kb / 1024, 1),
         "source_sha256": sha,
-        "stdout": proc.stdout,
-        "stderr": proc.stderr,
+        "stdout": stdout_str,
+        "stderr": stderr_str,
     }
 
 

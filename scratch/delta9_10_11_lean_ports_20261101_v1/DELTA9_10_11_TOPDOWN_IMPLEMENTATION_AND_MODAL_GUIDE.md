@@ -4,9 +4,9 @@
 
 This document records the architecture, kernel-reduction analysis, top-down state-sharing implementation (`checkCertTreeTopDown11`), and Modal / WSL Comparator execution instructions for the standalone Lean 4 Branch A slice certificate checkers:
 
-- [`Rule30Delta9SliceCertificateChecker.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/Rule30Delta9SliceCertificateChecker.lean) — **VERIFIED** (`EXIT=0`, `65.1s`, `0 sorryAx`, `0 native_decide`, axioms: `[propext, Classical.choice, Quot.sound]`)
-- [`Rule30Delta10SliceCertificateChecker.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/Rule30Delta10SliceCertificateChecker.lean) — **VERIFIED** (`EXIT=0`, `51.3s`, `0 sorryAx`, `0 native_decide`, axioms: `[propext, Classical.choice, Quot.sound]`)
-- [`Rule30Delta11SliceCertificateChecker.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/Rule30Delta11SliceCertificateChecker.lean) — **VERIFIED** (`EXIT=0`, `204.4s`, `0 sorryAx`, `0 native_decide`, axioms: `[propext, Classical.choice, Quot.sound]`, Top-Down State-Sharing Architecture `checkCertTreeTopDown11Fast`)
+- [`Rule30Delta9SliceCertificateChecker.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/Rule30Delta9SliceCertificateChecker.lean) — **VERIFIED** (`EXIT=0`, `65.1s` local / Modal `.olean` cached, `0 sorryAx`, `0 native_decide`, axioms: `[propext, Classical.choice, Quot.sound]`)
+- [`Rule30Delta10SliceCertificateChecker.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/Rule30Delta10SliceCertificateChecker.lean) — **VERIFIED** (`EXIT=0`, `51.3s` local / Modal `.olean` cached, `0 sorryAx`, `0 native_decide`, axioms: `[propext, Classical.choice, Quot.sound]`)
+- [`Rule30Delta11SliceCertificateChecker.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/Rule30Delta11SliceCertificateChecker.lean) — **VERIFIED** (`EXIT=0`, `204.4s` local / **`171.5s` on Modal** (`5808.2 MB` peak RSS, `.olean` cached at `/work/build/Rule30Delta11SliceCertificateChecker.olean`), `0 sorryAx`, `0 native_decide`, axioms: `[propext, Classical.choice, Quot.sound]`, Top-Down State-Sharing Architecture `checkCertTreeTopDown11Fast`)
 
 All three files are generated deterministically by [`generate_delta9_10_11_ports.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/delta9_10_11_lean_ports_20261101_v1/generate_delta9_10_11_ports.py) from the Wolfram BFS row outlines in:
 - [`delta9_bfs_rows.csv`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/parallel_modal_verification_20261028_v1/outlines/delta9_bfs_rows.csv) (`499` nodes across `3` Golden-Mean branches `1000`, `1001`, `1010`; `64` roots/branch)
@@ -75,9 +75,12 @@ Copy-Item "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\delta9_10_
 
 ### 3.2 Run Kernel Verification & Build `.olean` on Modal (`modal_lean_check.py`)
 
-The Modal app [`modal_lean_check.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/delta7_lean_port_handoff_20261028_v1/modal_lean_check.py) mounts the persistent Modal volume `rule30-lean-cache-v1` (with `leanprover/lean4:v4.28.0` pre-bootstrapped) and runs `lean` + `lake env lean -o` in the cloud:
+The Modal app [`modal_lean_check.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/delta7_lean_port_handoff_20261028_v1/modal_lean_check.py) mounts the persistent Modal volume `rule30-lean-work` (with `leanprover/lean4:v4.35.0` pre-bootstrapped) and automatically syncs the local `.lean` source file (`[local-sync]`) into `/work/<name>` before running `lean -o /work/build/<module>.olean`:
 
 ```powershell
+# Optional explicit volume sync (also performed automatically by modal_lean_check.py [local-sync])
+modal volume put rule30-lean-work "C:\Users\walla\source\repos\Rule30PrizeKit-private\Rule30Delta11SliceCertificateChecker.lean" /Rule30Delta11SliceCertificateChecker.lean --force
+
 # Verify and build Delta = 9 on Modal
 $env:PYTHONUTF8="1"; modal run "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\delta7_lean_port_handoff_20261028_v1\modal_lean_check.py" --build --name Rule30Delta9SliceCertificateChecker.lean
 
@@ -88,12 +91,12 @@ $env:PYTHONUTF8="1"; modal run "C:\Users\walla\source\repos\Rule30PrizeKit-priva
 $env:PYTHONUTF8="1"; modal run "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\delta7_lean_port_handoff_20261028_v1\modal_lean_check.py" --build --name Rule30Delta11SliceCertificateChecker.lean
 ```
 
-### 3.3 Run Full Dual-Profile Stack on Modal (`modal_lean_fullstack_app.py`)
+### 3.3 Run Full Dual-Profile Stack on Modal (`modal_fullstack_lean_platform.py`)
 
 To verify against both Profile A (`wolfram-supplied`) and Profile B (`fullstack-mathlib-torchlean-physlean`):
 
 ```powershell
-$env:PYTHONUTF8="1"; modal run "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\comparator_lane_b_20261028_v1\modal_lean_fullstack_app.py" --mode check-file --name Rule30Delta11SliceCertificateChecker.lean
+$env:PYTHONUTF8="1"; modal run "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\comparator_lane_b_20261028_v1\modal_fullstack_lean_platform.py" --profile wolfram-supplied --mode build
 ```
 
 ### 3.4 Run Local `lean.exe` or WSL `comparator`
