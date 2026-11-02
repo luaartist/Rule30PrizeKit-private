@@ -27,6 +27,147 @@ def alternatingPrefixCarrier (i : Nat) : Bool :=
 def alternatingTriangleValue (d r : Nat) : Bool :=
   reconLeft alternatingPrefixCarrier d r
 
+theorem alternatingPrefixCarrier_add_two (i : Nat) :
+    alternatingPrefixCarrier (i + 2) = alternatingPrefixCarrier i := by
+  unfold alternatingPrefixCarrier
+  have hMod : (i + 2) % 2 = i % 2 := Nat.add_mod_right i 2
+  rw [hMod]
+
+theorem reconLeft_shift_any (a : Nat → Bool) :
+    ∀ (d r : Nat), reconLeft a d (r + 2) = reconLeft (fun i => a (i + 1)) d r
+  | 0, r => by
+      dsimp [reconLeft]
+      rw [Nat.add_mod_right r 2]
+  | 1, r => by
+      dsimp [reconLeft]
+      have hMod : (r + 2) % 2 = r % 2 := Nat.add_mod_right r 2
+      have hMod1 : (r + 3) % 2 = (r + 1) % 2 := by
+        change ((r + 1) + 2) % 2 = (r + 1) % 2
+        exact Nat.add_mod_right (r + 1) 2
+      have hDiv : (r + 2) / 2 = r / 2 + 1 := by omega
+      by_cases hEven : r % 2 = 0
+      · simp [hMod, hMod1, hEven]
+      · simp [hMod, hMod1, hEven, hDiv]
+  | d + 2, r => by
+      rw [reconLeft_succ_succ, reconLeft_succ_succ]
+      rw [reconLeft_shift_any a (d + 1) r,
+          reconLeft_shift_any a d r,
+          reconLeft_shift_any a (d + 1) (r + 1)]
+
+theorem alternatingTriangleValue_row_add_four (d r : Nat) :
+    alternatingTriangleValue d (r + 4) = alternatingTriangleValue d r := by
+  unfold alternatingTriangleValue
+  have h1 := reconLeft_shift_any alternatingPrefixCarrier d (r + 2)
+  have h2 := reconLeft_shift_any (fun i => alternatingPrefixCarrier (i + 1)) d r
+  have hEq : (r + 2) + 2 = r + 4 := by omega
+  rw [hEq] at h1
+  rw [h1, h2]
+  have hFun : (fun i => alternatingPrefixCarrier (i + 1 + 1)) = alternatingPrefixCarrier := by
+    funext i
+    exact alternatingPrefixCarrier_add_two i
+  rw [hFun]
+
+theorem alternatingTriangleValue_row_mod_four (d r : Nat) :
+    alternatingTriangleValue d r = alternatingTriangleValue d (r % 4) := by
+  have hStep : ∀ (q r0 : Nat), alternatingTriangleValue d (r0 + 4 * q) = alternatingTriangleValue d r0 := by
+    intro q
+    induction q with
+    | zero => intro r0; rfl
+    | succ q ih =>
+        intro r0
+        have hAdd : r0 + 4 * (q + 1) = (r0 + 4 * q) + 4 := by omega
+        rw [hAdd, alternatingTriangleValue_row_add_four d (r0 + 4 * q), ih r0]
+  have hDecomp : r = r % 4 + 4 * (r / 4) := (Nat.mod_add_div r 4).symm
+  conv => lhs; rw [hDecomp]
+  exact hStep (r / 4) (r % 4)
+
+theorem alternatingTriangleValue_depth_add_seven_pair :
+    ∀ (d : Nat),
+      (∀ r : Nat, alternatingTriangleValue (d + 7) r = alternatingTriangleValue d r) ∧
+      (∀ r : Nat, alternatingTriangleValue (d + 8) r = alternatingTriangleValue (d + 1) r)
+  | 0 => by
+      refine ⟨?_, ?_⟩
+      · intro r
+        rw [alternatingTriangleValue_row_mod_four 7 r, alternatingTriangleValue_row_mod_four 0 r]
+        have hRem : r % 4 = 0 ∨ r % 4 = 1 ∨ r % 4 = 2 ∨ r % 4 = 3 := by omega
+        rcases hRem with h0 | h1 | h2 | h3
+        · rw [h0]; rfl
+        · rw [h1]; rfl
+        · rw [h2]; rfl
+        · rw [h3]; rfl
+      · intro r
+        rw [alternatingTriangleValue_row_mod_four 8 r, alternatingTriangleValue_row_mod_four 1 r]
+        have hRem : r % 4 = 0 ∨ r % 4 = 1 ∨ r % 4 = 2 ∨ r % 4 = 3 := by omega
+        rcases hRem with h0 | h1 | h2 | h3
+        · rw [h0]; rfl
+        · rw [h1]; rfl
+        · rw [h2]; rfl
+        · rw [h3]; rfl
+  | d + 1 => by
+      obtain ⟨ih0, ih1⟩ := alternatingTriangleValue_depth_add_seven_pair d
+      refine ⟨ih1, ?_⟩
+      intro r
+      unfold alternatingTriangleValue at ih0 ih1 ⊢
+      have hL : d + 1 + 8 = (d + 7) + 2 := by omega
+      have hR : d + 1 + 1 = d + 2 := by omega
+      rw [hL, hR,
+          reconLeft_succ_succ alternatingPrefixCarrier (d + 7) r,
+          reconLeft_succ_succ alternatingPrefixCarrier d r]
+      have h1 : d + 7 + 1 = d + 8 := by omega
+      rw [h1, ih1 r, ih0 r, ih1 (r + 1)]
+
+/-- **PROVED (Zero `sorry`)**: Exact $7 \times 4$ Toroidal Crystal Periodicity of `alternatingTriangleValue`. -/
+theorem alternatingTriangleValue_mod_seven_four (d r : Nat) :
+    alternatingTriangleValue d r = alternatingTriangleValue (d % 7) (r % 4) := by
+  have hStep : ∀ (q d0 : Nat), alternatingTriangleValue (d0 + 7 * q) r = alternatingTriangleValue d0 r := by
+    intro q
+    induction q with
+    | zero => intro d0; rfl
+    | succ q ih =>
+        intro d0
+        have hAdd : d0 + 7 * (q + 1) = (d0 + 7 * q) + 7 := by omega
+        rw [hAdd, (alternatingTriangleValue_depth_add_seven_pair (d0 + 7 * q)).1 r, ih d0]
+  have hDecomp : d = d % 7 + 7 * (d / 7) := (Nat.mod_add_div d 7).symm
+  conv => lhs; rw [hDecomp]
+  rw [hStep (d / 7) (d % 7)]
+  exact alternatingTriangleValue_row_mod_four (d % 7) r
+
+/-- **PROVED (Zero `sorry`)**:
+    No carrier `b` that alternates (`b i = decide (i % 2 = 1)`) up to `M / 2` can survive
+    stages `s = 0` and `s = 1` of `SubDiagSurvives b M`. -/
+theorem alternating_prefix_refuted_by_stage_one
+    (b : Nat → Bool) (M : Nat)
+    (hAlt : ∀ i : Nat, i ≤ M / 2 → b i = decide (i % 2 = 1))
+    (hSurv : SubDiagSurvives b M) : False := by
+  have h00 : subDiag b M 0 0 = alternatingTriangleValue (M % 7) 0 := by
+    unfold subDiag alternatingTriangleValue
+    rw [Nat.add_zero, Nat.add_zero]
+    rw [reconLeft_cone_locality b alternatingPrefixCarrier M 0 (fun i hi => hAlt i (by omega))]
+    exact alternatingTriangleValue_mod_seven_four M 0
+  have h10 : subDiag b M 1 0 = alternatingTriangleValue (M % 7) 1 := by
+    unfold subDiag alternatingTriangleValue
+    rw [Nat.add_zero, Nat.zero_add]
+    rw [reconLeft_cone_locality b alternatingPrefixCarrier M 1 (fun i hi => hAlt i (by omega))]
+    exact alternatingTriangleValue_mod_seven_four M 1
+  have h01 : subDiag b M 0 1 = alternatingTriangleValue ((M + 1) % 7) 1 := by
+    unfold subDiag alternatingTriangleValue
+    rw [Nat.add_zero]
+    rw [reconLeft_cone_locality b alternatingPrefixCarrier (M + 1) 1 (fun i hi => hAlt i (by omega))]
+    exact alternatingTriangleValue_mod_seven_four (M + 1) 1
+  have hs0 := hSurv 0
+  have hs1 := hSurv 1
+  have hM7 : M % 7 = 0 ∨ M % 7 = 1 ∨ M % 7 = 2 ∨ M % 7 = 3 ∨
+             M % 7 = 4 ∨ M % 7 = 5 ∨ M % 7 = 6 := by omega
+  rcases hM7 with hm0 | hm1 | hm2 | hm3 | hm4 | hm5 | hm6
+  · have h := hs0.2; rw [h10, hm0] at h; revert h; decide
+  · have h := hs1.1; have hm1' : (M + 1) % 7 = 2 := by omega
+    rw [h01, hm1'] at h; revert h; decide
+  · have h := hs0.1; rw [h00, hm2] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm3] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm4] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm5] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm6] at h; revert h; decide
+
 def separatorFaultDepth (k0 s : Nat) : Nat :=
   2 * k0 + 4 + s
 
@@ -117,7 +258,7 @@ theorem fault_line_initial_defect
 theorem defect_propagation_forces_adjacent_ones
     (b : Nat → Bool) (M k0 : Nat)
     (hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0) (hlt : 2 * k0 < M)
-    (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 + 2) = true)
+    (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 - 1) = true)
     (hDefect : FaultLineDefectAt b k0 1 (2 * k0 + 3))
     (hPinch : BranchCTailPinchedUpTo b M k0 (branchCHorizon M k0)) :
     TailForcesAdjacentOnes b k0 (branchCHorizon M k0) := by
@@ -127,7 +268,7 @@ theorem branch_c_fault_wavefront_forces_adjacent_ones
     (b : Nat → Bool) (M k0 : Nat)
     (hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0) (hlt : 2 * k0 < M)
     (_hAlt : ∀ i : Nat, i < k0 → b i = decide (i % 2 = 1))
-    (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 + 2) = true)
+    (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 - 1) = true)
     (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
     (hPinch : BranchCTailPinchedUpTo b M k0 (branchCHorizon M k0)) :
     TailForcesAdjacentOnes b k0 (branchCHorizon M k0) := by
@@ -158,7 +299,7 @@ theorem branch_c_route_b_stage_probe_refutation
     (b : Nat → Bool) (M k0 : Nat)
     (hk0 : 4 ≤ k0) (hEven : k0 % 2 = 0) (hlt : 2 * k0 < M)
     (hAlt : ∀ i : Nat, i < k0 → b i = decide (i % 2 = 1))
-    (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 + 2) = true)
+    (hz0 : b k0 = false) (hz1 : b (k0 + 1) = false) (hz2 : b (k0 - 1) = true)
     (hGM : GoldenMean b) :
     ∃ s : Nat, s ≤ branchCHorizon M k0 ∧
       (subDiag b M 0 s = false ∨ subDiag b M 1 s = false) := by

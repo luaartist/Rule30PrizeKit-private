@@ -151,6 +151,18 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms delta2_branch_a_exclusion
 #print axioms branch_a_delta_le_4_exclusion
 #print axioms delta2_four_vector_center_complete_exclusion
+#print axioms branch_b_zeroFirst_two_preserves_subdiag
+#print axioms branch_b_zeroFirst_two_reduces_to_branch_a
+#print axioms period_two_aligned_onset
+#print axioms right_col_carrier_golden_mean
+#print axioms reconLeft_eq_spacetime_cell
+#print axioms right_col_carrier_subdiag_j1_pinning
+#print axioms right_col_carrier_subdiag_survives
+#print axioms bit0_shielding_preserves_subdiag
+#print axioms bit0_shielding_preserves_survival
+#print axioms shielded_carrier_branch_c_of_b1_b3
+#print axioms shielded_carrier_three_way_dichotomy
+#print axioms period_two_center_dichotomy
 #print axioms section1ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

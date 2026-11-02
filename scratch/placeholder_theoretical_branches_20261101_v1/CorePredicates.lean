@@ -190,7 +190,7 @@ def BranchCSurvives (b : Nat → Bool) (M k0 : Nat) : Prop :=
   (∀ i : Nat, i < k0 → b i = decide (i % 2 = 1)) ∧
   b k0 = false ∧
   b (k0 + 1) = false ∧
-  b (k0 + 2) = true ∧
+  b (k0 - 1) = true ∧
   GoldenMean b ∧
   SubDiagSurvives b M
 
