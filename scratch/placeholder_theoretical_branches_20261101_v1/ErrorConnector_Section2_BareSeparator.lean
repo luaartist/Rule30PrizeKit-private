@@ -932,6 +932,414 @@ theorem branch_c_delta4_non_mod112_20_exclusion
     exact branch_c_delta4_mod112_76_exclusion b k0 h76 hSurv
   · exact branch_c_delta4_non_mod56_20_exclusion b k0 h56 hSurv
 
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Lemma 27 (`0 sorry`) — Stage-1 Bit Forcing for `k0 % 112 = 20` at `M = 2 * k0 + 4`**:
+    Whenever `k0 % 112 = 20` and `BranchCSurvives b (2 * k0 + 4) k0`, stage `s = 1` uniquely forces
+    `b (k0 + 2) = true` and `b (k0 + 3) = false`. -/
+theorem branch_c_delta4_mod112_20_forces_b2_b3
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod112 : k0 % 112 = 20)
+    (hSurv : BranchCSurvives b (2 * k0 + 4) k0) :
+    b (k0 + 2) = true ∧ b (k0 + 3) = false := by
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 4) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have hGM2 : (b (k0 + 2) && b (k0 + 3)) = false := hSurv.2.2.2.2.2.2.2.1 (k0 + 2)
+  have hs1_0 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * k0 + 3) % 224) 1).v2 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 1).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 4 + 1 = (2 * k0 + 3) + 2 := by omega
+    have hR : 1 + 0 = 1 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v2 b k0 hEven hTri hz1 (2 * k0 + 3) 1 (by omega)] at h
+    exact h
+  have hs1_1 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * k0 + 2) % 224) 2).v3 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 1).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 4 + 1 = (2 * k0 + 2) + 3 := by omega
+    have hR : 1 + 1 = 2 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v3 b k0 hEven hTri hz1 (2 * k0 + 2) 2 (by omega)] at h
+    exact h
+  have ht3 : (2 * k0 + 3) % 224 = 43 := by omega
+  have ht2 : (2 * k0 + 2) % 224 = 42 := by omega
+  rw [ht3] at hs1_0; rw [ht2] at hs1_1
+  revert hs1_0 hs1_1 hGM2
+  generalize b (k0 + 2) = b2; generalize b (k0 + 3) = b3
+  cases b2 <;> cases b3 <;> decide
+
+/-- 9-diagonal post-fault state tracking `d + r = 2 * k0 + 5 .. 2 * k0 + 13`
+    when `b (k0 + 2) = true` and `b (k0 + 3) = false`. -/
+structure PostFaultState9 where
+  v1 : Bool
+  v2 : Bool
+  v3 : Bool
+  v4 : Bool
+  v5 : Bool
+  v6 : Bool
+  v7 : Bool
+  v8 : Bool
+  v9 : Bool
+  deriving DecidableEq, Repr
+
+def postFaultInit9 (b4 b5 : Bool) : PostFaultState9 :=
+  ⟨true, true, false, false, false, !b4, true, xor b4 b5, !(b4 && b5)⟩
+
+def postFaultStep9 (t r : Nat) (s : PostFaultState9) : PostFaultState9 :=
+  match s with
+  | ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9⟩ =>
+    let f0 := alternatingTriangleValue (t % 7) (r % 4)
+    let f1 := !(alternatingTriangleValue ((t + 1) % 7) (r % 4))
+    strictBool (recoverLeftBit f1 f0 v1) fun n1 =>
+    strictBool (recoverLeftBit n1 f1 v2) fun n2 =>
+    strictBool (recoverLeftBit n2 n1 v3) fun n3 =>
+    strictBool (recoverLeftBit n3 n2 v4) fun n4 =>
+    strictBool (recoverLeftBit n4 n3 v5) fun n5 =>
+    strictBool (recoverLeftBit n5 n4 v6) fun n6 =>
+    strictBool (recoverLeftBit n6 n5 v7) fun n7 =>
+    strictBool (recoverLeftBit n7 n6 v8) fun n8 =>
+    strictBool (recoverLeftBit n8 n7 v9) fun n9 =>
+    ⟨n1, n2, n3, n4, n5, n6, n7, n8, n9⟩
+
+theorem postFaultStep9_eq (t r : Nat) (s : PostFaultState9) :
+    postFaultStep9 t r s =
+      let f0 := alternatingTriangleValue (t % 7) (r % 4)
+      let f1 := !(alternatingTriangleValue ((t + 1) % 7) (r % 4))
+      let n1 := recoverLeftBit f1 f0 s.v1
+      let n2 := recoverLeftBit n1 f1 s.v2
+      let n3 := recoverLeftBit n2 n1 s.v3
+      let n4 := recoverLeftBit n3 n2 s.v4
+      let n5 := recoverLeftBit n4 n3 s.v5
+      let n6 := recoverLeftBit n5 n4 s.v6
+      let n7 := recoverLeftBit n6 n5 s.v7
+      let n8 := recoverLeftBit n7 n6 s.v8
+      let n9 := recoverLeftBit n8 n7 s.v9
+      ⟨n1, n2, n3, n4, n5, n6, n7, n8, n9⟩ := by
+  rcases s with ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9⟩
+  unfold postFaultStep9
+  dsimp only
+  repeat rw [strictBool_eq]
+
+def postFaultVec9 (b4 b5 : Bool) : Nat → Nat → PostFaultState9
+  | 0, _ => postFaultInit9 b4 b5
+  | t + 1, r => postFaultStep9 t r (postFaultVec9 b4 b5 t (r + 1))
+
+theorem postFaultVec9_succ (b4 b5 : Bool) (t r : Nat) :
+    postFaultVec9 b4 b5 (t + 1) r = postFaultStep9 t r (postFaultVec9 b4 b5 t (r + 1)) := rfl
+
+theorem reconLeft_at_row_2k0_add_4_9 (b : Nat → Bool) (k0 m : Nat)
+    (hb2 : b (k0 + 2) = true) (hb3 : b (k0 + 3) = false) (hm : m ≤ 9) :
+    reconLeft b m (2 * k0 + 4) =
+      reconLeft (fun i =>
+        if i = 0 then true
+        else if i = 1 then false
+        else if i = 2 then b (k0 + 4)
+        else b (k0 + 5)) m 0 := by
+  have hRow : 2 * k0 + 4 = 2 * (k0 + 2) + 0 := by omega
+  rw [hRow, reconLeft_shift_even b (k0 + 2) m 0]
+  apply reconLeft_cone_locality
+  intro i hi
+  by_cases hi0 : i = 0
+  · subst hi0; simp [hb2]
+  · by_cases hi1 : i = 1
+    · subst hi1
+      have hIdx : k0 + 2 + 1 = k0 + 3 := by omega
+      simp [hIdx, hb3]
+    · by_cases hi2 : i = 2
+      · subst hi2
+        have hIdx : k0 + 2 + 2 = k0 + 4 := by omega
+        simp [hIdx]
+      · have hi3 : i = 3 := by omega
+        subst hi3
+        have hIdx : k0 + 2 + 3 = k0 + 5 := by omega
+        simp [hIdx]
+
+/-- **Section 2 Proof-Mined Theorem 28 (`0 sorry`) — Exact 9-Diagonal Post-Fault Transducer Equivalence**: -/
+theorem postFaultVec9_eq_reconLeft
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false)
+    (hb2 : b (k0 + 2) = true)
+    (hb3 : b (k0 + 3) = false) :
+    ∀ (t r : Nat), t + r = 2 * k0 + 4 →
+      postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) t r =
+        ⟨reconLeft b (t + 1) r,
+         reconLeft b (t + 2) r,
+         reconLeft b (t + 3) r,
+         reconLeft b (t + 4) r,
+         reconLeft b (t + 5) r,
+         reconLeft b (t + 6) r,
+         reconLeft b (t + 7) r,
+         reconLeft b (t + 8) r,
+         reconLeft b (t + 9) r⟩
+  | 0, r, hSum => by
+      have hr : r = 2 * k0 + 4 := by omega
+      subst hr
+      simp only [Nat.zero_add]
+      rw [reconLeft_at_row_2k0_add_4_9 b k0 1 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 2 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 3 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 4 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 5 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 6 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 7 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 8 hb2 hb3 (by omega),
+          reconLeft_at_row_2k0_add_4_9 b k0 9 hb2 hb3 (by omega)]
+      unfold postFaultVec9 postFaultInit9
+      cases (b (k0 + 4)) <;> cases (b (k0 + 5)) <;> decide
+  | t + 1, r, hSum => by
+      have hIH := postFaultVec9_eq_reconLeft b k0 hEven hTri hz1 hb2 hb3 t (r + 1) (by omega)
+      dsimp only [postFaultVec9]
+      rw [hIH, postFaultStep9_eq]
+      dsimp only
+      have hf0 : alternatingTriangleValue (t % 7) (r % 4) = reconLeft b t r := by
+        rw [← alternatingTriangleValue_mod_seven_four t r]
+        exact (hTri t r (by omega)).symm
+      have hf1 : (!alternatingTriangleValue ((t + 1) % 7) (r % 4)) = reconLeft b (t + 1) r := by
+        rw [← alternatingTriangleValue_mod_seven_four (t + 1) r]
+        exact (fault_line_exact_complement_all_d b k0 hEven hTri hz1 (t + 1) (by omega) r (by omega)).symm
+      rw [hf0, hf1]
+      rw [← reconLeft_succ_succ b t r]
+      rw [← reconLeft_succ_succ b (t + 1) r]
+      rw [← reconLeft_succ_succ b (t + 2) r]
+      rw [← reconLeft_succ_succ b (t + 3) r]
+      rw [← reconLeft_succ_succ b (t + 4) r]
+      rw [← reconLeft_succ_succ b (t + 5) r]
+      rw [← reconLeft_succ_succ b (t + 6) r]
+      rw [← reconLeft_succ_succ b (t + 7) r]
+      rw [← reconLeft_succ_succ b (t + 8) r]
+
+theorem postFaultStep9_row_add_four (t r : Nat) (s : PostFaultState9) :
+    postFaultStep9 t (r + 4) s = postFaultStep9 t r s := by
+  rw [postFaultStep9_eq, postFaultStep9_eq]
+  have hR : (r + 4) % 4 = r % 4 := by omega
+  rw [hR]
+
+theorem postFaultStep9_add_28 (t r : Nat) (s : PostFaultState9) :
+    postFaultStep9 (t + 28) r s = postFaultStep9 t r s := by
+  rw [postFaultStep9_eq, postFaultStep9_eq]
+  have h0 : (t + 28) % 7 = t % 7 := by omega
+  have h1 : (t + 28 + 1) % 7 = (t + 1) % 7 := by omega
+  rw [h0, h1]
+
+theorem postFaultStep9_add_224 (t r : Nat) (s : PostFaultState9) :
+    postFaultStep9 (t + 224) r s = postFaultStep9 t r s := by
+  have h224 : t + 224 = (((((((t + 28) + 28) + 28) + 28) + 28) + 28) + 28) + 28 := by omega
+  rw [h224]
+  repeat rw [postFaultStep9_add_28]
+
+theorem postFaultVec9_row_add_four (b4 b5 : Bool) :
+    ∀ (t r : Nat), postFaultVec9 b4 b5 t (r + 4) = postFaultVec9 b4 b5 t r
+  | 0, _ => rfl
+  | t + 1, r => by
+      dsimp only [postFaultVec9]
+      have hR : r + 4 + 1 = (r + 1) + 4 := by omega
+      rw [hR, postFaultVec9_row_add_four b4 b5 t (r + 1), postFaultStep9_row_add_four t r]
+
+theorem postFaultVec9_row_mod_four (b4 b5 : Bool) (t r : Nat) :
+    postFaultVec9 b4 b5 t r = postFaultVec9 b4 b5 t (r % 4) := by
+  have hStep : ∀ (q r0 : Nat), postFaultVec9 b4 b5 t (r0 + 4 * q) = postFaultVec9 b4 b5 t r0 := by
+    intro q
+    induction q with
+    | zero => intro r0; rfl
+    | succ q ih =>
+        intro r0
+        have hAdd : r0 + 4 * (q + 1) = (r0 + 4 * q) + 4 := by omega
+        rw [hAdd, postFaultVec9_row_add_four b4 b5 t (r0 + 4 * q), ih r0]
+  have hDecomp : r = r % 4 + 4 * (r / 4) := (Nat.mod_add_div r 4).symm
+  conv => lhs; rw [hDecomp]
+  exact hStep (r / 4) (r % 4)
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 2000000 in
+theorem postFaultVec9_896_r0 (b4 b5 : Bool) :
+    postFaultVec9 b4 b5 896 0 = postFaultVec9 b4 b5 0 0 := by
+  cases b4 <;> cases b5 <;> decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 2000000 in
+theorem postFaultVec9_896_r1 (b4 b5 : Bool) :
+    postFaultVec9 b4 b5 896 1 = postFaultVec9 b4 b5 0 1 := by
+  cases b4 <;> cases b5 <;> decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 2000000 in
+theorem postFaultVec9_896_r2 (b4 b5 : Bool) :
+    postFaultVec9 b4 b5 896 2 = postFaultVec9 b4 b5 0 2 := by
+  cases b4 <;> cases b5 <;> decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 2000000 in
+theorem postFaultVec9_896_r3 (b4 b5 : Bool) :
+    postFaultVec9 b4 b5 896 3 = postFaultVec9 b4 b5 0 3 := by
+  cases b4 <;> cases b5 <;> decide
+
+/-- **Section 2 Proof-Mined Theorem 29 (`0 sorry`) — Period-896 Property of the 9-Bit Post-Fault Transducer**:
+    Shifting elapsed steps `t` by `896 = 32 × 28` preserves `postFaultVec9` for all `b4, b5, t, r`. -/
+theorem postFaultVec9_add_896 (b4 b5 : Bool) :
+    ∀ (t r : Nat), postFaultVec9 b4 b5 (t + 896) r = postFaultVec9 b4 b5 t r
+  | 0, r => by
+      rw [postFaultVec9_row_mod_four b4 b5 896 r, postFaultVec9_row_mod_four b4 b5 0 r]
+      have hRem : r % 4 = 0 ∨ r % 4 = 1 ∨ r % 4 = 2 ∨ r % 4 = 3 := by omega
+      rcases hRem with h0 | h1 | h2 | h3
+      · rw [h0]; exact postFaultVec9_896_r0 b4 b5
+      · rw [h1]; exact postFaultVec9_896_r1 b4 b5
+      · rw [h2]; exact postFaultVec9_896_r2 b4 b5
+      · rw [h3]; exact postFaultVec9_896_r3 b4 b5
+  | t + 1, r => by
+      have hL : (t + 1) + 896 = (t + 896) + 1 := by omega
+      rw [hL, postFaultVec9_succ b4 b5 (t + 896) r, postFaultVec9_succ b4 b5 t r]
+      rw [postFaultVec9_add_896 b4 b5 t (r + 1)]
+      have h896 : t + 896 = (((t + 224) + 224) + 224) + 224 := by omega
+      rw [h896]
+      repeat rw [postFaultStep9_add_224]
+
+theorem postFaultVec9_add_896_mul (b4 b5 : Bool) (t0 r : Nat) :
+    ∀ (q : Nat), postFaultVec9 b4 b5 (t0 + 896 * q) r = postFaultVec9 b4 b5 t0 r
+  | 0 => rfl
+  | q + 1 => by
+      have hAdd : t0 + 896 * (q + 1) = (t0 + 896 * q) + 896 := by omega
+      rw [hAdd, postFaultVec9_add_896 b4 b5 (t0 + 896 * q) r, postFaultVec9_add_896_mul b4 b5 t0 r q]
+
+theorem postFaultVec9_mod_896_four (b4 b5 : Bool) (t r : Nat) :
+    postFaultVec9 b4 b5 t r = postFaultVec9 b4 b5 (t % 896) (r % 4) := by
+  rw [postFaultVec9_row_mod_four b4 b5 t r]
+  have hDecomp : t = t % 896 + 896 * (t / 896) := (Nat.mod_add_div t 896).symm
+  conv => lhs; rw [hDecomp]
+  exact postFaultVec9_add_896_mul b4 b5 (t % 896) (r % 4) (t / 896)
+
+theorem reconLeft_eq_postFaultVec9_v6
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false) (hb2 : b (k0 + 2) = true) (hb3 : b (k0 + 3) = false)
+    (t r : Nat) (hSum : t + r = 2 * k0 + 4) :
+    reconLeft b (t + 6) r = (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) (t % 896) (r % 4)).v6 := by
+  have hVec := postFaultVec9_eq_reconLeft b k0 hEven hTri hz1 hb2 hb3 t r hSum
+  have hProj := congrArg PostFaultState9.v6 hVec
+  dsimp only at hProj
+  rw [← hProj, postFaultVec9_mod_896_four]
+
+theorem reconLeft_eq_postFaultVec9_v7
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false) (hb2 : b (k0 + 2) = true) (hb3 : b (k0 + 3) = false)
+    (t r : Nat) (hSum : t + r = 2 * k0 + 4) :
+    reconLeft b (t + 7) r = (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) (t % 896) (r % 4)).v7 := by
+  have hVec := postFaultVec9_eq_reconLeft b k0 hEven hTri hz1 hb2 hb3 t r hSum
+  have hProj := congrArg PostFaultState9.v7 hVec
+  dsimp only at hProj
+  rw [← hProj, postFaultVec9_mod_896_four]
+
+theorem reconLeft_eq_postFaultVec9_v8
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false) (hb2 : b (k0 + 2) = true) (hb3 : b (k0 + 3) = false)
+    (t r : Nat) (hSum : t + r = 2 * k0 + 4) :
+    reconLeft b (t + 8) r = (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) (t % 896) (r % 4)).v8 := by
+  have hVec := postFaultVec9_eq_reconLeft b k0 hEven hTri hz1 hb2 hb3 t r hSum
+  have hProj := congrArg PostFaultState9.v8 hVec
+  dsimp only at hProj
+  rw [← hProj, postFaultVec9_mod_896_four]
+
+theorem reconLeft_eq_postFaultVec9_v9
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false) (hb2 : b (k0 + 2) = true) (hb3 : b (k0 + 3) = false)
+    (t r : Nat) (hSum : t + r = 2 * k0 + 4) :
+    reconLeft b (t + 9) r = (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) (t % 896) (r % 4)).v9 := by
+  have hVec := postFaultVec9_eq_reconLeft b k0 hEven hTri hz1 hb2 hb3 t r hSum
+  have hProj := congrArg PostFaultState9.v9 hVec
+  dsimp only at hProj
+  rw [← hProj, postFaultVec9_mod_896_four]
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 1600000 in
+/-- **Section 2 Proof-Mined Theorem 30 (`0 sorry`) — Complete Exclusion of the `k0 % 112 = 20` Residual Family at `M = 2 * k0 + 4`**:
+    Across all 4 mod-448 subclasses `k0 % 448 ∈ {20, 132, 244, 356}` of `k0 % 112 = 20`,
+    every pair `(b (k0 + 4), b (k0 + 5))` is unconditionally refuted within stages `s ∈ {3, 4}`! -/
+theorem branch_c_delta4_mod112_20_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod112 : k0 % 112 = 20) :
+    ¬ BranchCSurvives b (2 * k0 + 4) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 4) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  rcases branch_c_delta4_mod112_20_forces_b2_b3 b k0 hMod112 hSurv with ⟨hb2, hb3⟩
+  have hs3_0 : (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) ((2 * k0 + 1) % 896) 3).v6 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 3).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 4 + 3 = (2 * k0 + 1) + 6 := by omega
+    have hR : 3 + 0 = 3 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec9_v6 b k0 hEven hTri hz1 hb2 hb3 (2 * k0 + 1) 3 (by omega)] at h
+    exact h
+  have hs3_1 : (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) ((2 * k0) % 896) 0).v7 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 3).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 4 + 3 = (2 * k0) + 7 := by omega
+    have hR : 3 + 1 = 4 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec9_v7 b k0 hEven hTri hz1 hb2 hb3 (2 * k0) 4 (by omega)] at h
+    exact h
+  have hs4_0 : (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) ((2 * k0) % 896) 0).v8 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 4).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 4 + 4 = (2 * k0) + 8 := by omega
+    have hR : 4 + 0 = 4 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec9_v8 b k0 hEven hTri hz1 hb2 hb3 (2 * k0) 4 (by omega)] at h
+    exact h
+  have hs4_1 : (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) ((2 * k0 - 1) % 896) 1).v9 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 4).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 4 + 4 = (2 * k0 - 1) + 9 := by omega
+    have hR : 4 + 1 = 5 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec9_v9 b k0 hEven hTri hz1 hb2 hb3 (2 * k0 - 1) 5 (by omega)] at h
+    exact h
+  have hMod448 : k0 % 448 = 20 ∨ k0 % 448 = 132 ∨ k0 % 448 = 244 ∨ k0 % 448 = 356 := by omega
+  rcases hMod448 with h20 | h132 | h244 | h356
+  · have ht1 : (2 * k0 + 1) % 896 = 41 := by omega
+    have ht0 : (2 * k0) % 896 = 40 := by omega
+    have htm1 : (2 * k0 - 1) % 896 = 39 := by omega
+    rw [ht1] at hs3_0; rw [ht0] at hs3_1 hs4_0; rw [htm1] at hs4_1
+    revert hs3_0 hs3_1 hs4_0 hs4_1
+    generalize b (k0 + 4) = b4; generalize b (k0 + 5) = b5
+    cases b4 <;> cases b5 <;> decide
+  · have ht1 : (2 * k0 + 1) % 896 = 265 := by omega
+    have ht0 : (2 * k0) % 896 = 264 := by omega
+    have htm1 : (2 * k0 - 1) % 896 = 263 := by omega
+    rw [ht1] at hs3_0; rw [ht0] at hs3_1 hs4_0; rw [htm1] at hs4_1
+    revert hs3_0 hs3_1 hs4_0 hs4_1
+    generalize b (k0 + 4) = b4; generalize b (k0 + 5) = b5
+    cases b4 <;> cases b5 <;> decide
+  · have ht1 : (2 * k0 + 1) % 896 = 489 := by omega
+    have ht0 : (2 * k0) % 896 = 488 := by omega
+    have htm1 : (2 * k0 - 1) % 896 = 487 := by omega
+    rw [ht1] at hs3_0; rw [ht0] at hs3_1 hs4_0; rw [htm1] at hs4_1
+    revert hs3_0 hs3_1 hs4_0 hs4_1
+    generalize b (k0 + 4) = b4; generalize b (k0 + 5) = b5
+    cases b4 <;> cases b5 <;> decide
+  · have ht1 : (2 * k0 + 1) % 896 = 713 := by omega
+    have ht0 : (2 * k0) % 896 = 712 := by omega
+    have htm1 : (2 * k0 - 1) % 896 = 711 := by omega
+    rw [ht1] at hs3_0; rw [ht0] at hs3_1 hs4_0; rw [htm1] at hs4_1
+    revert hs3_0 hs3_1 hs4_0 hs4_1
+    generalize b (k0 + 4) = b4; generalize b (k0 + 5) = b5
+    cases b4 <;> cases b5 <;> decide
+
+/-- **Section 2 Proof-Mined Theorem 31 (`0 sorry`) — Complete Unconditional Exclusion of `Δ_C = 4` (`M = 2 * k0 + 4`)**:
+    Combines `branch_c_delta4_mod112_20_exclusion` (`k0 % 112 = 20`) and
+    `branch_c_delta4_non_mod112_20_exclusion` (`k0 % 112 ≠ 20`) to exclude **all `k0 : Nat`**
+    at offset `M = 2 * k0 + 4`! -/
+theorem branch_c_delta4_complete_exclusion
+    (b : Nat → Bool) (k0 : Nat) :
+    ¬ BranchCSurvives b (2 * k0 + 4) k0 := by
+  by_cases h20 : k0 % 112 = 20
+  · exact branch_c_delta4_mod112_20_exclusion b k0 h20
+  · exact branch_c_delta4_non_mod112_20_exclusion b k0 h20
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 2 Modular Error Connector Manifest (`section2ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -1017,6 +1425,11 @@ theorem section2ErrorConnectorManifest_counts :
 #print axioms branch_c_delta4_non_mod56_20_exclusion
 #print axioms branch_c_delta4_mod112_76_exclusion
 #print axioms branch_c_delta4_non_mod112_20_exclusion
+#print axioms branch_c_delta4_mod112_20_forces_b2_b3
+#print axioms postFaultVec9_eq_reconLeft
+#print axioms postFaultVec9_add_896
+#print axioms branch_c_delta4_mod112_20_exclusion
+#print axioms branch_c_delta4_complete_exclusion
 #print axioms section2ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

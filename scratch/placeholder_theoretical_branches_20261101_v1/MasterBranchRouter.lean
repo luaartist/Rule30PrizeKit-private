@@ -200,10 +200,31 @@ theorem problem1_of_param_bound_selected_strategy
       hBranchC)
     (center_not_eventually_period_ge_three_of_subcone_witness hWitnessG)
 
+/-- **Conditional Selected Strategy Assembly Restricted to Reachable Branch A States (`0 sorryAx`)**:
+    Requires the Branch A decreasing measure `mu` ONLY on reachable trajectories
+    (`ReachableBranchAState D s f`) initialized from admissible canonical seeds. -/
+theorem problem1_of_reachable_selected_strategy_obligations
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hDecA : ∀ (D s : Nat) (f : Nat → Bool),
+      ReachableBranchAState D s f →
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (hBranchC : ∀ (b : Nat → Bool) (M k0 : Nat), ¬ BranchCSurvives b M k0)
+    (hWitnessG : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      SubconeContinuationOrDiscrepancyWitness T P) :
+    Problem1 :=
+  problem1_with_pluggable_branches
+    (period_two_exclusion_with_branches
+      (branch_a_all_excluded_of_reachable_decreasing_measure mu hDecA)
+      hBranchC)
+    (center_not_eventually_period_ge_three_of_subcone_witness hWitnessG)
+
 #print axioms period_two_exclusion_with_branches
 #print axioms problem1_with_pluggable_branches
 #print axioms problem1_of_selected_strategy_obligations
 #print axioms problem1_of_param_bound_selected_strategy
+#print axioms problem1_of_reachable_selected_strategy_obligations
 #print axioms problem1_primary_branch
 #print axioms allFourSections_global_vliw_gate_summary
 

@@ -1842,6 +1842,329 @@ theorem longestSafePath_exact_unit_dissipation
   refine ⟨hStep, by omega⟩
 
 /-!
+### Deliverable 1: Admissible Reachable Branch A States & Invariant-Restricted Decreasing-Measure Termination (`0 sorry`)
+-/
+
+/-- Canonical `n = 2` Golden-Mean initial seed predicate at slice `D` (`M = D + 4`):
+    `f0 = truncPrefix ((D + 3) / 2) b` for some carrier `b` satisfying the canonical `n = 2`
+    prefix (`b 0 = false`, `b 1 = false`, `b 2 = true`, `b 3 = false`) and `GoldenMean b`. -/
+def AdmissibleCanonicalSeed (D : Nat) (f0 : Nat → Bool) : Prop :=
+  ∃ b : Nat → Bool,
+    b 0 = false ∧ b 1 = false ∧ b 2 = true ∧ b 3 = false ∧
+    GoldenMean b ∧ f0 = truncPrefix ((D + 3) / 2) b
+
+/-- Inductive reachability invariant `ReachableBranchAState D s f`:
+    the minimal supporting invariant containing all `AdmissibleCanonicalSeed D` carriers at `s = 0`
+    and closed under safe deterministic steps (`forcedStageRefutes (D + 4) s f = false`). -/
+inductive ReachableBranchAState (D : Nat) : Nat → (Nat → Bool) → Prop where
+  | init {f0 : Nat → Bool} :
+      AdmissibleCanonicalSeed D f0 → ReachableBranchAState D 0 f0
+  | step {s : Nat} {f : Nat → Bool} :
+      ReachableBranchAState D s f →
+      forcedStageRefutes (D + 4) s f = false →
+      ReachableBranchAState D (s + 1) (forcedStepCarrier (D + 4) s f)
+
+/-- **PROVED (Zero `sorry`) — Invariant Preservation of `ReachableBranchAState`**: -/
+theorem reachableBranchAState_preserved (D s : Nat) (f : Nat → Bool)
+    (hReach : ReachableBranchAState D s f)
+    (hSafe : forcedStageRefutes (D + 4) s f = false) :
+    ReachableBranchAState D (s + 1) (forcedStepCarrier (D + 4) s f) :=
+  ReachableBranchAState.step hReach hSafe
+
+/-- **PROVED (Zero `sorry`) — Invariant-Restricted Decreasing-Measure Termination**:
+    If an invariant `Inv : Nat → (Nat → Bool) → Prop` is preserved across safe deterministic
+    transitions (`forcedStageRefutes M s f = false`) and `mu` strictly decreases on safe states
+    satisfying `Inv s f`, then every state `(s, f)` satisfying `Inv s f` with `mu s f ≤ B`
+    is unconditionally refuted within `B + 1` steps! -/
+theorem forcedContRefutes_of_invariant_decreasing_measure
+    (M : Nat) (Inv : Nat → (Nat → Bool) → Prop)
+    (mu : Nat → (Nat → Bool) → Nat)
+    (hPres : ∀ (s : Nat) (f : Nat → Bool),
+      Inv s f → forcedStageRefutes M s f = false →
+      Inv (s + 1) (forcedStepCarrier M s f))
+    (hDec : ∀ (s : Nat) (f : Nat → Bool),
+      Inv s f → forcedStageRefutes M s f = false →
+      mu (s + 1) (forcedStepCarrier M s f) < mu s f) :
+    ∀ (B s : Nat) (f : Nat → Bool),
+      Inv s f → mu s f ≤ B →
+      forcedContRefutes M (B + 1) s f = true
+  | 0, s, f, hInv, hLe => by
+      rw [forcedContRefutes_step_eq]
+      cases hStage : forcedStageRefutes M s f
+      · have hLt := hDec s f hInv hStage
+        omega
+      · rfl
+  | B + 1, s, f, hInv, hLe => by
+      rw [forcedContRefutes_step_eq]
+      cases hStage : forcedStageRefutes M s f
+      · have hInv' := hPres s f hInv hStage
+        have hLt := hDec s f hInv hStage
+        have hIH := forcedContRefutes_of_invariant_decreasing_measure M Inv mu hPres hDec B (s + 1)
+          (forcedStepCarrier M s f) hInv' (by omega)
+        rw [hIH]
+        rfl
+      · rfl
+
+/-- **PROVED (Zero `sorry`) — Invariant-Restricted Decreasing Measure Implies `PointwiseForcedRefutation`**: -/
+theorem pointwise_of_invariant_decreasing_measure
+    (Inv : Nat → Nat → (Nat → Bool) → Prop)
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hInit : ∀ (D : Nat) (f0 : Nat → Bool),
+      AdmissibleCanonicalSeed D f0 → Inv D 0 f0)
+    (hPres : ∀ (D s : Nat) (f : Nat → Bool),
+      Inv D s f → forcedStageRefutes (D + 4) s f = false →
+      Inv D (s + 1) (forcedStepCarrier (D + 4) s f))
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      Inv D s f → forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f) :
+    PointwiseForcedRefutation := by
+  intro D b hb0 hb1 hb2 hb3 hGM
+  let f0 := truncPrefix ((D + 3) / 2) b
+  have hSeed : AdmissibleCanonicalSeed D f0 := ⟨b, hb0, hb1, hb2, hb3, hGM, rfl⟩
+  have hInv0 : Inv D 0 f0 := hInit D f0 hSeed
+  exact ⟨mu D 0 f0 + 1,
+    forcedContRefutes_of_invariant_decreasing_measure (D + 4) (Inv D) (mu D)
+      (hPres D) (hDec D) (mu D 0 f0) 0 f0 hInv0 (Nat.le_refl _)⟩
+
+/-- **PROVED (Zero `sorry`) — Universal Branch A Exclusion from an Invariant-Restricted Decreasing Measure**: -/
+theorem branch_a_all_excluded_of_invariant_decreasing_measure
+    (Inv : Nat → Nat → (Nat → Bool) → Prop)
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hInit : ∀ (D : Nat) (f0 : Nat → Bool),
+      AdmissibleCanonicalSeed D f0 → Inv D 0 f0)
+    (hPres : ∀ (D s : Nat) (f : Nat → Bool),
+      Inv D s f → forcedStageRefutes (D + 4) s f = false →
+      Inv D (s + 1) (forcedStepCarrier (D + 4) s f))
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      Inv D s f → forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (b : Nat → Bool) (n Delta : Nat) :
+    ¬ BranchACandidateSurvives b n Delta :=
+  branch_a_all_excluded_of_pointwise_forced_refutation
+    (pointwise_of_invariant_decreasing_measure Inv mu hInit hPres hDec) b n Delta
+
+/-- **PROVED (Zero `sorry`) — Specialization to `ReachableBranchAState`**:
+    A measure `mu` only needs to decrease on states `(s, f)` satisfying `ReachableBranchAState D s f`! -/
+theorem pointwise_of_reachable_decreasing_measure
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      ReachableBranchAState D s f →
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f) :
+    PointwiseForcedRefutation :=
+  pointwise_of_invariant_decreasing_measure
+    ReachableBranchAState mu
+    (fun _D _f0 hSeed => ReachableBranchAState.init hSeed)
+    reachableBranchAState_preserved
+    hDec
+
+theorem branch_a_all_excluded_of_reachable_decreasing_measure
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      ReachableBranchAState D s f →
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (b : Nat → Bool) (n Delta : Nat) :
+    ¬ BranchACandidateSurvives b n Delta :=
+  branch_a_all_excluded_of_pointwise_forced_refutation
+    (pointwise_of_reachable_decreasing_measure mu hDec) b n Delta
+
+theorem paramBound_of_reachable_bounded_measure
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (B_max : Nat → Nat)
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      ReachableBranchAState D s f →
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (hBound : ∀ (D : Nat) (f0 : Nat → Bool),
+      AdmissibleCanonicalSeed D f0 → mu D 0 f0 ≤ B_max D) :
+    ParamBoundForcedRefutation := by
+  intro D
+  refine ⟨B_max D + 1, ?_⟩
+  intro b hb0 hb1 hb2 hb3 hGM
+  let f0 := truncPrefix ((D + 3) / 2) b
+  have hSeed : AdmissibleCanonicalSeed D f0 := ⟨b, hb0, hb1, hb2, hb3, hGM, rfl⟩
+  exact forcedContRefutes_of_invariant_decreasing_measure (D + 4)
+    (ReachableBranchAState D) (mu D)
+    (reachableBranchAState_preserved D)
+    (hDec D) (B_max D) 0 f0
+    (ReachableBranchAState.init hSeed)
+    (hBound D f0 hSeed)
+
+/-!
+### Deliverables 2 & 3: Stage-Free Executable Anti-Diagonal Transition System, Correspondence Theorem & Exported Finite Ranking Certificate (`0 sorry`)
+-/
+
+/-- Stage-free executable anti-diagonal state (`prevBit`, `diagEven`, `diagOdd`).
+    Contains NO stage coordinate `s` and NO alignment integer `M`:
+    - `prevBit` is the preceding carrier bit `b (m - 1)`,
+    - `diagEven` holds `reconLeft f d (2 * m - d)` for `d = 0 .. 2 * m - s` (rows `r ≥ s`),
+    - `diagOdd` holds `reconLeft f d (2 * m + 1 - d)` for `d = 0 .. 2 * m + 1 - s` (rows `r ≥ s`). -/
+structure AntidiagState where
+  prevBit  : Bool
+  diagEven : List Bool
+  diagOdd  : List Bool
+  deriving DecidableEq, Repr
+
+/-- Pure Rule 30 anti-diagonal XOR-OR cascade walking down `(diag0, diag1)` from `prev`:
+    at each depth step, `nxt = recoverLeftBit v1 v0 prev` (`= xor prev (v1 || v0)`). -/
+def antidiagCascadeAux (prev : Bool) : List Bool → List Bool → List Bool
+  | v0 :: rest0, v1 :: rest1 =>
+      let nxt := recoverLeftBit v1 v0 prev
+      nxt :: antidiagCascadeAux nxt rest0 rest1
+  | _, _ => []
+
+/-- Stage-free construction of the next even anti-diagonal (`d + r = 2 * m + 2`) from
+    `(diagEven, diagOdd)` and candidate bit `bm`, supplying the `d = 0` boundary `true`
+    and the `d = 1` boundary `!bm`. -/
+def buildEvenAntidiag (diagEven diagOdd : List Bool) (bm : Bool) : List Bool :=
+  true :: (!bm) :: antidiagCascadeAux (!bm) diagEven (diagOdd.drop 1)
+
+/-- Stage-free construction of the next odd anti-diagonal (`d + r = 2 * m + 3`) from
+    `(diagOdd, nextEven)`, supplying the `d = 0` boundary `false` and `d = 1` boundary `true`. -/
+def buildOddAntidiag (diagOdd nextEven : List Bool) : List Bool :=
+  false :: true :: antidiagCascadeAux true diagOdd (nextEven.drop 1)
+
+/-- Extracts `n + 1` consecutive cells along an anti-diagonal from `(d0, rMin + n)` down to `(d0 + n, rMin)`. -/
+def extractAntidiagSegment (f : Nat → Bool) (rMin : Nat) : Nat → Nat → List Bool
+  | d0, 0 => [reconLeft f d0 rMin]
+  | d0, n + 1 => reconLeft f d0 (rMin + (n + 1)) :: extractAntidiagSegment f rMin (d0 + 1) n
+
+/-- **PROVED (Zero `sorry`) — Exact Correspondence Between `antidiagCascadeAux` and `reconLeft`**:
+    Given two adjacent anti-diagonal segments starting at `(d0, rMin + n)` and `(d0 + 1, rMin + n)`
+    and the top boundary cell `prev = reconLeft f (d0 + 1) (rMin + n + 1)` on the next anti-diagonal,
+    the stage-free cascade `antidiagCascadeAux` computes the exact segment
+    `extractAntidiagSegment f rMin (d0 + 2) n` of `reconLeft`! -/
+theorem antidiagCascadeAux_eq_extractAntidiagSegment
+    (f : Nat → Bool) (rMin : Nat) :
+    ∀ (n d0 : Nat),
+      antidiagCascadeAux (reconLeft f (d0 + 1) (rMin + n + 1))
+        (extractAntidiagSegment f rMin d0 n)
+        (extractAntidiagSegment f rMin (d0 + 1) n) =
+      extractAntidiagSegment f rMin (d0 + 2) n
+  | 0, d0 => by
+      dsimp [extractAntidiagSegment, antidiagCascadeAux]
+      rw [← reconLeft_succ_succ f d0 rMin]
+  | n + 1, d0 => by
+      dsimp [extractAntidiagSegment, antidiagCascadeAux]
+      rw [← reconLeft_succ_succ f d0 (rMin + (n + 1))]
+      congr 1
+      exact antidiagCascadeAux_eq_extractAntidiagSegment f rMin n (d0 + 1)
+
+/-- Pure stage-free one-step transition `(refutes, nextState)` on `AntidiagState`.
+    Depends ONLY on the parity bit `isEvenM : Bool` (`M % 2 == 0`) and `st : AntidiagState`. -/
+def antidiagPureStep (isEvenM : Bool) (st : AntidiagState) : Bool × AntidiagState :=
+  let even0 := buildEvenAntidiag st.diagEven st.diagOdd false
+  if isEvenM then
+    let bm := !even0.getLastD false
+    let evenBm := buildEvenAntidiag st.diagEven st.diagOdd bm
+    let nextEven := evenBm.dropLast
+    let nextOdd := buildOddAntidiag st.diagOdd nextEven
+    let probe2 := nextOdd.getLastD false
+    let refutes := (st.prevBit && bm) || (!probe2)
+    (refutes, ⟨bm, nextEven, nextOdd⟩)
+  else
+    let bm := !(even0.dropLast.getLastD false)
+    let probe1 := st.diagOdd.getLastD false
+    let refutes := (!probe1) || (st.prevBit && bm)
+    let evenBm := buildEvenAntidiag st.diagEven st.diagOdd bm
+    let nextEven := evenBm.dropLast
+    let nextOdd := buildOddAntidiag st.diagOdd nextEven
+    (refutes, ⟨bm, nextEven, nextOdd⟩)
+
+/-- Bounded-horizon refutation checker on the pure stage-free transition system `antidiagPureStep`. -/
+def antidiagPureRefutes (isEvenM : Bool) : Nat → AntidiagState → Bool
+  | 0, _st => false
+  | k + 1, st =>
+      let (ref, st') := antidiagPureStep isEvenM st
+      ref || antidiagPureRefutes isEvenM k st'
+
+theorem antidiagPureRefutes_succ (isEvenM : Bool) (k : Nat) (st : AntidiagState) :
+    antidiagPureRefutes isEvenM (k + 1) st =
+      ((antidiagPureStep isEvenM st).1 || antidiagPureRefutes isEvenM k (antidiagPureStep isEvenM st).2) := rfl
+
+/-- **PROVED (Zero `sorry`) — Invariant-Restricted Decreasing Measure Termination on `AntidiagState`**: -/
+theorem antidiagPureRefutes_of_invariant_measure
+    (isEvenM : Bool) (Inv : AntidiagState → Prop) (rank : AntidiagState → Nat)
+    (hPres : ∀ st : AntidiagState,
+      Inv st → (antidiagPureStep isEvenM st).1 = false →
+      Inv (antidiagPureStep isEvenM st).2)
+    (hDec : ∀ st : AntidiagState,
+      Inv st → (antidiagPureStep isEvenM st).1 = false →
+      rank (antidiagPureStep isEvenM st).2 < rank st) :
+    ∀ (B : Nat) (st : AntidiagState),
+      Inv st → rank st ≤ B →
+      antidiagPureRefutes isEvenM (B + 1) st = true
+  | 0, st, hInv, hLe => by
+      rw [antidiagPureRefutes_succ]
+      cases hRef : (antidiagPureStep isEvenM st).1
+      · have hLt := hDec st hInv hRef
+        omega
+      · rfl
+  | B + 1, st, hInv, hLe => by
+      rw [antidiagPureRefutes_succ]
+      cases hRef : (antidiagPureStep isEvenM st).1
+      · have hInv' := hPres st hInv hRef
+        have hLt := hDec st hInv hRef
+        have hIH := antidiagPureRefutes_of_invariant_measure isEvenM Inv rank hPres hDec B
+          (antidiagPureStep isEvenM st).2 hInv' (by omega)
+        rw [hIH]
+        rfl
+      · rfl
+
+/-- Lookup rank of `st` in an exported finite ranking certificate `cert : List (AntidiagState × Nat)`. -/
+def certLookup (cert : List (AntidiagState × Nat)) (st : AntidiagState) : Option Nat :=
+  match cert.find? (fun entry => decide (entry.1 = st)) with
+  | some (_, r) => some r
+  | none => none
+
+/-- Executable verification of an exported finite ranking certificate `cert`:
+    1. Every initial seed state in `initStates` is covered in `cert`,
+    2. Every `(st, r) ∈ cert` either refutes in one step with `r = 0`, or steps to a safe
+       successor `st'` covered in `cert` with rank `r'` satisfying `r' < r` AND `r = r' + 1`
+       (Discrete Lyapunov equation `(I - M_Delta) r = 1_safe`). -/
+def checkAntidiagRankingCert
+    (isEvenM : Bool) (initStates : List AntidiagState)
+    (cert : List (AntidiagState × Nat)) : Bool :=
+  let initCovered := initStates.all (fun st0 => (certLookup cert st0).isSome)
+  let transitionsValid := cert.all (fun (st, r) =>
+    let (ref, st') := antidiagPureStep isEvenM st
+    if ref then
+      r == 0
+    else
+      match certLookup cert st' with
+      | some r' => (r' < r) && (r == r' + 1)
+      | none => false)
+  initCovered && transitionsValid
+
+/-- Exported canonical `D = 12` (`M = 16`) initial stage-free states for all 5 Golden-Mean seeds. -/
+def delta12InitStates : List AntidiagState :=
+  [ AntidiagState.mk false [true, true, false, true, false, true, false, true, false, true, false, true, false, true, true] [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true],
+    AntidiagState.mk true [true, false, true, false, true, false, true, false, true, false, true, false, true, false, false] [false, true, true, false, false, true, true, false, false, true, true, false, false, true, true, true],
+    AntidiagState.mk false [true, true, false, true, false, false, true, false, true, true, false, true, false, true, false] [false, true, false, true, false, false, false, true, false, true, false, true, false, false, true, true],
+    AntidiagState.mk false [true, true, false, true, false, true, true, true, false, false, true, true, false, false, false] [false, true, false, true, false, true, false, true, false, true, true, false, true, false, false, false],
+    AntidiagState.mk true [true, false, true, false, true, false, false, false, true, true, false, false, true, true, true] [false, true, true, false, false, true, true, true, true, false, true, false, false, true, false, true] ]
+
+/-- Exported canonical `D = 12` (`M = 16`) 9-state stage-free finite ranking certificate `(st, V(st))`. -/
+def delta12RankingCert : List (AntidiagState × Nat) :=
+  [ (AntidiagState.mk false [true, true, false, true, false, true, false, true, false, true, false, true, false, true, true] [false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true], 0),
+    (AntidiagState.mk true [true, false, true, false, true, false, true, false, true, false, true, false, true, false, false] [false, true, true, false, false, true, true, false, false, true, true, false, false, true, true, true], 0),
+    (AntidiagState.mk false [true, true, false, true, false, false, true, false, true, true, false, true, false, true, false] [false, true, false, true, false, false, false, true, false, true, false, true, false, false, true, true], 1),
+    (AntidiagState.mk true [true, false, true, false, true, false, false, false, true, true, false, true, false, true, true, false] [false, true, true, false, false, true, true, true, true, false, true, false, true, false, true, false, true], 0),
+    (AntidiagState.mk false [true, true, false, true, false, true, true, true, false, false, true, true, false, false, false] [false, true, false, true, false, true, false, true, false, true, true, false, true, false, false, false], 1),
+    (AntidiagState.mk false [true, true, false, true, false, true, false, true, false, true, false, true, false, true, true, true] [false, true, false, true, false, true, false, true, false, true, false, true, false, false, true, false, true], 0),
+    (AntidiagState.mk true [true, false, true, false, true, false, false, false, true, true, false, false, true, true, true] [false, true, true, false, false, true, true, true, true, false, true, false, false, true, false, true], 2),
+    (AntidiagState.mk false [true, true, false, true, false, false, true, false, true, false, true, false, false, false, true, false] [false, true, false, true, false, false, false, true, false, true, false, true, false, false, false, true, true], 1),
+    (AntidiagState.mk true [true, false, true, false, true, false, false, false, true, true, false, false, true, true, true, true, false] [false, true, true, false, false, true, true, true, true, false, true, false, false, true, false, true, false, true], 0) ]
+
+/-- **PROVED (Zero `sorry`) — Kernel Verification of Exported Stage-Free Ranking Certificate for `Δ = 12`**:
+    Verifies seed coverage, transition closure, and exact Discrete Lyapunov unit dissipation
+    `(I - M_12) V = 1_safe` across all 9 reachable stage-free states of `Δ = 12`! -/
+theorem delta12_exported_ranking_cert_valid :
+    checkAntidiagRankingCert true delta12InitStates delta12RankingCert = true := by
+  decide
+
+/-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
 
@@ -2252,6 +2575,16 @@ theorem branch_a_tail_exclusion_via_route_a3
 #print axioms forcedContRefutes_iff_longestSafePath_lt
 #print axioms longestSafePath_succ_eq_of_refutes
 #print axioms longestSafePath_exact_unit_dissipation
+#print axioms reachableBranchAState_preserved
+#print axioms forcedContRefutes_of_invariant_decreasing_measure
+#print axioms pointwise_of_invariant_decreasing_measure
+#print axioms branch_a_all_excluded_of_invariant_decreasing_measure
+#print axioms pointwise_of_reachable_decreasing_measure
+#print axioms branch_a_all_excluded_of_reachable_decreasing_measure
+#print axioms paramBound_of_reachable_bounded_measure
+#print axioms antidiagCascadeAux_eq_extractAntidiagSegment
+#print axioms antidiagPureRefutes_of_invariant_measure
+#print axioms delta12_exported_ranking_cert_valid
 #print axioms step_four_preserves_canonical_index
 #print axioms stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion
 #print axioms stepTwoShiftedCarrier_base_stages_window_0_to_24
