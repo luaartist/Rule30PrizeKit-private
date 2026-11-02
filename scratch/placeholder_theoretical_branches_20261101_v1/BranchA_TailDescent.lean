@@ -125,6 +125,50 @@ theorem branch_a_normalized_delta_invariant (n Delta : Nat) (_hn : 2 ≤ n) :
     (Delta + 4 * (n - 2)) + 4 * 2 = Delta + 4 * n := by
   omega
 
+/-- **PROVED (Zero `sorry`)**:
+    Iterating `branch_a_left_shift_plus_four_descent` `k` times maps any surviving candidate
+    at `(n, Delta)` with `2 + k ≤ n` to a surviving candidate at `(n - k, Delta + 4 * k)`. -/
+theorem branch_a_left_shift_iterated_descent :
+    ∀ (k : Nat) (b : Nat → Bool) (n Delta : Nat),
+      2 + k ≤ n →
+      BranchACandidateSurvives b n Delta →
+      BranchACandidateSurvives (fun i => b (i + k)) (n - k) (Delta + 4 * k)
+  | 0, b, n, Delta, _hk, hSurv => by
+      simpa using hSurv
+  | k + 1, b, n, Delta, hk, hSurv => by
+      have hStep1 := branch_a_left_shift_plus_four_descent b n Delta (by omega) hSurv
+      have hRec := branch_a_left_shift_iterated_descent k (fun i => b (i + 1)) (n - 1) (Delta + 4) (by omega) hStep1
+      have hFun : (fun i => b (i + k + 1)) = (fun i => b (i + (k + 1))) := by
+        funext i; rw [Nat.add_assoc]
+      have hN : n - 1 - k = n - (k + 1) := by omega
+      have hD : Delta + 4 + 4 * k = Delta + 4 * (k + 1) := by omega
+      rw [hFun, hN, hD] at hRec
+      exact hRec
+
+/-- **PROVED (Zero `sorry`)**:
+    Canonical `n = 2` standardization: every Branch A survivor at `(n, Delta)` reduces with
+    `0 sorry` to a canonical `n = 2` survivor at slice `Delta + 4 * (n - 2)`. -/
+theorem branch_a_reduces_to_canonical_n2
+    (b : Nat → Bool) (n Delta : Nat)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    BranchACandidateSurvives (fun i => b (i + (n - 2))) 2 (Delta + 4 * (n - 2)) := by
+  have hn2 : 2 ≤ n := hSurv.1
+  have hIter := branch_a_left_shift_iterated_descent (n - 2) b n Delta (by omega) hSurv
+  have hSub : n - (n - 2) = 2 := by omega
+  rw [hSub] at hIter
+  exact hIter
+
+/-- **PROVED (Zero `sorry`)**:
+    Excluding canonical `n = 2` survivors across all slices `Delta'` immediately excludes
+    all `(n, Delta)` survivors. -/
+theorem branch_a_exclusion_of_canonical_n2_exclusion
+    (hCan2 : ∀ (b' : Nat → Bool) (Delta' : Nat), ¬ BranchACandidateSurvives b' 2 Delta')
+    (b : Nat → Bool) (n Delta : Nat) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  exact hCan2 (fun i => b (i + (n - 2))) (Delta + 4 * (n - 2))
+    (branch_a_reduces_to_canonical_n2 b n Delta hSurv)
+
 /-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
@@ -284,6 +328,50 @@ theorem stepTwoShiftedCarrier_golden_mean (b : Nat → Bool) (n : Nat)
       have hSub : (i - 1) + 1 = i := by omega
       rw [hSub] at hgm
       exact hgm
+
+/-- **PROVED (Zero `sorry`)**:
+    Shifting `stepTwoShiftedCarrier b n` left by `1` recovers `b` whenever `∀ i < n, b i = false`. -/
+theorem stepTwoShiftedCarrier_shift_left_eq
+    (b : Nat → Bool) (n : Nat) (hPref : ∀ i : Nat, i < n → b i = false) :
+    (fun i => stepTwoShiftedCarrier b n (i + 1)) = b := by
+  funext i
+  unfold stepTwoShiftedCarrier
+  by_cases hi : i + 1 < n + 1
+  · rw [if_pos hi]
+    exact (hPref i (by omega)).symm
+  · rw [if_neg hi]
+    rfl
+
+/-- **PROVED (Zero `sorry`)**:
+    Exact stage-shift recurrence for `stepTwoShiftedCarrier`: stage `s + 2` at alignment `M`
+    is identically equal to stage `s` of `b` at alignment `M + 2`. -/
+theorem stepTwoShiftedCarrier_subDiag_stage_plus_two
+    (b : Nat → Bool) (n M j s : Nat) (hPref : ∀ i : Nat, i < n → b i = false) :
+    subDiag (stepTwoShiftedCarrier b n) M j (s + 2) = subDiag b (M + 2) j s := by
+  have hb0 : stepTwoShiftedCarrier b n 0 = false :=
+    stepTwoShiftedCarrier_prefix_zero b n 0 (Nat.succ_pos n)
+  have hShift := subDiag_shift_carrier (stepTwoShiftedCarrier b n) hb0 M j s
+  rw [stepTwoShiftedCarrier_shift_left_eq b n hPref] at hShift
+  exact hShift.symm
+
+/-- **PROVED (Zero `sorry`)**:
+    For any `BranchACandidateSurvives b n Delta` (`4 ≤ Delta`), `stepTwoShiftedCarrier b n`
+    unconditionally survives ALL infinite stages `s ≥ 2` at `(n + 1, Delta - 4)`! -/
+theorem stepTwoShiftedCarrier_survives_all_stages_ge_two
+    (b : Nat → Bool) (n Delta : Nat) (_h_ge4 : 4 ≤ Delta)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    ∀ s : Nat, 2 ≤ s →
+      subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 0 s = true ∧
+      subDiag (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 4)) 1 s = true := by
+  intro s hs
+  rcases hSurv with ⟨_hn, hPref, _hbn, _hbn1, _hGM, hSub⟩
+  have hsEq : s = (s - 2) + 2 := by omega
+  have hMEq : (2 * (n + 1) + (Delta - 4)) + 2 = 2 * n + Delta := by omega
+  rw [hsEq,
+      stepTwoShiftedCarrier_subDiag_stage_plus_two b n (2 * (n + 1) + (Delta - 4)) 0 (s - 2) hPref,
+      stepTwoShiftedCarrier_subDiag_stage_plus_two b n (2 * (n + 1) + (Delta - 4)) 1 (s - 2) hPref,
+      hMEq]
+  exact hSub (s - 2)
 
 theorem stepTwoShiftedCarrier_subDiag_survives
     (b : Nat → Bool) (n Delta : Nat) (h_ge7 : 7 ≤ Delta)

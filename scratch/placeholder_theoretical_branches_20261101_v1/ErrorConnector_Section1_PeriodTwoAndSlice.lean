@@ -163,6 +163,12 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms shielded_carrier_branch_c_of_b1_b3
 #print axioms shielded_carrier_three_way_dichotomy
 #print axioms period_two_center_dichotomy
+#print axioms branch_a_left_shift_iterated_descent
+#print axioms branch_a_reduces_to_canonical_n2
+#print axioms branch_a_exclusion_of_canonical_n2_exclusion
+#print axioms stepTwoShiftedCarrier_shift_left_eq
+#print axioms stepTwoShiftedCarrier_subDiag_stage_plus_two
+#print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
 #print axioms section1ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
