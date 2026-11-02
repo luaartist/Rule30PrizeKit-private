@@ -464,6 +464,30 @@ theorem subcone_window_match_or_discrepancy_refutes_period {T P : Nat}
     exact exterior_discrepancy_beyond_support_refutes_period
       hcenter ht hu htL huL hphase hband hdisc
 
+/-- Explicit selected-route witness-existence predicate for a hypothetical `P`-periodic center
+    starting at onset `T`: asserts that there exist a window length `L` and phase-aligned witness
+    times `t, u ≥ T` (`t % P = u % P`) satisfying the explicit time-depth inequality (`u ≤ L` for a
+    subcone window match `t < u`, or `t ≤ L ∧ u ≤ L` for a subcone window discrepancy). -/
+def SubconeContinuationOrDiscrepancyWitness (T P : Nat) : Prop :=
+  (∃ L t u : Nat,
+    T ≤ t ∧ t < u ∧ u ≤ L ∧ t % P = u % P ∧
+    SameWindow (fun s => cell s (-1)) L t u) ∨
+  (∃ L t u : Nat,
+    T ≤ t ∧ T ≤ u ∧ t ≤ L ∧ u ≤ L ∧ t % P = u % P ∧
+    SameWindow (fun s => cell s (-1)) L t u ∧
+    cell (t + L) (-1) ≠ cell (u + L) (-1))
+
+/-- **Section 3 Proof-Mined Theorem 18 (`0 sorry`) — Selected-Route Conditional Exclusion of General Period**:
+    If any hypothetical `P`-periodic center (`P ≥ 3`) starting at onset `T` produces a
+    `SubconeContinuationOrDiscrepancyWitness T P`, then no center period `P ≥ 3` can exist. -/
+theorem center_not_eventually_period_ge_three_of_subcone_witness
+    (hWitness : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      SubconeContinuationOrDiscrepancyWitness T P) :
+    ∀ T P : Nat, 3 ≤ P → ¬ (∀ step : Nat, T ≤ step → center (step + P) = center step) := by
+  intro T P hP hcenter
+  exact subcone_window_match_or_discrepancy_refutes_period hcenter (hWitness T P hP hcenter)
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -542,6 +566,7 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms subcone_window_match_supplies_infinite_continuation_and_refutes_period
 #print axioms exterior_discrepancy_beyond_support_refutes_period
 #print axioms subcone_window_match_or_discrepancy_refutes_period
+#print axioms center_not_eventually_period_ge_three_of_subcone_witness
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

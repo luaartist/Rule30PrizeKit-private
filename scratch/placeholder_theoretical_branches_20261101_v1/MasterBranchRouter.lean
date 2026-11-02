@@ -165,6 +165,46 @@ def modularSectionsWarningExchangeLedger : WarningExchangeLedger :=
     (allFourSectionErrorConnectorManifests.map SectionErrorConnectorManifest.toWarningArtifact)
     (allFourSectionErrorConnectorManifests.map SectionErrorConnectorManifest.crossPath)
 
+/-- **Conditional Selected Strategy Assembly (`0 sorryAx`)**:
+    Assembles `Problem1` directly from the three principal obligation groups on the selected strategy:
+    1. Any decreasing stage measure `mu` for Branch A (`branch_a_all_excluded_of_decreasing_measure`),
+    2. Branch C exclusion (`hBranchC`), and
+    3. The Section 3 selected-route witness hypothesis (`SubconeContinuationOrDiscrepancyWitness`). -/
+theorem problem1_of_selected_strategy_obligations
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hDecA : ∀ (D s : Nat) (f : Nat → Bool),
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (hBranchC : ∀ (b : Nat → Bool) (M k0 : Nat), ¬ BranchCSurvives b M k0)
+    (hWitnessG : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      SubconeContinuationOrDiscrepancyWitness T P) :
+    Problem1 :=
+  problem1_with_pluggable_branches
+    (period_two_exclusion_with_branches
+      (branch_a_all_excluded_of_decreasing_measure mu hDecA)
+      hBranchC)
+    (center_not_eventually_period_ge_three_of_subcone_witness hWitnessG)
+
+/-- **Conditional Selected Strategy Assembly via `ParamBoundForcedRefutation` (`0 sorryAx`)**: -/
+theorem problem1_of_param_bound_selected_strategy
+    (hParamA : ParamBoundForcedRefutation)
+    (hBranchC : ∀ (b : Nat → Bool) (M k0 : Nat), ¬ BranchCSurvives b M k0)
+    (hWitnessG : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      SubconeContinuationOrDiscrepancyWitness T P) :
+    Problem1 :=
+  problem1_with_pluggable_branches
+    (period_two_exclusion_with_branches
+      (branch_a_all_excluded_of_param_bound_forced_refutation hParamA)
+      hBranchC)
+    (center_not_eventually_period_ge_three_of_subcone_witness hWitnessG)
+
+#print axioms period_two_exclusion_with_branches
+#print axioms problem1_with_pluggable_branches
+#print axioms problem1_of_selected_strategy_obligations
+#print axioms problem1_of_param_bound_selected_strategy
+#print axioms problem1_primary_branch
 #print axioms allFourSections_global_vliw_gate_summary
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

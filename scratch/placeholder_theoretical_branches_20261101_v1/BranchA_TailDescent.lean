@@ -1593,6 +1593,254 @@ theorem antidiag_state_sufficiency_step (m : Nat) (_hm : 1 ≤ m) (a b : Nat →
   · intro d r hSum
     exact hOdd d r (by omega)
 
+/-- **PROVED (Zero `sorry`) — Bounded-Cone State Compression on Anti-Diagonals**:
+    Evaluating `reconLeft` on anti-diagonal `k + 2` at any row `r ≥ r0` (so depth `d ≤ k + 2 - r0`)
+    depends ONLY on the segment of anti-diagonals `k` and `k + 1` with row `r' ≥ r0`!
+    In particular, the stage-`s` probes at `(M + s, s)` and `(M + s, s + 1)` (`r0 = s`) depend only
+    on the top `M + 1` cells (`r ≥ s`, `d ≤ M + 1`) of the anti-diagonal state. -/
+theorem reconLeft_antidiag_bounded_cone_congr (a b : Nat → Bool) (k r0 : Nat)
+    (hDiag0 : ∀ d r : Nat, d + r = k → r0 ≤ r → reconLeft a d r = reconLeft b d r)
+    (hDiag1 : ∀ d r : Nat, d + r = k + 1 → r0 ≤ r → reconLeft a d r = reconLeft b d r)
+    (hBase1 : r0 ≤ k + 1 → reconLeft a 1 (k + 1) = reconLeft b 1 (k + 1)) :
+    ∀ (d r : Nat), d + r = k + 2 → r0 ≤ r → reconLeft a d r = reconLeft b d r
+  | 0, _r, _hSum, _hr0 => rfl
+  | 1, r, hSum, hr0 => by
+      have hr : r = k + 1 := by omega
+      subst hr
+      exact hBase1 hr0
+  | d + 2, r, _hSum, hr0 => by
+      rw [reconLeft_succ_succ a d r, reconLeft_succ_succ b d r]
+      have hSame := reconLeft_antidiag_bounded_cone_congr a b k r0 hDiag0 hDiag1 hBase1
+        (d + 1) (r + 1) (by omega) (by omega)
+      have hPrev1 := hDiag1 (d + 1) r (by omega) hr0
+      have hPrev0 := hDiag0 d r (by omega) hr0
+      rw [hSame, hPrev1, hPrev0]
+
+/-- Uniquely forced next carrier bit `bm` at alignment `M` and stage `s` from prefix carrier `f`. -/
+def forcedNextBit (M s : Nat) (f : Nat → Bool) : Bool :=
+  if M % 2 = 0 then
+    !reconLeft f (M + s) s
+  else
+    !reconLeft f (M + s) (s + 1)
+
+/-- Deterministic 1-stage carrier update `f ↦ setAt ((M - 1) / 2 + s) (forcedNextBit M s f) f`. -/
+def forcedStepCarrier (M s : Nat) (f : Nat → Bool) : Nat → Bool :=
+  setAt ((M - 1) / 2 + s) (forcedNextBit M s f) f
+
+/-- Single-stage refutation predicate at alignment `M` and stage `s` (either Golden-Mean violation
+    at `(m - 1, m)` or failure of the companion survival probe at stage `s`). -/
+def forcedStageRefutes (M s : Nat) (f : Nat → Bool) : Bool :=
+  let m := (M - 1) / 2 + s
+  let bm := forcedNextBit M s f
+  let f' := forcedStepCarrier M s f
+  if M % 2 = 0 then
+    (f (m - 1) && bm) || (!reconLeft f' (M + s) (s + 1))
+  else
+    (!reconLeft f (M + s) s) || (f (m - 1) && bm)
+
+/-- **PROVED (Zero `sorry`) — One-Step Decomposition of `forcedContRefutes`**:
+    Unfolds one step `k + 1` of `forcedContRefutes` into the immediate stage check
+    `forcedStageRefutes M s f` and the recursive continuation on `forcedStepCarrier M s f`. -/
+theorem forcedContRefutes_step_eq (M k s : Nat) (f : Nat → Bool) :
+    forcedContRefutes M (k + 1) s f =
+      (forcedStageRefutes M s f || forcedContRefutes M k (s + 1) (forcedStepCarrier M s f)) := by
+  dsimp only [forcedContRefutes, forcedStageRefutes, forcedStepCarrier, forcedNextBit]
+  by_cases hEven : M % 2 = 0
+  · simp [hEven, withForcedBit_eq, Bool.or_assoc]
+  · simp [hEven, withForcedBit_eq, Bool.or_assoc]
+
+/-- **PROVED (Zero `sorry`) — Well-Founded Decreasing-Measure Termination for `forcedContRefutes`**:
+    If `mu : Nat → (Nat → Bool) → Nat` strictly decreases across every non-refuted forced step
+    `(s, f) ↦ (s + 1, forcedStepCarrier M s f)`, then every state `(s, f)` with `mu s f ≤ B`
+    is unconditionally refuted within `B + 1` steps! -/
+theorem forcedContRefutes_of_decreasing_measure
+    (M : Nat) (mu : Nat → (Nat → Bool) → Nat)
+    (hDec : ∀ (s : Nat) (f : Nat → Bool),
+      forcedStageRefutes M s f = false →
+      mu (s + 1) (forcedStepCarrier M s f) < mu s f) :
+    ∀ (B s : Nat) (f : Nat → Bool),
+      mu s f ≤ B →
+      forcedContRefutes M (B + 1) s f = true
+  | 0, s, f, hLe => by
+      rw [forcedContRefutes_step_eq]
+      cases hStage : forcedStageRefutes M s f
+      · have hLt := hDec s f hStage
+        omega
+      · rfl
+  | B + 1, s, f, hLe => by
+      rw [forcedContRefutes_step_eq]
+      cases hStage : forcedStageRefutes M s f
+      · have hLt := hDec s f hStage
+        have hIH := forcedContRefutes_of_decreasing_measure M mu hDec B (s + 1)
+          (forcedStepCarrier M s f) (by omega)
+        rw [hIH]
+        rfl
+      · rfl
+
+/-- **PROVED (Zero `sorry`) — Decreasing-Measure Family Implies `PointwiseForcedRefutation`**: -/
+theorem pointwise_of_decreasing_measure
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f) :
+    PointwiseForcedRefutation := by
+  intro D b _hb0 _hb1 _hb2 _hb3 _hGM
+  let f0 := truncPrefix ((D + 3) / 2) b
+  exact ⟨mu D 0 f0 + 1,
+    forcedContRefutes_of_decreasing_measure (D + 4) (mu D) (hDec D) (mu D 0 f0) 0 f0 (Nat.le_refl _)⟩
+
+/-- **PROVED (Zero `sorry`) — Universal Branch A Exclusion from Any Decreasing Stage Measure**: -/
+theorem branch_a_all_excluded_of_decreasing_measure
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (b : Nat → Bool) (n Delta : Nat) :
+    ¬ BranchACandidateSurvives b n Delta :=
+  branch_a_all_excluded_of_pointwise_forced_refutation
+    (pointwise_of_decreasing_measure mu hDec) b n Delta
+
+/-- **PROVED (Zero `sorry`) — Uniformly Bounded Decreasing Measure Implies `ParamBoundForcedRefutation`**:
+    If `mu D 0 (truncPrefix ((D + 3) / 2) b) ≤ B_max D` for all canonical seeds `b` at slice `D`,
+    then `ParamBoundForcedRefutation` holds with explicit uniform horizon `K(D) = B_max D + 1`. -/
+theorem paramBound_of_bounded_measure
+    (mu : Nat → Nat → (Nat → Bool) → Nat)
+    (B_max : Nat → Nat)
+    (hDec : ∀ (D s : Nat) (f : Nat → Bool),
+      forcedStageRefutes (D + 4) s f = false →
+      mu D (s + 1) (forcedStepCarrier (D + 4) s f) < mu D s f)
+    (hBound : ∀ (D : Nat) (b : Nat → Bool),
+      b 0 = false → b 1 = false → b 2 = true → b 3 = false → GoldenMean b →
+      mu D 0 (truncPrefix ((D + 3) / 2) b) ≤ B_max D) :
+    ParamBoundForcedRefutation := by
+  intro D
+  refine ⟨B_max D + 1, ?_⟩
+  intro b hb0 hb1 hb2 hb3 hGM
+  exact forcedContRefutes_of_decreasing_measure (D + 4) (mu D) (hDec D) (B_max D) 0
+    (truncPrefix ((D + 3) / 2) b) (hBound D b hb0 hb1 hb2 hb3 hGM)
+
+/-- Discrete Lyapunov / State-Compression Certificate for `forcedContRefutes` at alignment `M`:
+    1. Compresses `(s, f)` to an abstract state `alpha s f : Sigma` (such as a bounded-cone
+       anti-diagonal transducer state),
+    2. Assigns a discrete energy/potential `energy : Sigma → Nat` bounded by `energy σ ≤ N`, and
+    3. Guarantees strict dissipation `energy (alpha (s + 1) (forcedStepCarrier M s f)) < energy (alpha s f)`
+       across every non-refuted stage transition (`forcedStageRefutes M s f = false`). -/
+structure DiscreteLyapunovCompression (M : Nat) (Sigma : Type) (N : Nat) where
+  alpha : Nat → (Nat → Bool) → Sigma
+  energy : Sigma → Nat
+  energy_bounded : ∀ σ : Sigma, energy σ ≤ N
+  dissipates : ∀ (s : Nat) (f : Nat → Bool),
+    forcedStageRefutes M s f = false →
+    energy (alpha (s + 1) (forcedStepCarrier M s f)) < energy (alpha s f)
+
+/-- **PROVED (Zero `sorry`) — Discrete Lyapunov Compression Forces Finite-Horizon Refutation**:
+    Any `DiscreteLyapunovCompression M Sigma N` unconditionally refutes every state `(s, f)`
+    within `N + 1` steps (`forcedContRefutes M (N + 1) s f = true`)! -/
+theorem forcedContRefutes_of_lyapunov_compression
+    {M : Nat} {Sigma : Type} {N : Nat}
+    (cert : DiscreteLyapunovCompression M Sigma N)
+    (s : Nat) (f : Nat → Bool) :
+    forcedContRefutes M (N + 1) s f = true :=
+  forcedContRefutes_of_decreasing_measure M (fun s' f' => cert.energy (cert.alpha s' f'))
+    cert.dissipates N s f (cert.energy_bounded (cert.alpha s f))
+
+/-- **PROVED (Zero `sorry`) — Family of Discrete Lyapunov Compressions Implies `ParamBoundForcedRefutation`**: -/
+theorem paramBound_of_lyapunov_compression_family
+    (Sigma : Nat → Type) (N : Nat → Nat)
+    (cert : ∀ D : Nat, DiscreteLyapunovCompression (D + 4) (Sigma D) (N D)) :
+    ParamBoundForcedRefutation := by
+  intro D
+  refine ⟨N D + 1, ?_⟩
+  intro b _hb0 _hb1 _hb2 _hb3 _hGM
+  exact forcedContRefutes_of_lyapunov_compression (cert D) 0 (truncPrefix ((D + 3) / 2) b)
+
+/-- Computable Longest-Safe-Path Discrete Lyapunov Function (`V(s, f)`):
+    counts the exact number of safe (non-refuted) deterministic transitions remaining from
+    state `(s, f)` up to horizon `K`. -/
+def longestSafePath (M : Nat) : Nat → Nat → (Nat → Bool) → Nat
+  | 0, _s, _f => 0
+  | K + 1, s, f =>
+      if forcedStageRefutes M s f then
+        0
+      else
+        1 + longestSafePath M K (s + 1) (forcedStepCarrier M s f)
+
+theorem longestSafePath_succ (M K s : Nat) (f : Nat → Bool) :
+    longestSafePath M (K + 1) s f =
+      if forcedStageRefutes M s f then
+        0
+      else
+        1 + longestSafePath M K (s + 1) (forcedStepCarrier M s f) := rfl
+
+/-- **PROVED (Zero `sorry`) — Horizon Bound for `longestSafePath`**: -/
+theorem longestSafePath_le (M : Nat) :
+    ∀ (K s : Nat) (f : Nat → Bool), longestSafePath M K s f ≤ K
+  | 0, _s, _f => Nat.le_refl 0
+  | K + 1, s, f => by
+      rw [longestSafePath_succ]
+      cases forcedStageRefutes M s f
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        have hIH := longestSafePath_le M K (s + 1) (forcedStepCarrier M s f)
+        omega
+      · simp only [↓reduceIte]
+        omega
+
+/-- **PROVED (Zero `sorry`) — Exact Characterization of `forcedContRefutes` via `longestSafePath < K`**:
+    `forcedContRefutes M K s f = true` holds if and only if the safe path from `(s, f)`
+    terminates in fewer than `K` transitions (`longestSafePath M K s f < K`, i.e., nilpotency at power `K`)! -/
+theorem forcedContRefutes_iff_longestSafePath_lt (M : Nat) :
+    ∀ (K s : Nat) (f : Nat → Bool),
+      forcedContRefutes M K s f = true ↔ longestSafePath M K s f < K
+  | 0, _s, _f => by
+      dsimp [forcedContRefutes, longestSafePath]
+      decide
+  | K + 1, s, f => by
+      rw [forcedContRefutes_step_eq, longestSafePath_succ]
+      cases hStage : forcedStageRefutes M s f
+      · simp only [Bool.false_or, Bool.false_eq_true, ↓reduceIte]
+        rw [forcedContRefutes_iff_longestSafePath_lt M K (s + 1) (forcedStepCarrier M s f)]
+        omega
+      · simp only [Bool.true_or, ↓reduceIte, true_iff]
+        omega
+
+/-- **PROVED (Zero `sorry`) — Horizon Stabilization of `longestSafePath` Under Refutation**: -/
+theorem longestSafePath_succ_eq_of_refutes (M : Nat) :
+    ∀ (K s : Nat) (f : Nat → Bool),
+      forcedContRefutes M K s f = true →
+      longestSafePath M (K + 1) s f = longestSafePath M K s f
+  | 0, _s, _f, hRef => Bool.noConfusion hRef
+  | K + 1, s, f, hRef => by
+      rw [forcedContRefutes_step_eq] at hRef
+      rw [longestSafePath_succ M (K + 1) s f, longestSafePath_succ M K s f]
+      cases hStage : forcedStageRefutes M s f
+      · rw [hStage, Bool.false_or] at hRef
+        simp only [Bool.false_eq_true, ↓reduceIte]
+        rw [longestSafePath_succ_eq_of_refutes M K (s + 1) (forcedStepCarrier M s f) hRef]
+      · rfl
+
+/-- **PROVED (Zero `sorry`) — Exact Unit Dissipation Law for the Longest-Path Lyapunov Function**:
+    Whenever `(s, f)` is refuted within `K + 1` steps (`forcedContRefutes M (K + 1) s f = true`)
+    and the current stage `s` is safe (`forcedStageRefutes M s f = false`), the Longest-Path
+    Lyapunov Function `longestSafePath M (K + 1)` decreases by **exactly 1** across the transition:
+    `longestSafePath M (K + 1) s f = 1 + longestSafePath M (K + 1) (s + 1) (forcedStepCarrier M s f)`! -/
+theorem longestSafePath_exact_unit_dissipation
+    (M K s : Nat) (f : Nat → Bool)
+    (hRef : forcedContRefutes M (K + 1) s f = true)
+    (hSafe : forcedStageRefutes M s f = false) :
+    longestSafePath M (K + 1) s f =
+      1 + longestSafePath M (K + 1) (s + 1) (forcedStepCarrier M s f) ∧
+    longestSafePath M (K + 1) (s + 1) (forcedStepCarrier M s f) <
+      longestSafePath M (K + 1) s f := by
+  have hRefNext : forcedContRefutes M K (s + 1) (forcedStepCarrier M s f) = true := by
+    rw [forcedContRefutes_step_eq, hSafe, Bool.false_or] at hRef
+    exact hRef
+  have hStab := longestSafePath_succ_eq_of_refutes M K (s + 1) (forcedStepCarrier M s f) hRefNext
+  have hStep : longestSafePath M (K + 1) s f =
+      1 + longestSafePath M K (s + 1) (forcedStepCarrier M s f) := by
+    rw [longestSafePath_succ, if_neg (by rw [hSafe]; decide)]
+  rw [← hStab] at hStep
+  refine ⟨hStep, by omega⟩
+
 /-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
@@ -1992,6 +2240,18 @@ theorem branch_a_tail_exclusion_via_route_a3
 #print axioms reconLeft_antidiag_succ_congr
 #print axioms antidiag_state_sufficiency_forced_bit
 #print axioms antidiag_state_sufficiency_step
+#print axioms reconLeft_antidiag_bounded_cone_congr
+#print axioms forcedContRefutes_step_eq
+#print axioms forcedContRefutes_of_decreasing_measure
+#print axioms pointwise_of_decreasing_measure
+#print axioms branch_a_all_excluded_of_decreasing_measure
+#print axioms paramBound_of_bounded_measure
+#print axioms forcedContRefutes_of_lyapunov_compression
+#print axioms paramBound_of_lyapunov_compression_family
+#print axioms longestSafePath_le
+#print axioms forcedContRefutes_iff_longestSafePath_lt
+#print axioms longestSafePath_succ_eq_of_refutes
+#print axioms longestSafePath_exact_unit_dissipation
 #print axioms step_four_preserves_canonical_index
 #print axioms stepTwoShiftedCarrier_base_stages_of_canonical_n2_exclusion
 #print axioms stepTwoShiftedCarrier_base_stages_window_0_to_24
