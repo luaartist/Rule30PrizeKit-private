@@ -56,7 +56,7 @@
   - `golden_mean_least_zero_separator_or_alternating`, `shielded_carrier_branch_c_of_b1_b3`, `shielded_carrier_three_way_dichotomy`, `period_two_center_dichotomy`
 * **Branch A Tail Descent (`BranchA_TailDescent.lean`) — Proved Reductions (`0 sorryAx`)**:
   - `branch_a_left_shift_iterated_descent`, `branch_a_reduces_to_canonical_n2`, `branch_a_exclusion_of_canonical_n2_exclusion` (reduces all $(n, \Delta)$ to canonical $n = 2$)
-  - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two` (proves that `stepTwoShiftedCarrier b n` satisfies all sub-diagonal survival constraints for all stages $s \ge 2$ at depth $M - 2 = 2(n+1) + (\Delta - 2)$, isolating the remaining gap to stages $s \in \{0, 1\}$).
+  - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two` (proves that `stepTwoShiftedCarrier b n` satisfies all sub-diagonal survival constraints for all stages $s \ge 2$ at depth $M - 2 = 2(n+1) + (\Delta - 4)$, isolating the remaining gap to stages $s \in \{0, 1\}$).
 
 ### Wall 3: Branch C Bare Separator ($k_0 \ge 4$) — **TOROIDAL CRYSTAL & FAULT-WAVEFRONT EXCLUSIONS PROVED (`0 sorryAx`)**
 * **Proved in `BranchC_BareSeparator.lean` (`0 sorryAx`)**:
