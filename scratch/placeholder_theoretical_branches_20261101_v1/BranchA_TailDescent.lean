@@ -659,6 +659,452 @@ theorem branch_a_unique_tail_of_seed_eq (a b : Nat → Bool) (n Delta : Nat)
       · exact hSeed i (by omega) (by omega)
 
 /-!
+### Verified Forced-Continuation Checker & Higher Canonical Exclusions ($\Delta = 15, 17, 18, 19, 20$) (`0 sorry`)
+-/
+
+/-- Carrier `f` updated to `val` at index `m`. -/
+def setAt (m : Nat) (val : Bool) (f : Nat → Bool) : Nat → Bool :=
+  fun i => if i = m then val else f i
+
+/-- **PROVED (Zero `sorry`)**:
+    If `f` agrees with `b` on `i < m` and vanishes on `i ≥ m`, then on the even anti-diagonal
+    `d + r = 2 * m + 2`, `reconLeft f d r = reconLeft (zeroAt m b) d r`. -/
+theorem reconLeft_zeroAt_eq_of_prefix (b f : Nat → Bool) (m d r : Nat)
+    (hSum : d + r = 2 * m + 2)
+    (hPref : ∀ i : Nat, i < m → f i = b i)
+    (hZero : ∀ i : Nat, m ≤ i → f i = false) :
+    reconLeft f d r = reconLeft (zeroAt m b) d r := by
+  apply reconLeft_cone_locality
+  intro i hi
+  by_cases him : i = m
+  · subst him
+    have hfm : f i = false := hZero i (by omega)
+    simp [zeroAt, hfm]
+  · have hilt : i < m := by omega
+    have hfi : f i = b i := hPref i hilt
+    simp [zeroAt, him, hfi]
+
+/-- **PROVED (Zero `sorry`)**:
+    If `f` agrees with `b` on `i < m` and vanishes on `i ≥ m`, any `true` probe on the even
+    anti-diagonal `d + r = 2 * m + 2` (`1 ≤ d`) satisfies `(!reconLeft f d r) = b m`. -/
+theorem forced_bit_eq_of_prefix (b f : Nat → Bool) (m d r : Nat)
+    (hd : 1 ≤ d) (hSum : d + r = 2 * m + 2)
+    (hPref : ∀ i : Nat, i < m → f i = b i)
+    (hZero : ∀ i : Nat, m ≤ i → f i = false)
+    (hTrue : reconLeft b d r = true) :
+    (!reconLeft f d r) = b m := by
+  rw [reconLeft_zeroAt_eq_of_prefix b f m d r hSum hPref hZero]
+  exact (reconLeft_even_antidiag_forces_top_bit b m d r hd hSum hTrue).symm
+
+/-- **PROVED (Zero `sorry`)**:
+    Updating `f` at `m` with `b m` extends prefix agreement from `i < m` to `i < m + 1`. -/
+theorem setAt_prefix_succ (b f : Nat → Bool) (m : Nat)
+    (hPref : ∀ i : Nat, i < m → f i = b i) :
+    ∀ i : Nat, i < m + 1 → setAt m (b m) f i = b i := by
+  intro i hi
+  by_cases him : i = m
+  · subst him; simp [setAt]
+  · have hilt : i < m := by omega
+    simp [setAt, him, hPref i hilt]
+
+/-- **PROVED (Zero `sorry`)**:
+    Updating `f` at `m` preserves zero-vanishing on `i ≥ m + 1`. -/
+theorem setAt_zero_succ (f : Nat → Bool) (m : Nat) (val : Bool)
+    (hZero : ∀ i : Nat, m ≤ i → f i = false) :
+    ∀ i : Nat, m + 1 ≤ i → setAt m val f i = false := by
+  intro i hi
+  have him : i ≠ m := by omega
+  simp [setAt, him, hZero i (by omega)]
+
+/-- Call-by-value strict boolean binder for kernel reduction: forces the kernel to reduce
+    `bm` to `true` or `false` once before substituting it into `body`, preventing exponential
+    call-by-name re-evaluation of `reconLeft` across stages. -/
+def withForcedBit (bm : Bool) (body : Bool → Bool) : Bool :=
+  match bm with
+  | true => body true
+  | false => body false
+
+theorem withForcedBit_eq (bm : Bool) (body : Bool → Bool) :
+    withForcedBit bm body = body bm := by
+  cases bm <;> rfl
+
+/-- Computable deterministic forced-continuation refutation checker:
+    Starting at stage `s` from prefix carrier `f` (which agrees with `b` on `i < (M - 1) / 2 + s`
+    and vanishes on `i ≥ (M - 1) / 2 + s`), at each stage:
+    1. Computes the uniquely forced next bit `bm` from the even anti-diagonal probe
+       (`j = 0` for even `M`, `j = 1` for odd `M`) strictly via `withForcedBit`.
+    2. Checks Golden Mean at `(m - 1, m)` and the remaining survival probe at stage `s`.
+    3. Short-circuits to `true` via `||` as soon as a stage refutes the trajectory, or recurses to `s + 1`. -/
+def forcedContRefutes (M : Nat) : Nat → Nat → (Nat → Bool) → Bool
+  | 0, _s, _f => false
+  | k + 1, s, f =>
+      let m := (M - 1) / 2 + s
+      if M % 2 = 0 then
+        withForcedBit (!reconLeft f (M + s) s) (fun bm =>
+          let f' := setAt m bm f
+          (f (m - 1) && bm) || (!reconLeft f' (M + s) (s + 1)) || forcedContRefutes M k (s + 1) f')
+      else
+        (!reconLeft f (M + s) s) ||
+          withForcedBit (!reconLeft f (M + s) (s + 1)) (fun bm =>
+            let f' := setAt m bm f
+            (f (m - 1) && bm) || forcedContRefutes M k (s + 1) f')
+
+/-- **PROVED (Zero `sorry`) — Universal Soundness of the Forced-Continuation Checker**:
+    For any `M ≥ 3` and any carrier `b : Nat → Bool` satisfying `GoldenMean b` and `SubDiagSurvives b M`,
+    if `f` agrees with `b` on `i < (M - 1) / 2 + s` and vanishes on `i ≥ (M - 1) / 2 + s`,
+    then `forcedContRefutes M k s f` can never evaluate to `true`. -/
+theorem forcedContRefutes_sound (b : Nat → Bool) (M : Nat) (hM : 3 ≤ M)
+    (hGM : GoldenMean b)
+    (hSurv : SubDiagSurvives b M) :
+    ∀ (k s : Nat) (f : Nat → Bool),
+      (∀ i : Nat, i < (M - 1) / 2 + s → f i = b i) →
+      (∀ i : Nat, (M - 1) / 2 + s ≤ i → f i = false) →
+      forcedContRefutes M k s f = true → False
+  | 0, _s, _f, _hPref, _hZero, hRef => Bool.noConfusion hRef
+  | k + 1, s, f, hPref, hZero, hRef => by
+      dsimp [forcedContRefutes] at hRef
+      have hfm1 : f ((M - 1) / 2 + s - 1) = b ((M - 1) / 2 + s - 1) :=
+        hPref ((M - 1) / 2 + s - 1) (by omega)
+      have hGMm : (b ((M - 1) / 2 + s - 1) && b ((M - 1) / 2 + s)) = false := by
+        have h1 := hGM ((M - 1) / 2 + s - 1)
+        have hIdx : (M - 1) / 2 + s - 1 + 1 = (M - 1) / 2 + s := by omega
+        rw [hIdx] at h1
+        exact h1
+      have hPref' : ∀ i : Nat, i < (M - 1) / 2 + (s + 1) →
+          setAt ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) f i = b i := by
+        intro i hi
+        exact setAt_prefix_succ b f ((M - 1) / 2 + s) hPref i (by omega)
+      have hZero' : ∀ i : Nat, (M - 1) / 2 + (s + 1) ≤ i →
+          setAt ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) f i = false := by
+        intro i hi
+        exact setAt_zero_succ f ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) hZero i (by omega)
+      by_cases hEven : M % 2 = 0
+      · rw [if_pos hEven, withForcedBit_eq] at hRef
+        have hS0 : reconLeft b (M + s) s = true := (hSurv s).1
+        have hbm : (!reconLeft f (M + s) s) = b ((M - 1) / 2 + s) :=
+          forced_bit_eq_of_prefix b f ((M - 1) / 2 + s) (M + s) s
+            (by omega) (by omega) hPref hZero hS0
+        have hS1_b : reconLeft (setAt ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) f) (M + s) (s + 1) = true := by
+          have hLoc : reconLeft (setAt ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) f) (M + s) (s + 1) =
+              reconLeft b (M + s) (s + 1) := by
+            apply reconLeft_cone_locality
+            intro i hi
+            exact hPref' i (by omega)
+          exact hLoc.trans (hSurv s).2
+        rw [hbm, hfm1, hGMm, hS1_b] at hRef
+        exact forcedContRefutes_sound b M hM hGM hSurv k (s + 1)
+          (setAt ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) f) hPref' hZero' hRef
+      · rw [if_neg hEven, withForcedBit_eq] at hRef
+        have hS0_f : reconLeft f (M + s) s = true := by
+          have hLoc : reconLeft f (M + s) s = reconLeft b (M + s) s := by
+            apply reconLeft_cone_locality
+            intro i hi
+            exact hPref i (by omega)
+          exact hLoc.trans (hSurv s).1
+        have hS1 : reconLeft b (M + s) (s + 1) = true := (hSurv s).2
+        have hbm : (!reconLeft f (M + s) (s + 1)) = b ((M - 1) / 2 + s) :=
+          forced_bit_eq_of_prefix b f ((M - 1) / 2 + s) (M + s) (s + 1)
+            (by omega) (by omega) hPref hZero hS1
+        rw [hS0_f, hbm, hfm1, hGMm] at hRef
+        exact forcedContRefutes_sound b M hM hGM hSurv k (s + 1)
+          (setAt ((M - 1) / 2 + s) (b ((M - 1) / 2 + s)) f) hPref' hZero' hRef
+
+/-- Initial 9-bit seed prefix (`i < 9`) for canonical `n = 2, Delta = 15` (`M = 19, m_0 = 9`, 5 free bits `b 4 .. b 8`). -/
+def seedVec9 (b4 b5 b6 b7 b8 : Bool) (i : Nat) : Bool :=
+  match i with
+  | 0 => false
+  | 1 => false
+  | 2 => true
+  | 3 => false
+  | 4 => b4
+  | 5 => b5
+  | 6 => b6
+  | 7 => b7
+  | 8 => b8
+  | _ => false
+
+/-- Initial 10-bit seed prefix (`i < 10`) for canonical `n = 2, Delta ∈ {17, 18}` (`M ∈ {21, 22}, m_0 = 10`, 6 free bits `b 4 .. b 9`). -/
+def seedVec10 (b4 b5 b6 b7 b8 b9 : Bool) (i : Nat) : Bool :=
+  match i with
+  | 0 => false
+  | 1 => false
+  | 2 => true
+  | 3 => false
+  | 4 => b4
+  | 5 => b5
+  | 6 => b6
+  | 7 => b7
+  | 8 => b8
+  | 9 => b9
+  | _ => false
+
+/-- Initial 11-bit seed prefix (`i < 11`) for canonical `n = 2, Delta ∈ {19, 20}` (`M ∈ {23, 24}, m_0 = 11`, 7 free bits `b 4 .. b 10`). -/
+def seedVec11 (b4 b5 b6 b7 b8 b9 b10 : Bool) (i : Nat) : Bool :=
+  match i with
+  | 0 => false
+  | 1 => false
+  | 2 => true
+  | 3 => false
+  | 4 => b4
+  | 5 => b5
+  | 6 => b6
+  | 7 => b7
+  | 8 => b8
+  | 9 => b9
+  | 10 => b10
+  | _ => false
+
+set_option maxHeartbeats 800000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 15` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 15` (`M = 19`, `m_0 = 9`), all 13 Golden-Mean 5-bit seeds `b 4 .. b 8`
+    are deterministically refuted within stages `s ∈ {0..9}` (`k = 10`). -/
+theorem delta15_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 15 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (19 - 1) / 2 + 0 →
+      seedVec9 (b 4) (b 5) (b 6) (b 7) (b 8) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 => rfl
+    | k + 9 => omega
+  have hSeedZero : ∀ i : Nat, (19 - 1) / 2 + 0 ≤ i →
+      seedVec9 (b 4) (b 5) (b 6) (b 7) (b 8) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 => omega
+    | _ + 9 => rfl
+  apply forcedContRefutes_sound b 19 (by omega) hGM hSub 10 0
+    (seedVec9 (b 4) (b 5) (b 6) (b 7) (b 8)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  revert hGM4 hGM5 hGM6 hGM7
+  cases b 4 <;> cases b 5 <;> cases b 6 <;> cases b 7 <;> cases b 8 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 15`
+    (i.e. `(n, Delta) ∈ {(2, 15), (3, 11), (4, 7), (5, 3)}`). -/
+theorem branch_a_invariant_15_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 15) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta15_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 800000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 17` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 17` (`M = 21`, `m_0 = 10`), all 21 Golden-Mean 6-bit seeds `b 4 .. b 9`
+    are deterministically refuted within stages `s ∈ {0..7}` (`k = 8`). -/
+theorem delta17_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 17 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (21 - 1) / 2 + 0 →
+      seedVec10 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 => rfl
+    | k + 10 => omega
+  have hSeedZero : ∀ i : Nat, (21 - 1) / 2 + 0 ≤ i →
+      seedVec10 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 => omega
+    | _ + 10 => rfl
+  apply forcedContRefutes_sound b 21 (by omega) hGM hSub 8 0
+    (seedVec10 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  revert hGM4 hGM5 hGM6 hGM7 hGM8
+  cases b 4 <;> cases b 5 <;> cases b 6 <;> cases b 7 <;> cases b 8 <;> cases b 9 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 17`
+    (i.e. `(n, Delta) ∈ {(2, 17), (3, 13), (4, 9), (5, 5), (6, 1)}`). -/
+theorem branch_a_invariant_17_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 17) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta17_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 800000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 18` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 18` (`M = 22`, `m_0 = 10`), all 21 Golden-Mean 6-bit seeds `b 4 .. b 9`
+    are deterministically refuted within stages `s ∈ {0..4}` (`k = 5`). -/
+theorem delta18_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 18 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (22 - 1) / 2 + 0 →
+      seedVec10 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 => rfl
+    | k + 10 => omega
+  have hSeedZero : ∀ i : Nat, (22 - 1) / 2 + 0 ≤ i →
+      seedVec10 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 => omega
+    | _ + 10 => rfl
+  apply forcedContRefutes_sound b 22 (by omega) hGM hSub 5 0
+    (seedVec10 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  revert hGM4 hGM5 hGM6 hGM7 hGM8
+  cases b 4 <;> cases b 5 <;> cases b 6 <;> cases b 7 <;> cases b 8 <;> cases b 9 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 18`
+    (i.e. `(n, Delta) ∈ {(2, 18), (3, 14), (4, 10), (5, 6), (6, 2)}`). -/
+theorem branch_a_invariant_18_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 18) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta18_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 800000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 19` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 19` (`M = 23`, `m_0 = 11`), all 34 Golden-Mean 7-bit seeds `b 4 .. b 10`
+    are deterministically refuted within stages `s ∈ {0..2}` (`k = 3`). -/
+theorem delta19_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 19 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (23 - 1) / 2 + 0 →
+      seedVec11 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 | 10 => rfl
+    | k + 11 => omega
+  have hSeedZero : ∀ i : Nat, (23 - 1) / 2 + 0 ≤ i →
+      seedVec11 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 => omega
+    | _ + 11 => rfl
+  apply forcedContRefutes_sound b 23 (by omega) hGM hSub 3 0
+    (seedVec11 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  have hGM9 : (b 9 && b 10) = false := hGM 9
+  revert hGM4 hGM5 hGM6 hGM7 hGM8 hGM9
+  cases b 4 <;> cases b 5 <;> cases b 6 <;> cases b 7 <;> cases b 8 <;> cases b 9 <;> cases b 10 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 19`
+    (i.e. `(n, Delta) ∈ {(2, 19), (3, 15), (4, 11), (5, 7), (6, 3)}`). -/
+theorem branch_a_invariant_19_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 19) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta19_canonical_n2_exclusion _ h2
+
+set_option maxHeartbeats 800000 in
+/-- **PROVED (Zero `sorry`) — Direct Canonical `n = 2, Delta = 20` Exclusion via Forced Continuation**:
+    At `n = 2, Delta = 20` (`M = 24`, `m_0 = 11`), all 34 Golden-Mean 7-bit seeds `b 4 .. b 10`
+    are deterministically refuted within stages `s ∈ {0..4}` (`k = 5`). -/
+theorem delta20_canonical_n2_exclusion (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 20 := by
+  intro ⟨_hn2, hPref, hb2, hb3, hGM, hSub⟩
+  have hSeedPref : ∀ i : Nat, i < (24 - 1) / 2 + 0 →
+      seedVec11 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) i = b i := by
+    intro i hi
+    match i with
+    | 0 => exact (hPref 0 (by omega)).symm
+    | 1 => exact (hPref 1 (by omega)).symm
+    | 2 => exact hb2.symm
+    | 3 => exact hb3.symm
+    | 4 | 5 | 6 | 7 | 8 | 9 | 10 => rfl
+    | k + 11 => omega
+  have hSeedZero : ∀ i : Nat, (24 - 1) / 2 + 0 ≤ i →
+      seedVec11 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10) i = false := by
+    intro i hi
+    match i with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 => omega
+    | _ + 11 => rfl
+  apply forcedContRefutes_sound b 24 (by omega) hGM hSub 5 0
+    (seedVec11 (b 4) (b 5) (b 6) (b 7) (b 8) (b 9) (b 10)) hSeedPref hSeedZero
+  have hGM4 : (b 4 && b 5) = false := hGM 4
+  have hGM5 : (b 5 && b 6) = false := hGM 5
+  have hGM6 : (b 6 && b 7) = false := hGM 6
+  have hGM7 : (b 7 && b 8) = false := hGM 7
+  have hGM8 : (b 8 && b 9) = false := hGM 8
+  have hGM9 : (b 9 && b 10) = false := hGM 9
+  revert hGM4 hGM5 hGM6 hGM7 hGM8 hGM9
+  cases b 4 <;> cases b 5 <;> cases b 6 <;> cases b 7 <;> cases b 8 <;> cases b 9 <;> cases b 10 <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Complete Branch A exclusion along the entire invariant orbit `Delta + 4 * (n - 2) = 20`
+    (i.e. `(n, Delta) ∈ {(2, 20), (3, 16), (4, 12), (5, 8), (6, 4), (7, 0)}`). -/
+theorem branch_a_invariant_20_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hInv : Delta + 4 * (n - 2) = 20) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at h2
+  exact delta20_canonical_n2_exclusion _ h2
+
+/-- **PROVED (Zero `sorry`) — Complete Canonical `n = 2` Window `Delta ∈ [12, 20]` Exclusion**:
+    No Branch A candidate survives at canonical onset `n = 2` for any `12 ≤ Delta ≤ 20`. -/
+theorem branch_a_canonical_n2_window_12_to_20_exclusion (b : Nat → Bool) (Delta : Nat)
+    (hLo : 12 ≤ Delta) (hHi : Delta ≤ 20) :
+    ¬ BranchACandidateSurvives b 2 Delta := by
+  have hCases :
+      Delta = 12 ∨ Delta = 13 ∨ Delta = 14 ∨ Delta = 15 ∨ Delta = 16 ∨
+      Delta = 17 ∨ Delta = 18 ∨ Delta = 19 ∨ Delta = 20 := by omega
+  rcases hCases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact delta12_canonical_n2_exclusion b
+  · exact delta13_canonical_n2_exclusion b
+  · exact delta14_canonical_n2_exclusion b
+  · exact delta15_canonical_n2_exclusion b
+  · exact delta16_canonical_n2_exclusion b
+  · exact delta17_canonical_n2_exclusion b
+  · exact delta18_canonical_n2_exclusion b
+  · exact delta19_canonical_n2_exclusion b
+  · exact delta20_canonical_n2_exclusion b
+
+/-- **PROVED (Zero `sorry`) — Complete Invariant Window `12 ≤ Delta + 4 * (n - 2) ≤ 20` Exclusion**:
+    No Branch A candidate survives for any `(n, Delta)` whose canonical normalized index
+    `Delta + 4 * (n - 2)` lies in `[12, 20]`. -/
+theorem branch_a_invariant_window_12_to_20_exclusion (b : Nat → Bool) (n Delta : Nat)
+    (hLo : 12 ≤ Delta + 4 * (n - 2)) (hHi : Delta + 4 * (n - 2) ≤ 20) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have h2 := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  exact branch_a_canonical_n2_window_12_to_20_exclusion _ (Delta + 4 * (n - 2)) hLo hHi h2
+
+/-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
 
@@ -987,6 +1433,19 @@ theorem branch_a_tail_exclusion_via_route_a3
 #print axioms reconLeft_even_antidiag_unique_top_bit
 #print axioms subDiagSurvives_unique_tail_of_seed_eq
 #print axioms branch_a_unique_tail_of_seed_eq
+#print axioms forcedContRefutes_sound
+#print axioms delta15_canonical_n2_exclusion
+#print axioms branch_a_invariant_15_exclusion
+#print axioms delta17_canonical_n2_exclusion
+#print axioms branch_a_invariant_17_exclusion
+#print axioms delta18_canonical_n2_exclusion
+#print axioms branch_a_invariant_18_exclusion
+#print axioms delta19_canonical_n2_exclusion
+#print axioms branch_a_invariant_19_exclusion
+#print axioms delta20_canonical_n2_exclusion
+#print axioms branch_a_invariant_20_exclusion
+#print axioms branch_a_canonical_n2_window_12_to_20_exclusion
+#print axioms branch_a_invariant_window_12_to_20_exclusion
 #print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
 #print axioms stepTwoShiftedCarrier_stage1_j1_eq
 
