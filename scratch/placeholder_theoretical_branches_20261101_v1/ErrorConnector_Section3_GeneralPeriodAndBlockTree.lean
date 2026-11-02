@@ -85,6 +85,124 @@ theorem pigeonhole_band_state_bound (P W : Nat) (hP : 0 < P) :
     omega
   exact ⟨hPow, hMul, by omega⟩
 
+/-- **Section 3 Proof-Mined Theorem 4 (`0 sorry`)**:
+    Left-permutivity (bijectivity in the left input `p`) of Rule 30: for any center and right bits
+    `q, r : Bool`, `rule p1 q r = rule p2 q r ↔ p1 = p2`. -/
+theorem rule_left_bijective_iff (p1 p2 q r : Bool) :
+    rule p1 q r = rule p2 q r ↔ p1 = p2 := by
+  cases p1 <;> cases p2 <;> cases q <;> cases r <;> decide
+
+/-- **Section 3 Proof-Mined Theorem 5 (`0 sorry`)**:
+    Finite-band pigeonhole theorem along phase-aligned steps `N + m * P`: for any onset `N`,
+    period `P`, and width `W`, there exist `m < n ≤ 2 ^ W` within the finite horizon `N + 2 ^ W * P`
+    such that `(N + m * P) % P = (N + n * P) % P` and `BandAgree W (N + m * P) (N + n * P)`. -/
+theorem pigeonhole_phase_aligned_band_agreement (N P W : Nat) :
+    ∃ m n : Nat, m < n ∧ n ≤ 2 ^ W ∧
+      (N + m * P) % P = (N + n * P) % P ∧
+      BandAgree W (N + m * P) (N + n * P) := by
+  obtain ⟨m, n, hmn, hbound, heq⟩ := pigeonhole W
+    (fun m => leftBand W (N + m * P)) (fun _ => leftBand_length _ _)
+  refine ⟨m, n, hmn, hbound, ?_, bandAgree_of_eq heq⟩
+  simp [Nat.add_mod]
+
+/-- **Section 3 Proof-Mined Theorem 6 (`0 sorry`)**:
+    Unconditional light-cone band shrinkage: without ANY outer inflow assumption at `-(W + 2)`,
+    agreement on a band of width `W + 1` together with `cell t 0 = cell u 0` forces agreement
+    on the band of width `W` at the next step `(t + 1, u + 1)`. -/
+theorem bandAgree_succ_shrink_step {W t u : Nat}
+    (hband : BandAgree (W + 1) t u)
+    (hcenter : cell t 0 = cell u 0) :
+    BandAgree W (t + 1) (u + 1) := by
+  intro d hd
+  have hleft : cell t (-((d + 1 : Nat) : Int) - 1) =
+      cell u (-((d + 1 : Nat) : Int) - 1) := by
+    have hidx : -((d + 1 : Nat) : Int) - 1 = -((d + 2 : Nat) : Int) := by omega
+    rw [hidx]
+    exact hband (d + 1) (by omega)
+  have hright : cell t (-((d + 1 : Nat) : Int) + 1) =
+      cell u (-((d + 1 : Nat) : Int) + 1) := by
+    cases d with
+    | zero => exact hcenter
+    | succ d =>
+        have hidx : -((d + 1 + 1 : Nat) : Int) + 1 = -((d + 1 : Nat) : Int) := by omega
+        rw [hidx]
+        exact hband d (by omega)
+  change rule (cell t (-((d + 1 : Nat) : Int) - 1))
+      (cell t (-((d + 1 : Nat) : Int))) (cell t (-((d + 1 : Nat) : Int) + 1)) =
+    rule (cell u (-((d + 1 : Nat) : Int) - 1))
+      (cell u (-((d + 1 : Nat) : Int))) (cell u (-((d + 1 : Nat) : Int) + 1))
+  rw [hleft, hband d (by omega), hright]
+
+/-- **Section 3 Proof-Mined Theorem 7 (`0 sorry`)**:
+    Exact left-bijective equivalence between outer inflow agreement at depth `-(d + 2)` at step `(t, u)`
+    and boundary cell agreement at depth `-(d + 1)` at step `(t + 1, u + 1)`. -/
+theorem bandAgree_outer_inflow_iff_next_edge {d t u : Nat}
+    (hband : BandAgree (d + 1) t u)
+    (hcenter : cell t 0 = cell u 0) :
+    cell (t + 1) (-((d + 1 : Nat) : Int)) = cell (u + 1) (-((d + 1 : Nat) : Int)) ↔
+      cell t (-((d + 2 : Nat) : Int)) = cell u (-((d + 2 : Nat) : Int)) := by
+  have hmid : cell t (-((d + 1 : Nat) : Int)) = cell u (-((d + 1 : Nat) : Int)) :=
+    hband d (by omega)
+  have hright : cell t (-((d + 1 : Nat) : Int) + 1) =
+      cell u (-((d + 1 : Nat) : Int) + 1) := by
+    cases d with
+    | zero => exact hcenter
+    | succ d =>
+        have hidx : -((d + 1 + 1 : Nat) : Int) + 1 = -((d + 1 : Nat) : Int) := by omega
+        rw [hidx]
+        exact hband d (by omega)
+  have hidx : -((d + 1 : Nat) : Int) - 1 = -((d + 2 : Nat) : Int) := by omega
+  change rule (cell t (-((d + 1 : Nat) : Int) - 1))
+      (cell t (-((d + 1 : Nat) : Int))) (cell t (-((d + 1 : Nat) : Int) + 1)) =
+    rule (cell u (-((d + 1 : Nat) : Int) - 1))
+      (cell u (-((d + 1 : Nat) : Int))) (cell u (-((d + 1 : Nat) : Int) + 1)) ↔ _
+  rw [hidx, hmid, hright]
+  exact rule_left_bijective_iff _ _ _ _
+
+/-- **Section 3 Proof-Mined Theorem 8 (`0 sorry`)**:
+    Multi-step light-cone band shrinkage under a periodic center: if `BandAgree (W + k) (N + m * P) (N + n * P)`
+    holds at `T ≤ N`, then `BandAgree W (N + m * P + k) (N + n * P + k)` holds after `k` steps with
+    zero external boundary assumptions. -/
+theorem bandAgree_cone_shrink_steps {T P N m n : Nat}
+    (hcenter : ∀ t, T ≤ t → cell (t + P) 0 = cell t 0)
+    (hN : T ≤ N) :
+    ∀ (k W : Nat),
+      BandAgree (W + k) (N + m * P) (N + n * P) →
+      BandAgree W (N + m * P + k) (N + n * P + k)
+  | 0, _W, hband => by simpa using hband
+  | k + 1, W, hband => by
+      have hprev := bandAgree_cone_shrink_steps hcenter hN k (W + 1)
+        (by
+          intro d hd
+          exact hband d (by omega))
+      have hc₁ := periodic_mul (f := fun t => cell t 0) (T := T) (P := P)
+        hcenter m (N + k) (by omega)
+      have hc₂ := periodic_mul (f := fun t => cell t 0) (T := T) (P := P)
+        hcenter n (N + k) (by omega)
+      have hid₁ : N + k + m * P = N + m * P + k := by omega
+      have hid₂ : N + k + n * P = N + n * P + k := by omega
+      rw [hid₁] at hc₁
+      rw [hid₂] at hc₂
+      have hstep := bandAgree_succ_shrink_step hprev (hc₁.trans hc₂.symm)
+      simpa only [Nat.add_assoc] using hstep
+
+/-- **Section 3 Proof-Mined Theorem 9 (`0 sorry`)**:
+    Spatial-to-Temporal Bridge (Route G-2 → Route G-3): under a `P`-periodic center, spatial band
+    agreement `BandAgree L (N + m * P) (N + n * P)` of width `L` at phase-aligned steps forces
+    temporal window agreement `SameWindow (fun t => cell t (-1)) L (N + m * P) (N + n * P)` of
+    length `L` on column `-1`! -/
+theorem bandAgree_implies_col_minus_one_sameWindow {T P N L m n : Nat}
+    (hcenter : ∀ t, T ≤ t → cell (t + P) 0 = cell t 0)
+    (hN : T ≤ N)
+    (hband : BandAgree L (N + m * P) (N + n * P)) :
+    SameWindow (fun t => cell t (-1)) L (N + m * P) (N + n * P) := by
+  intro k hk
+  have hshrink := bandAgree_cone_shrink_steps hcenter hN k (L - k)
+    (by
+      intro d hd
+      exact hband d (by omega))
+  exact hshrink 0 (by omega)
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -148,6 +266,12 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms shrunkInteriorTwoSteps_completely_closed
 #print axioms block_shrinkage_width_formula
 #print axioms pigeonhole_band_state_bound
+#print axioms rule_left_bijective_iff
+#print axioms pigeonhole_phase_aligned_band_agreement
+#print axioms bandAgree_succ_shrink_step
+#print axioms bandAgree_outer_inflow_iff_next_edge
+#print axioms bandAgree_cone_shrink_steps
+#print axioms bandAgree_implies_col_minus_one_sameWindow
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

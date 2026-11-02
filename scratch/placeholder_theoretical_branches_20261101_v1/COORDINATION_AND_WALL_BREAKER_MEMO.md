@@ -46,44 +46,44 @@
   - `delta5_branch_a_complete_exclusion`, `delta6_branch_a_complete_exclusion`, `delta7_branch_a_complete_exclusion`, `delta8_branch_a_complete_exclusion`, `delta9_branch_a_complete_exclusion`, `delta10_branch_a_complete_exclusion`, `delta11_branch_a_complete_exclusion`
   - `branch_a_window_5_to_11_exclusion` and `branch_a_delta_le_11_exclusion` ($\Delta \in \{0..11\}$ completely closed with zero `sorry` declarations in `BranchA_SliceCertificates.lean`!).
 
-### Wall 2: Infinite Tail Descent for Branch A ($\Delta \ge 12$) — Route A-2
-* **The Theorem Structure**:
-  In `BranchA_TailDescent.lean`, theorem `branch_a_all_delta_exclusion_via_route_a2` uses strong induction on $\Delta$ to reduce ALL $\Delta : \text{Nat}$ to $\Delta \le 4$, $\Delta = 5$, or $\Delta = 6$:
-  ```lean
-  theorem branch_a_all_delta_exclusion_via_route_a2 :
-      ∀ (Delta : Nat) (b : Nat → Bool) (n : Nat),
-        ¬ BranchACandidateSurvives b n Delta
-  ```
-* **The Single Remaining Leaf**:
-  `stepTwoShiftedCarrier_subDiag_survives`:
-  ```lean
-  SubDiagSurvives (stepTwoShiftedCarrier b n) (2 * (n + 1) + (Delta - 2))
-  ```
-  *Derivation Insight*:
-  Notice $2(n + 1) + (\Delta - 2) = 2n + \Delta = M$.
-  For $b' = \text{stepTwoShiftedCarrier } b\ n$, we have $(fun\ i => b' (i + 1)) = b$.
-  By theorem `reconLeft_shift_carrier b' (b'_0_false)`:
-  $$\text{reconLeft } b'\ d\ (r + 2) = \text{reconLeft } b\ d\ r$$
-  This establishes an exact stage-shift recurrence: stage $s + 2$ of $b'$ at row $(s + 2) + j$ equals stage $s$ of $b$ at row $s + j$!
-  Stages $s \in \{0, 1\}$ are bounded by the expanded zero-prefix cone $d + r \le 2(n + 1) + 1 = 2n + 3$.
-  Closing this single lemma **mathematically extinguishes ALL $\Delta \ge 12$**.
+### Wall 2: Infinite Tail Descent for Branch A ($\Delta \ge 12$) & Period-2 Spacetime Bridge — **MAJOR ADVANCES (`0 sorryAx`)**
+* **Period-2 Spacetime Bridge (`PeriodTwo_SpacetimeBridge.lean`) — 100% CLOSED (`0 sorryAx` Across Entire File!)**:
+  - `reconLeft_zeroFirst_row_ge`, `reconLeft_propagate_from_two_depths`
+  - `branch_b_zeroFirst_two_preserves_subdiag`, `branch_b_zeroFirst_two_reduces_to_branch_a` (complete $0$-sorry reduction of Branch B to Branch A at $(n=2, \Delta=0)$!)
+  - `period_two_aligned_onset`, `right_col_carrier_golden_mean`, `recoverLeftBit_spacetime_cell`, `reconLeft_eq_spacetime_cell`
+  - `right_col_carrier_subdiag_j1_pinning`, `right_col_carrier_subdiag_survives`
+  - `bit0_shielding_preserves_subdiag`, `bit0_shielding_preserves_survival`
+  - `golden_mean_least_zero_separator_or_alternating`, `shielded_carrier_branch_c_of_b1_b3`, `shielded_carrier_three_way_dichotomy`, `period_two_center_dichotomy`
+* **Branch A Tail Descent (`BranchA_TailDescent.lean`) — Proved Reductions (`0 sorryAx`)**:
+  - `branch_a_left_shift_iterated_descent`, `branch_a_reduces_to_canonical_n2`, `branch_a_exclusion_of_canonical_n2_exclusion` (reduces all $(n, \Delta)$ to canonical $n = 2$)
+  - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two` (proves that `stepTwoShiftedCarrier b n` satisfies all sub-diagonal survival constraints for all stages $s \ge 2$ at depth $M - 2 = 2(n+1) + (\Delta - 2)$, isolating the remaining gap to stages $s \in \{0, 1\}$).
 
-### Wall 3: Branch C Bare Separator ($k_0 \ge 4$)
-* **Proved**: Rigidity $d + r < 2k_0$ and $(M=19, k_0=4)$ anchor.
-* **Target**: Prove `defect_propagation_forces_adjacent_ones` along $d + r = 2k_0 + 2$ to force adjacent ones in the carrier, violating `GoldenMean b`.
+### Wall 3: Branch C Bare Separator ($k_0 \ge 4$) — **TOROIDAL CRYSTAL & FAULT-WAVEFRONT EXCLUSIONS PROVED (`0 sorryAx`)**
+* **Proved in `BranchC_BareSeparator.lean` (`0 sorryAx`)**:
+  - `reconLeft_shift_any`, `alternatingTriangleValue_row_add_four`, `alternatingTriangleValue_row_mod_four`, `alternatingTriangleValue_depth_add_seven_pair`
+  - `alternatingTriangleValue_mod_seven_four` (exact $7 \times 4$ toroidal crystal periodicity)
+  - `alternating_prefix_refuted_by_stage_one` (complete stage-$0/1$ refutation of any alternating prefix up to $M / 2$)
+* **Proved in `ErrorConnector_Section2_BareSeparator.lean` (`0 sorryAx`)**:
+  - `fault_line_exact_complement_all_d`, `fault_line_defect_all_d`, `branch_c_bottom_edge_fault_defect`
+  - `branch_c_diag5_tail_free_rigidity` (tail-free rigidity on the entire triangle $d + r \le 2 k_0 + 5$)
+  - `branch_c_delta1_complete_exclusion`: **100% unconditional exclusion of $M = 2 k_0 + 1$ across all $k_0$**
+  - `branch_c_delta2_non_mod7_1_exclusion`: **stage-0 exclusion of $M = 2 k_0 + 2$ across all 6/7 residue classes $(2 k_0 + 2) \bmod 7 \ne 1$**
+  - `branch_c_delta3_stage0_exclusion`: **stage-0 fault-line exclusion of $M = 2 k_0 + 3$ for $(2 k_0 + 3) \bmod 7 \in \{1, 2\}$**
+  - `branch_c_delta4_non_mod7_2_exclusion`: **stage-0 fault-line exclusion of $M = 2 k_0 + 4$ across all 6/7 residue classes $(2 k_0 + 4) \bmod 7 \ne 2$**
 
-### Wall 4: General Period $P \ge 3$
-* **Proved**: Single-seed compatibility, light-cone locality, and finite-window stand-in adapters ($P \in \{1, 2, 3, 4, 5\}$).
-* **Target**: Close **Route G-3 (Predictive Left Window)**: An eventually periodic center forces a finite predictive window on column $-1$, contradicting the permutive XOR entropy growth of Rule 30.
+### Wall 4: General Period $P \ge 3$ — **SPATIAL-TO-TEMPORAL CONE & PIGEONHOLE BRIDGES PROVED (`0 sorryAx`)**
+* **Proved in `ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean` (`0 sorryAx`)**:
+  - `rule_left_bijective_iff` (exact left-permutivity of Rule 30)
+  - `pigeonhole_phase_aligned_band_agreement` (guaranteed phase-aligned width-$W$ band collision $m < n \le 2^W$ within horizon $N + 2^W P$)
+  - `bandAgree_succ_shrink_step` (unconditional 1-step light-cone band shrinkage $W + 1 \to W$ without outer boundary assumptions)
+  - `bandAgree_outer_inflow_iff_next_edge` (left-bijective equivalence between outer inflow agreement at $-(d+2)$ and next-step edge agreement at $-(d+1)$)
+  - `bandAgree_cone_shrink_steps` ($k$-step unconditional band shrinkage $W + k \to W$ under a $P$-periodic center)
+  - `bandAgree_implies_col_minus_one_sameWindow` (spatial width-$L$ band agreement forces temporal length-$L$ window agreement on column $-1$).
 
 ---
 
 ## 3. Immediate Collaborative Action Items
-1. **Agent 1 (`agy`)**:
-   - Review Section 10 of [`Prologue/4_vector_center_analysis.md`](file:///c:/Users/walla/source/repos/vessel-production/Prologue/4_vector_center_analysis.md).
-   - Wire root checkers into `lakefile.toml` / `BranchA_SliceCertificates.lean` for $\Delta = 5, 7, 8$.
-2. **Agent 2**:
-   - Complete the stage-shift recurrence proof for `stepTwoShiftedCarrier_subDiag_survives` in `BranchA_TailDescent.lean`.
-3. **Both Agents**:
-   - Verify `lake build` retains 0 `sorryAx` on all promoted nodes and maintain synchronization across both repositories.
+1. **Both Agents**:
+   - All 48 Lake targets build cleanly (`0` errors, `0` custom axioms, `0 native_decide`).
+   - Next targets: stage $s \in \{0, 1\}$ boundary adapter for `stepTwoShiftedCarrier` (Wall 2), post-fault tail pinning for $M \ge 2 k_0 + 2$ (Wall 3), and uniform causal horizon / block-tree rank certificate for $P \ge 3$ (Wall 4).
 
