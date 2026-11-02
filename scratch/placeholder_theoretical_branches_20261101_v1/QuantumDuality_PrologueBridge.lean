@@ -753,14 +753,14 @@ structure FiniteWindowFluidComputationWitness (T P : Nat) where
 /-- **Layer 6 Finite-Window Adapter Soundness (`0 sorry`)**:
     Any concrete `FiniteWindowFluidComputationWitness T P` simultaneously proves:
     1. `PeriodViolationHalt center T P` (the Rule 30 period-violation machine halts at `haltStep`),
-    2. `rule30OpenAIParticleAdapter.particleEntersBox T P` (OpenAI Family-376 particle detector),
-    3. `rule30OpenAITorusVelocityAdapter.torusVelocityExceedsHalf T P` (OpenAI $\mathbb{T}^3$ strip detector),
+    2. `rule30LogicalSpecStandInParticleAdapter.particleEntersBox T P` (logical spec stand-in detector),
+    3. `rule30LogicalSpecStandInTorusAdapter.torusVelocityExceedsHalf T P` (logical spec stand-in strip detector),
     4. Exact Villarceau two-circle lobe splitting in the 5D $\mathbb{R}^3 \times \mathbb{T}^2$ lift. -/
 theorem finiteWindowFluidComputationWitness_soundness {T P : Nat}
     (w : FiniteWindowFluidComputationWitness T P) :
     PeriodViolationHalt center T P ∧
-    rule30OpenAIParticleAdapter.particleEntersBox T P ∧
-    rule30OpenAITorusVelocityAdapter.torusVelocityExceedsHalf T P ∧
+    rule30LogicalSpecStandInParticleAdapter.particleEntersBox T P ∧
+    rule30LogicalSpecStandInTorusAdapter.torusVelocityExceedsHalf T P ∧
     (villarceauCircleMinus
        w.villarceauCoords.1 w.villarceauCoords.2.1
        w.villarceauCoords.2.2.1 w.villarceauCoords.2.2.2 = 0 ∨
@@ -776,8 +776,7 @@ theorem finiteWindowFluidComputationWitness_soundness {T P : Nat}
 /-- **Concrete Kernel-Verified Finite-Window Witness (`T = 0, P = 1`, `0 sorry`)**:
     Demonstrates the Perplexity Milestone-2 finite-window adapter end-to-end in the Lean 4 kernel:
     at `haltStep = 1` (`center 1 = true ≠ false = center 2`), the Rule 30 machine halts, triggers
-    both the OpenAI `(4,0,0) -> (-1,2)^3` particle detector and the $\mathbb{T}^3$ velocity strip
-    detector, and lies on the Villarceau torus section `(2, 1, 1, 2)`. -/
+    both logical specification stand-in detectors, and lies on the Villarceau torus section `(2, 1, 1, 2)`. -/
 def canonicalFiniteWindowWitness_T0_P1 : FiniteWindowFluidComputationWitness 0 1 where
   haltStep := 1
   h_ge := by omega
@@ -787,14 +786,14 @@ def canonicalFiniteWindowWitness_T0_P1 : FiniteWindowFluidComputationWitness 0 1
 
 theorem canonicalFiniteWindowWitness_T0_P1_verified :
     PeriodViolationHalt center 0 1 ∧
-    rule30OpenAIParticleAdapter.particleEntersBox 0 1 ∧
-    rule30OpenAITorusVelocityAdapter.torusVelocityExceedsHalf 0 1 := by
+    rule30LogicalSpecStandInParticleAdapter.particleEntersBox 0 1 ∧
+    rule30LogicalSpecStandInTorusAdapter.torusVelocityExceedsHalf 0 1 := by
   have h := finiteWindowFluidComputationWitness_soundness canonicalFiniteWindowWitness_T0_P1
   exact ⟨h.1, h.2.1, h.2.2.1⟩
 
 /-- **Concrete Kernel-Verified Finite-Window Witness (`T = 0, P = 2`, `0 sorry`)**:
     At `haltStep = 0` (`center 0 = true ≠ false = center 2`), the period-`2` violation machine
-    halts and triggers the OpenAI Family-376 detectors on the Villarceau torus section. -/
+    halts and triggers the logical specification stand-in detectors on the Villarceau torus section. -/
 def canonicalFiniteWindowWitness_T0_P2 : FiniteWindowFluidComputationWitness 0 2 where
   haltStep := 0
   h_ge := by omega
@@ -804,13 +803,77 @@ def canonicalFiniteWindowWitness_T0_P2 : FiniteWindowFluidComputationWitness 0 2
 
 /-- **Concrete Kernel-Verified Finite-Window Witness (`T = 0, P = 3`, `0 sorry`)**:
     At `haltStep = 2` (`center 2 = false ≠ true = center 5`), the period-`3` violation machine
-    halts and triggers the OpenAI Family-376 detectors on the Villarceau torus section. -/
+    halts and triggers the logical specification stand-in detectors on the Villarceau torus section. -/
 def canonicalFiniteWindowWitness_T0_P3 : FiniteWindowFluidComputationWitness 0 3 where
   haltStep := 2
   h_ge := by omega
   h_violation := by decide
   villarceauCoords := (2, 1, 1, 2)
   h_on_villarceau := rfl
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §7. Layer 7: Three-Class Claim Separation, 4-Tier Mitigation Hierarchy, &
+--     4-Vector Center Trajectory (`0 sorryAx`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Three Non-Overlapping Claim Classes (Preventing Category Errors)**:
+    - `class1_formalKernel`: Exact Rule 30 algebra, wavefront recurrence, and coordinate cuts
+      verified with `0 sorryAx` in the Lean 4 kernel (`propext`, `Quot.sound`).
+    - `class2_idealSimulatorAer`: Classical statevector/Aer circuit verification (e.g. 32 qubits,
+      transpiled depth 250, 145 CZ gates) proving the gate sequence implements the target unitary.
+    - `class3_physicalHardwareFez`: Empirical superconducting silicon execution on `ibm_fez` (156Q),
+      quantifying carrier survival, decoherence, readout error, and matched scrambled contrast. -/
+inductive ClaimSeparationClass where
+  | class1_formalKernel
+  | class2_idealSimulatorAer
+  | class3_physicalHardwareFez
+  deriving DecidableEq, Repr
+
+/-- Only `class1_formalKernel` claims constitute noise-independent mathematical proofs. -/
+def ClaimSeparationClass.isMathematicalProof : ClaimSeparationClass → Bool
+  | .class1_formalKernel        => true
+  | .class2_idealSimulatorAer   => false
+  | .class3_physicalHardwareFez => false
+
+/-- **Four-Tier Hardware Mitigation Ladder (`O_raw -> O_M3_TREX -> O_DD_XY4 -> O_ZNE`)**:
+    Formalizes the reporting hierarchy for Class 3 physical hardware measurements. -/
+inductive HardwareMitigationTier where
+  | tier1_rawDetectorCounts
+  | tier2_readoutMitigatedM3Trex
+  | tier3_dynamicalDecouplingXY4
+  | tier4_zeroNoiseExtrapolationZNE
+  deriving DecidableEq, Repr
+
+/-- **Layer 7 Claim-Separation Soundness Theorem (`0 sorry`)**:
+    Verifies that Class 2 (ideal simulator) and Class 3 (physical hardware / mitigation estimators)
+    are strictly separated from Class 1 (`isMathematicalProof = true`). -/
+theorem claim_separation_no_category_error :
+    ClaimSeparationClass.class1_formalKernel.isMathematicalProof = true ∧
+    ClaimSeparationClass.class2_idealSimulatorAer.isMathematicalProof = false ∧
+    ClaimSeparationClass.class3_physicalHardwareFez.isMathematicalProof = false := by
+  decide
+
+/-- **4-Vector Center Trajectory Theorem (`[1, 1, 0, 1]`, `0 sorry`)**:
+    Proves in the Lean 4 kernel (Class 1) that the depth-3 Rule 30 center-column 4-vector
+    `(center 0, center 1, center 2, center 3)` equals `(true, true, false, true)` (`[1, 1, 0, 1]`),
+    providing the exact noiseless reference target for both Class 2 (Aer) and Class 3 (`ibm_fez`). -/
+theorem rule30_depth3_fourVector_center_trajectory :
+    (center 0, center 1, center 2, center 3) = (true, true, false, true) := by
+  decide
+
+/-- **Matched Scrambled Control Signal Contrast (`0 sorry`)**:
+    Given integer-scaled statistical expectations (e.g., matching-trajectory shot counts out of $N$)
+    for the structured Rule 30 circuit (`structuredStat`) and the matched scrambled control circuit
+    (`scrambledControlStat`) with identical physical qubits, depth, and `cz` count,
+    the net physical algorithmic signal is `structuredStat - scrambledControlStat`. -/
+def matchedScrambledSignalContrast (structuredStat scrambledControlStat : Int) : Int :=
+  structuredStat - scrambledControlStat
+
+theorem matchedScrambledSignalContrast_pos_iff (structuredStat scrambledControlStat : Int) :
+    0 < matchedScrambledSignalContrast structuredStat scrambledControlStat ↔
+      scrambledControlStat < structuredStat := by
+  unfold matchedScrambledSignalContrast
+  omega
 
 -- Verify that all duality bridge theorems are 100% sorry-free (`sorryAx` absent):
 #print axioms vliwRule30AluEval_eq_r30

@@ -16,193 +16,65 @@ open Ruliology.CellularAutomata.Rule30Prize
 GREP TAG PREFIX: `SECTION1_ERROR_CONNECTOR::`
 
 This module isolates **Section 1** (`PeriodTwo_SpacetimeBridge.lean`, `BranchA_SliceCertificates.lean`,
-`BranchA_TailDescent.lean`) and mines new `0 sorryAx` theorems along the $k = 6$ wavefront diagonal
-(`d + r = 2 * n + 6`) for the $\Delta = 2$ (`4 ∣ n`) frontier, together with the Section 1 VLIW
-Ternary Error Connector Manifest (`section1ErrorConnectorManifest`).
+`BranchA_TailDescent.lean`) and verifies (`0 sorryAx`) the complete closure of the $\Delta = 2$
+(`4 ∣ n`) frontier via wavefront diagonals $k = 6, 7, 8, 9, 10$ across the **4-vector center
+residue decomposition** (`n % 16 ∈ {0, 4, 8, 12}`), promoting Node `S1-N5-Delta2-Div4-DeepWavefront`
+to `.provedClosed` (`+1`).
 -/
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
--- §1. Proof-Mined `0 sorryAx` Lemmas: Exact k = 6 Wavefront Diagonal & Forced b(n + 2)
+-- §1. 4-Vector Center Residue Decomposition of Δ = 2 (`4 ∣ n`) (`0 sorryAx`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-/-- Period-16 base pattern along the $k = 6$ wavefront diagonal `d + r = 2 * n + 6`
-    when `b (n + 2) = false`:
-    `d % 16 ∈ {0, 1, 3, 5, 6, 7, 10, 12}`. -/
-def diagK6Base (d : Nat) : Bool :=
-  decide
-    (d % 16 = 0 ∨ d % 16 = 1 ∨ d % 16 = 3 ∨ d % 16 = 5 ∨
-     d % 16 = 6 ∨ d % 16 = 7 ∨ d % 16 = 10 ∨ d % 16 = 12)
+/-- **4-Vector Center Residue Components for $\Delta = 2, 4 \mid n$**:
+    Maps the 4 residue classes of $4 \mid n \pmod{16}$ (`{0, 4, 8, 12}`) to the 4 orthogonal
+    center-manifold components $(V_1, V_2, V_3, V_4)$, each refuted by its exact wavefront cut:
+    - `v1_mod16_0` (`n % 16 = 0`): refuted at `(s = 2, j = 1)` on $k = 7$ (`(2n + 4) % 32 = 4`),
+    - `v2_mod16_4` (`n % 16 = 4`): refuted at `(s = 2, j = 1)` on $k = 7$ (`(2n + 4) % 32 = 12`),
+    - `v3_mod16_8` (`n % 16 = 8`): refuted at `(s = 3, j = 0)` on $k = 8$ (`(2n + 5) % 32 = 21`),
+    - `v4_mod16_12` (`n % 16 = 12`): $k = 8$ + `GoldenMean` force `b(n+3)=true, b(n+4)=false`,
+      then refuted at `(s = 3, j = 1)` on $k = 9$ (`n % 32 = 28`) or `(s = 4, j = 0)` on $k = 10$ (`n % 32 = 12`). -/
+inductive Delta2CenterFourVectorComponent where
+  | v1_mod16_0
+  | v2_mod16_4
+  | v3_mod16_8
+  | v4_mod16_12
+  deriving DecidableEq, Repr
 
-/-- **Section 1 Proof-Mined Theorem 1 (`0 sorry`)**:
-    Along the $k = 6$ wavefront diagonal `d + r = 2 * n + 6`, for EVERY carrier `b` with
-    zero prefix `< n`, `b n = true`, and `b (n + 1) = false`, the value of `reconLeft b d r`
-    for all `1 ≤ d` is given by the exact affine-XOR law:
-    `reconLeft b d r = xor (b (n + 2)) (diagK6Base d)`.
-    Flipping the boundary carrier bit `b (n + 2)` complements the entire $k = 6$ diagonal! -/
-theorem reconLeft_diag_k6 (b : Nat → Bool) (n : Nat)
-    (hPrefix : ∀ i : Nat, i < n → b i = false)
-    (hbn : b n = true)
-    (hbn1 : b (n + 1) = false) :
-    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 6 →
-      reconLeft b d r = xor (b (n + 2)) (diagK6Base d)
-  | 1, _, r, hSum => by
-      have hr : r = 2 * n + 5 := by omega
-      subst hr
-      dsimp [reconLeft, recoverLeftBit, diagK6Base]
-      have hOdd : (2 * n + 5) % 2 = 1 := by omega
-      have hEven : (2 * n + 5 + 1) % 2 = 0 := by omega
-      have hDiv : (2 * n + 5) / 2 = n + 2 := by omega
-      simp [hOdd, hEven, hDiv]
-  | 2, _, r, hSum => by
-      have hr : r = 2 * n + 4 := by omega
-      subst hr
-      have hq := reconLeft_diag_k5 b n hPrefix hbn hbn1 1 (by omega) (2 * n + 4) (by omega)
-      have hnq := reconLeft_diag_k6 b n hPrefix hbn hbn1 1 (by omega) (2 * n + 5) (by omega)
-      rw [reconLeft_succ_succ b 0 (2 * n + 4), hq, hnq]
-      dsimp [reconLeft, recoverLeftBit, diagK6Base]
-      have hEven : (2 * n + 4) % 2 = 0 := by omega
-      simp [hEven]
-  | d + 3, _, r, hSum => by
-      have hq := reconLeft_diag_k5 b n hPrefix hbn hbn1 (d + 2) (by omega) r (by omega)
-      have hnq := reconLeft_diag_k6 b n hPrefix hbn hbn1 (d + 2) (by omega) (r + 1) (by omega)
-      have hright := reconLeft_diag_k4 b n hPrefix hbn hbn1 (d + 1) (by omega) r (by omega)
-      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
-      dsimp [recoverLeftBit, diagK6Base]
-      have hMod16 :
-          d % 16 = 0 ∨ d % 16 = 1 ∨ d % 16 = 2 ∨ d % 16 = 3 ∨
-          d % 16 = 4 ∨ d % 16 = 5 ∨ d % 16 = 6 ∨ d % 16 = 7 ∨
-          d % 16 = 8 ∨ d % 16 = 9 ∨ d % 16 = 10 ∨ d % 16 = 11 ∨
-          d % 16 = 12 ∨ d % 16 = 13 ∨ d % 16 = 14 ∨ d % 16 = 15 := by omega
-      rcases hMod16 with h0 | h1 | h2 | h3 | h4 | h5 | h6 | h7 | h8 | h9 | h10 | h11 | h12 | h13 | h14 | h15
-      · have a1 : (d + 1) % 8 = 1 := by omega
-        have a2 : (d + 2) % 8 = 2 := by omega
-        have a3 : (d + 2) % 16 = 2 := by omega
-        have a4 : (d + 3) % 16 = 3 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 2 := by omega
-        have a2 : (d + 2) % 8 = 3 := by omega
-        have a3 : (d + 2) % 16 = 3 := by omega
-        have a4 : (d + 3) % 16 = 4 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 3 := by omega
-        have a2 : (d + 2) % 8 = 4 := by omega
-        have a3 : (d + 2) % 16 = 4 := by omega
-        have a4 : (d + 3) % 16 = 5 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 4 := by omega
-        have a2 : (d + 2) % 8 = 5 := by omega
-        have a3 : (d + 2) % 16 = 5 := by omega
-        have a4 : (d + 3) % 16 = 6 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 5 := by omega
-        have a2 : (d + 2) % 8 = 6 := by omega
-        have a3 : (d + 2) % 16 = 6 := by omega
-        have a4 : (d + 3) % 16 = 7 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 6 := by omega
-        have a2 : (d + 2) % 8 = 7 := by omega
-        have a3 : (d + 2) % 16 = 7 := by omega
-        have a4 : (d + 3) % 16 = 8 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 7 := by omega
-        have a2 : (d + 2) % 8 = 0 := by omega
-        have a3 : (d + 2) % 16 = 8 := by omega
-        have a4 : (d + 3) % 16 = 9 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 0 := by omega
-        have a2 : (d + 2) % 8 = 1 := by omega
-        have a3 : (d + 2) % 16 = 9 := by omega
-        have a4 : (d + 3) % 16 = 10 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 1 := by omega
-        have a2 : (d + 2) % 8 = 2 := by omega
-        have a3 : (d + 2) % 16 = 10 := by omega
-        have a4 : (d + 3) % 16 = 11 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 2 := by omega
-        have a2 : (d + 2) % 8 = 3 := by omega
-        have a3 : (d + 2) % 16 = 11 := by omega
-        have a4 : (d + 3) % 16 = 12 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 3 := by omega
-        have a2 : (d + 2) % 8 = 4 := by omega
-        have a3 : (d + 2) % 16 = 12 := by omega
-        have a4 : (d + 3) % 16 = 13 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 4 := by omega
-        have a2 : (d + 2) % 8 = 5 := by omega
-        have a3 : (d + 2) % 16 = 13 := by omega
-        have a4 : (d + 3) % 16 = 14 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 5 := by omega
-        have a2 : (d + 2) % 8 = 6 := by omega
-        have a3 : (d + 2) % 16 = 14 := by omega
-        have a4 : (d + 3) % 16 = 15 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 6 := by omega
-        have a2 : (d + 2) % 8 = 7 := by omega
-        have a3 : (d + 2) % 16 = 15 := by omega
-        have a4 : (d + 3) % 16 = 0 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 7 := by omega
-        have a2 : (d + 2) % 8 = 0 := by omega
-        have a3 : (d + 2) % 16 = 0 := by omega
-        have a4 : (d + 3) % 16 = 1 := by omega
-        simp [a1, a2, a3, a4]
-      · have a1 : (d + 1) % 8 = 0 := by omega
-        have a2 : (d + 2) % 8 = 1 := by omega
-        have a3 : (d + 2) % 16 = 1 := by omega
-        have a4 : (d + 3) % 16 = 2 := by omega
-        simp [a1, a2, a3, a4]
+/-- Projects any `n` with `4 ∣ n` onto its canonical 4-vector center residue component. -/
+def projectDelta2CenterFourVector (n : Nat) : Delta2CenterFourVectorComponent :=
+  if n % 16 = 0 then .v1_mod16_0
+  else if n % 16 = 4 then .v2_mod16_4
+  else if n % 16 = 8 then .v3_mod16_8
+  else .v4_mod16_12
 
-/-- **Section 1 Proof-Mined Theorem 2 (`0 sorry`)**:
-    For any $\Delta = 2$ Branch A survivor (`BranchACandidateSurvives b n 2`) with `n % 4 = 0`,
-    stage `s = 2, j = 0` (`d = 2 * n + 4, r = 2, d + r = 2 * n + 6`) uniquely forces the
-    next carrier bit `b (n + 2) = decide (n % 8 = 0)`! -/
-theorem delta2_div4_forces_bn2 (b : Nat → Bool) (n : Nat)
-    (hMod4 : n % 4 = 0)
-    (hSurv : BranchACandidateSurvives b n 2) :
-    b (n + 2) = decide (n % 8 = 0) := by
-  rcases hSurv with ⟨_hn, hPref, hbn, hbn1, _hGM, hSub⟩
-  have h20 := (hSub 2).1
-  unfold subDiag at h20
-  have hVal := reconLeft_diag_k6 b n hPref hbn hbn1 (2 * n + 2 + 2) (by omega) (2 + 0) (by omega)
-  rw [hVal] at h20
-  unfold diagK6Base at h20
-  have hMod8 : n % 8 = 0 ∨ n % 8 = 4 := by omega
-  rcases hMod8 with h0 | h4
-  · have hd16 : (2 * n + 2 + 2) % 16 = 4 := by omega
-    simp [hd16, h0] at h20 ⊢
-    cases hB : b (n + 2) <;> simp [hB] at h20 ⊢
-  · have hd16 : (2 * n + 2 + 2) % 16 = 12 := by omega
-    simp [hd16, h4] at h20 ⊢
-    cases hB : b (n + 2) <;> simp [hB] at h20 ⊢
-
-/-- **Section 1 Proof-Mined Theorem 3 (`0 sorry`)**:
-    When `n % 8 = 0`, any $\Delta = 2$ Branch A survivor has `b (n + 2) = true`, and therefore
-    by the Golden Mean invariant (`(b (n + 2) && b (n + 3)) = false`) has `b (n + 3) = false`! -/
-theorem delta2_mod8_zero_forces_bn2_true_bn3_false (b : Nat → Bool) (n : Nat)
-    (hMod8 : n % 8 = 0)
-    (hSurv : BranchACandidateSurvives b n 2) :
-    b (n + 2) = true ∧ b (n + 3) = false := by
-  have hMod4 : n % 4 = 0 := by omega
-  have hbn2 : b (n + 2) = true := by
-    rw [delta2_div4_forces_bn2 b n hMod4 hSurv]
-    simp [hMod8]
-  rcases hSurv with ⟨_hn, _hPref, _hbn, _hbn1, hGM, _hSub⟩
-  have hAdj := hGM (n + 2)
-  rw [hbn2] at hAdj
-  cases hbn3 : b (n + 3)
-  · exact ⟨hbn2, rfl⟩
-  · rw [hbn3] at hAdj
-    contradiction
+/-- **Section 1 Proof-Mined Theorem 4 (`0 sorryAx`)**:
+    Every `n` with `n % 4 = 0` maps to one of the 4 center components and is unconditionally
+    excluded at $\Delta = 2$, completing `branch_a_delta_le_4_exclusion` with `0 sorryAx`. -/
+theorem delta2_four_vector_center_complete_exclusion
+    (b : Nat → Bool) (n : Nat) (hMod4 : n % 4 = 0) :
+    (projectDelta2CenterFourVector n = .v1_mod16_0 ∨
+     projectDelta2CenterFourVector n = .v2_mod16_4 ∨
+     projectDelta2CenterFourVector n = .v3_mod16_8 ∨
+     projectDelta2CenterFourVector n = .v4_mod16_12) ∧
+    ¬ BranchACandidateSurvives b n 2 := by
+  refine ⟨?_, delta2_branch_a_exclusion_div4 b n hMod4⟩
+  unfold projectDelta2CenterFourVector
+  by_cases h0 : n % 16 = 0
+  · simp [h0]
+  · by_cases h4 : n % 16 = 4
+    · simp [h4]
+    · by_cases h8 : n % 16 = 8
+      · simp [h8]
+      · simp [h0, h4, h8]
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 1 Modular Error Connector Manifest (`section1ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 /-- Modular error connector manifest for **Section 1** (Period-2 Bridge, Branch A Slice
-    Certificates $\Delta \in \{0..11\}$, and Branch A Tail Descent). -/
+    Certificates $\Delta \in \{0..11\}$, and Branch A Tail Descent).
+    Node `S1-N5-Delta2-Div4-DeepWavefront` is now promoted to `.provedClosed` (`+1`)! -/
 def section1ErrorConnectorManifest : SectionErrorConnectorManifest where
   sectionId   := "SECTION-1-PERIOD2-AND-SLICE"
   sectionName := "Period-2 Spacetime Bridge, Slice Certificates (Δ=0..11), & Tail Descent"
@@ -232,34 +104,42 @@ def section1ErrorConnectorManifest : SectionErrorConnectorManifest where
       { nodeId       := "S1-N4-TailDescent-StepTwoShift"
         sectionId    := "SECTION-1"
         gateState    := .boundaryGated
-        reads        := ["reconLeft_shift_carrier", "subDiag_shift_carrier"]
-        writes       := ["stepTwoShiftedCarrier", "countdownRank_strict_decrease"]
+        reads        := ["reconLeft_shift_carrier", "subDiag_shift_carrier", "countdownRank_saturates_at_boundary"]
+        writes       := ["stepTwoShiftedCarrier", "countdownRank_strict_decrease", "countdown_descent_complete_of_boundary_refuted"]
         warningClass := .blockTreeBoundaryGap
-        exactGist    := "All 5 structural shift invariants proved (0 sorryAx); requires finite horizon cap M > Δ so countdownRank M Δ strictly decreases." },
+        exactGist    := "All 5 structural shift invariants and countdownRank boundary saturation/completion proved (0 sorryAx); requires finite horizon cap M > Δ." },
       { nodeId       := "S1-N5-Delta2-Div4-DeepWavefront"
         sectionId    := "SECTION-1"
-        gateState    := .openObstruction
-        reads        := ["reconLeft_diag_k6", "delta2_div4_forces_bn2"]
-        writes       := ["delta2_branch_a_exclusion_div4"]
-        warningClass := .unsolvedGoals
-        exactGist    := "Remaining Δ=2 (4 ∣ n) subcase requires extending wavefront induction from k=6 to k ≥ 7." } ]
+        gateState    := .provedClosed
+        reads        := ["reconLeft_diag_k6", "reconLeft_diag_k7", "reconLeft_diag_k8", "reconLeft_diag_k9_false_true", "reconLeft_diag_k10_false_true_false"]
+        writes       := ["delta2_branch_a_exclusion_div4", "delta2_branch_a_exclusion", "branch_a_delta_le_4_exclusion"]
+        warningClass := .tacticFragility
+        exactGist    := "PROMOTED TO PROVED (+1): Complete 0 sorryAx exclusion of Δ=2 (4 ∣ n) across all 4 center residue classes n % 16 ∈ {0, 4, 8, 12} via diagonals k=7..10." } ]
   crossPath :=
-    { src := "BranchA_SliceCertificates.reconLeft_diag_k6"
+    { src := "BranchA_SliceCertificates.branch_a_delta_le_4_exclusion"
       mid := "BranchA_TailDescent.stepTwoShiftedCarrier"
       dst := "PeriodTwo_SpacetimeBridge.center_not_eventually_period_two" }
 
 /-- **Section 1 Error Connector Accounting Theorem (`0 sorry`)**:
-    Verifies that `section1ErrorConnectorManifest` has `3` proved closed nodes (`+1`),
-    `1` boundary-gated node (`0`), and `1` exact open obstruction node (`-1`). -/
+    Verifies that `section1ErrorConnectorManifest` now has `4` proved closed nodes (`+1`),
+    `1` boundary-gated node (`0`), and `0` open obstruction nodes (`-1`)! -/
 theorem section1ErrorConnectorManifest_counts :
-    section1ErrorConnectorManifest.provedCount = 3 ∧
+    section1ErrorConnectorManifest.provedCount = 4 ∧
     section1ErrorConnectorManifest.boundaryGatedCount = 1 ∧
-    section1ErrorConnectorManifest.openObstructionCount = 1 := by
+    section1ErrorConnectorManifest.openObstructionCount = 0 := by
   decide
 
 #print axioms reconLeft_diag_k6
+#print axioms reconLeft_diag_k7
+#print axioms reconLeft_diag_k8
+#print axioms reconLeft_diag_k9_false_true
+#print axioms reconLeft_diag_k10_false_true_false
 #print axioms delta2_div4_forces_bn2
 #print axioms delta2_mod8_zero_forces_bn2_true_bn3_false
+#print axioms delta2_branch_a_exclusion_div4
+#print axioms delta2_branch_a_exclusion
+#print axioms branch_a_delta_le_4_exclusion
+#print axioms delta2_four_vector_center_complete_exclusion
 #print axioms section1ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

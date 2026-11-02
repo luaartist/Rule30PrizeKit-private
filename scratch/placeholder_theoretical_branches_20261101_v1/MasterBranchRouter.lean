@@ -140,15 +140,15 @@ def allFourSectionErrorConnectorManifests : List SectionErrorConnectorManifest :
 
 /-- **Global 4-Section VLIW Ternary Gate Accounting Theorem (`0 sorry`)**:
     Across the 4 modular section error connectors (`20` total section nodes),
-    `12` nodes (`3` per section) are `.provedClosed` (`+1`),
+    `13` nodes (`4` in Section 1 + `3` each in Sections 2..4) are `.provedClosed` (`+1`),
     `4` nodes (`1` per section) are `.boundaryGated` (`0`), and
-    `4` nodes (`1` per section) are `.openObstruction` (`-1`). -/
+    `3` nodes (`0` in Section 1 + `1` each in Sections 2..4) are `.openObstruction` (`-1`). -/
 theorem allFourSections_global_vliw_gate_summary :
     allFourSectionErrorConnectorManifests.length = 4 ∧
     (section1ErrorConnectorManifest.provedCount +
      section2ErrorConnectorManifest.provedCount +
      section3ErrorConnectorManifest.provedCount +
-     section4ErrorConnectorManifest.provedCount) = 12 ∧
+     section4ErrorConnectorManifest.provedCount) = 13 ∧
     (section1ErrorConnectorManifest.boundaryGatedCount +
      section2ErrorConnectorManifest.boundaryGatedCount +
      section3ErrorConnectorManifest.boundaryGatedCount +
@@ -156,7 +156,7 @@ theorem allFourSections_global_vliw_gate_summary :
     (section1ErrorConnectorManifest.openObstructionCount +
      section2ErrorConnectorManifest.openObstructionCount +
      section3ErrorConnectorManifest.openObstructionCount +
-     section4ErrorConnectorManifest.openObstructionCount) = 4 := by
+     section4ErrorConnectorManifest.openObstructionCount) = 3 := by
   decide
 
 /-- Unified `WarningExchangeLedger` combining the 4 modular section error connectors. -/
