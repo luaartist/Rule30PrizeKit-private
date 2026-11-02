@@ -1,0 +1,22 @@
+name = "rule30_general_period_attempt"
+version = "0.1.0"
+defaultTargets = ["Rule30GeneralPeriodBridge", "Rule30PredictiveWindow", "Rule30FiniteBand"]
+
+[[require]]
+name = "rule30prize"
+path = "../../lean"
+
+[[lean_lib]]
+name = "Rule30GeneralPeriodBridge"
+
+[[lean_lib]]
+name = "Rule30PredictiveWindow"
+
+[[lean_lib]]
+name = "Rule30Problem1Research"
+
+[[lean_lib]]
+name = "Rule30FiniteBand"
+
+[[lean_lib]]
+name = "Rule30FullProofWiringMap"

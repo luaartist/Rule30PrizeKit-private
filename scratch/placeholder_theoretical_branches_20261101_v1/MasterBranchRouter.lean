@@ -1,0 +1,117 @@
+import PeriodTwo_SpacetimeBridge
+import GeneralPeriod_Routes
+import ProblemTwo_ProbabilityBridge
+import NavierStokes_ForcedComputationBridge
+import WarningExchangeConnector
+
+namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
+
+open Ruliology.CellularAutomata.Rule30Jen
+open Ruliology.CellularAutomata.Rule30Prize
+open Rule30GeneralPeriod
+
+/-!
+# Master Branch Router — Pluggable Proof Assemblies Reaching `Problem1`
+
+This router provides explicit combinators so that if any theoretical sub-branch
+ducks (e.g., Route C-A vs C-B vs C-C in Branch C, Route A-1 vs A-2 vs A-3 in Branch A,
+or Route G-1 vs G-2 vs G-3 vs G-4 in General Period), the proof can immediately
+branch into the alternative route without rewriting the surrounding infrastructure.
+-/
+
+/-- Parameterized Period-2 exclusion accepting any pluggable Branch A and Branch C exclusions. -/
+theorem period_two_exclusion_with_branches
+    (hBranchA : ∀ (b : Nat → Bool) (n Delta : Nat), ¬ BranchACandidateSurvives b n Delta)
+    (hBranchC : ∀ (b : Nat → Bool) (M k0 : Nat), ¬ BranchCSurvives b M k0) :
+    ¬ (∃ T0 : Nat, ∀ t : Nat, T0 ≤ t → center (t + 2) = center t) := by
+  intro h_p2
+  rcases period_two_center_dichotomy h_p2 with
+    ⟨b, n, Delta, hA⟩ | ⟨b, M, hB⟩ | ⟨b, M, k0, hC⟩
+  · exact hBranchA b n Delta hA
+  · obtain ⟨n, Delta, hA'⟩ := branch_b_zeroFirst_two_reduces_to_branch_a b M hB
+    exact hBranchA (zeroFirst 2 b) n Delta hA'
+  · exact hBranchC b M k0 hC
+
+/-- Parameterized `Problem1` assembly accepting any Period-2 and Period-`≥ 3` exclusions. -/
+theorem problem1_with_pluggable_branches
+    (hPeriod2 : ¬ (∃ T0 : Nat, ∀ t : Nat, T0 ≤ t → center (t + 2) = center t))
+    (hPeriodGe3 : ∀ T P : Nat, 3 ≤ P → ¬ (∀ t : Nat, T ≤ t → center (t + P) = center t)) :
+    Problem1 := by
+  rintro ⟨T, P, hP_pos, hPer⟩
+  by_cases hP1 : P = 1
+  · subst hP1
+    exact center_not_eventually_period_one ⟨T, hPer⟩
+  · by_cases hP2 : P = 2
+    · subst hP2
+      exact hPeriod2 ⟨T, hPer⟩
+    · have hP3 : 3 ≤ P := by omega
+      exact hPeriodGe3 T P hP3 hPer
+
+/-- **Branch Combination 1 (Primary)**:
+    Route A-1 (Mod-7 Slice Descent) + Route C-A (Fault-Wavefront Pinch) + Route G-1 (Collision Refinement). -/
+theorem problem1_primary_branch : Problem1 :=
+  problem1_with_pluggable_branches
+    (period_two_exclusion_with_branches branch_a_all_delta_exclusion branch_c_bare_separator_exclusion)
+    center_not_eventually_period_ge_three_via_route_g1
+
+/-- **Branch Combination 2 (Step-2 Induction + Stage Probe + Closed Band)**:
+    Route A-2 (Step-2 Induction to $\Delta \in \{5, 6\}$) + Route C-B (Stage Probe Refutation) + Route G-2 (Closed Band). -/
+theorem problem1_step_two_and_closed_band_branch : Problem1 :=
+  problem1_with_pluggable_branches
+    (period_two_exclusion_with_branches
+      (fun b n Delta => branch_a_all_delta_exclusion_via_route_a2 Delta b n)
+      branch_c_exclusion_via_route_b)
+    center_not_eventually_period_ge_three_via_route_g2
+
+/-- **Branch Combination 3 (Direct Zero-Cone + Re-Anchored Branch C + Predictive Window)**:
+    Route A-3 (Direct Zero-Cone Collision) + Route C-C (Re-Anchored Shift to Branch A) + Route G-3 (Predictive Window). -/
+theorem problem1_direct_cone_and_predictive_window_branch : Problem1 :=
+  let hA : ∀ (b : Nat → Bool) (n Delta : Nat), ¬ BranchACandidateSurvives b n Delta := by
+    intro b n Delta hSurv
+    by_cases h4 : Delta ≤ 4
+    · exact branch_a_delta_le_4_exclusion b n Delta h4 hSurv
+    · by_cases h11 : Delta ≤ 11
+      · exact branch_a_window_5_to_11_exclusion b n Delta (by omega) h11 hSurv
+      · exact branch_a_tail_exclusion_via_route_a3 b n Delta (by omega) hSurv
+  problem1_with_pluggable_branches
+    (period_two_exclusion_with_branches hA (branch_c_exclusion_via_route_c hA))
+    center_not_eventually_period_ge_three_via_route_g3
+
+/-- **Direct All-Period Route G-1 (`Problem1` without fixed-period case split)** -/
+theorem problem1_all_period_route_g1 : Problem1 :=
+  problem1_of_bounded_collision_refinement collision_refinement_same_horizon
+
+/-- **Direct All-Period Route G-2 (`Problem1` via closed left band)** -/
+theorem problem1_all_period_route_g2 : Problem1 :=
+  problem1_of_closed_band_construction periodic_center_has_exact_closed_band
+
+/-- **Direct All-Period Route G-3 (`Problem1` via predictive left window)** -/
+theorem problem1_all_period_route_g3 : Problem1 :=
+  problem1_of_left_predictive_windows periodic_center_has_left_predictive_window
+
+/-- **Direct All-Period Route G-4 (`Problem1` via origin boundary obstruction)** -/
+theorem problem1_all_period_route_g4 : Problem1 :=
+  problem1_of_universal_boundary_obstruction periodic_phase_has_origin_obstruction
+
+/-- **Problem 2 ↔ Problem 1 Probability Bridge Route P2-A (`Problem1` via Progression Half-Density)** -/
+theorem problem1_via_problem2_progression_bridge : Problem1 :=
+  problem1_of_progression_half_density center_progression_half_density
+
+/-- **Joint `Problem1 ∧ Problem2` Route P2-B (via Left-Permutive Periodic XOR Half-Density)** -/
+theorem problem1_and_problem2_joint_route : Problem1 ∧ Problem2 :=
+  problem1_and_problem2_via_route_p2b
+
+/-- **Endpoint Warning-Exchange Connector for `Problem1` (Primary Algebraic Branch)** -/
+def problem1PrimaryEndpointConnector : EndpointWarningExchangeConnector Problem1 where
+  artifact := buildArtifact [.unsolvedGoals, .branchDuckingFallback, .endpointChainGap]
+  endpointWitness := problem1_primary_branch
+
+/-- **OpenAI Forced Navier–Stokes Route NS-1 (`Problem1` via Fixed-Particle Detector at `(4,0,0)`)** -/
+theorem problem1_via_navier_stokes_particle_route : Problem1 :=
+  EndpointWarningExchangeConnector.proves_target navierStokesParticleEndpointConnector
+
+/-- **OpenAI Forced Navier–Stokes Route NS-2 (`Problem1` via $\mathbb{T}^3$ Vertical Velocity Strip Detector)** -/
+theorem problem1_via_navier_stokes_torus_route : Problem1 :=
+  EndpointWarningExchangeConnector.proves_target navierStokesTorusEndpointConnector
+
+end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
