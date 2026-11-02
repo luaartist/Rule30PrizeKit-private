@@ -168,6 +168,8 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms branch_a_exclusion_of_canonical_n2_exclusion
 #print axioms delta12_canonical_n2_exclusion
 #print axioms branch_a_invariant_12_exclusion
+#print axioms delta13_canonical_n2_exclusion
+#print axioms branch_a_invariant_13_exclusion
 #print axioms delta14_canonical_n2_exclusion
 #print axioms branch_a_invariant_14_exclusion
 #print axioms delta16_canonical_n2_exclusion
