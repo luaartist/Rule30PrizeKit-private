@@ -102,6 +102,148 @@ theorem branch_c_bottom_edge_fault_defect
   have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
   exact fault_line_defect_all_d b k0 hEven hTri hz1 (2 * k0 + 4) 0 (by omega) (by omega)
 
+/-- **Section 2 Proof-Mined Theorem 5 (`0 sorry`)**:
+    Tail-free rigidity up to diagonal `d + r ≤ 2 * k0 + 5`: because `reconLeft b d r` only reads
+    carrier indices `i` with `2 * i + 2 ≤ d + r`, any cell with `d + r ≤ 2 * k0 + 5` only depends
+    on `i ≤ k0 + 1`, which are completely fixed by `BranchCSurvives`. -/
+theorem branch_c_diag5_tail_free_rigidity
+    (b b' : Nat → Bool) (M M' k0 : Nat)
+    (hSurv : BranchCSurvives b M k0)
+    (hSurv' : BranchCSurvives b' M' k0)
+    (d r : Nat) (hdr : d + r ≤ 2 * k0 + 5) :
+    reconLeft b d r = reconLeft b' d r := by
+  apply reconLeft_cone_locality b b' d r
+  intro i hi
+  by_cases hik0 : i < k0
+  · rw [hSurv.2.2.2.1 i hik0, hSurv'.2.2.2.1 i hik0]
+  · by_cases hiEq0 : i = k0
+    · rw [hiEq0, hSurv.2.2.2.2.1, hSurv'.2.2.2.2.1]
+    · have hiEq1 : i = k0 + 1 := by omega
+      rw [hiEq1, hSurv.2.2.2.2.2.1, hSurv'.2.2.2.2.2.1]
+
+/-- **Section 2 Proof-Mined Theorem 6 (`0 sorry`)**:
+    Complete, unconditional exclusion of `M = 2 * k0 + 1` in Branch C across ALL `k0`!
+    At `M = 2 * k0 + 1`, all three stage-0/1 probes `(M, 0)`, `(M, 1)`, `(M + 1, 1)` satisfy
+    `d + r ≤ 2 * k0 + 3`, where `branch_c_alternating_triangle_rigidity` + the `7 × 4` toroidal
+    periodicity `alternatingTriangleValue_mod_seven_four` refute survival across all `M % 7 ∈ {0..6}`. -/
+theorem branch_c_delta1_complete_exclusion
+    (b : Nat → Bool) (k0 : Nat) :
+    ¬ BranchCSurvives b (2 * k0 + 1) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 1) k0 hSurv
+  have h00 : subDiag b (2 * k0 + 1) 0 0 = alternatingTriangleValue ((2 * k0 + 1) % 7) 0 := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.add_zero, hTri (2 * k0 + 1) 0 (by omega)]
+    exact alternatingTriangleValue_mod_seven_four (2 * k0 + 1) 0
+  have h10 : subDiag b (2 * k0 + 1) 1 0 = alternatingTriangleValue ((2 * k0 + 1) % 7) 1 := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.zero_add, hTri (2 * k0 + 1) 1 (by omega)]
+    exact alternatingTriangleValue_mod_seven_four (2 * k0 + 1) 1
+  have h01 : subDiag b (2 * k0 + 1) 0 1 = alternatingTriangleValue ((2 * k0 + 1 + 1) % 7) 1 := by
+    unfold subDiag
+    rw [Nat.add_zero, hTri (2 * k0 + 1 + 1) 1 (by omega)]
+    exact alternatingTriangleValue_mod_seven_four (2 * k0 + 1 + 1) 1
+  have hs0 := hSurv.2.2.2.2.2.2.2.2 0
+  have hs1 := hSurv.2.2.2.2.2.2.2.2 1
+  have hM7 : (2 * k0 + 1) % 7 = 0 ∨ (2 * k0 + 1) % 7 = 1 ∨ (2 * k0 + 1) % 7 = 2 ∨
+             (2 * k0 + 1) % 7 = 3 ∨ (2 * k0 + 1) % 7 = 4 ∨ (2 * k0 + 1) % 7 = 5 ∨
+             (2 * k0 + 1) % 7 = 6 := by omega
+  rcases hM7 with hm0 | hm1 | hm2 | hm3 | hm4 | hm5 | hm6
+  · have h := hs0.2; rw [h10, hm0] at h; revert h; decide
+  · have h := hs1.1; have hm1' : (2 * k0 + 1 + 1) % 7 = 2 := by omega
+    rw [h01, hm1'] at h; revert h; decide
+  · have h := hs0.1; rw [h00, hm2] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm3] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm4] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm5] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm6] at h; revert h; decide
+
+/-- **Section 2 Proof-Mined Theorem 7 (`0 sorry`)**:
+    Complete stage-0 exclusion of `M = 2 * k0 + 2` across all 6/7 residue classes `(2 * k0 + 2) % 7 ≠ 1`. -/
+theorem branch_c_delta2_non_mod7_1_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod : (2 * k0 + 2) % 7 ≠ 1) :
+    ¬ BranchCSurvives b (2 * k0 + 2) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 2) k0 hSurv
+  have h00 : subDiag b (2 * k0 + 2) 0 0 = alternatingTriangleValue ((2 * k0 + 2) % 7) 0 := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.add_zero, hTri (2 * k0 + 2) 0 (by omega)]
+    exact alternatingTriangleValue_mod_seven_four (2 * k0 + 2) 0
+  have h10 : subDiag b (2 * k0 + 2) 1 0 = alternatingTriangleValue ((2 * k0 + 2) % 7) 1 := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.zero_add, hTri (2 * k0 + 2) 1 (by omega)]
+    exact alternatingTriangleValue_mod_seven_four (2 * k0 + 2) 1
+  have hs0 := hSurv.2.2.2.2.2.2.2.2 0
+  have hM7 : (2 * k0 + 2) % 7 = 0 ∨ (2 * k0 + 2) % 7 = 2 ∨ (2 * k0 + 2) % 7 = 3 ∨
+             (2 * k0 + 2) % 7 = 4 ∨ (2 * k0 + 2) % 7 = 5 ∨ (2 * k0 + 2) % 7 = 6 := by omega
+  rcases hM7 with hm0 | hm2 | hm3 | hm4 | hm5 | hm6
+  · have h := hs0.2; rw [h10, hm0] at h; revert h; decide
+  · have h := hs0.1; rw [h00, hm2] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm3] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm4] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm5] at h; revert h; decide
+  · have h := hs0.2; rw [h10, hm6] at h; revert h; decide
+
+/-- **Section 2 Proof-Mined Theorem 8 (`0 sorry`)**:
+    Stage-0 fault-line exclusion of `M = 2 * k0 + 3` for `(2 * k0 + 3) % 7 ∈ {1, 2}`:
+    - `(2 * k0 + 3) % 7 = 2` fails at `(M, 0)` inside the alternating triangle `d + r = 2 * k0 + 3`.
+    - `(2 * k0 + 3) % 7 = 1` fails at `(M, 1)` on the fault line `d + r = 2 * k0 + 4` via `fault_line_exact_complement_all_d`. -/
+theorem branch_c_delta3_stage0_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod : (2 * k0 + 3) % 7 = 1 ∨ (2 * k0 + 3) % 7 = 2) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have hs0 := hSurv.2.2.2.2.2.2.2.2 0
+  rcases hMod with hm1 | hm2
+  · have h10 : subDiag b (2 * k0 + 3) 1 0 = !(alternatingTriangleValue ((2 * k0 + 3) % 7) 1) := by
+      unfold subDiag
+      rw [Nat.add_zero, Nat.zero_add]
+      rw [fault_line_exact_complement_all_d b k0 hEven hTri hz1 (2 * k0 + 3) (by omega) 1 (by omega)]
+      rw [alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 1]
+    have h := hs0.2
+    rw [h10, hm1] at h
+    revert h; decide
+  · have h00 : subDiag b (2 * k0 + 3) 0 0 = alternatingTriangleValue ((2 * k0 + 3) % 7) 0 := by
+      unfold subDiag
+      rw [Nat.add_zero, Nat.add_zero, hTri (2 * k0 + 3) 0 (by omega)]
+      exact alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 0
+    have h := hs0.1
+    rw [h00, hm2] at h
+    revert h; decide
+
+/-- **Section 2 Proof-Mined Theorem 9 (`0 sorry`)**:
+    Stage-0 fault-line exclusion of `M = 2 * k0 + 4` across all 6/7 residue classes `(2 * k0 + 4) % 7 ≠ 2`!
+    At `M = 2 * k0 + 4`, `(M, 0)` lies directly on the fault wavefront `d + r = 2 * k0 + 4`, where
+    `subDiag b (2 * k0 + 4) 0 0 = !(alternatingTriangleValue ((2 * k0 + 4) % 7) 0) = false` whenever
+    `(2 * k0 + 4) % 7 ∈ {0, 1, 3, 4, 5, 6}`. -/
+theorem branch_c_delta4_non_mod7_2_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod : (2 * k0 + 4) % 7 ≠ 2) :
+    ¬ BranchCSurvives b (2 * k0 + 4) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 4) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have h00 : subDiag b (2 * k0 + 4) 0 0 = !(alternatingTriangleValue ((2 * k0 + 4) % 7) 0) := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.add_zero]
+    rw [fault_line_exact_complement_all_d b k0 hEven hTri hz1 (2 * k0 + 4) (by omega) 0 (by omega)]
+    rw [alternatingTriangleValue_mod_seven_four (2 * k0 + 4) 0]
+  have hs0 := (hSurv.2.2.2.2.2.2.2.2 0).1
+  have hM7 : (2 * k0 + 4) % 7 = 0 ∨ (2 * k0 + 4) % 7 = 1 ∨ (2 * k0 + 4) % 7 = 3 ∨
+             (2 * k0 + 4) % 7 = 4 ∨ (2 * k0 + 4) % 7 = 5 ∨ (2 * k0 + 4) % 7 = 6 := by omega
+  rcases hM7 with hm0 | hm1 | hm3 | hm4 | hm5 | hm6
+  · rw [h00, hm0] at hs0; revert hs0; decide
+  · rw [h00, hm1] at hs0; revert hs0; decide
+  · rw [h00, hm3] at hs0; revert hs0; decide
+  · rw [h00, hm4] at hs0; revert hs0; decide
+  · rw [h00, hm5] at hs0; revert hs0; decide
+  · rw [h00, hm6] at hs0; revert hs0; decide
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 2 Modular Error Connector Manifest (`section2ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -165,6 +307,11 @@ theorem section2ErrorConnectorManifest_counts :
 #print axioms fault_line_exact_complement_all_d
 #print axioms fault_line_defect_all_d
 #print axioms branch_c_bottom_edge_fault_defect
+#print axioms branch_c_diag5_tail_free_rigidity
+#print axioms branch_c_delta1_complete_exclusion
+#print axioms branch_c_delta2_non_mod7_1_exclusion
+#print axioms branch_c_delta3_stage0_exclusion
+#print axioms branch_c_delta4_non_mod7_2_exclusion
 #print axioms section2ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
