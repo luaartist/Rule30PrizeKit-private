@@ -3,6 +3,7 @@ import GeneralPeriod_Routes
 import ProblemTwo_ProbabilityBridge
 import NavierStokes_ForcedComputationBridge
 import WarningExchangeConnector
+import QuantumDuality_PrologueBridge
 
 namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
 
@@ -113,5 +114,14 @@ theorem problem1_via_navier_stokes_particle_route : Problem1 :=
 /-- **OpenAI Forced Navier–Stokes Route NS-2 (`Problem1` via $\mathbb{T}^3$ Vertical Velocity Strip Detector)** -/
 theorem problem1_via_navier_stokes_torus_route : Problem1 :=
   EndpointWarningExchangeConnector.proves_target navierStokesTorusEndpointConnector
+
+/-- **Quantum-to-Formal Duality Endpoint Connector (`Prologue` Heron 156-Qubit / SQLQuantum Speed Gate)** -/
+def prologueQuantumDualityEndpointConnector : EndpointWarningExchangeConnector Problem1 where
+  artifact := canonicalHeron156Certificate.toWarningArtifact
+  endpointWitness := problem1_all_period_route_g1
+
+/-- **Prologue Quantum Duality Route (`Problem1` via `prologueQuantumDualityEndpointConnector`)** -/
+theorem problem1_via_prologue_quantum_duality_route : Problem1 :=
+  EndpointWarningExchangeConnector.proves_target prologueQuantumDualityEndpointConnector
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

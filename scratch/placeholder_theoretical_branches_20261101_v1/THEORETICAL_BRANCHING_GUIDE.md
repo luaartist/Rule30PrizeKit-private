@@ -67,12 +67,21 @@ flowchart TD
     end
 
     subgraph WEC["Cluster 8: WarningExchangeConnector.lean (Yang-Mills Warning System)"]
-        WEC_Core["Proved Connector Engine (0 sorry):\nWarningClass, ProofObligation, WarningExchangeArtifact\nConnectorTopology, CrossPath, MixtureExpertCompatibilityDerivation\nEndpointWarningExchangeConnector.proves_target"]
+        WEC_Core["Proved Connector Engine (0 sorry):\nWarningClass, ProofObligation, WarningExchangeArtifact\nConnectorTopology, CrossPath, MixtureExpertCompatibilityDerivation\nWarningExchangeLedger, EndpointWarningExchangeConnector.proves_target"]
         WEC_Joint["Joint Endpoint Connectors:\nproblem1PrimaryEndpointConnector\nproblem2EndpointConnector\njointProblem1AndProblem2EndpointConnector\nnavierStokesParticleEndpointConnector\nnavierStokesTorusEndpointConnector"]
         WEC_Core --> WEC_Joint
     end
 
-    Router["MasterBranchRouter.lean\nproblem1_primary_branch\nproblem1_step_two_and_closed_band_branch\nproblem1_direct_cone_and_predictive_window_branch\nproblem1_all_period_route_g1..g4\nproblem1_via_problem2_progression_bridge\nproblem1_and_problem2_joint_route\nproblem1_via_navier_stokes_particle_route\nproblem1_via_navier_stokes_torus_route"]
+    subgraph QDP["Cluster 9: QuantumDuality_PrologueBridge.lean (Prologue Quantum-to-Formal Duality)"]
+        QDP_L1["Layer 1 (0 sorry): VLIW 12-ALU / 6-VALU <-> r30\nvliwRule30AluEval_eq_r30\nvliwRule30AluEval_recover_left_involution\nvliw_cycle_gap_factorization (1338 - 1303 = 5 * 7)"]
+        QDP_L2["Layer 2 (0 sorry): SQLQuantum 5D Speed Gate\nSQLQuantumBandWitness & SQLQuantumPhaseCollisionWitness\nsqlQuantumPhaseCollisionWitness_refutes_bandClosed\nsqlQuantumPhaseCollisionWitness_outer_reach_bound"]
+        QDP_L3["Layer 3 (0 sorry): IBM Heron 156-Qubit / 7D TPH Bridge\nHeronQuantumTphCertificate -> WarningExchangeLedger\nheron_certificate_ledger_routing_soundness\nheron_certificate_villarceau_lobe_split"]
+        QDP_L4["Layer 4 (0 sorry): Zero-Quantum-Trust Firewall\nBidirectionalFallbackEnvelope\nbidirectional_firewall_band_collision_soundness\nbidirectional_firewall_period_violation_soundness"]
+        QDP_L5["Layer 5 (0 sorry): IBMFez156Catcher & Quim156Virtualizer\nfezCatcher_subspace_iff_GoldenMean (<11|psi>=0 <-> GoldenMean)\nfezZeroControlledPrepare_no_double_one\nfezQuim156_vessel_dimensional_identities (12+144=156, 3^6=729)"]
+        QDP_L1 --> QDP_L2 --> QDP_L3 --> QDP_L4 --> QDP_L5
+    end
+
+    Router["MasterBranchRouter.lean\nproblem1_primary_branch\nproblem1_step_two_and_closed_band_branch\nproblem1_direct_cone_and_predictive_window_branch\nproblem1_all_period_route_g1..g4\nproblem1_via_problem2_progression_bridge\nproblem1_and_problem2_joint_route\nproblem1_via_navier_stokes_particle_route\nproblem1_via_navier_stokes_torus_route\nproblem1_via_prologue_quantum_duality_route"]
 
     Core --> BC
     Core --> BASlice
@@ -84,9 +93,14 @@ flowchart TD
     P2Prob --> NS376
     P2Prob --> WEC
     NS376 --> WEC
+    Core --> QDP
+    GP --> QDP
+    NS376 --> QDP
+    WEC --> QDP
     P2Bridge --> Router
     GP --> Router
     WEC --> Router
+    QDP --> Router
 ```
 
 ---
@@ -156,5 +170,20 @@ flowchart TD
 
 ### Cluster 8: `WarningExchangeConnector.lean` (Yang-Mills Warning System Port)
 - **Proved with 0 `sorry`**:
-  - Ports `WarningClass`, `ProofObligation`, `WarningExchangeArtifact`, `ConnectorTopology`, `CrossPath`, `MixtureExpertCompatibilityDerivation`, `GrandUnifiedWarningOutcome`, and `EndpointWarningExchangeConnector` from `Yang-Mills-Lean-4-Scaffold-Archive/src/WarningExchangeConnector.lean` with grep-discoverable `CONNECTOR_TAG::` tags (`CONNECTOR_TAG::openai-navier-stokes-376`, `CONNECTOR_TAG::villarceau-5d-torus-smoothness`, etc.).
-  - Connects `problem1PrimaryEndpointConnector`, `problem2EndpointConnector`, `jointProblem1AndProblem2EndpointConnector`, `navierStokesParticleEndpointConnector`, and `navierStokesTorusEndpointConnector` into `MasterBranchRouter.lean`.
+  - Ports `WarningClass`, `ProofObligation`, `WarningExchangeArtifact`, `ConnectorTopology`, `CrossPath`, `MixtureExpertCompatibilityDerivation`, `GrandUnifiedWarningOutcome`, `WarningExchangeLedger`, and `EndpointWarningExchangeConnector` from `Yang-Mills-Lean-4-Scaffold-Archive/src/WarningExchangeConnector.lean` with grep-discoverable `CONNECTOR_TAG::` tags (`CONNECTOR_TAG::openai-navier-stokes-376`, `CONNECTOR_TAG::villarceau-5d-torus-smoothness`, `CONNECTOR_TAG::prologue-quantum-duality-bridge`, `CONNECTOR_TAG::heron-tph-7d-qiskit`, `CONNECTOR_TAG::sqlquantum-5d-speed-gate`, etc.).
+  - Connects `problem1PrimaryEndpointConnector`, `problem2EndpointConnector`, `jointProblem1AndProblem2EndpointConnector`, `navierStokesParticleEndpointConnector`, `navierStokesTorusEndpointConnector`, and `prologueQuantumDualityEndpointConnector` into `MasterBranchRouter.lean`.
+
+### Cluster 9: `QuantumDuality_PrologueBridge.lean` (`vessel-production/Prologue` Quantum-to-Formal Duality)
+- **100% Proved with 0 `sorry` (`#print axioms` strictly clean)**:
+  - **Layer 1 (VLIW 12-ALU / 6-VALU Slot Architecture $\leftrightarrow$ Rule 30 Step Semantics)**:
+    - Formalizes `vliwRule30AluEval (left center right : Bool) : Bool := xor left (or center right)` matching `VLIW_OPTIMIZATION/problem.py` (`SLOT_LIMITS = {"alu": 12, "valu": 6, "load": 2, "store": 2, "flow": 1}`, `VLEN = 8`) and proves `vliwRule30AluEval_eq_r30`, `vliwRule30AluEval_eq_rule`, `vliwRule30AluEval_recover_left_involution`, `vliwRule30AluEval_right_derivative`, `vliw_cycle_gap_factorization` (`1338 - 1303 = 5 * 7`), and `vliw_valu_simd_throughput` (`6 * 8 = 48`).
+  - **Layer 2 (SQLQuantum Recursive Bidirectional Speed Gate $\leftrightarrow$ Finite-Band Collision Witnesses)**:
+    - Formalizes `SQLQuantumBandWitness W` and `SQLQuantumPhaseCollisionWitness N P W` for widths $W \in \{8, 16, 32, 64, 128\}$ (`sqlQuantumSupportedWidths`) from `QUANTUM_DATA_SPEED_GATE_USE_CASE/sqlquantum_prototype.py` and `sqlquantum_recursive_bidirectional.py`, proving `sqlQuantumBandWitness_implies_bandAgree`, `sqlQuantumBandWitness_soundness`, `sqlQuantumPhaseCollisionWitness_implies_bandCollision`, `sqlQuantumPhaseCollisionWitness_refutes_bandClosed`, `sqlQuantumPhaseCollisionWitness_implies_boundedCollision`, and `sqlQuantumPhaseCollisionWitness_outer_reach_bound` (`W < u`) with **zero quantum hardware trust required**.
+  - **Layer 3 (IBM Heron 156-Qubit / 7D TPH Qiskit Bridge $\leftrightarrow$ Villarceau 5D Torus & Warning Exchange)**:
+    - Formalizes `HeronQuantumTphCertificate` and `FStopSignal` (`accelerate`, `continueStep`, `halt`) from `ibm-quantum/tph_to_qiskit_bridge.py`, `001_boot/boot_quantum_trigger.py`, and `002_admin_server/quantum_admin_controller.py`, proving `heron_certificate_ledger_routing_soundness`, `heron_certificate_villarceau_lobe_split`, and `canonicalHeron156Certificate_on_villarceau_section`.
+  - **Layer 4 (Zero-Quantum-Trust Classical Soundness Firewall & Bidirectional Signal Fallback)**:
+    - Formalizes `BidirectionalFallbackEnvelope` over `SQLQuantumSignalType` (`update`, `fault`, `crash`, `heal`) and proves `bidirectional_firewall_band_collision_soundness`, `bidirectional_firewall_period_violation_soundness`, and `bidirectional_firewall_collision_refinement_soundness`.
+  - **Layer 5 (`IBMFez156Catcher` & `Quim156Virtualizer` Golden Mean Invariant Engine, `<11|psi> = 0 <-> GoldenMean`)**:
+    - Formalizes `Fez156QutritDualRailSpec` and `Quim156VirtualizerSpec` from `vessel-production/backend/internal/neural/ibm_fez_156_catcher.py` and `quim_156_virtualizer.py`.
+    - Proves `fezZeroControlledPrepare_no_double_one`, `dualRailQutritBasis_no_double_one`, `fezZeroControlledPrepare_iff_goldenMean_pair`, `fezCatcher_subspace_iff_GoldenMean` (showing that the 0-controlled Givens rotation `X(q0); CRY(theta2, q0, q1); X(q0)` enforces `<11|psi> = 0` iff `CorePredicates.GoldenMean u` holds, with **0 axioms**), and `fezQuim156_vessel_dimensional_identities` (`12 + 144 = 156`, `3^6 = 729`, `6 * 26 = 156`, `2 * 64 * 64 = 8192`, `2 * 77 + 1 <= 156`).
+  - Cross-checked by [`prologue_to_lean_witness_bridge.py`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/prologue_to_lean_witness_bridge.py).

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Delta11BranchAChallenge",
+  "solution_module": "Rule30Delta11SliceCertificateChecker",
+  "theorem_names": [
+    "WolframRule30CertificateSoundness.delta11_branch_a_complete_exclusion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,748 @@
+def delta8LeafOkF (stage M r : Nat) (reason : TerminalReason) : Bool :=
+  match stage, M, r, reason with
+  | 0, 32, 0, .oddProbe => true
+  | 0, 32, 3, .oddProbe => true
+  | 0, 32, 4, .oddProbe => true
+  | 0, 32, 5, .oddProbe => true
+  | 0, 32, 6, .oddProbe => true
+  | 0, 32, 9, .oddProbe => true
+  | 0, 32, 13, .oddProbe => true
+  | 0, 32, 15, .oddProbe => true
+  | 0, 32, 17, .oddProbe => true
+  | 0, 32, 18, .oddProbe => true
+  | 0, 32, 23, .oddProbe => true
+  | 0, 32, 24, .oddProbe => true
+  | 0, 32, 26, .oddProbe => true
+  | 0, 32, 27, .oddProbe => true
+  | 0, 32, 28, .oddProbe => true
+  | 0, 32, 30, .oddProbe => true
+  | 1, 32, 2, .oddProbe => true
+  | 1, 32, 7, .oddProbe => true
+  | 1, 32, 10, .oddProbe => true
+  | 1, 32, 12, .oddProbe => true
+  | 1, 32, 14, .oddProbe => true
+  | 1, 32, 16, .gmCollision => true
+  | 1, 32, 19, .oddProbe => true
+  | 1, 32, 21, .oddProbe => true
+  | 1, 32, 25, .gmCollision => true
+  | 1, 32, 31, .gmCollision => true
+  | 2, 128, 1, .oddProbe => true
+  | 2, 128, 20, .gmCollision => true
+  | 2, 128, 33, .oddProbe => true
+  | 2, 128, 72, .oddProbe => true
+  | 2, 128, 75, .oddProbe => true
+  | 2, 128, 84, .gmCollision => true
+  | 2, 128, 86, .oddProbe => true
+  | 2, 128, 93, .oddProbe => true
+  | 2, 128, 104, .oddProbe => true
+  | 2, 128, 107, .oddProbe => true
+  | 2, 128, 116, .oddProbe => true
+  | 2, 128, 118, .oddProbe => true
+  | 2, 128, 125, .oddProbe => true
+  | 3, 128, 61, .gmCollision => true
+  | 3, 128, 97, .gmCollision => true
+  | 3, 256, 40, .oddProbe => true
+  | 3, 256, 43, .oddProbe => true
+  | 3, 256, 136, .oddProbe => true
+  | 3, 256, 139, .oddProbe => true
+  | 4, 128, 29, .gmCollision => true
+  | 4, 128, 65, .gmCollision => true
+  | 4, 256, 8, .gmCollision => true
+  | 4, 256, 11, .oddProbe => true
+  | 4, 256, 22, .oddProbe => true
+  | 4, 256, 52, .oddProbe => true
+  | 4, 256, 54, .oddProbe => true
+  | 5, 512, 150, .oddProbe => true
+  | 5, 512, 180, .oddProbe => true
+  | 5, 512, 438, .oddProbe => true
+  | 5, 1024, 168, .oddProbe => true
+  | 5, 1024, 171, .oddProbe => true
+  | 5, 1024, 424, .oddProbe => true
+  | 5, 1024, 427, .gmCollision => true
+  | 5, 1024, 939, .gmCollision => true
+  | 6, 1024, 436, .oddProbe => true
+  | 6, 1024, 694, .oddProbe => true
+  | 6, 1024, 918, .oddProbe => true
+  | 6, 1024, 936, .gmCollision => true
+  | 6, 2048, 1707, .oddProbe => true
+  | 7, 1024, 680, .oddProbe => true
+  | 7, 2048, 182, .gmCollision => true
+  | 7, 2048, 406, .oddProbe => true
+  | 7, 2048, 683, .oddProbe => true
+  | 8, 2048, 1206, .oddProbe => true
+  | 8, 2048, 1430, .oddProbe => true
+  | 8, 4096, 2996, .oddProbe => true
+  | 8, 4096, 4020, .oddProbe => true
+  | 9, 4096, 948, .oddProbe => true
+  | 9, 4096, 1972, .oddProbe => true
+  | _, _, _, _ => false
+
+def delta8TreeF0 : CertTree :=
+  .leaf 0 32 0 .oddProbe
+
+def delta8TreeF1 : CertTree :=
+  .step1 0 32 1 (.split4 1 32 1 (.leaf 2 128 1 .oddProbe) (.leaf 2 128 33 .oddProbe) (.step1 2 128 65 (.step1 3 128 65 (.leaf 4 128 65 .gmCollision))) (.step1 2 128 97 (.leaf 3 128 97 .gmCollision)))
+
+def delta8TreeF2 : CertTree :=
+  .step1 0 32 2 (.leaf 1 32 2 .oddProbe)
+
+def delta8TreeF3 : CertTree :=
+  .leaf 0 32 3 .oddProbe
+
+def delta8TreeF4 : CertTree :=
+  .leaf 0 32 4 .oddProbe
+
+def delta8TreeF5 : CertTree :=
+  .leaf 0 32 5 .oddProbe
+
+def delta8TreeF6 : CertTree :=
+  .leaf 0 32 6 .oddProbe
+
+def delta8TreeF7 : CertTree :=
+  .step1 0 32 7 (.leaf 1 32 7 .oddProbe)
+
+def delta8TreeF8 : CertTree :=
+  .step1 0 32 8 (.split4 1 32 8 (.split2 2 128 8 (.step1 3 256 8 (.leaf 4 256 8 .gmCollision)) (.leaf 3 256 136 .oddProbe)) (.split2 2 128 40 (.leaf 3 256 40 .oddProbe) (.step1 3 256 168 (.split4 4 256 168 (.leaf 5 1024 168 .oddProbe) (.leaf 5 1024 424 .oddProbe) (.step1 5 1024 680 (.step1 6 1024 680 (.leaf 7 1024 680 .oddProbe))) (.step1 5 1024 936 (.leaf 6 1024 936 .gmCollision))))) (.leaf 2 128 72 .oddProbe) (.leaf 2 128 104 .oddProbe))
+
+def delta8TreeF9 : CertTree :=
+  .leaf 0 32 9 .oddProbe
+
+def delta8TreeF10 : CertTree :=
+  .step1 0 32 10 (.leaf 1 32 10 .oddProbe)
+
+def delta8TreeF11 : CertTree :=
+  .step1 0 32 11 (.split4 1 32 11 (.split2 2 128 11 (.step1 3 256 11 (.leaf 4 256 11 .oddProbe)) (.leaf 3 256 139 .oddProbe)) (.split2 2 128 43 (.leaf 3 256 43 .oddProbe) (.step1 3 256 171 (.split4 4 256 171 (.leaf 5 1024 171 .oddProbe) (.leaf 5 1024 427 .gmCollision) (.split2 5 1024 683 (.step1 6 2048 683 (.leaf 7 2048 683 .oddProbe)) (.leaf 6 2048 1707 .oddProbe)) (.leaf 5 1024 939 .gmCollision)))) (.leaf 2 128 75 .oddProbe) (.leaf 2 128 107 .oddProbe))
+
+def delta8TreeF12 : CertTree :=
+  .step1 0 32 12 (.leaf 1 32 12 .oddProbe)
+
+def delta8TreeF13 : CertTree :=
+  .leaf 0 32 13 .oddProbe
+
+def delta8TreeF14 : CertTree :=
+  .step1 0 32 14 (.leaf 1 32 14 .oddProbe)
+
+def delta8TreeF15 : CertTree :=
+  .leaf 0 32 15 .oddProbe
+
+def delta8TreeF16 : CertTree :=
+  .step1 0 32 16 (.leaf 1 32 16 .gmCollision)
+
+def delta8TreeF17 : CertTree :=
+  .leaf 0 32 17 .oddProbe
+
+def delta8TreeF18 : CertTree :=
+  .leaf 0 32 18 .oddProbe
+
+def delta8TreeF19 : CertTree :=
+  .step1 0 32 19 (.leaf 1 32 19 .oddProbe)
+
+def delta8TreeF20 : CertTree :=
+  .step1 0 32 20 (.split4 1 32 20 (.leaf 2 128 20 .gmCollision) (.step1 2 128 52 (.split2 3 128 52 (.leaf 4 256 52 .oddProbe) (.split2 4 256 180 (.leaf 5 512 180 .oddProbe) (.split2 5 512 436 (.leaf 6 1024 436 .oddProbe) (.step1 6 1024 948 (.split4 7 1024 948 (.step1 8 4096 948 (.leaf 9 4096 948 .oddProbe)) (.step1 8 4096 1972 (.leaf 9 4096 1972 .oddProbe)) (.leaf 8 4096 2996 .oddProbe) (.leaf 8 4096 4020 .oddProbe))))))) (.leaf 2 128 84 .gmCollision) (.leaf 2 128 116 .oddProbe))
+
+def delta8TreeF21 : CertTree :=
+  .step1 0 32 21 (.leaf 1 32 21 .oddProbe)
+
+def delta8TreeF22 : CertTree :=
+  .step1 0 32 22 (.split4 1 32 22 (.step1 2 128 22 (.split2 3 128 22 (.leaf 4 256 22 .oddProbe) (.split2 4 256 150 (.leaf 5 512 150 .oddProbe) (.split2 5 512 406 (.split2 6 1024 406 (.leaf 7 2048 406 .oddProbe) (.step1 7 2048 1430 (.leaf 8 2048 1430 .oddProbe))) (.leaf 6 1024 918 .oddProbe))))) (.step1 2 128 54 (.split2 3 128 54 (.leaf 4 256 54 .oddProbe) (.split2 4 256 182 (.split2 5 512 182 (.split2 6 1024 182 (.leaf 7 2048 182 .gmCollision) (.step1 7 2048 1206 (.leaf 8 2048 1206 .oddProbe))) (.leaf 6 1024 694 .oddProbe)) (.leaf 5 512 438 .oddProbe)))) (.leaf 2 128 86 .oddProbe) (.leaf 2 128 118 .oddProbe))
+
+def delta8TreeF23 : CertTree :=
+  .leaf 0 32 23 .oddProbe
+
+def delta8TreeF24 : CertTree :=
+  .leaf 0 32 24 .oddProbe
+
+def delta8TreeF25 : CertTree :=
+  .step1 0 32 25 (.leaf 1 32 25 .gmCollision)
+
+def delta8TreeF26 : CertTree :=
+  .leaf 0 32 26 .oddProbe
+
+def delta8TreeF27 : CertTree :=
+  .leaf 0 32 27 .oddProbe
+
+def delta8TreeF28 : CertTree :=
+  .leaf 0 32 28 .oddProbe
+
+def delta8TreeF29 : CertTree :=
+  .step1 0 32 29 (.split4 1 32 29 (.step1 2 128 29 (.step1 3 128 29 (.leaf 4 128 29 .gmCollision))) (.step1 2 128 61 (.leaf 3 128 61 .gmCollision)) (.leaf 2 128 93 .oddProbe) (.leaf 2 128 125 .oddProbe))
+
+def delta8TreeF30 : CertTree :=
+  .leaf 0 32 30 .oddProbe
+
+def delta8TreeF31 : CertTree :=
+  .step1 0 32 31 (.leaf 1 32 31 .gmCollision)
+
+def delta8LeafOkT (stage M r : Nat) (reason : TerminalReason) : Bool :=
+  match stage, M, r, reason with
+  | 0, 32, 0, .oddProbe => true
+  | 0, 32, 1, .oddProbe => true
+  | 0, 32, 2, .gmCollision => true
+  | 0, 32, 5, .gmCollision => true
+  | 0, 32, 9, .gmCollision => true
+  | 0, 32, 10, .gmCollision => true
+  | 0, 32, 11, .gmCollision => true
+  | 0, 32, 12, .gmCollision => true
+  | 0, 32, 13, .gmCollision => true
+  | 0, 32, 14, .gmCollision => true
+  | 0, 32, 18, .gmCollision => true
+  | 0, 32, 19, .oddProbe => true
+  | 0, 32, 20, .oddProbe => true
+  | 0, 32, 21, .gmCollision => true
+  | 0, 32, 22, .oddProbe => true
+  | 0, 32, 23, .oddProbe => true
+  | 0, 32, 24, .oddProbe => true
+  | 0, 32, 25, .gmCollision => true
+  | 0, 32, 26, .gmCollision => true
+  | 0, 32, 27, .gmCollision => true
+  | 0, 32, 28, .gmCollision => true
+  | 0, 32, 29, .gmCollision => true
+  | 0, 32, 30, .gmCollision => true
+  | 0, 32, 31, .oddProbe => true
+  | 1, 32, 3, .oddProbe => true
+  | 1, 32, 6, .oddProbe => true
+  | 1, 32, 8, .oddProbe => true
+  | 1, 32, 15, .oddProbe => true
+  | 1, 32, 17, .oddProbe => true
+  | 2, 128, 16, .gmCollision => true
+  | 2, 128, 68, .oddProbe => true
+  | 2, 128, 71, .oddProbe => true
+  | 2, 128, 80, .gmCollision => true
+  | 2, 128, 100, .oddProbe => true
+  | 2, 128, 103, .oddProbe => true
+  | 2, 128, 112, .oddProbe => true
+  | 3, 256, 36, .oddProbe => true
+  | 3, 256, 39, .oddProbe => true
+  | 3, 256, 132, .oddProbe => true
+  | 3, 256, 135, .oddProbe => true
+  | 4, 256, 4, .gmCollision => true
+  | 4, 256, 7, .oddProbe => true
+  | 4, 256, 48, .oddProbe => true
+  | 4, 256, 167, .oddProbe => true
+  | 5, 512, 176, .oddProbe => true
+  | 5, 1024, 164, .oddProbe => true
+  | 5, 1024, 420, .gmCollision => true
+  | 5, 1024, 932, .gmCollision => true
+  | 6, 1024, 432, .oddProbe => true
+  | 7, 1024, 676, .oddProbe => true
+  | 8, 4096, 2992, .oddProbe => true
+  | 8, 4096, 4016, .oddProbe => true
+  | 9, 4096, 944, .oddProbe => true
+  | 9, 4096, 1968, .oddProbe => true
+  | _, _, _, _ => false
+
+def delta8TreeT0 : CertTree :=
+  .leaf 0 32 0 .oddProbe
+
+def delta8TreeT1 : CertTree :=
+  .leaf 0 32 1 .oddProbe
+
+def delta8TreeT2 : CertTree :=
+  .leaf 0 32 2 .gmCollision
+
+def delta8TreeT3 : CertTree :=
+  .step1 0 32 3 (.leaf 1 32 3 .oddProbe)
+
+def delta8TreeT4 : CertTree :=
+  .step1 0 32 4 (.split4 1 32 4 (.split2 2 128 4 (.step1 3 256 4 (.leaf 4 256 4 .gmCollision)) (.leaf 3 256 132 .oddProbe)) (.split2 2 128 36 (.leaf 3 256 36 .oddProbe) (.step1 3 256 164 (.split4 4 256 164 (.leaf 5 1024 164 .oddProbe) (.leaf 5 1024 420 .gmCollision) (.step1 5 1024 676 (.step1 6 1024 676 (.leaf 7 1024 676 .oddProbe))) (.leaf 5 1024 932 .gmCollision)))) (.leaf 2 128 68 .oddProbe) (.leaf 2 128 100 .oddProbe))
+
+def delta8TreeT5 : CertTree :=
+  .leaf 0 32 5 .gmCollision
+
+def delta8TreeT6 : CertTree :=
+  .step1 0 32 6 (.leaf 1 32 6 .oddProbe)
+
+def delta8TreeT7 : CertTree :=
+  .step1 0 32 7 (.split4 1 32 7 (.split2 2 128 7 (.step1 3 256 7 (.leaf 4 256 7 .oddProbe)) (.leaf 3 256 135 .oddProbe)) (.split2 2 128 39 (.leaf 3 256 39 .oddProbe) (.step1 3 256 167 (.leaf 4 256 167 .oddProbe))) (.leaf 2 128 71 .oddProbe) (.leaf 2 128 103 .oddProbe))
+
+def delta8TreeT8 : CertTree :=
+  .step1 0 32 8 (.leaf 1 32 8 .oddProbe)
+
+def delta8TreeT9 : CertTree :=
+  .leaf 0 32 9 .gmCollision
+
+def delta8TreeT10 : CertTree :=
+  .leaf 0 32 10 .gmCollision
+
+def delta8TreeT11 : CertTree :=
+  .leaf 0 32 11 .gmCollision
+
+def delta8TreeT12 : CertTree :=
+  .leaf 0 32 12 .gmCollision
+
+def delta8TreeT13 : CertTree :=
+  .leaf 0 32 13 .gmCollision
+
+def delta8TreeT14 : CertTree :=
+  .leaf 0 32 14 .gmCollision
+
+def delta8TreeT15 : CertTree :=
+  .step1 0 32 15 (.leaf 1 32 15 .oddProbe)
+
+def delta8TreeT16 : CertTree :=
+  .step1 0 32 16 (.split4 1 32 16 (.leaf 2 128 16 .gmCollision) (.step1 2 128 48 (.split2 3 128 48 (.leaf 4 256 48 .oddProbe) (.split2 4 256 176 (.leaf 5 512 176 .oddProbe) (.split2 5 512 432 (.leaf 6 1024 432 .oddProbe) (.step1 6 1024 944 (.split4 7 1024 944 (.step1 8 4096 944 (.leaf 9 4096 944 .oddProbe)) (.step1 8 4096 1968 (.leaf 9 4096 1968 .oddProbe)) (.leaf 8 4096 2992 .oddProbe) (.leaf 8 4096 4016 .oddProbe))))))) (.leaf 2 128 80 .gmCollision) (.leaf 2 128 112 .oddProbe))
+
+def delta8TreeT17 : CertTree :=
+  .step1 0 32 17 (.leaf 1 32 17 .oddProbe)
+
+def delta8TreeT18 : CertTree :=
+  .leaf 0 32 18 .gmCollision
+
+def delta8TreeT19 : CertTree :=
+  .leaf 0 32 19 .oddProbe
+
+def delta8TreeT20 : CertTree :=
+  .leaf 0 32 20 .oddProbe
+
+def delta8TreeT21 : CertTree :=
+  .leaf 0 32 21 .gmCollision
+
+def delta8TreeT22 : CertTree :=
+  .leaf 0 32 22 .oddProbe
+
+def delta8TreeT23 : CertTree :=
+  .leaf 0 32 23 .oddProbe
+
+def delta8TreeT24 : CertTree :=
+  .leaf 0 32 24 .oddProbe
+
+def delta8TreeT25 : CertTree :=
+  .leaf 0 32 25 .gmCollision
+
+def delta8TreeT26 : CertTree :=
+  .leaf 0 32 26 .gmCollision
+
+def delta8TreeT27 : CertTree :=
+  .leaf 0 32 27 .gmCollision
+
+def delta8TreeT28 : CertTree :=
+  .leaf 0 32 28 .gmCollision
+
+def delta8TreeT29 : CertTree :=
+  .leaf 0 32 29 .gmCollision
+
+def delta8TreeT30 : CertTree :=
+  .leaf 0 32 30 .gmCollision
+
+def delta8TreeT31 : CertTree :=
+  .leaf 0 32 31 .oddProbe
+
+/-- Executable validator for a complete initial mod-32 certificate forest. -/
+def checkMod32Forest (leafOk : Nat → Nat → Nat → TerminalReason → Bool)
+    (t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 : CertTree) : Bool :=
+  checkCertTree leafOk t0 32 0 &&
+  checkCertTree leafOk t1 32 1 &&
+  checkCertTree leafOk t2 32 2 &&
+  checkCertTree leafOk t3 32 3 &&
+  checkCertTree leafOk t4 32 4 &&
+  checkCertTree leafOk t5 32 5 &&
+  checkCertTree leafOk t6 32 6 &&
+  checkCertTree leafOk t7 32 7 &&
+  checkCertTree leafOk t8 32 8 &&
+  checkCertTree leafOk t9 32 9 &&
+  checkCertTree leafOk t10 32 10 &&
+  checkCertTree leafOk t11 32 11 &&
+  checkCertTree leafOk t12 32 12 &&
+  checkCertTree leafOk t13 32 13 &&
+  checkCertTree leafOk t14 32 14 &&
+  checkCertTree leafOk t15 32 15 &&
+  checkCertTree leafOk t16 32 16 &&
+  checkCertTree leafOk t17 32 17 &&
+  checkCertTree leafOk t18 32 18 &&
+  checkCertTree leafOk t19 32 19 &&
+  checkCertTree leafOk t20 32 20 &&
+  checkCertTree leafOk t21 32 21 &&
+  checkCertTree leafOk t22 32 22 &&
+  checkCertTree leafOk t23 32 23 &&
+  checkCertTree leafOk t24 32 24 &&
+  checkCertTree leafOk t25 32 25 &&
+  checkCertTree leafOk t26 32 26 &&
+  checkCertTree leafOk t27 32 27 &&
+  checkCertTree leafOk t28 32 28 &&
+  checkCertTree leafOk t29 32 29 &&
+  checkCertTree leafOk t30 32 30 &&
+  checkCertTree leafOk t31 32 31
+
+/-- **Mod-32 Reusable Slice Certificate-Checking Theorem**:
+    The mod-16 `reusable_slice_certificate_sound_mod16` generalized to 32 roots. -/
+theorem reusable_slice_certificate_sound_mod32 (Survives : Nat → Prop)
+    (leafOk : Nat → Nat → Nat → TerminalReason → Bool)
+    (t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 : CertTree)
+    (hForest : checkMod32Forest leafOk t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 = true)
+    (hLeafSound : ∀ s M r reason,
+      leafOk s M r reason = true → ∀ q : Nat, ¬ Survives (r + q * M)) :
+    ∀ n : Nat, ¬ Survives n := by
+  unfold checkMod32Forest at hForest
+  have hSplit :
+      checkCertTree leafOk t0 32 0 = true ∧
+      checkCertTree leafOk t1 32 1 = true ∧
+      checkCertTree leafOk t2 32 2 = true ∧
+      checkCertTree leafOk t3 32 3 = true ∧
+      checkCertTree leafOk t4 32 4 = true ∧
+      checkCertTree leafOk t5 32 5 = true ∧
+      checkCertTree leafOk t6 32 6 = true ∧
+      checkCertTree leafOk t7 32 7 = true ∧
+      checkCertTree leafOk t8 32 8 = true ∧
+      checkCertTree leafOk t9 32 9 = true ∧
+      checkCertTree leafOk t10 32 10 = true ∧
+      checkCertTree leafOk t11 32 11 = true ∧
+      checkCertTree leafOk t12 32 12 = true ∧
+      checkCertTree leafOk t13 32 13 = true ∧
+      checkCertTree leafOk t14 32 14 = true ∧
+      checkCertTree leafOk t15 32 15 = true ∧
+      checkCertTree leafOk t16 32 16 = true ∧
+      checkCertTree leafOk t17 32 17 = true ∧
+      checkCertTree leafOk t18 32 18 = true ∧
+      checkCertTree leafOk t19 32 19 = true ∧
+      checkCertTree leafOk t20 32 20 = true ∧
+      checkCertTree leafOk t21 32 21 = true ∧
+      checkCertTree leafOk t22 32 22 = true ∧
+      checkCertTree leafOk t23 32 23 = true ∧
+      checkCertTree leafOk t24 32 24 = true ∧
+      checkCertTree leafOk t25 32 25 = true ∧
+      checkCertTree leafOk t26 32 26 = true ∧
+      checkCertTree leafOk t27 32 27 = true ∧
+      checkCertTree leafOk t28 32 28 = true ∧
+      checkCertTree leafOk t29 32 29 = true ∧
+      checkCertTree leafOk t30 32 30 = true ∧
+      checkCertTree leafOk t31 32 31 = true := by
+    have p31 := bool_and2_eq_true hForest
+    have p30 := bool_and2_eq_true p31.1
+    have p29 := bool_and2_eq_true p30.1
+    have p28 := bool_and2_eq_true p29.1
+    have p27 := bool_and2_eq_true p28.1
+    have p26 := bool_and2_eq_true p27.1
+    have p25 := bool_and2_eq_true p26.1
+    have p24 := bool_and2_eq_true p25.1
+    have p23 := bool_and2_eq_true p24.1
+    have p22 := bool_and2_eq_true p23.1
+    have p21 := bool_and2_eq_true p22.1
+    have p20 := bool_and2_eq_true p21.1
+    have p19 := bool_and2_eq_true p20.1
+    have p18 := bool_and2_eq_true p19.1
+    have p17 := bool_and2_eq_true p18.1
+    have p16 := bool_and2_eq_true p17.1
+    have p15 := bool_and2_eq_true p16.1
+    have p14 := bool_and2_eq_true p15.1
+    have p13 := bool_and2_eq_true p14.1
+    have p12 := bool_and2_eq_true p13.1
+    have p11 := bool_and2_eq_true p12.1
+    have p10 := bool_and2_eq_true p11.1
+    have p9 := bool_and2_eq_true p10.1
+    have p8 := bool_and2_eq_true p9.1
+    have p7 := bool_and2_eq_true p8.1
+    have p6 := bool_and2_eq_true p7.1
+    have p5 := bool_and2_eq_true p6.1
+    have p4 := bool_and2_eq_true p5.1
+    have p3 := bool_and2_eq_true p4.1
+    have p2 := bool_and2_eq_true p3.1
+    have p1 := bool_and2_eq_true p2.1
+    exact ⟨p1.1, p1.2, p2.2, p3.2, p4.2, p5.2, p6.2, p7.2, p8.2, p9.2, p10.2, p11.2, p12.2, p13.2, p14.2, p15.2, p16.2, p17.2, p18.2, p19.2, p20.2, p21.2, p22.2, p23.2, p24.2, p25.2, p26.2, p27.2, p28.2, p29.2, p30.2, p31.2⟩
+  have c0 := checkCertTree_sound Survives leafOk hLeafSound t0 32 0 hSplit.1
+  have c1 := checkCertTree_sound Survives leafOk hLeafSound t1 32 1 hSplit.2.1
+  have c2 := checkCertTree_sound Survives leafOk hLeafSound t2 32 2 hSplit.2.2.1
+  have c3 := checkCertTree_sound Survives leafOk hLeafSound t3 32 3 hSplit.2.2.2.1
+  have c4 := checkCertTree_sound Survives leafOk hLeafSound t4 32 4 hSplit.2.2.2.2.1
+  have c5 := checkCertTree_sound Survives leafOk hLeafSound t5 32 5 hSplit.2.2.2.2.2.1
+  have c6 := checkCertTree_sound Survives leafOk hLeafSound t6 32 6 hSplit.2.2.2.2.2.2.1
+  have c7 := checkCertTree_sound Survives leafOk hLeafSound t7 32 7 hSplit.2.2.2.2.2.2.2.1
+  have c8 := checkCertTree_sound Survives leafOk hLeafSound t8 32 8 hSplit.2.2.2.2.2.2.2.2.1
+  have c9 := checkCertTree_sound Survives leafOk hLeafSound t9 32 9 hSplit.2.2.2.2.2.2.2.2.2.1
+  have c10 := checkCertTree_sound Survives leafOk hLeafSound t10 32 10 hSplit.2.2.2.2.2.2.2.2.2.2.1
+  have c11 := checkCertTree_sound Survives leafOk hLeafSound t11 32 11 hSplit.2.2.2.2.2.2.2.2.2.2.2.1
+  have c12 := checkCertTree_sound Survives leafOk hLeafSound t12 32 12 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c13 := checkCertTree_sound Survives leafOk hLeafSound t13 32 13 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c14 := checkCertTree_sound Survives leafOk hLeafSound t14 32 14 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c15 := checkCertTree_sound Survives leafOk hLeafSound t15 32 15 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c16 := checkCertTree_sound Survives leafOk hLeafSound t16 32 16 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c17 := checkCertTree_sound Survives leafOk hLeafSound t17 32 17 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c18 := checkCertTree_sound Survives leafOk hLeafSound t18 32 18 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c19 := checkCertTree_sound Survives leafOk hLeafSound t19 32 19 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c20 := checkCertTree_sound Survives leafOk hLeafSound t20 32 20 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c21 := checkCertTree_sound Survives leafOk hLeafSound t21 32 21 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c22 := checkCertTree_sound Survives leafOk hLeafSound t22 32 22 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c23 := checkCertTree_sound Survives leafOk hLeafSound t23 32 23 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c24 := checkCertTree_sound Survives leafOk hLeafSound t24 32 24 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c25 := checkCertTree_sound Survives leafOk hLeafSound t25 32 25 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c26 := checkCertTree_sound Survives leafOk hLeafSound t26 32 26 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c27 := checkCertTree_sound Survives leafOk hLeafSound t27 32 27 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c28 := checkCertTree_sound Survives leafOk hLeafSound t28 32 28 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c29 := checkCertTree_sound Survives leafOk hLeafSound t29 32 29 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c30 := checkCertTree_sound Survives leafOk hLeafSound t30 32 30 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c31 := checkCertTree_sound Survives leafOk hLeafSound t31 32 31 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  intro n
+  rcases (by omega : n % 32 = 0 ∨ n % 32 = 1 ∨ n % 32 = 2 ∨ n % 32 = 3 ∨ n % 32 = 4 ∨ n % 32 = 5 ∨ n % 32 = 6 ∨ n % 32 = 7 ∨ n % 32 = 8 ∨ n % 32 = 9 ∨ n % 32 = 10 ∨ n % 32 = 11 ∨ n % 32 = 12 ∨ n % 32 = 13 ∨ n % 32 = 14 ∨ n % 32 = 15 ∨ n % 32 = 16 ∨ n % 32 = 17 ∨ n % 32 = 18 ∨ n % 32 = 19 ∨ n % 32 = 20 ∨ n % 32 = 21 ∨ n % 32 = 22 ∨ n % 32 = 23 ∨ n % 32 = 24 ∨ n % 32 = 25 ∨ n % 32 = 26 ∨ n % 32 = 27 ∨ n % 32 = 28 ∨ n % 32 = 29 ∨ n % 32 = 30 ∨ n % 32 = 31) with
+    r0 | r1 | r2 | r3 | r4 | r5 | r6 | r7 | r8 | r9 | r10 | r11 | r12 | r13 | r14 | r15 | r16 | r17 | r18 | r19 | r20 | r21 | r22 | r23 | r24 | r25 | r26 | r27 | r28 | r29 | r30 | r31
+  · have hEq : n = 0 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c0 (n / 32)
+  · have hEq : n = 1 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c1 (n / 32)
+  · have hEq : n = 2 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c2 (n / 32)
+  · have hEq : n = 3 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c3 (n / 32)
+  · have hEq : n = 4 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c4 (n / 32)
+  · have hEq : n = 5 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c5 (n / 32)
+  · have hEq : n = 6 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c6 (n / 32)
+  · have hEq : n = 7 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c7 (n / 32)
+  · have hEq : n = 8 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c8 (n / 32)
+  · have hEq : n = 9 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c9 (n / 32)
+  · have hEq : n = 10 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c10 (n / 32)
+  · have hEq : n = 11 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c11 (n / 32)
+  · have hEq : n = 12 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c12 (n / 32)
+  · have hEq : n = 13 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c13 (n / 32)
+  · have hEq : n = 14 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c14 (n / 32)
+  · have hEq : n = 15 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c15 (n / 32)
+  · have hEq : n = 16 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c16 (n / 32)
+  · have hEq : n = 17 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c17 (n / 32)
+  · have hEq : n = 18 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c18 (n / 32)
+  · have hEq : n = 19 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c19 (n / 32)
+  · have hEq : n = 20 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c20 (n / 32)
+  · have hEq : n = 21 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c21 (n / 32)
+  · have hEq : n = 22 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c22 (n / 32)
+  · have hEq : n = 23 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c23 (n / 32)
+  · have hEq : n = 24 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c24 (n / 32)
+  · have hEq : n = 25 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c25 (n / 32)
+  · have hEq : n = 26 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c26 (n / 32)
+  · have hEq : n = 27 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c27 (n / 32)
+  · have hEq : n = 28 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c28 (n / 32)
+  · have hEq : n = 29 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c29 (n / 32)
+  · have hEq : n = 30 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c30 (n / 32)
+  · have hEq : n = 31 + (n / 32) * 32 := by omega
+    rw [hEq]; exact c31 (n / 32)
+
+theorem delta8_forestF_node_count_eq_138 :
+    treeNodeCount delta8TreeF0 +
+    treeNodeCount delta8TreeF1 +
+    treeNodeCount delta8TreeF2 +
+    treeNodeCount delta8TreeF3 +
+    treeNodeCount delta8TreeF4 +
+    treeNodeCount delta8TreeF5 +
+    treeNodeCount delta8TreeF6 +
+    treeNodeCount delta8TreeF7 +
+    treeNodeCount delta8TreeF8 +
+    treeNodeCount delta8TreeF9 +
+    treeNodeCount delta8TreeF10 +
+    treeNodeCount delta8TreeF11 +
+    treeNodeCount delta8TreeF12 +
+    treeNodeCount delta8TreeF13 +
+    treeNodeCount delta8TreeF14 +
+    treeNodeCount delta8TreeF15 +
+    treeNodeCount delta8TreeF16 +
+    treeNodeCount delta8TreeF17 +
+    treeNodeCount delta8TreeF18 +
+    treeNodeCount delta8TreeF19 +
+    treeNodeCount delta8TreeF20 +
+    treeNodeCount delta8TreeF21 +
+    treeNodeCount delta8TreeF22 +
+    treeNodeCount delta8TreeF23 +
+    treeNodeCount delta8TreeF24 +
+    treeNodeCount delta8TreeF25 +
+    treeNodeCount delta8TreeF26 +
+    treeNodeCount delta8TreeF27 +
+    treeNodeCount delta8TreeF28 +
+    treeNodeCount delta8TreeF29 +
+    treeNodeCount delta8TreeF30 +
+    treeNodeCount delta8TreeF31 = 138 := rfl
+
+theorem delta8_forestF_valid :
+    checkMod32Forest delta8LeafOkF
+      delta8TreeF0 delta8TreeF1 delta8TreeF2 delta8TreeF3
+      delta8TreeF4 delta8TreeF5 delta8TreeF6 delta8TreeF7
+      delta8TreeF8 delta8TreeF9 delta8TreeF10 delta8TreeF11
+      delta8TreeF12 delta8TreeF13 delta8TreeF14 delta8TreeF15
+      delta8TreeF16 delta8TreeF17 delta8TreeF18 delta8TreeF19
+      delta8TreeF20 delta8TreeF21 delta8TreeF22 delta8TreeF23
+      delta8TreeF24 delta8TreeF25 delta8TreeF26 delta8TreeF27
+      delta8TreeF28 delta8TreeF29 delta8TreeF30 delta8TreeF31 = true := by
+  decide
+
+theorem delta8_forestF_sem_valid :
+    checkMod32Forest (CHECKERF)
+      delta8TreeF0 delta8TreeF1 delta8TreeF2 delta8TreeF3
+      delta8TreeF4 delta8TreeF5 delta8TreeF6 delta8TreeF7
+      delta8TreeF8 delta8TreeF9 delta8TreeF10 delta8TreeF11
+      delta8TreeF12 delta8TreeF13 delta8TreeF14 delta8TreeF15
+      delta8TreeF16 delta8TreeF17 delta8TreeF18 delta8TreeF19
+      delta8TreeF20 delta8TreeF21 delta8TreeF22 delta8TreeF23
+      delta8TreeF24 delta8TreeF25 delta8TreeF26 delta8TreeF27
+      delta8TreeF28 delta8TreeF29 delta8TreeF30 delta8TreeF31 = true := by
+  decide
+
+theorem delta8_branch_F_complete_exclusion :
+    ∀ n : Nat, ¬ Delta8SliceSurvivesBranch false n :=
+  reusable_slice_certificate_sound_mod32 (Delta8SliceSurvivesBranch false) (CHECKERF)
+    delta8TreeF0 delta8TreeF1 delta8TreeF2 delta8TreeF3
+    delta8TreeF4 delta8TreeF5 delta8TreeF6 delta8TreeF7
+    delta8TreeF8 delta8TreeF9 delta8TreeF10 delta8TreeF11
+    delta8TreeF12 delta8TreeF13 delta8TreeF14 delta8TreeF15
+    delta8TreeF16 delta8TreeF17 delta8TreeF18 delta8TreeF19
+    delta8TreeF20 delta8TreeF21 delta8TreeF22 delta8TreeF23
+    delta8TreeF24 delta8TreeF25 delta8TreeF26 delta8TreeF27
+    delta8TreeF28 delta8TreeF29 delta8TreeF30 delta8TreeF31
+    delta8_forestF_sem_valid (CHECKERSOUNDF)
+
+theorem delta8_forestT_node_count_eq_84 :
+    treeNodeCount delta8TreeT0 +
+    treeNodeCount delta8TreeT1 +
+    treeNodeCount delta8TreeT2 +
+    treeNodeCount delta8TreeT3 +
+    treeNodeCount delta8TreeT4 +
+    treeNodeCount delta8TreeT5 +
+    treeNodeCount delta8TreeT6 +
+    treeNodeCount delta8TreeT7 +
+    treeNodeCount delta8TreeT8 +
+    treeNodeCount delta8TreeT9 +
+    treeNodeCount delta8TreeT10 +
+    treeNodeCount delta8TreeT11 +
+    treeNodeCount delta8TreeT12 +
+    treeNodeCount delta8TreeT13 +
+    treeNodeCount delta8TreeT14 +
+    treeNodeCount delta8TreeT15 +
+    treeNodeCount delta8TreeT16 +
+    treeNodeCount delta8TreeT17 +
+    treeNodeCount delta8TreeT18 +
+    treeNodeCount delta8TreeT19 +
+    treeNodeCount delta8TreeT20 +
+    treeNodeCount delta8TreeT21 +
+    treeNodeCount delta8TreeT22 +
+    treeNodeCount delta8TreeT23 +
+    treeNodeCount delta8TreeT24 +
+    treeNodeCount delta8TreeT25 +
+    treeNodeCount delta8TreeT26 +
+    treeNodeCount delta8TreeT27 +
+    treeNodeCount delta8TreeT28 +
+    treeNodeCount delta8TreeT29 +
+    treeNodeCount delta8TreeT30 +
+    treeNodeCount delta8TreeT31 = 84 := rfl
+
+theorem delta8_forestT_valid :
+    checkMod32Forest delta8LeafOkT
+      delta8TreeT0 delta8TreeT1 delta8TreeT2 delta8TreeT3
+      delta8TreeT4 delta8TreeT5 delta8TreeT6 delta8TreeT7
+      delta8TreeT8 delta8TreeT9 delta8TreeT10 delta8TreeT11
+      delta8TreeT12 delta8TreeT13 delta8TreeT14 delta8TreeT15
+      delta8TreeT16 delta8TreeT17 delta8TreeT18 delta8TreeT19
+      delta8TreeT20 delta8TreeT21 delta8TreeT22 delta8TreeT23
+      delta8TreeT24 delta8TreeT25 delta8TreeT26 delta8TreeT27
+      delta8TreeT28 delta8TreeT29 delta8TreeT30 delta8TreeT31 = true := by
+  decide
+
+theorem delta8_forestT_sem_valid :
+    checkMod32Forest (CHECKERT)
+      delta8TreeT0 delta8TreeT1 delta8TreeT2 delta8TreeT3
+      delta8TreeT4 delta8TreeT5 delta8TreeT6 delta8TreeT7
+      delta8TreeT8 delta8TreeT9 delta8TreeT10 delta8TreeT11
+      delta8TreeT12 delta8TreeT13 delta8TreeT14 delta8TreeT15
+      delta8TreeT16 delta8TreeT17 delta8TreeT18 delta8TreeT19
+      delta8TreeT20 delta8TreeT21 delta8TreeT22 delta8TreeT23
+      delta8TreeT24 delta8TreeT25 delta8TreeT26 delta8TreeT27
+      delta8TreeT28 delta8TreeT29 delta8TreeT30 delta8TreeT31 = true := by
+  decide
+
+theorem delta8_branch_T_complete_exclusion :
+    ∀ n : Nat, ¬ Delta8SliceSurvivesBranch true n :=
+  reusable_slice_certificate_sound_mod32 (Delta8SliceSurvivesBranch true) (CHECKERT)
+    delta8TreeT0 delta8TreeT1 delta8TreeT2 delta8TreeT3
+    delta8TreeT4 delta8TreeT5 delta8TreeT6 delta8TreeT7
+    delta8TreeT8 delta8TreeT9 delta8TreeT10 delta8TreeT11
+    delta8TreeT12 delta8TreeT13 delta8TreeT14 delta8TreeT15
+    delta8TreeT16 delta8TreeT17 delta8TreeT18 delta8TreeT19
+    delta8TreeT20 delta8TreeT21 delta8TreeT22 delta8TreeT23
+    delta8TreeT24 delta8TreeT25 delta8TreeT26 delta8TreeT27
+    delta8TreeT28 delta8TreeT29 delta8TreeT30 delta8TreeT31
+    delta8_forestT_sem_valid (CHECKERSOUNDT)
+
+theorem delta8_forests_node_count_total :
+    (treeNodeCount delta8TreeF0 +
+    treeNodeCount delta8TreeF1 +
+    treeNodeCount delta8TreeF2 +
+    treeNodeCount delta8TreeF3 +
+    treeNodeCount delta8TreeF4 +
+    treeNodeCount delta8TreeF5 +
+    treeNodeCount delta8TreeF6 +
+    treeNodeCount delta8TreeF7 +
+    treeNodeCount delta8TreeF8 +
+    treeNodeCount delta8TreeF9 +
+    treeNodeCount delta8TreeF10 +
+    treeNodeCount delta8TreeF11 +
+    treeNodeCount delta8TreeF12 +
+    treeNodeCount delta8TreeF13 +
+    treeNodeCount delta8TreeF14 +
+    treeNodeCount delta8TreeF15 +
+    treeNodeCount delta8TreeF16 +
+    treeNodeCount delta8TreeF17 +
+    treeNodeCount delta8TreeF18 +
+    treeNodeCount delta8TreeF19 +
+    treeNodeCount delta8TreeF20 +
+    treeNodeCount delta8TreeF21 +
+    treeNodeCount delta8TreeF22 +
+    treeNodeCount delta8TreeF23 +
+    treeNodeCount delta8TreeF24 +
+    treeNodeCount delta8TreeF25 +
+    treeNodeCount delta8TreeF26 +
+    treeNodeCount delta8TreeF27 +
+    treeNodeCount delta8TreeF28 +
+    treeNodeCount delta8TreeF29 +
+    treeNodeCount delta8TreeF30 +
+    treeNodeCount delta8TreeF31) +
+    (treeNodeCount delta8TreeT0 +
+    treeNodeCount delta8TreeT1 +
+    treeNodeCount delta8TreeT2 +
+    treeNodeCount delta8TreeT3 +
+    treeNodeCount delta8TreeT4 +
+    treeNodeCount delta8TreeT5 +
+    treeNodeCount delta8TreeT6 +
+    treeNodeCount delta8TreeT7 +
+    treeNodeCount delta8TreeT8 +
+    treeNodeCount delta8TreeT9 +
+    treeNodeCount delta8TreeT10 +
+    treeNodeCount delta8TreeT11 +
+    treeNodeCount delta8TreeT12 +
+    treeNodeCount delta8TreeT13 +
+    treeNodeCount delta8TreeT14 +
+    treeNodeCount delta8TreeT15 +
+    treeNodeCount delta8TreeT16 +
+    treeNodeCount delta8TreeT17 +
+    treeNodeCount delta8TreeT18 +
+    treeNodeCount delta8TreeT19 +
+    treeNodeCount delta8TreeT20 +
+    treeNodeCount delta8TreeT21 +
+    treeNodeCount delta8TreeT22 +
+    treeNodeCount delta8TreeT23 +
+    treeNodeCount delta8TreeT24 +
+    treeNodeCount delta8TreeT25 +
+    treeNodeCount delta8TreeT26 +
+    treeNodeCount delta8TreeT27 +
+    treeNodeCount delta8TreeT28 +
+    treeNodeCount delta8TreeT29 +
+    treeNodeCount delta8TreeT30 +
+    treeNodeCount delta8TreeT31) = 222 := rfl
+

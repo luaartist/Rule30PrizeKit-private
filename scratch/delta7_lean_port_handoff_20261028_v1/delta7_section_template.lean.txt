@@ -1,0 +1,658 @@
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §10. `Δ = 7` Port (scratch): Two-Branch Initialization, Stage Machine, Mod-16 Forest
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- Port of the Δ=5 machinery to Δ=7 following HANDOFF_PACKET.md (2026-10-28 v1).
+-- Differences from Δ=5: boundary `M = 2*n + 7`; stage-0 pair is columns 6,7 and
+-- depends on the free bit `u 3`, so there are TWO initial branches (`u 3 = false`
+-- and `u 3 = true`), branch-specific leaf checkers/forests, and a mod-16 forest.
+-- Claim boundary: this section, if it compiles, is a standalone-framework
+-- exclusion in the `reconLeft`/`rawWave` framework only. It does NOT prove the
+-- official kit `cell`/`Problem1` bridge.
+
+/-- **Concrete `Δ = 7` Candidate-Survival Predicate (`Delta7CandidateSurvivesFor a n`)**:
+    Same shape as `Delta5CandidateSurvivesFor` with boundary `M = 2 * n + 7`. -/
+structure Delta7CandidateSurvivesFor (a : Nat → Bool) (n : Nat) : Prop where
+  hBranchA : 2 ≤ n
+  hLeadZero : ∀ i < n, a i = false
+  hFirstOne : a n = true
+  hSecondZero : a (n + 1) = false
+  hGoldenMean : ∀ i : Nat, (a i && a (i + 1)) = false
+  hBoundary : ∀ s : Nat,
+    subDiag a (2 * n + 7) 0 s = true ∧
+    subDiag a (2 * n + 7) 1 s = true
+
+/-- Existential `Δ = 7` slice-survival predicate. -/
+def Delta7SliceSurvives (n : Nat) : Prop :=
+  ∃ a : Nat → Bool, Delta7CandidateSurvivesFor a n
+
+/-- `Δ = 7` slice-survival restricted to one initial branch `u 3 = b`. -/
+def Delta7SliceSurvivesBranch (b : Bool) (n : Nat) : Prop :=
+  ∃ a : Nat → Bool, Delta7CandidateSurvivesFor a n ∧ relCarrier a n 3 = b
+
+theorem Delta7CandidateSurvivesFor.relCarrier_one {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) :
+    relCarrier a n 1 = true :=
+  hSurv.hFirstOne
+
+theorem Delta7CandidateSurvivesFor.relCarrier_two {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) :
+    relCarrier a n 2 = false :=
+  hSurv.hSecondZero
+
+/-- Golden-Mean at the stage boundary for Δ=7: bits `3+s` and `4+s` are never both true. -/
+theorem Delta7CandidateSurvivesFor.relCarrier_gm7 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) (s : Nat) :
+    (relCarrier a n (3 + s) && relCarrier a n (4 + s)) = false := by
+  have h1 : 3 + s = (s + 2) + 1 := by omega
+  have h2 : 4 + s = (s + 3) + 1 := by omega
+  rw [h1, h2]
+  dsimp [relCarrier]
+  have hIdx : n + (s + 3) = (n + (s + 2)) + 1 := by omega
+  rw [hIdx]
+  exact hSurv.hGoldenMean (n + (s + 2))
+
+theorem Delta7CandidateSurvivesFor.rawWave_odd_probe7 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) (s : Nat) :
+    rawWave (relCarrier a n) (7 + 2 * s) (2 * n + 7 + s) = true := by
+  have h1 := (hSurv.hBoundary s).1
+  unfold subDiag at h1
+  rw [reconLeft_eq_rawWave a n hSurv.hLeadZero (7 + 2 * s) (2 * n + 7 + s) (s + 0) (by omega)] at h1
+  exact h1
+
+theorem Delta7CandidateSurvivesFor.rawWave_even_probe7 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) (s : Nat) :
+    rawWave (relCarrier a n) (8 + 2 * s) (2 * n + 7 + s) = true := by
+  have h2 := (hSurv.hBoundary s).2
+  unfold subDiag at h2
+  rw [reconLeft_eq_rawWave a n hSurv.hLeadZero (8 + 2 * s) (2 * n + 7 + s) (s + 1) (by omega)] at h2
+  exact h2
+
+theorem Delta7CandidateSurvivesFor.even_probe_forces_bit7 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) (s : Nat) :
+    relCarrier a n (4 + s) =
+      !(rawWave (zeroTop (relCarrier a n) (4 + s)) (8 + 2 * s) (2 * n + 7 + s)) := by
+  have hEven := hSurv.rawWave_even_probe7 s
+  have hCol : 8 + 2 * s = 2 * (4 + s) := by omega
+  rw [hCol] at hEven ⊢
+  have hXor := rawWave_even_col_top_bit_xor (relCarrier a n) (4 + s) (by omega) (2 * n + 7 + s) (by omega)
+  rw [hXor] at hEven
+  revert hEven
+  cases relCarrier a n (4 + s) <;>
+  cases rawWave (zeroTop (relCarrier a n) (4 + s)) (2 * (4 + s)) (2 * n + 7 + s) <;>
+  decide
+
+/-- `ValidPeriodicCol.eval_at_progression` generalized from `+5` to `+7`
+    (same proof; only the base-depth/progression offset changes). -/
+theorem ValidPeriodicCol.eval_at_progression7 {v : Nat → Bool} {delta p : Nat}
+    {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol v delta p trans per)
+    (s r M q : Nat)
+    (hBase : delta ≤ 2 * r + 7 + s)
+    (hDiv : (2 * M) % p = 0) :
+    rawWave v delta (2 * (r + q * M) + 7 + s) = evalPeriodicCol delta p trans per (2 * r + 7 + s) := by
+  have hMul : 2 * (r + q * M) = 2 * r + q * (2 * M) := by
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm 2 q, Nat.mul_assoc]
+  have hSplit : 2 * (r + q * M) + 7 + s = (2 * r + 7 + s) + (q * ((2 * M) / p)) * p := by
+    have hExact : ((2 * M) / p) * p = 2 * M := mul_div_exact_of_mod_eq_zero hDiv
+    calc
+      2 * (r + q * M) + 7 + s = (2 * r + 7 + s) + q * (2 * M) := by omega
+      _ = (2 * r + 7 + s) + q * (((2 * M) / p) * p) := by rw [hExact]
+      _ = (2 * r + 7 + s) + (q * ((2 * M) / p)) * p := by rw [Nat.mul_assoc]
+  rw [hSplit, hValid.periodic_mul (2 * r + 7 + s) hBase (q * ((2 * M) / p)),
+      evalPeriodicCol_eq_rawWave hValid (2 * r + 7 + s)]
+
+/-- Executable validator for a complete initial mod-16 certificate forest. -/
+def checkMod16Forest (leafOk : Nat → Nat → Nat → TerminalReason → Bool)
+    (t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 : CertTree) : Bool :=
+  checkCertTree leafOk t0 16 0 &&
+  checkCertTree leafOk t1 16 1 &&
+  checkCertTree leafOk t2 16 2 &&
+  checkCertTree leafOk t3 16 3 &&
+  checkCertTree leafOk t4 16 4 &&
+  checkCertTree leafOk t5 16 5 &&
+  checkCertTree leafOk t6 16 6 &&
+  checkCertTree leafOk t7 16 7 &&
+  checkCertTree leafOk t8 16 8 &&
+  checkCertTree leafOk t9 16 9 &&
+  checkCertTree leafOk t10 16 10 &&
+  checkCertTree leafOk t11 16 11 &&
+  checkCertTree leafOk t12 16 12 &&
+  checkCertTree leafOk t13 16 13 &&
+  checkCertTree leafOk t14 16 14 &&
+  checkCertTree leafOk t15 16 15
+
+/-- **Mod-16 Reusable Slice Certificate-Checking Theorem**:
+    The mod-8 `reusable_slice_certificate_sound` generalized to 16 roots. -/
+theorem reusable_slice_certificate_sound_mod16 (Survives : Nat → Prop)
+    (leafOk : Nat → Nat → Nat → TerminalReason → Bool)
+    (t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 : CertTree)
+    (hForest : checkMod16Forest leafOk t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 = true)
+    (hLeafSound : ∀ s M r reason,
+      leafOk s M r reason = true → ∀ q : Nat, ¬ Survives (r + q * M)) :
+    ∀ n : Nat, ¬ Survives n := by
+  unfold checkMod16Forest at hForest
+  have hSplit :
+      checkCertTree leafOk t0 16 0 = true ∧
+      checkCertTree leafOk t1 16 1 = true ∧
+      checkCertTree leafOk t2 16 2 = true ∧
+      checkCertTree leafOk t3 16 3 = true ∧
+      checkCertTree leafOk t4 16 4 = true ∧
+      checkCertTree leafOk t5 16 5 = true ∧
+      checkCertTree leafOk t6 16 6 = true ∧
+      checkCertTree leafOk t7 16 7 = true ∧
+      checkCertTree leafOk t8 16 8 = true ∧
+      checkCertTree leafOk t9 16 9 = true ∧
+      checkCertTree leafOk t10 16 10 = true ∧
+      checkCertTree leafOk t11 16 11 = true ∧
+      checkCertTree leafOk t12 16 12 = true ∧
+      checkCertTree leafOk t13 16 13 = true ∧
+      checkCertTree leafOk t14 16 14 = true ∧
+      checkCertTree leafOk t15 16 15 = true := by
+    have p15 := bool_and2_eq_true hForest
+    have p14 := bool_and2_eq_true p15.1
+    have p13 := bool_and2_eq_true p14.1
+    have p12 := bool_and2_eq_true p13.1
+    have p11 := bool_and2_eq_true p12.1
+    have p10 := bool_and2_eq_true p11.1
+    have p9 := bool_and2_eq_true p10.1
+    have p8 := bool_and2_eq_true p9.1
+    have p7 := bool_and2_eq_true p8.1
+    have p6 := bool_and2_eq_true p7.1
+    have p5 := bool_and2_eq_true p6.1
+    have p4 := bool_and2_eq_true p5.1
+    have p3 := bool_and2_eq_true p4.1
+    have p2 := bool_and2_eq_true p3.1
+    have p1 := bool_and2_eq_true p2.1
+    exact ⟨p1.1, p1.2, p2.2, p3.2, p4.2, p5.2, p6.2, p7.2, p8.2, p9.2,
+           p10.2, p11.2, p12.2, p13.2, p14.2, p15.2⟩
+  have c0 := checkCertTree_sound Survives leafOk hLeafSound t0 16 0 hSplit.1
+  have c1 := checkCertTree_sound Survives leafOk hLeafSound t1 16 1 hSplit.2.1
+  have c2 := checkCertTree_sound Survives leafOk hLeafSound t2 16 2 hSplit.2.2.1
+  have c3 := checkCertTree_sound Survives leafOk hLeafSound t3 16 3 hSplit.2.2.2.1
+  have c4 := checkCertTree_sound Survives leafOk hLeafSound t4 16 4 hSplit.2.2.2.2.1
+  have c5 := checkCertTree_sound Survives leafOk hLeafSound t5 16 5 hSplit.2.2.2.2.2.1
+  have c6 := checkCertTree_sound Survives leafOk hLeafSound t6 16 6 hSplit.2.2.2.2.2.2.1
+  have c7 := checkCertTree_sound Survives leafOk hLeafSound t7 16 7 hSplit.2.2.2.2.2.2.2.1
+  have c8 := checkCertTree_sound Survives leafOk hLeafSound t8 16 8 hSplit.2.2.2.2.2.2.2.2.1
+  have c9 := checkCertTree_sound Survives leafOk hLeafSound t9 16 9 hSplit.2.2.2.2.2.2.2.2.2.1
+  have c10 := checkCertTree_sound Survives leafOk hLeafSound t10 16 10 hSplit.2.2.2.2.2.2.2.2.2.2.1
+  have c11 := checkCertTree_sound Survives leafOk hLeafSound t11 16 11 hSplit.2.2.2.2.2.2.2.2.2.2.2.1
+  have c12 := checkCertTree_sound Survives leafOk hLeafSound t12 16 12 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c13 := checkCertTree_sound Survives leafOk hLeafSound t13 16 13 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c14 := checkCertTree_sound Survives leafOk hLeafSound t14 16 14 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have c15 := checkCertTree_sound Survives leafOk hLeafSound t15 16 15 hSplit.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  intro n
+  rcases (by omega : n % 16 = 0 ∨ n % 16 = 1 ∨ n % 16 = 2 ∨ n % 16 = 3 ∨
+                     n % 16 = 4 ∨ n % 16 = 5 ∨ n % 16 = 6 ∨ n % 16 = 7 ∨
+                     n % 16 = 8 ∨ n % 16 = 9 ∨ n % 16 = 10 ∨ n % 16 = 11 ∨
+                     n % 16 = 12 ∨ n % 16 = 13 ∨ n % 16 = 14 ∨ n % 16 = 15) with
+    r0 | r1 | r2 | r3 | r4 | r5 | r6 | r7 | r8 | r9 | r10 | r11 | r12 | r13 | r14 | r15
+  · have hEq : n = 0 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c0 (n / 16)
+  · have hEq : n = 1 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c1 (n / 16)
+  · have hEq : n = 2 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c2 (n / 16)
+  · have hEq : n = 3 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c3 (n / 16)
+  · have hEq : n = 4 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c4 (n / 16)
+  · have hEq : n = 5 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c5 (n / 16)
+  · have hEq : n = 6 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c6 (n / 16)
+  · have hEq : n = 7 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c7 (n / 16)
+  · have hEq : n = 8 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c8 (n / 16)
+  · have hEq : n = 9 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c9 (n / 16)
+  · have hEq : n = 10 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c10 (n / 16)
+  · have hEq : n = 11 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c11 (n / 16)
+  · have hEq : n = 12 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c12 (n / 16)
+  · have hEq : n = 13 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c13 (n / 16)
+  · have hEq : n = 14 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c14 (n / 16)
+  · have hEq : n = 15 + (n / 16) * 16 := by omega
+    rw [hEq]; exact c15 (n / 16)
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §10.1. Two-branch Δ=7 initialization / coverage
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- Δ=7 stage state: pair of columns `6+2s, 7+2s` plus previous bit `u (3+s)`. -/
+structure ValidStageState7 (u : Nat → Bool) (s : Nat) (st : StageState) : Prop where
+  pair : ValidPeriodicPair u (6 + 2 * s) st.1
+  hPrev : st.2 = u (3 + s)
+
+/-- Explicit Δ=7 stage-0 column pair. The free bit `b = u 3` enters exactly at
+    the `stepPair 6 b` step (even column 6, top bit `u 3`); the other even step
+    uses the fixed `u 2 = false`. Proposed in HANDOFF_PACKET.md. -/
+def initD7Pair (b : Bool) : ColPairState :=
+  stepPair 7 false (stepPair 6 b
+    (stepPair 5 false (stepPair 4 false
+      (stepPair 3 false initPeriodicCols12Fixed))))
+
+def initD7Full (b : Bool) : StageState :=
+  (initD7Pair b, b)
+
+theorem initD7Pair_valid (u : Nat → Bool) (hu1 : u 1 = true) (hu2 : u 2 = false)
+    (b : Bool) (hb : b = u 3) :
+    ValidPeriodicPair u 6 (initD7Pair b) := by
+  have h12 : ValidPeriodicPair u 1 initPeriodicCols12Fixed :=
+    initPeriodicCols12Fixed_valid u hu1
+  have h23 : ValidPeriodicPair u 2 (stepPair 3 false initPeriodicCols12Fixed) :=
+    stepPair_preserves_valid u 1 false initPeriodicCols12Fixed (by omega) h12
+  have h34 : ValidPeriodicPair u 3 (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed)) :=
+    stepPair_preserves_valid u 2 false _ (fun _ => hu2.symm) h23
+  have h45 : ValidPeriodicPair u 4 (stepPair 5 false (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed))) :=
+    stepPair_preserves_valid u 3 false _ (by omega) h34
+  have h56 : ValidPeriodicPair u 5 (stepPair 6 b (stepPair 5 false (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed)))) :=
+    stepPair_preserves_valid u 4 b _ (fun _ => hb) h45
+  have h67 : ValidPeriodicPair u 6 (stepPair 7 false (stepPair 6 b (stepPair 5 false (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed))))) :=
+    stepPair_preserves_valid u 5 false _ (by omega) h56
+  exact h67
+
+/-- Stage-0 validity + branch coverage for Δ=7: for every candidate, its own
+    branch bit `b = relCarrier a n 3` gives a valid initial stage state.
+    Case-splitting on `b = false/true` in the forest theorems below therefore
+    covers both admissible `u3` values; no branch is missing. -/
+theorem initD7Full_valid {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a n) :
+    ValidStageState7 (relCarrier a n) 0 (initD7Full (relCarrier a n 3)) :=
+  ⟨initD7Pair_valid (relCarrier a n) hSurv.relCarrier_one hSurv.relCarrier_two
+      (relCarrier a n 3) rfl,
+   rfl⟩
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §10.2. Δ=7 stage-step / terminal soundness (Δ=5 proofs with +7 indexing)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+def advanceStageStatePair7 (s M r : Nat) (st : StageState) : Option StageState :=
+  let deltaEven := 8 + 2 * s
+  let dBase := 2 * r + 7 + s
+  let sEvenFalse := stepPair deltaEven false st.1
+  if decide (deltaEven ≤ dBase) && ((2 * M) % sEvenFalse.1 == 0) then
+    let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+    if !(st.2 && bNext) then
+      let sEvenTrue := flipPairCol1 bNext sEvenFalse
+      let sNext := stepPair (9 + 2 * s) false sEvenTrue
+      some (sNext, bNext)
+    else
+      none
+  else
+    none
+
+def checkTerminalStageStatePair7 (s M r : Nat) (reason : TerminalReason) (st : StageState) : Bool :=
+  match reason with
+  | .oddProbe =>
+      let deltaOdd := 7 + 2 * s
+      let dBase := 2 * r + 7 + s
+      decide (deltaOdd ≤ dBase) && ((2 * M) % st.1.1 == 0) &&
+      (evalPairCol1 deltaOdd st.1 dBase == false)
+  | .gmCollision =>
+      let deltaEven := 8 + 2 * s
+      let dBase := 2 * r + 7 + s
+      let sEvenFalse := stepPair deltaEven false st.1
+      let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+      decide (deltaEven ≤ dBase) && ((2 * M) % sEvenFalse.1 == 0) &&
+      st.2 && bNext
+
+theorem sEvenFalse_valid7 (u : Nat → Bool) (s : Nat) (pair : ColPairState)
+    (hPair : ValidPeriodicPair u (6 + 2 * s) pair) :
+    ValidPeriodicPair (zeroTop u (4 + s)) (7 + 2 * s) (stepPair (8 + 2 * s) false pair) := by
+  have hPair0 : ValidPeriodicPair (zeroTop u (4 + s)) (6 + 2 * s) pair := by
+    apply hPair.congr_carrier
+    intro k _hk1 hk2
+    have hNe : k ≠ 4 + s := by omega
+    simp [zeroTop, hNe]
+  have hStep := stepPair_preserves_valid (zeroTop u (4 + s)) (6 + 2 * s) false pair
+    (fun _ => by
+      have hDiv : (6 + 2 * s + 2) / 2 = 4 + s := by omega
+      rw [hDiv]
+      simp [zeroTop])
+    hPair0
+  have hEq1 : 6 + 2 * s + 1 = 7 + 2 * s := by omega
+  have hEq2 : 6 + 2 * s + 2 = 8 + 2 * s := by omega
+  rw [hEq1, hEq2] at hStep
+  exact hStep
+
+theorem even_probe_forces_bNext7 {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a (r + q * M))
+    (pair : ColPairState)
+    (hPair : ValidPeriodicPair (relCarrier a (r + q * M)) (6 + 2 * s) pair)
+    (hBase : 8 + 2 * s ≤ 2 * r + 7 + s)
+    (hDiv : (2 * M) % (stepPair (8 + 2 * s) false pair).1 = 0) :
+    (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false pair) (2 * r + 7 + s)) =
+      relCarrier a (r + q * M) (4 + s) := by
+  have hFalsePair := sEvenFalse_valid7 (relCarrier a (r + q * M)) s pair hPair
+  have hCol1 := hFalsePair.col1_eq (by omega : 7 + 2 * s + 1 = 8 + 2 * s)
+  have hEval := hCol1.eval_at_progression7 s r M q hBase hDiv
+  unfold evalPairCol1
+  rw [← hEval]
+  exact (hSurv.even_probe_forces_bit7 s).symm
+
+theorem advanceStageStatePair7_sound {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a (r + q * M))
+    (st st' : StageState)
+    (hValid : ValidStageState7 (relCarrier a (r + q * M)) s st)
+    (hAdv : advanceStageStatePair7 s M r st = some st') :
+    ValidStageState7 (relCarrier a (r + q * M)) (s + 1) st' := by
+  unfold advanceStageStatePair7 at hAdv
+  dsimp only at hAdv
+  split at hAdv
+  · rename_i hCond1
+    split at hAdv
+    · injection hAdv with hSt'
+      subst hSt'
+      have hSplit1 := bool_and2_eq_true hCond1
+      have hBase : 8 + 2 * s ≤ 2 * r + 7 + s := of_decide_eq_true hSplit1.1
+      have hDiv : (2 * M) % (stepPair (8 + 2 * s) false st.1).1 = 0 := of_decide_eq_true hSplit1.2
+      let bNext := !(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1) (2 * r + 7 + s))
+      have hbNext : bNext = relCarrier a (r + q * M) (4 + s) :=
+        even_probe_forces_bNext7 hSurv st.1 hValid.pair hBase hDiv
+      have hFalsePair := sEvenFalse_valid7 (relCarrier a (r + q * M)) s st.1 hValid.pair
+      have hFlip : ValidPeriodicPair (relCarrier a (r + q * M)) (7 + 2 * s)
+          (flipPairCol1 bNext (stepPair (8 + 2 * s) false st.1)) := by
+        have hEqOdd : 2 * (4 + s) - 1 = 7 + 2 * s := by omega
+        rw [← hEqOdd] at hFalsePair ⊢
+        exact flipPairCol1_valid (relCarrier a (r + q * M)) (4 + s) (by omega) bNext hbNext
+          (stepPair (8 + 2 * s) false st.1) hFalsePair
+      have hNextPair := stepPair_preserves_valid (relCarrier a (r + q * M)) (7 + 2 * s) false
+        (flipPairCol1 bNext (stepPair (8 + 2 * s) false st.1)) (by omega) hFlip
+      have hEq6 : 7 + 2 * s + 1 = 6 + 2 * (s + 1) := by omega
+      have hEq7 : 7 + 2 * s + 2 = 9 + 2 * s := by omega
+      rw [hEq6, hEq7] at hNextPair
+      refine ⟨hNextPair, ?_⟩
+      dsimp only
+      have hIdx : 3 + (s + 1) = 4 + s := by omega
+      rw [hIdx]
+      exact hbNext
+    · contradiction
+  · contradiction
+
+theorem checkTerminalStageStatePair7_sound {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a (r + q * M))
+    (reason : TerminalReason) (st : StageState)
+    (hValid : ValidStageState7 (relCarrier a (r + q * M)) s st)
+    (hTerm : checkTerminalStageStatePair7 s M r reason st = true) :
+    False := by
+  cases reason with
+  | oddProbe =>
+      unfold checkTerminalStageStatePair7 at hTerm
+      dsimp only at hTerm
+      have hSplit := bool_and3_eq_true hTerm
+      have hBase : 7 + 2 * s ≤ 2 * r + 7 + s := of_decide_eq_true hSplit.1
+      have hDiv : (2 * M) % st.1.1 = 0 := of_decide_eq_true hSplit.2.1
+      have hEvalFalse : evalPairCol1 (7 + 2 * s) st.1 (2 * r + 7 + s) = false :=
+        bool_eq_false_of_beq _ hSplit.2.2
+      have hCol1 := hValid.pair.col1_eq (by omega : 6 + 2 * s + 1 = 7 + 2 * s)
+      have hEval := hCol1.eval_at_progression7 s r M q hBase hDiv
+      have hTrue := hSurv.rawWave_odd_probe7 s
+      unfold evalPairCol1 at hEvalFalse
+      rw [hEval, hEvalFalse] at hTrue
+      contradiction
+  | gmCollision =>
+      unfold checkTerminalStageStatePair7 at hTerm
+      dsimp only at hTerm
+      have hSplit := bool_and4_eq_true _ _ _ _ hTerm
+      have hBase : 8 + 2 * s ≤ 2 * r + 7 + s := of_decide_eq_true hSplit.1
+      have hDiv : (2 * M) % (stepPair (8 + 2 * s) false st.1).1 = 0 := of_decide_eq_true hSplit.2.1
+      have hbNext : (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1) (2 * r + 7 + s)) =
+          relCarrier a (r + q * M) (4 + s) :=
+        even_probe_forces_bNext7 hSurv st.1 hValid.pair hBase hDiv
+      have hGM := hSurv.relCarrier_gm7 s
+      rw [← hValid.hPrev, ← hbNext, hSplit.2.2.1, hSplit.2.2.2] at hGM
+      contradiction
+
+def runStagesToLeaf7 (M r : Nat) : Nat → Nat → StageState → Option StageState
+  | 0, _, st => some st
+  | rem + 1, k, st =>
+      match advanceStageStatePair7 k M r st with
+      | some st' => runStagesToLeaf7 M r rem (k + 1) st'
+      | none => none
+
+/-- Branch-specific Δ=7 semantic leaf checker: stages are run from
+    `initD7Full b`, so the `u3 = false` and `u3 = true` forests never share
+    a leaf checker and cross-branch duplicate leaf keys are never merged. -/
+def checkLeafSemD7 (b : Bool) (s M r : Nat) (reason : TerminalReason) : Bool :=
+  match runStagesToLeaf7 M r s 0 (initD7Full b) with
+  | some st => checkTerminalStageStatePair7 s M r reason st
+  | none => false
+
+theorem runStagesToLeaf7_sound {a : Nat → Bool} {M r q : Nat}
+    (hSurv : Delta7CandidateSurvivesFor a (r + q * M)) :
+    ∀ (rem k : Nat) (st stFinal : StageState),
+      ValidStageState7 (relCarrier a (r + q * M)) k st →
+      runStagesToLeaf7 M r rem k st = some stFinal →
+      ValidStageState7 (relCarrier a (r + q * M)) (k + rem) stFinal
+  | 0, k, st, stFinal, hValid, hRun => by
+      dsimp only [runStagesToLeaf7] at hRun
+      injection hRun with hEq
+      subst hEq
+      have hAdd : k + 0 = k := by omega
+      rw [hAdd]
+      exact hValid
+  | rem + 1, k, st, stFinal, hValid, hRun => by
+      dsimp only [runStagesToLeaf7] at hRun
+      cases hAdv : advanceStageStatePair7 k M r st with
+      | none =>
+          rw [hAdv] at hRun
+          contradiction
+      | some st' =>
+          rw [hAdv] at hRun
+          have hValid' := advanceStageStatePair7_sound hSurv st st' hValid hAdv
+          have ih := runStagesToLeaf7_sound hSurv rem (k + 1) st' stFinal hValid' hRun
+          have hAdd : (k + 1) + rem = k + (rem + 1) := by omega
+          rw [hAdd] at ih
+          exact ih
+
+/-- **Branch Leaf Soundness (`checkLeafSemD7`)**:
+    A leaf accepted by the branch-`b` checker refutes every Δ=7 candidate in
+    its progression whose initial branch bit `u 3` equals `b`. -/
+theorem checkLeafSemD7_sound :
+    ∀ (b : Bool) (s M r : Nat) (reason : TerminalReason),
+      checkLeafSemD7 b s M r reason = true →
+      ∀ q : Nat, ¬ Delta7SliceSurvivesBranch b (r + q * M) := by
+  intro b s M r reason hLeaf q ⟨a, hSurv, hb⟩
+  unfold checkLeafSemD7 at hLeaf
+  cases hRun : runStagesToLeaf7 M r s 0 (initD7Full b) with
+  | none =>
+      rw [hRun] at hLeaf
+      contradiction
+  | some stFinal =>
+      rw [hRun] at hLeaf
+      have hInit : ValidStageState7 (relCarrier a (r + q * M)) 0 (initD7Full b) := by
+        rw [← hb]
+        exact initD7Full_valid hSurv
+      have hFinal0 := runStagesToLeaf7_sound hSurv s 0 (initD7Full b) stFinal hInit hRun
+      have hZeroAdd : 0 + s = s := by omega
+      rw [hZeroAdd] at hFinal0
+      exact checkTerminalStageStatePair7_sound hSurv reason stFinal hFinal0 hLeaf
+
+/-- **Lifted branch leaf checker (`checkLeafSemD7Lift`)**:
+    For `r = 0` progressions the probe depth `2*r + 7 + s` is one step too
+    shallow for the even column `8 + 2*s`, so the plain checker conservatively
+    rejects two genuine Wolfram leaves (F: stage 1, M 32, r 0, oddProbe;
+    T: stage 0, M 16, r 0, gmCollision). Wolfram's BFS handled this with its
+    `nEval` lift. Here, only when `r = 0`, we also accept the plain checker
+    evaluated at the lifted representative `r + M`. Acceptance conditions are
+    unchanged; the soundness lemma below discharges `q = 0` via `2 ≤ n`. -/
+def checkLeafSemD7Lift (b : Bool) (s M r : Nat) (reason : TerminalReason) : Bool :=
+  checkLeafSemD7 b s M r reason ||
+  (decide (r = 0) && checkLeafSemD7 b s M (r + M) reason)
+
+theorem checkLeafSemD7Lift_sound :
+    ∀ (b : Bool) (s M r : Nat) (reason : TerminalReason),
+      checkLeafSemD7Lift b s M r reason = true →
+      ∀ q : Nat, ¬ Delta7SliceSurvivesBranch b (r + q * M) := by
+  intro b s M r reason h q hSurv
+  by_cases h1 : checkLeafSemD7 b s M r reason = true
+  · exact checkLeafSemD7_sound b s M r reason h1 q hSurv
+  · have hor : checkLeafSemD7 b s M r reason = true ∨
+        (decide (r = 0) && checkLeafSemD7 b s M (r + M) reason) = true := by
+      unfold checkLeafSemD7Lift at h
+      cases hc : checkLeafSemD7 b s M r reason with
+      | true => exact Or.inl rfl
+      | false =>
+          cases hd : (decide (r = 0) && checkLeafSemD7 b s M (r + M) reason) with
+          | true => exact Or.inr rfl
+          | false =>
+              rw [hc, hd] at h
+              simp at h
+    have h2 : (decide (r = 0) && checkLeafSemD7 b s M (r + M) reason) = true := by
+      cases hor with
+      | inl hA => exact absurd hA h1
+      | inr hB => exact hB
+    have hAnd := bool_and2_eq_true h2
+    have hr : r = 0 := of_decide_eq_true hAnd.1
+    subst hr
+    cases q with
+    | zero =>
+        obtain ⟨a, hCand, -⟩ := hSurv
+        have h2le := hCand.hBranchA
+        simp at h2le
+    | succ q' =>
+        have hLift := checkLeafSemD7_sound b s M (0 + M) reason hAnd.2 q'
+        have hEq : 0 + (q' + 1) * M = (0 + M) + q' * M := by
+          rw [Nat.succ_mul]
+          omega
+        rw [hEq] at hSurv
+        exact hLift hSurv
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §10.3. Generated branch-specific leaf tables + 16 trees per branch
+-- (from delta7_bfs_rows.csv via generate_delta7_trees.py; branch labels
+--  retained: F = u3=0 with 48 leaves / 83 rows, T = u3=1 with 56 / 102)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+--GENERATED--
+
+theorem delta7_forestF_node_count_eq_83 :
+    treeNodeCount delta7TreeF0 + treeNodeCount delta7TreeF1 +
+    treeNodeCount delta7TreeF2 + treeNodeCount delta7TreeF3 +
+    treeNodeCount delta7TreeF4 + treeNodeCount delta7TreeF5 +
+    treeNodeCount delta7TreeF6 + treeNodeCount delta7TreeF7 +
+    treeNodeCount delta7TreeF8 + treeNodeCount delta7TreeF9 +
+    treeNodeCount delta7TreeF10 + treeNodeCount delta7TreeF11 +
+    treeNodeCount delta7TreeF12 + treeNodeCount delta7TreeF13 +
+    treeNodeCount delta7TreeF14 + treeNodeCount delta7TreeF15 = 83 := rfl
+
+theorem delta7_forestT_node_count_eq_102 :
+    treeNodeCount delta7TreeT0 + treeNodeCount delta7TreeT1 +
+    treeNodeCount delta7TreeT2 + treeNodeCount delta7TreeT3 +
+    treeNodeCount delta7TreeT4 + treeNodeCount delta7TreeT5 +
+    treeNodeCount delta7TreeT6 + treeNodeCount delta7TreeT7 +
+    treeNodeCount delta7TreeT8 + treeNodeCount delta7TreeT9 +
+    treeNodeCount delta7TreeT10 + treeNodeCount delta7TreeT11 +
+    treeNodeCount delta7TreeT12 + treeNodeCount delta7TreeT13 +
+    treeNodeCount delta7TreeT14 + treeNodeCount delta7TreeT15 = 102 := rfl
+
+/-- Generated forest node-count identity: 83 + 102 = 185 Wolfram rows,
+    with branch labels retained (98 unique leaves = 48 + 56 across branches;
+    the 6 cross-branch duplicate keys stay in separate branch forests). -/
+theorem delta7_forests_node_count_eq_185 :
+    (treeNodeCount delta7TreeF0 + treeNodeCount delta7TreeF1 +
+    treeNodeCount delta7TreeF2 + treeNodeCount delta7TreeF3 +
+    treeNodeCount delta7TreeF4 + treeNodeCount delta7TreeF5 +
+    treeNodeCount delta7TreeF6 + treeNodeCount delta7TreeF7 +
+    treeNodeCount delta7TreeF8 + treeNodeCount delta7TreeF9 +
+    treeNodeCount delta7TreeF10 + treeNodeCount delta7TreeF11 +
+    treeNodeCount delta7TreeF12 + treeNodeCount delta7TreeF13 +
+    treeNodeCount delta7TreeF14 + treeNodeCount delta7TreeF15) +
+    (treeNodeCount delta7TreeT0 + treeNodeCount delta7TreeT1 +
+    treeNodeCount delta7TreeT2 + treeNodeCount delta7TreeT3 +
+    treeNodeCount delta7TreeT4 + treeNodeCount delta7TreeT5 +
+    treeNodeCount delta7TreeT6 + treeNodeCount delta7TreeT7 +
+    treeNodeCount delta7TreeT8 + treeNodeCount delta7TreeT9 +
+    treeNodeCount delta7TreeT10 + treeNodeCount delta7TreeT11 +
+    treeNodeCount delta7TreeT12 + treeNodeCount delta7TreeT13 +
+    treeNodeCount delta7TreeT14 + treeNodeCount delta7TreeT15) = 185 := rfl
+
+theorem delta7_forestF_valid :
+    checkMod16Forest delta7LeafOkF
+      delta7TreeF0 delta7TreeF1 delta7TreeF2 delta7TreeF3
+      delta7TreeF4 delta7TreeF5 delta7TreeF6 delta7TreeF7
+      delta7TreeF8 delta7TreeF9 delta7TreeF10 delta7TreeF11
+      delta7TreeF12 delta7TreeF13 delta7TreeF14 delta7TreeF15 = true := by
+  decide
+
+theorem delta7_forestT_valid :
+    checkMod16Forest delta7LeafOkT
+      delta7TreeT0 delta7TreeT1 delta7TreeT2 delta7TreeT3
+      delta7TreeT4 delta7TreeT5 delta7TreeT6 delta7TreeT7
+      delta7TreeT8 delta7TreeT9 delta7TreeT10 delta7TreeT11
+      delta7TreeT12 delta7TreeT13 delta7TreeT14 delta7TreeT15 = true := by
+  decide
+
+set_option maxHeartbeats 1600000
+
+theorem delta7_forestF_sem_valid :
+    checkMod16Forest (checkLeafSemD7Lift false)
+      delta7TreeF0 delta7TreeF1 delta7TreeF2 delta7TreeF3
+      delta7TreeF4 delta7TreeF5 delta7TreeF6 delta7TreeF7
+      delta7TreeF8 delta7TreeF9 delta7TreeF10 delta7TreeF11
+      delta7TreeF12 delta7TreeF13 delta7TreeF14 delta7TreeF15 = true := by
+  decide
+
+theorem delta7_forestT_sem_valid :
+    checkMod16Forest (checkLeafSemD7Lift true)
+      delta7TreeT0 delta7TreeT1 delta7TreeT2 delta7TreeT3
+      delta7TreeT4 delta7TreeT5 delta7TreeT6 delta7TreeT7
+      delta7TreeT8 delta7TreeT9 delta7TreeT10 delta7TreeT11
+      delta7TreeT12 delta7TreeT13 delta7TreeT14 delta7TreeT15 = true := by
+  decide
+
+/-- **Unconditional `Δ = 7` Branch Exclusions (standalone framework)**:
+    No candidate in the `u3 = false` branch, and none in the `u3 = true`
+    branch, survives. Together (case split on `u 3`) this is branch coverage. -/
+theorem delta7_branch_false_complete_exclusion :
+    ∀ n : Nat, ¬ Delta7SliceSurvivesBranch false n :=
+  reusable_slice_certificate_sound_mod16 (Delta7SliceSurvivesBranch false) (checkLeafSemD7Lift false)
+    delta7TreeF0 delta7TreeF1 delta7TreeF2 delta7TreeF3
+    delta7TreeF4 delta7TreeF5 delta7TreeF6 delta7TreeF7
+    delta7TreeF8 delta7TreeF9 delta7TreeF10 delta7TreeF11
+    delta7TreeF12 delta7TreeF13 delta7TreeF14 delta7TreeF15
+    delta7_forestF_sem_valid (checkLeafSemD7Lift_sound false)
+
+theorem delta7_branch_true_complete_exclusion :
+    ∀ n : Nat, ¬ Delta7SliceSurvivesBranch true n :=
+  reusable_slice_certificate_sound_mod16 (Delta7SliceSurvivesBranch true) (checkLeafSemD7Lift true)
+    delta7TreeT0 delta7TreeT1 delta7TreeT2 delta7TreeT3
+    delta7TreeT4 delta7TreeT5 delta7TreeT6 delta7TreeT7
+    delta7TreeT8 delta7TreeT9 delta7TreeT10 delta7TreeT11
+    delta7TreeT12 delta7TreeT13 delta7TreeT14 delta7TreeT15
+    delta7_forestT_sem_valid (checkLeafSemD7Lift_sound true)
+
+/-- **Unconditional `Δ = 7` Slice Exclusion (standalone framework only)**:
+    Case split on the candidate's free bit `u 3`: both branches are excluded
+    by their branch-specific forests, so no `n` survives Δ=7. This does NOT
+    prove the official `Problem1`; the `reconLeft`/`rawWave`-to-`cell` bridge
+    remains open (see HANDOFF_PACKET.md claim boundary). -/
+theorem delta7_slice_complete_exclusion :
+    ∀ n : Nat, ¬ Delta7SliceSurvives n := by
+  intro n ⟨a, hSurv⟩
+  cases hb : relCarrier a n 3 with
+  | false =>
+      exact delta7_branch_false_complete_exclusion n ⟨a, hSurv, hb⟩
+  | true =>
+      exact delta7_branch_true_complete_exclusion n ⟨a, hSurv, hb⟩
+
+theorem delta7_branch_a_complete_exclusion (a : Nat → Bool) (n : Nat) :
+    ¬ Delta7CandidateSurvivesFor a n :=
+  fun hSurv => delta7_slice_complete_exclusion n ⟨a, hSurv⟩
+
+#print axioms ValidPeriodicCol.eval_at_progression7
+#print axioms reusable_slice_certificate_sound_mod16
+#print axioms initD7Full_valid
+#print axioms checkLeafSemD7_sound
+#print axioms checkLeafSemD7Lift_sound
+#print axioms delta7_forestF_sem_valid
+#print axioms delta7_forestT_sem_valid
+#print axioms delta7_slice_complete_exclusion
+#print axioms delta7_branch_a_complete_exclusion
+

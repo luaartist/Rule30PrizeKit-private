@@ -1,0 +1,208 @@
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_multiples' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.residueLift_dyadic_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_cone_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n2_latest_failure_stage4' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n3_latest_failure_stage2' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_nonBranchA_n0_n1_latest_failure_bounds' depends on axioms: [propext,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkTerminalProbeWitness_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_node_count_eq_116' does not depend on any axioms
+'WolframRule30CertificateSoundness.delta5_forest_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\delta8_lean_port_handoff_20261028_v1\Delta8PortScratch.lean:3699:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  evalPeriodicCol (9 + 2 * s)
+    (stepPair (9 + 2 * s) false
+        (flipPairCol1
+          (!evalPeriodicCol (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst).fst
+              (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.fst (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.snd
+              (2 * r + 8 + s))
+          (stepPair (8 + 2 * s) false st.fst))).fst
+    (stepPair (9 + 2 * s) false
+              (flipPairCol1
+                (!evalPeriodicCol (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst).fst
+                    (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.fst
+                    (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.snd (2 * r + 8 + s))
+                (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.fst
+    (stepPair (9 + 2 * s) false
+              (flipPairCol1
+                (!evalPeriodicCol (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst).fst
+                    (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.fst
+                    (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.snd (2 * r + 8 + s))
+                (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.snd
+    (2 * r + 8 + s)
+in the target expression
+  evalPeriodicCol (9 + 2 * s)
+      (stepPair (9 + 2 * s) false
+          (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+            (stepPair (8 + 2 * s) false st.fst))).fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.snd
+      (2 * r + 8 + s) =
+    true
+
+case oddProbe
+a : Nat → Bool
+s M r q : Nat
+hSurv : Delta8CandidateSurvivesFor a (r + q * M)
+st : StageState
+hValid : ValidStageState8 (relCarrier a (r + q * M)) s st
+hTerm :
+  (decide (8 + 2 * s ≤ 2 * r + 8 + s) && decide (9 + 2 * s ≤ 2 * r + 8 + s) &&
+          2 * M % (stepPair (8 + 2 * s) false st.fst).fst == 0 &&
+        2 * M %
+            (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).fst ==
+          0 &&
+      evalPairCol1 (9 + 2 * s)
+          (stepPair (9 + 2 * s) false
+            (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+              (stepPair (8 + 2 * s) false st.fst)))
+          (2 * r + 8 + s) ==
+        false) =
+    true
+hSplit :
+  decide (8 + 2 * s ≤ 2 * r + 8 + s) = true ∧
+    decide (9 + 2 * s ≤ 2 * r + 8 + s) = true ∧
+      (2 * M % (stepPair (8 + 2 * s) false st.fst).fst == 0) = true ∧
+        (2 * M %
+                (stepPair (9 + 2 * s) false
+                    (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                      (stepPair (8 + 2 * s) false st.fst))).fst ==
+              0) =
+            true ∧
+          (evalPairCol1 (9 + 2 * s)
+                (stepPair (9 + 2 * s) false
+                  (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                    (stepPair (8 + 2 * s) false st.fst)))
+                (2 * r + 8 + s) ==
+              false) =
+            true
+hBaseE : 8 + 2 * s ≤ 2 * r + 8 + s
+hBaseO : 9 + 2 * s ≤ 2 * r + 8 + s
+hDivE : 2 * M % (stepPair (8 + 2 * s) false st.fst).fst = 0
+hDivO :
+  2 * M %
+      (stepPair (9 + 2 * s) false
+          (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+            (stepPair (8 + 2 * s) false st.fst))).fst =
+    0
+hEvalFalse :
+  evalPeriodicCol (9 + 2 * s)
+      (stepPair (9 + 2 * s) false
+          (flipPairCol1
+            (!evalPeriodicCol (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst).fst
+                (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.fst (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.snd
+                (2 * r + 8 + s))
+            (stepPair (8 + 2 * s) false st.fst))).fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1
+                  (!evalPeriodicCol (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst).fst
+                      (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.fst
+                      (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.snd (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1
+                  (!evalPeriodicCol (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst).fst
+                      (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.fst
+                      (stepPair (8 + 2 * s) false st.fst).snd.snd.snd.snd (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.snd
+      (2 * r + 8 + s) =
+    false
+hbNext :
+  (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s)) = relCarrier a (r + q * M) (4 + s)
+hFalsePair :
+  ValidPeriodicPair (zeroTop (relCarrier a (r + q * M)) (4 + s)) (7 + 2 * s) (stepPair (8 + 2 * s) false st.fst)
+hFlip :
+  ValidPeriodicPair (relCarrier a (r + q * M)) (7 + 2 * s)
+    (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+      (stepPair (8 + 2 * s) false st.fst))
+hOddPair :
+  ValidPeriodicPair (relCarrier a (r + q * M)) (8 + 2 * s)
+    (stepPair (9 + 2 * s) false
+      (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+        (stepPair (8 + 2 * s) false st.fst)))
+hEq8 : 7 + 2 * s + 1 = 8 + 2 * s
+hEq9 : 7 + 2 * s + 2 = 9 + 2 * s
+hCol1 :
+  ValidPeriodicCol (relCarrier a (r + q * M)) (9 + 2 * s)
+    (stepPair (9 + 2 * s) false
+        (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+          (stepPair (8 + 2 * s) false st.fst))).fst
+    (stepPair (9 + 2 * s) false
+              (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.fst
+    (stepPair (9 + 2 * s) false
+              (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.snd
+hEval :
+  rawWave (relCarrier a (r + q * M)) (9 + 2 * s) (2 * (r + q * M) + 8 + s) =
+    evalPeriodicCol (9 + 2 * s)
+      (stepPair (9 + 2 * s) false
+          (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+            (stepPair (8 + 2 * s) false st.fst))).fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.snd
+      (2 * r + 8 + s)
+hTrue :
+  evalPeriodicCol (9 + 2 * s)
+      (stepPair (9 + 2 * s) false
+          (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+            (stepPair (8 + 2 * s) false st.fst))).fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.fst
+      (stepPair (9 + 2 * s) false
+                (flipPairCol1 (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.fst) (2 * r + 8 + s))
+                  (stepPair (8 + 2 * s) false st.fst))).snd.snd.snd.snd
+      (2 * r + 8 + s) =
+    true
+⊢ False
+'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression8' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod32' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.initD8Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD8_sound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

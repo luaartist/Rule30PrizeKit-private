@@ -1,0 +1,4 @@
+﻿EXIT=
+ELAPSED_SEC=79.5
+PEAK_RSS_MB=442.8
+FILE=C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\delta8_lean_port_handoff_20261028_v1\Delta8PortScratch.lean

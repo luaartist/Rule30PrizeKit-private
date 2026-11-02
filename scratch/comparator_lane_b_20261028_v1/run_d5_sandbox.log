@@ -1,0 +1,13 @@
+✓ Initialized. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-36MOSyGQVu9INdzNIgixyz
+✓ Created objects.
+├── ✓ Uploaded 
+│   C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\comparator_lane_
+│   b_20261028_v1\modal_comparator.py
+├── ✓ Created Function probe.
+├── ✓ Created Function setup_project.
+└── ✓ Created Function run_comparator.
+{'exit': 0, 'ok': True, 'elapsed_s': 2.2, 'peak_rss_mb': 186.2, 'stdout': "bwrap: Can't mkdir /run/user: Read-only file system\nerror: Child exited with 1\nResolving dependencies\n", 'stderr': '', 'config': 'Delta5BranchA.json', 'how': 'sandbox'}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-36MOSyGQVu9INdzNIgixyz

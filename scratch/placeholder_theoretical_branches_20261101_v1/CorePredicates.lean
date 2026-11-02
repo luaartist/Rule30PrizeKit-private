@@ -8,6 +8,12 @@ namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
 open Ruliology.CellularAutomata.Rule30Jen
 open Ruliology.CellularAutomata.Rule30Prize
 
+/-- Canonical Rule 30 local update function `p ⊕ (q ∨ r)` matching `Rule30Jen.rule`. -/
+def r30 (p q r : Bool) : Bool :=
+  xor p (q || r)
+
+theorem r30_eq_rule (p q r : Bool) : r30 p q r = rule p q r := rfl
+
 def recoverLeftBit (q r next_q : Bool) : Bool :=
   xor next_q (q || r)
 

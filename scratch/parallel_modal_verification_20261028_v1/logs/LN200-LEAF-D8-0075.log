@@ -1,0 +1,9 @@
+job_id=LN200-LEAF-D8-0075 lane=R30-LN-200 gate=R30-VM-070+R30-VM-080 kind=leaf target=b=true s=0 M=32 r=0 oddProbe
+exit=0 elapsed_s=1.7 peak_rss_mb=600.0
+stdout_sha256=a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+--- STDOUT ---
+true
+
+--- STDERR ---
+

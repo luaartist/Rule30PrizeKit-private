@@ -1,0 +1,16 @@
+# WSL sandboxed comparator 20261029T044921Z
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+bubblewrap 0.4.0
+6.18.54.1-microsoft-standard-WSL2
+
+== Delta5BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+error: '/home/walla/r30wsl/project' has no `lake-manifest.json`, and `lake comparator` resolves dependencies inside a sandbox that cannot write to the project directory. Run `lake build` there first.
+RESULT Delta5BranchA exit=2 elapsed=0s sandboxed=yes
+
+== Delta7BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+error: '/home/walla/r30wsl/project' has no `lake-manifest.json`, and `lake comparator` resolves dependencies inside a sandbox that cannot write to the project directory. Run `lake build` there first.
+RESULT Delta7BranchA exit=2 elapsed=0s sandboxed=yes
+
+== Delta8BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+error: '/home/walla/r30wsl/project' has no `lake-manifest.json`, and `lake comparator` resolves dependencies inside a sandbox that cannot write to the project directory. Run `lake build` there first.
+RESULT Delta8BranchA exit=2 elapsed=0s sandboxed=yes

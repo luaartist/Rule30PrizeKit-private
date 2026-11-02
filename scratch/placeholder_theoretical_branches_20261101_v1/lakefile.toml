@@ -10,6 +10,7 @@ defaultTargets = [
   "ProblemTwo_ProbabilityBridge",
   "NavierStokes_ForcedComputationBridge",
   "WarningExchangeConnector",
+  "QuantumDuality_PrologueBridge",
   "MasterBranchRouter"
 ]
 
@@ -55,6 +56,9 @@ name = "NavierStokes_ForcedComputationBridge"
 
 [[lean_lib]]
 name = "WarningExchangeConnector"
+
+[[lean_lib]]
+name = "QuantumDuality_PrologueBridge"
 
 [[lean_lib]]
 name = "MasterBranchRouter"

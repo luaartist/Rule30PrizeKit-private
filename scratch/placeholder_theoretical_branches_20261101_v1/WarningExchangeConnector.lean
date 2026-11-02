@@ -34,7 +34,10 @@ def connectorTags : List String :=
     "CONNECTOR_TAG::probability-measure-transfer",
     "CONNECTOR_TAG::repo-sync-equivalents",
     "CONNECTOR_TAG::openai-navier-stokes-376",
-    "CONNECTOR_TAG::villarceau-5d-torus-smoothness" ]
+    "CONNECTOR_TAG::villarceau-5d-torus-smoothness",
+    "CONNECTOR_TAG::prologue-quantum-duality-bridge",
+    "CONNECTOR_TAG::heron-tph-7d-qiskit",
+    "CONNECTOR_TAG::sqlquantum-5d-speed-gate" ]
 
 /-- Tag membership helper for downstream interoperability checks. -/
 def hasConnectorTag (tag : String) : Prop :=
@@ -259,5 +262,45 @@ def navierStokesParticleEndpointConnector : EndpointWarningExchangeConnector Pro
 def navierStokesTorusEndpointConnector : EndpointWarningExchangeConnector Problem1 where
   artifact := navierStokesWarningArtifact
   endpointWitness := problem1_via_openai_navier_stokes_torus_velocity
+
+/-- Ledger of active warning-exchange artifacts, cross-paths, and extracted proof obligations. -/
+structure WarningExchangeLedger where
+  artifacts : List WarningExchangeArtifact
+  crossPaths : List CrossPath
+  routedObligations : List ProofObligation
+  obligations_consistent :
+    routedObligations = foldObligations artifacts
+
+/-- Canonical builder for a `WarningExchangeLedger` from artifacts and cross-paths. -/
+def buildWarningExchangeLedger
+    (artifacts : List WarningExchangeArtifact)
+    (crossPaths : List CrossPath) : WarningExchangeLedger where
+  artifacts := artifacts
+  crossPaths := crossPaths
+  routedObligations := foldObligations artifacts
+  obligations_consistent := rfl
+
+/-- Append a new `WarningExchangeArtifact` into an existing `WarningExchangeLedger`. -/
+def WarningExchangeLedger.appendArtifact
+    (L : WarningExchangeLedger) (A : WarningExchangeArtifact) : WarningExchangeLedger :=
+  buildWarningExchangeLedger (A :: L.artifacts) L.crossPaths
+
+theorem WarningExchangeLedger.appendArtifact_obligations
+    (L : WarningExchangeLedger) (A : WarningExchangeArtifact) :
+    (L.appendArtifact A).routedObligations = A.obligations ++ L.routedObligations := by
+  unfold WarningExchangeLedger.appendArtifact buildWarningExchangeLedger foldObligations
+  rw [L.obligations_consistent]
+  rfl
+
+/-- Default 5-cluster baseline `WarningExchangeLedger` covering Clusters 1–8. -/
+def canonicalWarningExchangeLedger : WarningExchangeLedger :=
+  buildWarningExchangeLedger
+    [ branchCWarningArtifact,
+      branchAWarningArtifact,
+      generalPeriodWarningArtifact,
+      problemTwoProbWarningArtifact,
+      navierStokesWarningArtifact ]
+    [ problem1Problem2ProbabilityCrossPath,
+      navierStokesComputationCrossPath ]
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

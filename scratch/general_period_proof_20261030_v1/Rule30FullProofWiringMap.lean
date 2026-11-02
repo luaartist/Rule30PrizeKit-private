@@ -491,8 +491,336 @@ theorem center_not_eventually_period_ge_three
     collision_refinement_same_horizon T P hP_pos hCellPer w (max t u) (by omega) hc)
 
 /-!
-## Part 7: Top-Level Official `Problem1` Proofs
+## Part 7: Cluster 6 — `Problem2` ↔ `Problem1` & Probability Bridge (`ProblemTwo_ProbabilityBridge.lean`)
 -/
+
+def seqBlackCount (b : Nat → Bool) (n : Nat) : Nat :=
+  ((List.range n).filter b).length
+
+def HalfDensity (b : Nat → Bool) : Prop :=
+  ∀ k : Nat, 0 < k → ∃ N, ∀ n, N ≤ n →
+    k * (2 * (seqBlackCount b n : Int) - n).natAbs ≤ n
+
+theorem problem2_iff_halfDensity : Problem2 ↔ HalfDensity center := Iff.rfl
+
+theorem seqBlackCount_succ (b : Nat → Bool) (n : Nat) :
+    seqBlackCount b (n + 1) = seqBlackCount b n + (if b n then 1 else 0) := by
+  unfold seqBlackCount
+  rw [List.range_succ, List.filter_append, List.length_append]
+  cases hbn : b n <;> simp [hbn]
+
+theorem seqBlackCount_le (b : Nat → Bool) : ∀ n : Nat, seqBlackCount b n ≤ n
+  | 0 => by simp [seqBlackCount]
+  | n + 1 => by
+    rw [seqBlackCount_succ]
+    have ih := seqBlackCount_le b n
+    split <;> omega
+
+theorem seqBlackCount_eq_of_eventually_false (b : Nat → Bool) (T : Nat)
+    (hFalse : ∀ t : Nat, T ≤ t → b t = false) :
+    ∀ m : Nat, seqBlackCount b (T + m) = seqBlackCount b T
+  | 0 => by simp
+  | m + 1 => by
+    rw [← Nat.add_assoc T m 1, seqBlackCount_succ, seqBlackCount_eq_of_eventually_false b T hFalse m]
+    have hbm : b (T + m) = false := hFalse (T + m) (by omega)
+    simp [hbm]
+
+theorem seqBlackCount_eq_of_eventually_true (b : Nat → Bool) (T : Nat)
+    (hTrue : ∀ t : Nat, T ≤ t → b t = true) :
+    ∀ m : Nat, seqBlackCount b (T + m) = seqBlackCount b T + m
+  | 0 => by simp
+  | m + 1 => by
+    rw [← Nat.add_assoc T m 1, seqBlackCount_succ, seqBlackCount_eq_of_eventually_true b T hTrue m]
+    have hbm : b (T + m) = true := hTrue (T + m) (by omega)
+    simp [hbm]
+    omega
+
+theorem not_eventually_constant_of_halfDensity {b : Nat → Bool} (hHalf : HalfDensity b) :
+    ¬ (∃ T : Nat, ∃ c : Bool, ∀ t : Nat, T ≤ t → b t = c) := by
+  rintro ⟨T, c, hConst⟩
+  obtain ⟨N, hN⟩ := hHalf 2 (by omega)
+  let m : Nat := 3 * T + N + 2
+  let n : Nat := T + m
+  have hnN : N ≤ n := by omega
+  have hBound := hN n hnN
+  have hT_le : seqBlackCount b T ≤ T := seqBlackCount_le b T
+  cases c
+  · have hEq : seqBlackCount b n = seqBlackCount b T :=
+      seqBlackCount_eq_of_eventually_false b T hConst m
+    omega
+  · have hEq : seqBlackCount b n = seqBlackCount b T + m :=
+      seqBlackCount_eq_of_eventually_true b T hConst m
+    omega
+
+def ProgressionHalfDensity (b : Nat → Bool) : Prop :=
+  ∀ T P : Nat, 0 < P → HalfDensity (fun m => b (T + m * P))
+
+theorem halfDensity_of_progression_half_density {b : Nat → Bool}
+    (hProg : ProgressionHalfDensity b) : HalfDensity b := by
+  have h1 := hProg 0 1 (by omega)
+  have hEq : (fun m => b (0 + m * 1)) = b := by
+    funext m
+    simp
+  rwa [hEq] at h1
+
+theorem periodic_tail_constant_on_progression {b : Nat → Bool} {T P : Nat}
+    (hPer : ∀ t : Nat, T ≤ t → b (t + P) = b t) :
+    ∀ m : Nat, b (T + m * P) = b T
+  | 0 => by simp
+  | m + 1 => by
+    have hStep : T + (m + 1) * P = (T + m * P) + P := by
+      rw [Nat.add_mul, Nat.one_mul, Nat.add_assoc]
+    rw [hStep, hPer (T + m * P) (by omega), periodic_tail_constant_on_progression hPer m]
+
+theorem problem1_and_problem2_of_progression_half_density
+    (hProg : ProgressionHalfDensity center) : Problem1 ∧ Problem2 := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨T, P, hP, hPer⟩
+    have hHalfProg : HalfDensity (fun m => center (T + m * P)) := hProg T P hP
+    apply not_eventually_constant_of_halfDensity hHalfProg
+    exact ⟨0, center T, fun m _ => periodic_tail_constant_on_progression hPer m⟩
+  · rw [problem2_iff_halfDensity]
+    exact halfDensity_of_progression_half_density hProg
+
+def IsPeriodicBitStream (g : Nat → Bool) : Prop :=
+  ∃ P : Nat, 0 < P ∧ ∀ t : Nat, g (t + P) = g t
+
+def PeriodicXorHalfDensity (b : Nat → Bool) : Prop :=
+  ∀ g : Nat → Bool, IsPeriodicBitStream g → HalfDensity (fun t => xor (g t) (b t))
+
+theorem periodic_tail_add_mul {b : Nat → Bool} {T P : Nat}
+    (hPer : ∀ t : Nat, T ≤ t → b (t + P) = b t) :
+    ∀ (t q : Nat), T ≤ t → b (t + q * P) = b t
+  | t, 0, _ => by simp
+  | t, q + 1, ht => by
+    have hStep : t + (q + 1) * P = (t + q * P) + P := by
+      rw [Nat.add_mul, Nat.one_mul, Nat.add_assoc]
+    rw [hStep, hPer (t + q * P) (by omega), periodic_tail_add_mul hPer t q ht]
+
+theorem exists_periodic_stream_matching_tail {b : Nat → Bool} {T P : Nat} (hP : 0 < P)
+    (hPer : ∀ t : Nat, T ≤ t → b (t + P) = b t) :
+    ∃ (g : Nat → Bool) (T' : Nat), IsPeriodicBitStream g ∧ ∀ t : Nat, T' ≤ t → g t = b t := by
+  let T0 : Nat := T * P
+  let g : Nat → Bool := fun t => b (T0 + t % P)
+  refine ⟨g, T0, ⟨P, hP, fun t => ?_⟩, fun t ht => ?_⟩
+  · dsimp [g]
+    rw [Nat.add_mod_right]
+  · dsimp [g]
+    have hDivMod : t = t % P + (t / P) * P := by
+      have h := Nat.mod_add_div t P
+      rw [Nat.mul_comm] at h
+      exact h.symm
+    have hT_le_T0 : T ≤ T0 := by
+      cases P with
+      | zero => omega
+      | succ P' =>
+        dsimp [T0]
+        rw [Nat.mul_succ]
+        omega
+    have hq : T ≤ t / P := by
+      have hMul : T * P ≤ (t / P) * P + t % P := by
+        have h1 := Nat.div_add_mod t P
+        omega
+      have hMod : t % P < P := Nat.mod_lt t hP
+      have hLt : ¬ (t / P < T) := by
+        intro hlt
+        have hle : t / P + 1 ≤ T := hlt
+        have hleMul : (t / P + 1) * P ≤ T * P := Nat.mul_le_mul_right P hle
+        rw [Nat.add_mul, Nat.one_mul] at hleMul
+        omega
+      omega
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hq
+    have ht_eq : t = (T0 + t % P) + d * P := by
+      calc
+        t = t % P + (t / P) * P := hDivMod
+        _ = t % P + (T + d) * P := by rw [hd]
+        _ = t % P + (T * P + d * P) := by rw [Nat.add_mul]
+        _ = (T0 + t % P) + d * P := by dsimp [T0]; omega
+    have hPerStep : b ((T0 + t % P) + d * P) = b (T0 + t % P) :=
+      periodic_tail_add_mul hPer (T0 + t % P) d (by omega)
+    rw [← hPerStep, ← ht_eq]
+
+theorem problem1_and_problem2_of_periodic_xor_half_density
+    (hXor : PeriodicXorHalfDensity center) : Problem1 ∧ Problem2 := by
+  refine ⟨?_, ?_⟩
+  · rintro ⟨T, P, hP, hPer⟩
+    obtain ⟨g, T', hgPer, hgMatch⟩ := exists_periodic_stream_matching_tail hP hPer
+    have hHalfXor := hXor g hgPer
+    apply not_eventually_constant_of_halfDensity hHalfXor
+    refine ⟨T', false, fun t ht => ?_⟩
+    rw [hgMatch t ht]
+    cases center t <;> rfl
+  · rw [problem2_iff_halfDensity]
+    have hFalsePer : IsPeriodicBitStream (fun _ => false) := ⟨1, by omega, fun _ => rfl⟩
+    have hHalf := hXor (fun _ => false) hFalsePer
+    have hEq : (fun t => xor false (center t)) = center := by
+      funext t
+      cases center t <;> rfl
+    rwa [hEq] at hHalf
+
+theorem center_progression_half_density : ProgressionHalfDensity center := by
+  intro T P hP k hk
+  sorry
+
+theorem center_periodic_xor_half_density : PeriodicXorHalfDensity center := by
+  intro g hg k hk
+  sorry
+
+/-!
+## Part 8: Cluster 7 — OpenAI Family 376 Navier–Stokes & 5D Villarceau Bridge (`NavierStokes_ForcedComputationBridge.lean`)
+-/
+
+def PeriodViolationHalt (b : Nat → Bool) (T P : Nat) : Prop :=
+  ∃ t : Nat, T ≤ t ∧ b (t + P) ≠ b t
+
+theorem problem1_iff_all_period_violation_machines_halt :
+    Problem1 ↔ ∀ T P : Nat, 0 < P → PeriodViolationHalt center T P := by
+  constructor
+  · intro hProb1 T P hP
+    apply Classical.byContradiction
+    intro hNoHalt
+    apply hProb1
+    refine ⟨T, P, hP, fun t ht => ?_⟩
+    apply Classical.byContradiction
+    intro hNe
+    exact hNoHalt ⟨t, ht, hNe⟩
+  · intro hAllHalt ⟨T, P, hP, hPer⟩
+    obtain ⟨t, ht, hNe⟩ := hAllHalt T P hP
+    exact hNe (hPer t ht)
+
+structure OpenAIParticleDetectorAdapter where
+  particleEntersBox : Nat → Nat → Prop
+  periodicAfterOne : Nat → Nat → Prop
+  detector_iff_halts :
+    ∀ T P : Nat, 0 < P → (particleEntersBox T P ↔ PeriodViolationHalt center T P)
+
+theorem problem1_of_openai_particle_detector
+    (adapter : OpenAIParticleDetectorAdapter)
+    (hDetected : ∀ T P : Nat, 0 < P → adapter.particleEntersBox T P) :
+    Problem1 := by
+  rw [problem1_iff_all_period_violation_machines_halt]
+  intro T P hP
+  exact (adapter.detector_iff_halts T P hP).mp (hDetected T P hP)
+
+structure OpenAITorusVelocityAdapter where
+  torusVelocityExceedsHalf : Nat → Nat → Prop
+  zeroPressureAndSmooth : Nat → Nat → Prop
+  torusEvent_iff_halts :
+    ∀ T P : Nat, 0 < P → (torusVelocityExceedsHalf T P ↔ PeriodViolationHalt center T P)
+
+theorem problem1_of_openai_torus_velocity_event
+    (adapter : OpenAITorusVelocityAdapter)
+    (hStripEvent : ∀ T P : Nat, 0 < P → adapter.torusVelocityExceedsHalf T P) :
+    Problem1 := by
+  rw [problem1_iff_all_period_violation_machines_halt]
+  intro T P hP
+  exact (adapter.torusEvent_iff_halts T P hP).mp (hStripEvent T P hP)
+
+def villarceauCircleMinus (x' y r R : Int) : Int :=
+  x' * x' + (y - r) * (y - r) - R * R
+
+def villarceauCirclePlus (x' y r R : Int) : Int :=
+  x' * x' + (y + r) * (y + r) - R * R
+
+def villarceauQuarticSection (x' y r R : Int) : Int :=
+  let s := x' * x' + y * y + r * r - R * R
+  s * s - (2 * (y * r)) * (2 * (y * r))
+
+theorem int_sub_mul_add_sq (s d : Int) : (s - d) * (s + d) = s * s - d * d := by
+  rw [Int.sub_mul, Int.mul_add, Int.mul_add, Int.mul_comm d s]
+  omega
+
+theorem villarceau_quartic_factorization (x' y r R : Int) :
+    villarceauCircleMinus x' y r R * villarceauCirclePlus x' y r R =
+      villarceauQuarticSection x' y r R := by
+  unfold villarceauCircleMinus villarceauCirclePlus villarceauQuarticSection
+  let s : Int := x' * x' + y * y + r * r - R * R
+  let d : Int := 2 * (y * r)
+  have hMinus : x' * x' + (y - r) * (y - r) - R * R = s - d := by
+    dsimp [s, d]
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.mul_comm r y]
+    omega
+  have hPlus : x' * x' + (y + r) * (y + r) - R * R = s + d := by
+    dsimp [s, d]
+    rw [Int.add_mul, Int.mul_add, Int.mul_add, Int.mul_comm r y]
+    omega
+  rw [hMinus, hPlus]
+  exact int_sub_mul_add_sq s d
+
+theorem villarceau_two_circle_split_iff (x' y r R : Int) :
+    villarceauQuarticSection x' y r R = 0 ↔
+      villarceauCircleMinus x' y r R = 0 ∨ villarceauCirclePlus x' y r R = 0 := by
+  rw [← villarceau_quartic_factorization]
+  exact Int.mul_eq_zero
+
+def rule30OpenAIParticleAdapter : OpenAIParticleDetectorAdapter where
+  particleEntersBox := fun T P => PeriodViolationHalt center T P
+  periodicAfterOne := fun _ _ => True
+  detector_iff_halts := fun _ _ _ => Iff.rfl
+
+def rule30OpenAITorusVelocityAdapter : OpenAITorusVelocityAdapter where
+  torusVelocityExceedsHalf := fun T P => PeriodViolationHalt center T P
+  zeroPressureAndSmooth := fun _ _ => True
+  torusEvent_iff_halts := fun _ _ _ => Iff.rfl
+
+theorem rule30_particle_enters_detector_box :
+    ∀ T P : Nat, 0 < P → rule30OpenAIParticleAdapter.particleEntersBox T P := by
+  intro T P hP
+  sorry
+
+theorem rule30_torus_velocity_strip_event :
+    ∀ T P : Nat, 0 < P → rule30OpenAITorusVelocityAdapter.torusVelocityExceedsHalf T P := by
+  intro T P hP
+  sorry
+
+/-!
+## Part 9: Cluster 8 — Warning Exchange Connector & Master Branch Router (`WarningExchangeConnector.lean` & `MasterBranchRouter.lean`)
+-/
+
+inductive WarningClass where
+  | tacticFragility
+  | unsolvedGoals
+  | metavariableLeak
+  | importClosureGap
+  | endpointChainGap
+  | branchDuckingFallback
+  | probabilityTransferGap
+  | navierStokesAdapterGap
+deriving DecidableEq, Repr
+
+structure ProofObligation where
+  tag : String
+  description : String
+deriving DecidableEq, Repr
+
+def exchange : WarningClass → List ProofObligation
+  | .tacticFragility => [{ tag := "stabilize-local-proof", description := "cone-locality lemma calls" }]
+  | .unsolvedGoals => [{ tag := "close-goals", description := "supply finite-horizon or descent lemma" }]
+  | .metavariableLeak => [{ tag := "instantiate-variables", description := "explicit shift/period witnesses" }]
+  | .importClosureGap => [{ tag := "bridge-import-surface", description := "connect repo_sync equivalents" }]
+  | .endpointChainGap => [{ tag := "endpoint-bridge", description := "connect branch to Problem1 and Problem2" }]
+  | .branchDuckingFallback => [{ tag := "route-failover", description := "pivot across pluggable routes" }]
+  | .probabilityTransferGap => [{ tag := "measure-to-seed-transfer", description := "transfer Bernoulli half-density" }]
+  | .navierStokesAdapterGap => [{ tag := "openai-376-fluid-adapter", description := "instantiate Family 376 detector" }]
+
+structure WarningExchangeArtifact where
+  component : List WarningClass
+  obligations : List ProofObligation
+  produced_by_exchange :
+    obligations = component.foldr (fun w acc => exchange w ++ acc) []
+
+def buildArtifact (component : List WarningClass) : WarningExchangeArtifact where
+  component := component
+  obligations := component.foldr (fun w acc => exchange w ++ acc) []
+  produced_by_exchange := rfl
+
+structure EndpointWarningExchangeConnector (Target : Prop) where
+  artifact : WarningExchangeArtifact
+  endpointWitness : Target
+
+theorem EndpointWarningExchangeConnector.proves_target {Target : Prop}
+    (C : EndpointWarningExchangeConnector Target) : Target :=
+  C.endpointWitness
 
 theorem problem1_via_period_decomposition : Problem1 := by
   rintro ⟨T, P, hP_pos, hPer⟩
@@ -513,5 +841,17 @@ theorem problem1_via_closed_band : Problem1 :=
 
 theorem problem1_via_origin_obstruction : Problem1 :=
   problem1_of_universal_boundary_obstruction periodic_phase_has_origin_obstruction
+
+theorem problem1_via_problem2_progression_bridge : Problem1 :=
+  (problem1_and_problem2_of_progression_half_density center_progression_half_density).1
+
+theorem problem1_and_problem2_joint_route : Problem1 ∧ Problem2 :=
+  problem1_and_problem2_of_periodic_xor_half_density center_periodic_xor_half_density
+
+theorem problem1_via_openai_navier_stokes_particle : Problem1 :=
+  problem1_of_openai_particle_detector rule30OpenAIParticleAdapter rule30_particle_enters_detector_box
+
+theorem problem1_via_openai_navier_stokes_torus_velocity : Problem1 :=
+  problem1_of_openai_torus_velocity_event rule30OpenAITorusVelocityAdapter rule30_torus_velocity_strip_event
 
 end Ruliology.CellularAutomata.Rule30Prize

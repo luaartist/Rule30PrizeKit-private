@@ -1,0 +1,69 @@
+# Phase 6b Walkthrough — Dual-Stack MutableBinderLayer Evolution
+
+## What Was Built
+
+### 3-Layer Evolution Stack + Dual-Stack Binder
+
+| Layer | Engine | What It Evolves |
+|-------|--------|-----------------|
+| 0 (Input) | [eeg_formula_evolution.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/EEG/eeg_formula_evolution.py) | Preprocessing params |
+| **1a (Binder-Original)** | [mutable_binder.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/mutable_binder.py) | PCA rotation, thresholds, masks (6-comp) |
+| **1b (Binder-Augmented)** | [dual_stack_binder.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/dual_stack_binder.py) | Same genome, augmented 8-comp PCA + interactions |
+| 2 (Model) | [quantum_evolution_forest.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/mutagen_gank/quantum_evolution_forest.py) | Tree hyperparameters |
+| 3 (Output) | [eeg_particle_adapter.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/eeg_particle_adapter.py) | Particle positions |
+
+### New Files
+
+| File | Purpose |
+|------|---------|
+| [binder_fitness.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/binder_fitness.py) | ANOVA η², per-component thresholds, c1_weight, Blake2b provenance |
+| [mutable_binder.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/mutable_binder.py) | GA: tournament selection, QR rotation mutation, adaptive stall detection |
+| [dual_stack_binder.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/dual_stack_binder.py) | Parallel original+augmented PCA evaluation, stacked scoring |
+| [chain_daemon.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py) | Updated: hot-reload, network sensor, dual-stack stubs |
+
+## Evolution Results
+
+### Single-Path (20-gen, pop=50)
+
+| Metric | Baseline | Evolved | Delta |
+|--------|----------|---------|-------|
+| η²(C1) | 0.606 | 0.687 | +13.4% |
+| η²(C2) | 0.669 | **0.770** | +14.6% |
+| η²(mean) | 0.637 | **0.727** | +14.1% |
+
+### Dual-Stack (10-gen, c1_weight=0.6)
+
+| Path | η²(C1) | η²(C2) | Mean | Flavors |
+|------|--------|--------|------|---------|
+| **Original** | **0.710** ⭐ | 0.740 | 0.722 | 93 |
+| Augmented | 0.606 | 0.388 | 0.519 | 76 |
+| Stacked | — | — | 0.621 | — |
+
+> [!IMPORTANT]
+> **C1 broke 0.70** (0.7099) for the first time with c1_weight steering. The augmented path is latent — preserved for 729-node mesh expansion.
+
+## Chain Daemon Hot-Reload
+
+- [_load_binder_config()](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py#78-94): mtime-based reload of `best_binder_config.json`
+- [check_network()](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py#95-110): socket probe to `8.8.8.8:53` every 30s (Phase 6e)
+- Both called in [run_cycle()](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py#213-253) — zero-downtime config updates
+
+## Grok Meta Insights
+
+Key recommendations from grok analysis:
+1. **True dual-GA**: Evolve on BOTH paths simultaneously, not just original + post-hoc
+2. **Cross-validation**: Augmented path may overfit — add held-out validation
+3. **Feature importance**: SHAP or permutation importance to identify which interactions matter
+4. **Scalability**: PCA on 43 augmented features is fine now, but plan for larger spaces
+
+## Agent005 Sync
+
+Sent TDD affirmation + roadmap status to [AGENT005 inbox](file:///home/ai-conceptions/workspace/MuonAnomalyStudy/000AgentInbox/AGENT005_INBOX/AGENT_ANTIGRAVITY_TDD_AFFIRM_ROADMAP_20260325_172700.md):
+- Go Gate verified (3/3 test assertions pass)
+- Rust_Red verified (memmap2 zero-copy, <1ms, page-aligned)
+- 4 TDD followup items assigned
+
+## Next Steps
+- [ ] Wire flavor-000 governance tokens to node prediction outputs
+- [ ] True dual-GA evolution (grok meta recommendation)
+- [ ] Prototype 295-node network in `workbench/10_flavor_node_network/src/`
