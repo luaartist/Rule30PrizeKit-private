@@ -11,6 +11,11 @@ defaultTargets = [
   "NavierStokes_ForcedComputationBridge",
   "WarningExchangeConnector",
   "QuantumDuality_PrologueBridge",
+  "BlockTree_BoundaryClosure",
+  "ErrorConnector_Section1_PeriodTwoAndSlice",
+  "ErrorConnector_Section2_BareSeparator",
+  "ErrorConnector_Section3_GeneralPeriodAndBlockTree",
+  "ErrorConnector_Section4_ProbNavierStokesQuantum",
   "MasterBranchRouter"
 ]
 
@@ -59,6 +64,21 @@ name = "WarningExchangeConnector"
 
 [[lean_lib]]
 name = "QuantumDuality_PrologueBridge"
+
+[[lean_lib]]
+name = "BlockTree_BoundaryClosure"
+
+[[lean_lib]]
+name = "ErrorConnector_Section1_PeriodTwoAndSlice"
+
+[[lean_lib]]
+name = "ErrorConnector_Section2_BareSeparator"
+
+[[lean_lib]]
+name = "ErrorConnector_Section3_GeneralPeriodAndBlockTree"
+
+[[lean_lib]]
+name = "ErrorConnector_Section4_ProbNavierStokesQuantum"
 
 [[lean_lib]]
 name = "MasterBranchRouter"

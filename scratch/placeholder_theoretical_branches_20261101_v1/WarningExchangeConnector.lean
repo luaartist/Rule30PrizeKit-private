@@ -37,7 +37,10 @@ def connectorTags : List String :=
     "CONNECTOR_TAG::villarceau-5d-torus-smoothness",
     "CONNECTOR_TAG::prologue-quantum-duality-bridge",
     "CONNECTOR_TAG::heron-tph-7d-qiskit",
-    "CONNECTOR_TAG::sqlquantum-5d-speed-gate" ]
+    "CONNECTOR_TAG::sqlquantum-5d-speed-gate",
+    "CONNECTOR_TAG::block-tree-boundary-closure",
+    "CONNECTOR_TAG::hashlocker-critical-path-sieve",
+    "CONNECTOR_TAG::modular-section-error-connectors" ]
 
 /-- Tag membership helper for downstream interoperability checks. -/
 def hasConnectorTag (tag : String) : Prop :=
@@ -53,13 +56,15 @@ inductive WarningClass where
   | branchDuckingFallback
   | probabilityTransferGap
   | navierStokesAdapterGap
-deriving DecidableEq, Repr
+  | blockTreeBoundaryGap
+  | hashLockerCriticalPathGap
+deriving DecidableEq, BEq, Repr
 
 /-- Minimal shape of a proof obligation extracted from warning analysis. -/
 structure ProofObligation where
   tag : String
   description : String
-deriving DecidableEq, Repr
+deriving DecidableEq, BEq, Repr
 
 /-- `exchange w` returns the obligation surface induced by warning class `w`. -/
 def exchange : WarningClass → List ProofObligation
@@ -87,6 +92,12 @@ def exchange : WarningClass → List ProofObligation
   | .navierStokesAdapterGap =>
       [{ tag := "openai-376-fluid-adapter",
          description := "instantiate ForcedNavierStokesComputation / NavierStokesVelocity machine on M_R30(T, P)" }]
+  | .blockTreeBoundaryGap =>
+      [{ tag := "block-tree-boundary-closure",
+         description := "supply decreasing natural-number rank or boundary constraint closure for BoundaryAugmentedBlock" }]
+  | .hashLockerCriticalPathGap =>
+      [{ tag := "hashlocker-critical-path-sieve",
+         description := "resolve RAW/orphan proof-pipeline dependencies across modular section error connectors" }]
 
 /-- Mixture operator for coupled warnings: unions the induced obligation surfaces. -/
 def mix (w1 w2 : WarningClass) : List ProofObligation :=
@@ -302,5 +313,79 @@ def canonicalWarningExchangeLedger : WarningExchangeLedger :=
       navierStokesWarningArtifact ]
     [ problem1Problem2ProbabilityCrossPath,
       navierStokesComputationCrossPath ]
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §2. Modular Section Error Connectors & HashLocker VLIW Ternary Gate Sieve
+--     (Ported from `bee-developer-app/tools/hashlocker/gateway/vessel_vliw.py`
+--      and `critical_path_sieve.py`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **VLIW Ternary Gate State (`vessel_vliw.py`)**:
+    Classifies every proof node in a modular section error connector into one of three
+    rigorous states:
+    - `provedClosed` (`+1`): Proved in the Lean 4 kernel with `0 sorryAx` (`AUTHORIZED / PROVED`),
+    - `boundaryGated` (`0`): Proved conditionally on a boundary input or reduction interface (`QUARANTINE / GATED`),
+    - `openObstruction` (`-1`): Active open `sorry` obstruction requiring descent or certificate (`HALT / BLOCK`). -/
+inductive VliwTernaryGateState where
+  | provedClosed     -- +1
+  | boundaryGated    --  0
+  | openObstruction  -- -1
+deriving DecidableEq, BEq, Repr
+
+/-- Signed integer representation `{-1, 0, +1}` of a `VliwTernaryGateState`. -/
+def VliwTernaryGateState.toInt : VliwTernaryGateState → Int
+  | .provedClosed    =>  1
+  | .boundaryGated   =>  0
+  | .openObstruction => -1
+
+/-- **Section Proof Node (`critical_path_sieve.py` + `vessel_vliw.py`)**:
+    Tracks a single theorem or obstruction node within a modular section, its VLIW ternary
+    status `gateState`, its upstream dependency `reads` and downstream exported `writes`,
+    its `WarningClass`, and its concise mathematical gist. -/
+structure SectionProofNode where
+  nodeId       : String
+  sectionId    : String
+  gateState    : VliwTernaryGateState
+  reads        : List String
+  writes       : List String
+  warningClass : WarningClass
+  exactGist    : String
+deriving DecidableEq, Repr
+
+/-- **Modular Section Error Connector Manifest (`SectionErrorConnectorManifest`)**:
+    Groups the proof nodes of a specific architectural section without jumbling unrelated
+    clusters together. -/
+structure SectionErrorConnectorManifest where
+  sectionId   : String
+  sectionName : String
+  targetGoal  : String
+  nodes       : List SectionProofNode
+  crossPath   : CrossPath
+deriving Repr
+
+/-- Counts nodes in state `.provedClosed` (`+1`). -/
+def SectionErrorConnectorManifest.provedCount (M : SectionErrorConnectorManifest) : Nat :=
+  (M.nodes.filter (fun n => n.gateState == .provedClosed)).length
+
+/-- Counts nodes in state `.boundaryGated` (`0`). -/
+def SectionErrorConnectorManifest.boundaryGatedCount (M : SectionErrorConnectorManifest) : Nat :=
+  (M.nodes.filter (fun n => n.gateState == .boundaryGated)).length
+
+/-- Counts nodes in state `.openObstruction` (`-1`). -/
+def SectionErrorConnectorManifest.openObstructionCount (M : SectionErrorConnectorManifest) : Nat :=
+  (M.nodes.filter (fun n => n.gateState == .openObstruction)).length
+
+/-- Extracts a `WarningExchangeArtifact` from all non-`+1` nodes in a section manifest. -/
+def SectionErrorConnectorManifest.toWarningArtifact
+    (M : SectionErrorConnectorManifest) : WarningExchangeArtifact :=
+  buildArtifact
+    ((M.nodes.filter (fun n => n.gateState != .provedClosed)).map SectionProofNode.warningClass)
+
+/-- **Section Partition Conservation Theorem (`0 sorry`)**:
+    For every node `n : SectionProofNode`, `n.gateState` belongs to exactly one of the three
+    VLIW ternary gate states `{.provedClosed (+1), .boundaryGated (0), .openObstruction (-1)}`. -/
+theorem vliwTernaryGateState_trichotomy (s : VliwTernaryGateState) :
+    s = .provedClosed ∨ s = .boundaryGated ∨ s = .openObstruction := by
+  cases s <;> simp
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

@@ -4,6 +4,11 @@ import ProblemTwo_ProbabilityBridge
 import NavierStokes_ForcedComputationBridge
 import WarningExchangeConnector
 import QuantumDuality_PrologueBridge
+import BlockTree_BoundaryClosure
+import ErrorConnector_Section1_PeriodTwoAndSlice
+import ErrorConnector_Section2_BareSeparator
+import ErrorConnector_Section3_GeneralPeriodAndBlockTree
+import ErrorConnector_Section4_ProbNavierStokesQuantum
 
 namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
 
@@ -123,5 +128,43 @@ def prologueQuantumDualityEndpointConnector : EndpointWarningExchangeConnector P
 /-- **Prologue Quantum Duality Route (`Problem1` via `prologueQuantumDualityEndpointConnector`)** -/
 theorem problem1_via_prologue_quantum_duality_route : Problem1 :=
   EndpointWarningExchangeConnector.proves_target prologueQuantumDualityEndpointConnector
+
+/-- **Registry of All 4 Modular Section Error Connector Manifests**:
+    Keeps each architectural area isolated in its own section module while providing a
+    unified VLIW ternary gate inventory (`+1` proved, `0` boundary-gated, `-1` open obstruction). -/
+def allFourSectionErrorConnectorManifests : List SectionErrorConnectorManifest :=
+  [ section1ErrorConnectorManifest,
+    section2ErrorConnectorManifest,
+    section3ErrorConnectorManifest,
+    section4ErrorConnectorManifest ]
+
+/-- **Global 4-Section VLIW Ternary Gate Accounting Theorem (`0 sorry`)**:
+    Across the 4 modular section error connectors (`20` total section nodes),
+    `12` nodes (`3` per section) are `.provedClosed` (`+1`),
+    `4` nodes (`1` per section) are `.boundaryGated` (`0`), and
+    `4` nodes (`1` per section) are `.openObstruction` (`-1`). -/
+theorem allFourSections_global_vliw_gate_summary :
+    allFourSectionErrorConnectorManifests.length = 4 ∧
+    (section1ErrorConnectorManifest.provedCount +
+     section2ErrorConnectorManifest.provedCount +
+     section3ErrorConnectorManifest.provedCount +
+     section4ErrorConnectorManifest.provedCount) = 12 ∧
+    (section1ErrorConnectorManifest.boundaryGatedCount +
+     section2ErrorConnectorManifest.boundaryGatedCount +
+     section3ErrorConnectorManifest.boundaryGatedCount +
+     section4ErrorConnectorManifest.boundaryGatedCount) = 4 ∧
+    (section1ErrorConnectorManifest.openObstructionCount +
+     section2ErrorConnectorManifest.openObstructionCount +
+     section3ErrorConnectorManifest.openObstructionCount +
+     section4ErrorConnectorManifest.openObstructionCount) = 4 := by
+  decide
+
+/-- Unified `WarningExchangeLedger` combining the 4 modular section error connectors. -/
+def modularSectionsWarningExchangeLedger : WarningExchangeLedger :=
+  buildWarningExchangeLedger
+    (allFourSectionErrorConnectorManifests.map SectionErrorConnectorManifest.toWarningArtifact)
+    (allFourSectionErrorConnectorManifests.map SectionErrorConnectorManifest.crossPath)
+
+#print axioms allFourSections_global_vliw_gate_summary
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
