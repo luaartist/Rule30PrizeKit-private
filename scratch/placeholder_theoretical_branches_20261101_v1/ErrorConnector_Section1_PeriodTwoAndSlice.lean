@@ -175,6 +175,11 @@ theorem section1ErrorConnectorManifest_counts :
 #print axioms delta16_canonical_n2_exclusion
 #print axioms branch_a_invariant_16_exclusion
 #print axioms zeroFirst_succ_survives_stages_ge
+#print axioms reconLeft_even_antidiag_top_bit_xor
+#print axioms reconLeft_even_antidiag_forces_top_bit
+#print axioms reconLeft_even_antidiag_unique_top_bit
+#print axioms subDiagSurvives_unique_tail_of_seed_eq
+#print axioms branch_a_unique_tail_of_seed_eq
 #print axioms stepTwoShiftedCarrier_shift_left_eq
 #print axioms stepTwoShiftedCarrier_subDiag_stage_plus_two
 #print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two

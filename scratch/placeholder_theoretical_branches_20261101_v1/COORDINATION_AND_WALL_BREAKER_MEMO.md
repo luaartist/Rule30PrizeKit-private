@@ -60,6 +60,13 @@
   - `delta13_canonical_n2_exclusion` and `branch_a_invariant_13_exclusion` (`0 sorryAx`): proves that at canonical $n = 2, \Delta = 13$ ($M = 17$, $J = 21$), all 89 Golden-Mean 9-bit tails `b 4 .. b 12` ($2i + 2 \le 21 + 5 = 26 \iff i \le 12$, stage survivors `37 / 5 / 3 / 1 / 0`) fail within stages $s \in \{0, 1, 2, 3, 4\}$, unconditionally excluding $(n, \Delta) \in \{(2, 13), (3, 9), (4, 5), (5, 1)\}$.
   - `delta14_canonical_n2_exclusion` and `branch_a_invariant_14_exclusion` (`0 sorryAx`): proves that at canonical $n = 2, \Delta = 14$ ($M = 18$, $J = 22$), all 55 Golden-Mean 8-bit tails `b 4 .. b 11` ($2i + 2 \le 21 + 4 = 25 \iff i \le 11$, stage survivors `13 / 3 / 1 / 0`) fail within stages $s \in \{0, 1, 2, 3\}$, unconditionally excluding $(n, \Delta) \in \{(2, 14), (3, 10), (4, 6), (5, 2)\}$.
   - `delta16_canonical_n2_exclusion` and `branch_a_invariant_16_exclusion` (`0 sorryAx`): proves that at canonical $n = 2, \Delta = 16$ ($M = 20$, $J = 24$), all 55 Golden-Mean 8-bit tails `b 4 .. b 11` ($2i + 2 \le 22 + 3 = 25 \iff i \le 11$, stage survivors `15 / 4 / 0`) fail within stages $s \in \{0, 1, 2\}$, unconditionally excluding $(n, \Delta) \in \{(2, 16), (3, 12), (4, 8), (5, 4), (6, 0)\}$.
+  - `reconLeft_even_antidiag_top_bit_xor`, `reconLeft_even_antidiag_forces_top_bit`, `reconLeft_even_antidiag_unique_top_bit`, `subDiagSurvives_unique_tail_of_seed_eq`, `branch_a_unique_tail_of_seed_eq` (`0 sorryAx`):
+    **Universal Even Anti-Diagonal Linear Bit-Forcing & Finite-Seed Tail Rigidity**.
+    On every even anti-diagonal $d + r = 2m + 2$ ($1 \le d$), the newest carrier bit enters strictly linearly via XOR:
+    `reconLeft b d r = xor (b m) (reconLeft (zeroAt m b) d r)`.
+    Any surviving candidate uniquely pins $b m = \neg \text{reconLeft} (\text{zeroAt} m b) d r$.
+    Consequently, two surviving candidates agreeing on the finite seed window $n + 2 \le i < n + (\Delta - 1) / 2$ (or $i < (M - 1) / 2$) are **identically equal across all $i : \text{Nat}$**!
+    *(Important foundational distinction: this establishes deterministic uniqueness of candidate trajectories from a finite seed, organizing the infinite-tail problem into finitely many candidate orbits per alignment; nonexistence requires proving that every such candidate trajectory terminates in a contradiction, e.g. via Golden Mean or probe inconsistency.)*
   - `subDiag_zeroFirst_stage_ge` and `zeroFirst_succ_survives_stages_ge` (`0 sorryAx`): proves that fixed-$M$ prefix extension `zeroFirst (n + 1) b` (at the same alignment $M = 2n + \Delta = 2(n+1) + (\Delta - 2)$) preserves `subDiag` for all stages $s \ge 2(n + 1)$.
   - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two`, and `stepTwoShiftedCarrier_stage1_j1_eq` (`0 sorryAx`): re-anchors `stepTwoShiftedCarrier` to $(n, \Delta) \mapsto (n + 1, \Delta - 4)$ at depth $M - 2 = 2(n+1) + (\Delta - 4)$, proving all stages $s \ge 2$ and rewriting the fourth base probe $(s=1, j=1)$ to `reconLeft b (M - 1) 0`. (Note: `stepTwoShiftedCarrier_base_stages_0_and_1` remains an admitted theorem for all 4 base probes and is kept strictly separate from the direct canonical exclusions above.)
 
@@ -90,14 +97,27 @@
 
 ---
 
-## 3. Immediate Collaborative Action Items & Reviewer Directives
-1. **General-Period Continuation Directive (Wall 4)**:
-   > *"Preserve the exact continuation equivalence. Either construct a matching window satisfying the proved subcone condition $L \ge u$, or derive an explicit discrepancy whose depth exceeds the support bounds at both witness times. State the time-depth inequality in the target lemma. Do not infer contradiction from unbounded depth alone."*
-   - Note: `subcone_window_match_supplies_infinite_continuation_and_refutes_period`, `exterior_discrepancy_beyond_support_refutes_period`, and `subcone_window_match_or_discrepancy_refutes_period` are proved **sufficient-condition theorems** (`0 sorryAx`); constructing a witness $(L, t, u)$ satisfying the time–depth inequality from a periodic center remains explicitly open.
-2. **Branch A Tail Descent vs. Direct Canonical Exclusions (Wall 2)**:
-   - Keep **direct canonical exclusions** (`delta12_canonical_n2_exclusion`, `delta14_canonical_n2_exclusion`, `delta16_canonical_n2_exclusion` and their invariant-transfer corollaries `branch_a_invariant_12_exclusion`, `branch_a_invariant_14_exclusion`, `branch_a_invariant_16_exclusion`, `0 sorryAx`) strictly separate from the unproved descent-preservation helper `stepTwoShiftedCarrier_base_stages_0_and_1`.
-   - Audit the assembled all-$\Delta$ theorem (`branch_a_all_delta_exclusion_via_route_a2`) only after `stepTwoShiftedCarrier_base_stages_0_and_1` is discharged.
-   - Note on axioms: standard Lean axioms `[propext, Classical.choice, Quot.sound]` are permitted by the official verification environment; only `sorryAx` or custom axioms are disallowed.
-3. **Branch C Post-Fault Pinning (Wall 3)**:
-   - Extend post-fault tail pinning in `ErrorConnector_Section2_BareSeparator.lean` for the remaining residue classes of $\Delta_C \in \{2, 3, 4\}$ (`M = 2 k_0 + \Delta_C`).
+## 3. Collaborative Roadmap: Three Deliverables & Forced-Continuation Trajectory
+
+### The Three Distinct Deliverables (Strictly Separated)
+| Deliverable | Current Proved Status | Next Useful Work |
+| :--- | :--- | :--- |
+| **1. Direct Canonical Exclusions** | $D = 0, \ldots, 14$ and $D = 16$ proved (`0 sorryAx`) | Investigate $D = 15$ or test structural conjectures |
+| **2. Universal Branch A Descent** | Step-4 descent proved for $s \ge 2$; base-stage preservation admitted helper (`stepTwoShiftedCarrier_base_stages_0_and_1`) | Prove base-stage preservation implication—or establish precisely why this carrier transformation cannot supply it |
+| **3. General-Period Proof** | Sufficient-condition theorems proved (`subcone_window_match_or_discrepancy_refutes_period`, `0 sorryAx`) | Construct required witness $(L, t, u)$ with time–depth inequality ($u \le L$ or $\max(t, u) \le L$) |
+
+### The New Forced-Continuation Research Frontier
+Instead of branching over $2^L$ tail combinations, the universal even anti-diagonal bit-forcing law replaces combinatorial branching with **deterministic continuation**:
+1. **Route A: Universal Bit-Forcing & Finite-Seed Tail Rigidity (`PROVED, 0 sorryAx`)**:
+   - `reconLeft_even_antidiag_top_bit_xor` & `reconLeft_even_antidiag_forces_top_bit`: For any $d + r = 2m + 2$ ($1 \le d$), $b(m)$ enters `reconLeft b d r` strictly linearly via XOR. Surviving requires $b(m) = \neg \text{reconLeft}(\text{zeroAt}(m, b), d, r)$.
+   - `reconLeft_even_antidiag_unique_top_bit`: Two carriers agreeing on $i < m$ and matching probe agree on $b(m)$.
+   - `subDiagSurvives_unique_tail_of_seed_eq` & `branch_a_unique_tail_of_seed_eq`: Two survivors agreeing on the finite seed window $i < (M - 1) / 2$ are identically equal across all $i : \text{Nat}$.
+   - *Key distinction*: This proves **uniqueness** of candidate trajectories from a finite seed, reducing the infinite-tail search to finitely many deterministic candidate orbits per alignment. Nonexistence requires showing each candidate trajectory terminates in a contradiction.
+2. **Route B: Verified Forced-Continuation Checker**:
+   - Clean, non-duplicating Python checker `test_forced_continuation.py` tracks exact bit forcing ($m_0 = \lfloor(M-1)/2\rfloor$, $j = 0$ for even $M$, $j = 1$ for odd $M$).
+   - Successfully verifies complete seed elimination across $\Delta = 12, \ldots, 27$ (all seeds eliminated within $\le 7$ stages).
+3. **Route C: The Uniform Failure Frontier**:
+   - The central question: Why must every forced continuation eventually violate Golden Mean or the consistency probe, uniformly for arbitrary normalized $D$?
+   - Potential mechanisms: monotone potential/measure, closed finite-state automaton, or parity discrepancy invariant.
+
 

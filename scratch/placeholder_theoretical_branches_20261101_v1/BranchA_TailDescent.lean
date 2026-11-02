@@ -522,6 +522,143 @@ theorem zeroFirst_succ_survives_stages_ge
   exact hSurv.2.2.2.2.2 s
 
 /-!
+### Proved Universal Even Anti-Diagonal Linear Bit-Forcing & Deterministic Tail Rigidity (`0 sorry`)
+-/
+
+/-- Carrier `b` with index `m` zeroed out (`false`). -/
+def zeroAt (m : Nat) (b : Nat → Bool) : Nat → Bool :=
+  fun i => if i = m then false else b i
+
+/-- **PROVED (Zero `sorry`)**:
+    Linearity of `recoverLeftBit` in its third (`next_q`) argument. -/
+theorem recoverLeftBit_xor_next (flip q r next_q : Bool) :
+    recoverLeftBit q r (xor flip next_q) = xor flip (recoverLeftBit q r next_q) := by
+  cases flip <;> cases q <;> cases r <;> cases next_q <;> rfl
+
+/-- **PROVED (Zero `sorry`) — Universal Even Anti-Diagonal Linear Bit-Forcing Law**:
+    On every even anti-diagonal `d + r = 2 * m + 2` (`1 ≤ d`), the newest carrier bit `b m`
+    enters `reconLeft b d r` strictly linearly via `xor`:
+    `reconLeft b d r = xor (b m) (reconLeft (zeroAt m b) d r)`. -/
+theorem reconLeft_even_antidiag_top_bit_xor (b : Nat → Bool) (m : Nat) :
+    ∀ (d r : Nat), 1 ≤ d → d + r = 2 * m + 2 →
+      reconLeft b d r = xor (b m) (reconLeft (zeroAt m b) d r)
+  | 0, _r, hd, _hSum => by omega
+  | 1, r, _hd, hSum => by
+      have hr : r = 2 * m + 1 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit, zeroAt]
+      have hEven : (2 * m + 1 + 1) % 2 = 0 := by omega
+      have hDiv : (2 * m + 1) / 2 = m := by omega
+      simp [hEven, hDiv]
+  | d + 2, r, _hd, hSum => by
+      rw [reconLeft_succ_succ b d r, reconLeft_succ_succ (zeroAt m b) d r]
+      have hq : reconLeft b (d + 1) r = reconLeft (zeroAt m b) (d + 1) r := by
+        apply reconLeft_cone_locality
+        intro i hi
+        have hne : i ≠ m := by omega
+        simp [zeroAt, hne]
+      have hright : reconLeft b d r = reconLeft (zeroAt m b) d r := by
+        apply reconLeft_cone_locality
+        intro i hi
+        have hne : i ≠ m := by omega
+        simp [zeroAt, hne]
+      have hnq := reconLeft_even_antidiag_top_bit_xor b m (d + 1) (r + 1) (by omega) (by omega)
+      rw [hq, hright, hnq]
+      exact recoverLeftBit_xor_next (b m) _ _ _
+
+/-- **PROVED (Zero `sorry`)**:
+    Any `true` probe on an even anti-diagonal `d + r = 2 * m + 2` (`1 ≤ d`) uniquely pins
+    the top bit `b m = !(reconLeft (zeroAt m b) d r)` as a deterministic function of `b 0 .. b (m - 1)`. -/
+theorem reconLeft_even_antidiag_forces_top_bit (b : Nat → Bool) (m d r : Nat)
+    (hd : 1 ≤ d) (hSum : d + r = 2 * m + 2)
+    (hTrue : reconLeft b d r = true) :
+    b m = !(reconLeft (zeroAt m b) d r) := by
+  have hXor := reconLeft_even_antidiag_top_bit_xor b m d r hd hSum
+  rw [hTrue] at hXor
+  revert hXor
+  cases b m <;> cases reconLeft (zeroAt m b) d r <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    If two carriers `a` and `b` agree on all `i < m` and agree on an even anti-diagonal probe
+    `d + r = 2 * m + 2` (`1 ≤ d`), then `a m = b m`. -/
+theorem reconLeft_even_antidiag_unique_top_bit (a b : Nat → Bool) (m d r : Nat)
+    (hd : 1 ≤ d) (hSum : d + r = 2 * m + 2)
+    (hPref : ∀ i : Nat, i < m → a i = b i)
+    (hProbe : reconLeft a d r = reconLeft b d r) :
+    a m = b m := by
+  have hXorA := reconLeft_even_antidiag_top_bit_xor a m d r hd hSum
+  have hXorB := reconLeft_even_antidiag_top_bit_xor b m d r hd hSum
+  have hZeroEq : reconLeft (zeroAt m a) d r = reconLeft (zeroAt m b) d r := by
+    apply reconLeft_cone_locality
+    intro i hi
+    by_cases him : i = m
+    · subst him; simp [zeroAt]
+    · have hilt : i < m := by omega
+      dsimp [zeroAt]
+      rw [if_neg him, if_neg him]
+      exact hPref i hilt
+  rw [hXorA, hXorB, hZeroEq] at hProbe
+  revert hProbe
+  cases a m <;> cases b m <;> cases reconLeft (zeroAt m b) d r <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Inductive stage-by-stage tail pinning: if `a` and `b` both satisfy `SubDiagSurvives · M` (`1 ≤ M`)
+    and agree on all `i < (M - 1) / 2`, then they agree on all `i < (M - 1) / 2 + k` for every `k : Nat`. -/
+theorem subDiagSurvives_prefix_ext_of_seed_eq (a b : Nat → Bool) (M : Nat) (hM : 1 ≤ M)
+    (hSurvA : SubDiagSurvives a M) (hSurvB : SubDiagSurvives b M)
+    (hSeed : ∀ i : Nat, i < (M - 1) / 2 → a i = b i) :
+    ∀ (k : Nat) (i : Nat), i < (M - 1) / 2 + k → a i = b i
+  | 0, i, hi => hSeed i (by omega)
+  | k + 1, i, hi => by
+      have ih := subDiagSurvives_prefix_ext_of_seed_eq a b M hM hSurvA hSurvB hSeed k
+      by_cases hlt : i < (M - 1) / 2 + k
+      · exact ih i hlt
+      · have hiEq : i = (M - 1) / 2 + k := by omega
+        subst hiEq
+        by_cases hEvenM : M % 2 = 0
+        · have hA := (hSurvA k).1
+          have hB := (hSurvB k).1
+          unfold subDiag at hA hB
+          exact reconLeft_even_antidiag_unique_top_bit a b ((M - 1) / 2 + k) (M + k) (k + 0)
+            (by omega) (by omega) ih (hA.trans hB.symm)
+        · have hA := (hSurvA k).2
+          have hB := (hSurvB k).2
+          unfold subDiag at hA hB
+          exact reconLeft_even_antidiag_unique_top_bit a b ((M - 1) / 2 + k) (M + k) (k + 1)
+            (by omega) (by omega) ih (hA.trans hB.symm)
+
+/-- **PROVED (Zero `sorry`) — Universal Infinite Tail Rigidity of `SubDiagSurvives`**:
+    For ANY `M ≥ 1`, any two carriers `a, b : Nat → Bool` satisfying `SubDiagSurvives a M` and
+    `SubDiagSurvives b M` that agree on the finite initial prefix `i < (M - 1) / 2` are
+    **identically equal across all `i : Nat`**! -/
+theorem subDiagSurvives_unique_tail_of_seed_eq (a b : Nat → Bool) (M : Nat) (hM : 1 ≤ M)
+    (hSurvA : SubDiagSurvives a M) (hSurvB : SubDiagSurvives b M)
+    (hSeed : ∀ i : Nat, i < (M - 1) / 2 → a i = b i) :
+    ∀ i : Nat, a i = b i := by
+  intro i
+  exact subDiagSurvives_prefix_ext_of_seed_eq a b M hM hSurvA hSurvB hSeed (i + 1) i (by omega)
+
+/-- **PROVED (Zero `sorry`) — Universal Branch A Finite-Seed Rigidity**:
+    For ANY `(n, Delta)`, any two surviving Branch A candidates `a, b` at `(n, Delta)` that agree on the
+    finite seed window `n + 2 ≤ i < n + (Delta - 1) / 2` are **identically equal across all `i : Nat`**! -/
+theorem branch_a_unique_tail_of_seed_eq (a b : Nat → Bool) (n Delta : Nat)
+    (hSurvA : BranchACandidateSurvives a n Delta)
+    (hSurvB : BranchACandidateSurvives b n Delta)
+    (hSeed : ∀ i : Nat, n + 2 ≤ i → i < n + (Delta - 1) / 2 → a i = b i) :
+    ∀ i : Nat, a i = b i := by
+  rcases hSurvA with ⟨hnA, hPrefA, hanA, han1A, _hGMA, hSubA⟩
+  rcases hSurvB with ⟨_hnB, hPrefB, hanB, han1B, _hGMB, hSubB⟩
+  apply subDiagSurvives_unique_tail_of_seed_eq a b (2 * n + Delta) (by omega) hSubA hSubB
+  intro i hi
+  by_cases hltN : i < n
+  · exact (hPrefA i hltN).trans (hPrefB i hltN).symm
+  · by_cases hEqN : i = n
+    · subst hEqN; exact hanA.trans hanB.symm
+    · by_cases hEqN1 : i = n + 1
+      · subst hEqN1; exact han1A.trans han1B.symm
+      · exact hSeed i (by omega) (by omega)
+
+/-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
 
@@ -845,6 +982,11 @@ theorem branch_a_tail_exclusion_via_route_a3
 #print axioms delta16_canonical_n2_exclusion
 #print axioms branch_a_invariant_16_exclusion
 #print axioms zeroFirst_succ_survives_stages_ge
+#print axioms reconLeft_even_antidiag_top_bit_xor
+#print axioms reconLeft_even_antidiag_forces_top_bit
+#print axioms reconLeft_even_antidiag_unique_top_bit
+#print axioms subDiagSurvives_unique_tail_of_seed_eq
+#print axioms branch_a_unique_tail_of_seed_eq
 #print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
 #print axioms stepTwoShiftedCarrier_stage1_j1_eq
 
