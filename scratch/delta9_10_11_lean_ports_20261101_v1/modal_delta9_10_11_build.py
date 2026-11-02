@@ -182,7 +182,6 @@ def upload_and_build_olean(name: str, content: str, heartbeat_sec: float = 5.0) 
 @app.function(image=image, volumes={"/work": volume}, timeout=600, cpu=4.0, memory=8192)
 def quick_audit_all() -> dict:
     import os
-    import subprocess
     import time
     from pathlib import Path
 
@@ -191,39 +190,52 @@ def quick_audit_all() -> dict:
     if not Path(lean_bin).exists():
         lean_bin = "/root/.elan/bin/lean"
 
-    audit = Path("/work/build/AuditAllSlices.lean")
-    audit.write_text(
-        "import Rule30DeltaSliceCertificateChecker\n"
-        "import Rule30Delta7SliceCertificateChecker\n"
-        "import Rule30Delta8SliceCertificateChecker\n"
-        "import Rule30Delta9SliceCertificateChecker\n"
-        "import Rule30Delta10SliceCertificateChecker\n"
-        "import Rule30Delta11SliceCertificateChecker\n"
-        "open WolframRule30CertificateSoundness\n"
-        "#print axioms delta5_slice_complete_exclusion\n"
-        "#print axioms delta7_slice_complete_exclusion\n"
-        "#print axioms delta8_slice_complete_exclusion\n"
-        "#print axioms delta9_slice_complete_exclusion\n"
-        "#print axioms delta10_slice_complete_exclusion\n"
-        "#print axioms delta11_slice_complete_exclusion\n",
-        encoding="utf-8",
-    )
     env = dict(os.environ)
     env["LEAN_PATH"] = "/work/build"
+    slices = [
+        ("Rule30DeltaSliceCertificateChecker", "delta5"),
+        ("Rule30Delta7SliceCertificateChecker", "delta7"),
+        ("Rule30Delta8SliceCertificateChecker", "delta8"),
+        ("Rule30Delta9SliceCertificateChecker", "delta9"),
+        ("Rule30Delta10SliceCertificateChecker", "delta10"),
+        ("Rule30Delta11SliceCertificateChecker", "delta11"),
+    ]
     start = time.time()
-    proc = subprocess.run(
-        [lean_bin, str(audit)],
-        capture_output=True,
-        text=True,
-        cwd="/work/build",
-        env=env,
-    )
+    all_ok = True
+    stdout_blocks = []
+    stderr_blocks = []
+    for module, prefix in slices:
+        olean_path = Path(f"/work/build/{module}.olean")
+        if not olean_path.exists():
+            stdout_blocks.append(f"=== {module}: MISSING {olean_path} ===")
+            continue
+        audit = Path(f"/work/build/Audit_{module}.lean")
+        audit.write_text(
+            f"import {module}\n"
+            "open WolframRule30CertificateSoundness\n"
+            f"#print axioms {prefix}_slice_complete_exclusion\n"
+            f"#print axioms {prefix}_branch_a_complete_exclusion\n",
+            encoding="utf-8",
+        )
+        rc, el, _rss, out_s, err_s = _run_lean_verbose(
+            [lean_bin, str(audit)],
+            cwd="/work/build",
+            env=env,
+            heartbeat_sec=2.0,
+            label=f"audit:{module}",
+        )
+        if rc != 0:
+            all_ok = False
+        stdout_blocks.append(f"=== {module} ({el:.2f}s, exit={rc}) ===\n{out_s.strip()}")
+        if err_s.strip():
+            stderr_blocks.append(f"=== {module} STDERR ===\n{err_s.strip()}")
+
     return {
-        "ok": proc.returncode == 0,
-        "exit": proc.returncode,
+        "ok": all_ok,
+        "exit": 0 if all_ok else 1,
         "elapsed_s": round(time.time() - start, 2),
-        "stdout": proc.stdout.strip(),
-        "stderr": proc.stderr.strip(),
+        "stdout": "\n".join(stdout_blocks),
+        "stderr": "\n".join(stderr_blocks),
     }
 
 
