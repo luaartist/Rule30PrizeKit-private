@@ -106,6 +106,24 @@ theorem center_not_eventually_period_ge_three_via_route_g1b
   have hSub := periodic_center_forces_subcone_collision T P hP hPer
   exact no_band_collision_within_causal_subcone T P (T + P + 1) hSub
 
+/-- Explicit time-depth inequality predicate for a sub-cone band collision:
+    both witness times `t, u` satisfy the support bound `t ≤ W` and `u ≤ W`
+    while disagreeing at outer depth `-(W + 1)`. -/
+def SubconeDiscrepancyWitness (T P W t u : Nat) : Prop :=
+  T ≤ t ∧ T ≤ u ∧ t ≤ W ∧ u ≤ W ∧ t % P = u % P ∧
+  BandAgree W t u ∧
+  cell t (-((W + 1 : Nat) : Int)) ≠ cell u (-((W + 1 : Nat) : Int))
+
+/-- **PROVED (Zero `sorry`)**:
+    Any `SubconeDiscrepancyWitness T P W t u` (with explicit time-depth inequality `t ≤ W ∧ u ≤ W`)
+    is immediately refuted by the single-seed exterior support bound `cell_eq_false_of_lt`. -/
+theorem no_subcone_discrepancy_witness
+    (T P W t u : Nat) :
+    ¬ SubconeDiscrepancyWitness T P W t u := by
+  rintro ⟨ht, hu, htW, huW, hphase, hband, hne⟩
+  exact no_bounded_collision_at_horizon (Nat.le_refl W)
+    ⟨t, u, htW, huW, ht, hu, hphase, hband, hne⟩
+
 /-!
 ### Route G-2: Canonical Closed Left-Band Construction (`BandClosed (T + P) P (2^P)`)
 -/

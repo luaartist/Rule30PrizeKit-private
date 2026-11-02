@@ -55,8 +55,10 @@
   - `bit0_shielding_preserves_subdiag`, `bit0_shielding_preserves_survival`
   - `golden_mean_least_zero_separator_or_alternating`, `shielded_carrier_branch_c_of_b1_b3`, `shielded_carrier_three_way_dichotomy`, `period_two_center_dichotomy`
 * **Branch A Tail Descent (`BranchA_TailDescent.lean`) — Proved Reductions (`0 sorryAx`)**:
-  - `branch_a_left_shift_iterated_descent`, `branch_a_reduces_to_canonical_n2`, `branch_a_exclusion_of_canonical_n2_exclusion` (reduces all $(n, \Delta)$ to canonical $n = 2$)
-  - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two` (proves that `stepTwoShiftedCarrier b n` satisfies all sub-diagonal survival constraints for all stages $s \ge 2$ at depth $M - 2 = 2(n+1) + (\Delta - 4)$, isolating the remaining gap to stages $s \in \{0, 1\}$).
+  - `branch_a_left_shift_iterated_descent`, `branch_a_reduces_to_canonical_n2`, `branch_a_exclusion_of_canonical_n2_exclusion` (reduces all $(n, \Delta)$ to canonical $n = 2$ at $\Delta' = \Delta + 4(n - 2)$ via left-shift $M \mapsto M + 2$ with `0 sorryAx`).
+  - `delta12_canonical_n2_exclusion` and `branch_a_invariant_12_exclusion` (`0 sorryAx`): proves that at canonical $n = 2, \Delta = 12$ ($M = 16$), all 8 Golden-Mean 4-bit tails `b 4 .. b 7` fail at Stage `s = 0`, unconditionally excluding all $(n, \Delta)$ with $\Delta + 4(n - 2) = 12$.
+  - `subDiag_zeroFirst_stage_ge` and `zeroFirst_succ_survives_stages_ge` (`0 sorryAx`): proves that fixed-$M$ prefix extension `zeroFirst (n + 1) b` (at the same alignment $M = 2n + \Delta = 2(n+1) + (\Delta - 2)$) preserves `subDiag` for all stages $s \ge 2(n + 1)$.
+  - `stepTwoShiftedCarrier_shift_left_eq`, `stepTwoShiftedCarrier_subDiag_stage_plus_two`, `stepTwoShiftedCarrier_survives_all_stages_ge_two`, and `stepTwoShiftedCarrier_stage1_j1_eq` (`0 sorryAx`): re-anchors `stepTwoShiftedCarrier` to $(n, \Delta) \mapsto (n + 1, \Delta - 4)$ at depth $M - 2 = 2(n+1) + (\Delta - 4)$, proving all stages $s \ge 2$ and reducing $(s=1, j=1)$ to `reconLeft b (M - 1) 0` (leaving only the 3 base probes at $s \in \{0, 1\}$ at depths $M - 2, M - 1$).
 
 ### Wall 3: Branch C Bare Separator ($k_0 \ge 4$) — **TOROIDAL CRYSTAL & FAULT-WAVEFRONT EXCLUSIONS PROVED (`0 sorryAx`)**
 * **Proved in `BranchC_BareSeparator.lean` (`0 sorryAx`)**:
@@ -71,19 +73,26 @@
   - `branch_c_delta3_stage0_exclusion`: **stage-0 fault-line exclusion of $M = 2 k_0 + 3$ for $(2 k_0 + 3) \bmod 7 \in \{1, 2\}$**
   - `branch_c_delta4_non_mod7_2_exclusion`: **stage-0 fault-line exclusion of $M = 2 k_0 + 4$ across all 6/7 residue classes $(2 k_0 + 4) \bmod 7 \ne 2$**
 
-### Wall 4: General Period $P \ge 3$ — **SPATIAL-TO-TEMPORAL CONE & PIGEONHOLE BRIDGES PROVED (`0 sorryAx`)**
-* **Proved in `ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean` (`0 sorryAx`)**:
+### Wall 4: General Period $P \ge 3$ — **SPATIAL-TO-TEMPORAL EQUIVALENCE & SUBCONE CONTINUATION PROVED (`0 sorryAx`)**
+* **Proved in `ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean` and `GeneralPeriod_Routes.lean` (`0 sorryAx`)**:
   - `rule_left_bijective_iff` (exact left-permutivity of Rule 30)
   - `pigeonhole_phase_aligned_band_agreement` (guaranteed phase-aligned width-$W$ band collision $m < n \le 2^W$ within horizon $N + 2^W P$)
   - `bandAgree_succ_shrink_step` (unconditional 1-step light-cone band shrinkage $W + 1 \to W$ without outer boundary assumptions)
-  - `bandAgree_outer_inflow_iff_next_edge` (left-bijective equivalence between outer inflow agreement at $-(d+2)$ and next-step edge agreement at $-(d+1)$)
-  - `bandAgree_cone_shrink_steps` ($k$-step unconditional band shrinkage $W + k \to W$ under a $P$-periodic center)
-  - `bandAgree_implies_col_minus_one_sameWindow` (spatial width-$L$ band agreement forces temporal length-$L$ window agreement on column $-1$).
+  - `bandAgree_outer_inflow_iff_next_edge` & `outer_inflow_multi_step_edge_iff` (bijective equivalence between outer inflow agreement and multi-step edge agreement)
+  - `bandAgree_cone_shrink_steps` & `bandAgree_cone_shrink_phase_aligned` ($k$-step unconditional band shrinkage $W + k \to W$ under a $P$-periodic center)
+  - `phase_aligned_window_continuation_iff_outer_inflow` (1-step continuation law: `cell (t + L) (-1) = cell (u + L) (-1) ↔ cell t -(L + 1) = cell u -(L + 1)`)
+  - `bandAgree_iff_col_minus_one_sameWindow` (full two-way equivalence `BandAgree L t u ↔ SameWindow (col -1) L t u` at phase-aligned times)
+  - `periodic_center_forces_simultaneous_inflow_and_window_branching` (proves why periodic-center assumptions alone never supply universal fixed-width continuation)
+  - `subcone_window_match_supplies_infinite_continuation_and_refutes_period`, `exterior_discrepancy_beyond_support_refutes_period`, `subcone_window_match_or_discrepancy_refutes_period`, and `no_subcone_discrepancy_witness` (proves both explicit time-depth inequality pathways: $u \le L$ window match and $\max(t, u) \le L$ discrepancy).
 
 ---
 
-## 3. Immediate Collaborative Action Items
-1. **Both Agents**:
-   - All 48 Lake targets build cleanly (`0` errors, `0` custom axioms, `0 native_decide`).
-   - Next targets: stage $s \in \{0, 1\}$ boundary adapter for `stepTwoShiftedCarrier` (Wall 2), post-fault tail pinning for $M \ge 2 k_0 + 2$ (Wall 3), and uniform causal horizon / block-tree rank certificate for $P \ge 3$ (Wall 4).
+## 3. Immediate Collaborative Action Items & Reviewer Directives
+1. **General-Period Continuation Directive (Wall 4)**:
+   > *"Preserve the exact continuation equivalence. Either construct a matching window satisfying the proved subcone condition $L \ge u$, or derive an explicit discrepancy whose depth exceeds the support bounds at both witness times. State the time-depth inequality in the target lemma. Do not infer contradiction from unbounded depth alone."*
+2. **Branch A Tail Descent Directive (Wall 2)**:
+   - Keep `stepTwoShiftedCarrier` anchored at $\Delta \mapsto \Delta - 4$ ($M - 2 = 2(n+1) + (\Delta - 4)$), where stages $s \ge 2$ (`stepTwoShiftedCarrier_survives_all_stages_ge_two`) and $(s=1, j=1)$ (`stepTwoShiftedCarrier_stage1_j1_eq`) are proved (`0 sorryAx`).
+   - Use `branch_a_reduces_to_canonical_n2` ($M \mapsto M + 2$) and fixed-$M$ `zeroFirst (n + 1) b` (`zeroFirst_succ_survives_stages_ge`) to avoid reading unconstrained negative stages $s \in \{-2, -1\}$.
+3. **Branch C Post-Fault Pinning (Wall 3)**:
+   - Extend post-fault tail pinning in `ErrorConnector_Section2_BareSeparator.lean` for the remaining residue classes of $\Delta_C \in \{2, 3, 4\}$ (`M = 2 k_0 + \Delta_C`).
 

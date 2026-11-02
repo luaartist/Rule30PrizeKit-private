@@ -409,6 +409,61 @@ theorem subcone_window_match_supplies_infinite_continuation_and_refutes_period {
     exact hc.symm
   exact not_adjacent (-1) hleft hright
 
+/-- **Section 3 Proof-Mined Theorem 16 (`0 sorry`) — Explicit Discrepancy Beyond Support Bounds**:
+    If two phase-aligned witness times `T ≤ t, u ≤ L` (`t % P = u % P`, so both witness times lie
+    within the support bound `L`: `max t u ≤ L`) under a `P`-periodic center satisfy `BandAgree L t u`
+    (or `SameWindow (col -1) L t u`) and exhibit a continuation discrepancy at step `L`
+    (`cell (t + L) (-1) ≠ cell (u + L) (-1)`, or equivalently outer-inflow discrepancy
+    `cell t (-(L + 1)) ≠ cell u (-(L + 1))`), then the single-seed exterior support bound
+    (`cell_eq_false_of_lt` at both `t ≤ L < L + 1` and `u ≤ L < L + 1`) immediately yields `False`! -/
+theorem exterior_discrepancy_beyond_support_refutes_period {T P L t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (htL : t ≤ L) (huL : u ≤ L)
+    (hphase : t % P = u % P)
+    (hband : BandAgree L t u)
+    (hdisc : cell (t + L) (-1) ≠ cell (u + L) (-1)) :
+    False := by
+  have hcont := (phase_aligned_window_continuation_iff_outer_inflow
+    hcenter ht hu hphase hband).2
+  have hne_outer : cell t (-((L + 1 : Nat) : Int)) ≠ cell u (-((L + 1 : Nat) : Int)) := by
+    intro heq
+    exact hdisc (hcont.mpr heq)
+  have hf1 : cell t (-((L + 1 : Nat) : Int)) = false :=
+    cell_eq_false_of_lt t (-((L + 1 : Nat) : Int)) (by omega)
+  have hf2 : cell u (-((L + 1 : Nat) : Int)) = false :=
+    cell_eq_false_of_lt u (-((L + 1 : Nat) : Int)) (by omega)
+  exact hne_outer (hf1.trans hf2.symm)
+
+/-- **Section 3 Proof-Mined Theorem 17 (`0 sorry`) — Unified Time-Depth Inequality Target**:
+    Formalizes the exact two-alternative relative-growth target under a `P`-periodic center:
+    either
+    1. (**Subcone Window Match**: `T ≤ t < u ≤ L`) two distinct phase-aligned times `t < u` agree on a
+       column-`-1` window of length `L ≥ u`, OR
+    2. (**Subcone Window Discrepancy**: `T ≤ t ≤ L ∧ T ≤ u ≤ L`) two phase-aligned times `t, u ≤ L`
+       agree on a column-`-1` window of length `L` (`SameWindow (col -1) L t u`) and disagree at
+       the next step (`cell (t + L) (-1) ≠ cell (u + L) (-1)`).
+    In **both** cases, the explicit time-depth inequality (`u ≤ L` or `max t u ≤ L`) refutes
+    the periodic center with `0 sorryAx`! -/
+theorem subcone_window_match_or_discrepancy_refutes_period {T P : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hTarget :
+      (∃ L t u : Nat,
+        T ≤ t ∧ t < u ∧ u ≤ L ∧ t % P = u % P ∧
+        SameWindow (fun s => cell s (-1)) L t u) ∨
+      (∃ L t u : Nat,
+        T ≤ t ∧ T ≤ u ∧ t ≤ L ∧ u ≤ L ∧ t % P = u % P ∧
+        SameWindow (fun s => cell s (-1)) L t u ∧
+        cell (t + L) (-1) ≠ cell (u + L) (-1))) :
+    False := by
+  rcases hTarget with ⟨L, t, u, ht, htu, huL, hphase, hwin⟩ |
+                      ⟨L, t, u, ht, hu, htL, huL, hphase, hwin, hdisc⟩
+  · exact subcone_window_match_supplies_infinite_continuation_and_refutes_period
+      hcenter ht htu huL hphase hwin
+  · have hband : BandAgree L t u :=
+      (bandAgree_iff_col_minus_one_sameWindow hcenter ht hu hphase L).mpr hwin
+    exact exterior_discrepancy_beyond_support_refutes_period
+      hcenter ht hu htL huL hphase hband hdisc
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -485,6 +540,8 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms bandAgree_iff_col_minus_one_sameWindow
 #print axioms periodic_center_forces_simultaneous_inflow_and_window_branching
 #print axioms subcone_window_match_supplies_infinite_continuation_and_refutes_period
+#print axioms exterior_discrepancy_beyond_support_refutes_period
+#print axioms subcone_window_match_or_discrepancy_refutes_period
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

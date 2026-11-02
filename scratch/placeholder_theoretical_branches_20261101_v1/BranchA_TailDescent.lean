@@ -169,6 +169,106 @@ theorem branch_a_exclusion_of_canonical_n2_exclusion
   exact hCan2 (fun i => b (i + (n - 2))) (Delta + 4 * (n - 2))
     (branch_a_reduces_to_canonical_n2 b n Delta hSurv)
 
+/-- **PROVED (Zero `sorry`)**:
+    Tail-free canonical `n = 2` exclusion at `Delta = 12` (`M = 16`):
+    every Golden-Mean 6-bit tail `(b 4, b 5, b 6, b 7, b 8, b 9)` fails within stages `s ∈ {0, 1, 2}`,
+    completely independent of `b i` for `i ≥ 10` (`2 * i + 2 ≤ 21 ↔ i ≤ 9`). -/
+theorem delta12_canonical_n2_exclusion
+    (b : Nat → Bool) :
+    ¬ BranchACandidateSurvives b 2 12 := by
+  rintro ⟨_hn, hPref, hb2, hb3, hGM, hSub⟩
+  have hb0 : b 0 = false := hPref 0 (by omega)
+  have hb1 : b 1 = false := hPref 1 (by omega)
+  have h45 : (b 4 && b 5) = false := hGM 4
+  have h56 : (b 5 && b 6) = false := hGM 5
+  have h67 : (b 6 && b 7) = false := hGM 6
+  have h78 : (b 7 && b 8) = false := hGM 7
+  have h89 : (b 8 && b 9) = false := hGM 8
+  have hAll0 : reconLeft b 16 0 = true ∧ reconLeft b 16 1 = true := hSub 0
+  have hAll1 : reconLeft b 17 1 = true ∧ reconLeft b 17 2 = true := hSub 1
+  have hAll2 : reconLeft b 18 2 = true ∧ reconLeft b 18 3 = true := hSub 2
+  let c : Nat → Bool := fun i =>
+    match i with
+    | 0 => false | 1 => false | 2 => true | 3 => false
+    | 4 => b 4   | 5 => b 5   | 6 => b 6  | 7 => b 7
+    | 8 => b 8   | 9 => b 9   | _ => false
+  have hAgree : ∀ i : Nat, i ≤ 9 → b i = c i := by
+    intro i hi
+    match i with
+    | 0 => exact hb0
+    | 1 => exact hb1
+    | 2 => exact hb2
+    | 3 => exact hb3
+    | 4 => rfl
+    | 5 => rfl
+    | 6 => rfl
+    | 7 => rfl
+    | 8 => rfl
+    | 9 => rfl
+    | k + 10 => omega
+  have hS0_0 : reconLeft b 16 0 = reconLeft c 16 0 :=
+    reconLeft_cone_locality b c 16 0 (fun i hi => hAgree i (by omega))
+  have hS0_1 : reconLeft b 16 1 = reconLeft c 16 1 :=
+    reconLeft_cone_locality b c 16 1 (fun i hi => hAgree i (by omega))
+  have hS1_0 : reconLeft b 17 1 = reconLeft c 17 1 :=
+    reconLeft_cone_locality b c 17 1 (fun i hi => hAgree i (by omega))
+  have hS1_1 : reconLeft b 17 2 = reconLeft c 17 2 :=
+    reconLeft_cone_locality b c 17 2 (fun i hi => hAgree i (by omega))
+  have hS2_0 : reconLeft b 18 2 = reconLeft c 18 2 :=
+    reconLeft_cone_locality b c 18 2 (fun i hi => hAgree i (by omega))
+  have hS2_1 : reconLeft b 18 3 = reconLeft c 18 3 :=
+    reconLeft_cone_locality b c 18 3 (fun i hi => hAgree i (by omega))
+  rw [hS0_0, hS0_1] at hAll0
+  rw [hS1_0, hS1_1] at hAll1
+  rw [hS2_0, hS2_1] at hAll2
+  revert h45 h56 h67 h78 h89 hAll0 hAll1 hAll2
+  dsimp [c]
+  cases (b 4) <;> cases (b 5) <;> cases (b 6) <;> cases (b 7) <;> cases (b 8) <;> cases (b 9) <;> decide
+
+/-- **PROVED (Zero `sorry`)**:
+    Unconditional Branch A exclusion for all `(n, Delta)` satisfying `Delta + 4 * (n - 2) = 12`
+    (i.e. `(n, Delta) ∈ {(2, 12), (3, 8), (4, 4), (5, 0)}`) via `branch_a_reduces_to_canonical_n2`
+    and `delta12_canonical_n2_exclusion`. -/
+theorem branch_a_invariant_12_exclusion
+    (b : Nat → Bool) (n Delta : Nat) (hInv : Delta + 4 * (n - 2) = 12) :
+    ¬ BranchACandidateSurvives b n Delta := by
+  intro hSurv
+  have hCan := branch_a_reduces_to_canonical_n2 b n Delta hSurv
+  rw [hInv] at hCan
+  exact delta12_canonical_n2_exclusion (fun i => b (i + (n - 2))) hCan
+
+/-- **PROVED (Zero `sorry`)**:
+    Zeroing the first `k` bits of `a` leaves `subDiag` unchanged for all stages `s` with `2 * k ≤ s + j`. -/
+theorem subDiag_zeroFirst_stage_ge (k : Nat) (a : Nat → Bool) :
+    ∀ (d r : Nat), 2 * k ≤ r → reconLeft (zeroFirst k a) d r = reconLeft a d r
+  | 0, _r, _hr => rfl
+  | 1, r, hr => by
+      dsimp [reconLeft, zeroFirst]
+      by_cases hEven : r % 2 = 0
+      · simp [hEven]
+      · have hNotLt : ¬ (r / 2 < k) := by omega
+        simp [hEven, hNotLt]
+  | d + 2, r, hr => by
+      rw [reconLeft_succ_succ, reconLeft_succ_succ]
+      rw [subDiag_zeroFirst_stage_ge k a (d + 1) r hr,
+          subDiag_zeroFirst_stage_ge k a d r hr,
+          subDiag_zeroFirst_stage_ge k a (d + 1) (r + 1) (by omega)]
+
+/-- **PROVED (Zero `sorry`)**:
+    Fixed-`M` prefix extension `zeroFirst (n + 1) b` (at the same alignment `M = 2 * n + Delta`)
+    unconditionally preserves `subDiag` survival for all stages `s ≥ 2 * (n + 1)`. -/
+theorem zeroFirst_succ_survives_stages_ge
+    (b : Nat → Bool) (n Delta : Nat)
+    (hSurv : BranchACandidateSurvives b n Delta) :
+    ∀ s : Nat, 2 * (n + 1) ≤ s →
+      subDiag (zeroFirst (n + 1) b) (2 * n + Delta) 0 s = true ∧
+      subDiag (zeroFirst (n + 1) b) (2 * n + Delta) 1 s = true := by
+  intro s hs
+  unfold subDiag
+  rw [subDiag_zeroFirst_stage_ge (n + 1) b (2 * n + Delta + s) (s + 0) (by omega),
+      subDiag_zeroFirst_stage_ge (n + 1) b (2 * n + Delta + s) (s + 1) (by omega)]
+  exact hSurv.2.2.2.2.2 s
+
 /-!
 ### Route A-1: Direct Mod-7 Canonical Slice Descent ($\Delta \ge 12 \to [5, 11]$)
 -/
@@ -473,5 +573,15 @@ theorem branch_a_tail_exclusion_via_route_a3
   rcases hFail with h0 | h1
   · rw [hOk.1] at h0; contradiction
   · rw [hOk.2] at h1; contradiction
+
+#print axioms branch_a_left_shift_plus_four_descent
+#print axioms branch_a_left_shift_iterated_descent
+#print axioms branch_a_reduces_to_canonical_n2
+#print axioms branch_a_exclusion_of_canonical_n2_exclusion
+#print axioms delta12_canonical_n2_exclusion
+#print axioms branch_a_invariant_12_exclusion
+#print axioms zeroFirst_succ_survives_stages_ge
+#print axioms stepTwoShiftedCarrier_survives_all_stages_ge_two
+#print axioms stepTwoShiftedCarrier_stage1_j1_eq
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
