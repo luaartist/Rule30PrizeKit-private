@@ -105,6 +105,8 @@ theorem branch_b_zeroFirst_two_has_first_one_of_survives
 #print axioms branch_b_zeroFirst_two_has_first_one_of_survives
 #print axioms branch_c_alternating_triangle_rigidity
 #print axioms fault_line_initial_defect
+#print axioms branch_a_carrier_shift_invariant
+#print axioms branch_a_normalized_delta_invariant
 #print axioms no_band_collision_within_causal_subcone
 #print axioms standard_problem2_alone_does_not_imply_problem1
 

@@ -317,7 +317,11 @@ theorem problem1_of_block_tree_decreasing_rank
     Explains why raw `Δ` cannot be used directly as the decreasing rank for `stepTwoShiftedCarrier`
     (`Δ ↦ Δ + 2` increases `Δ`), whereas for any finite exclusion horizon `M`, the **countdown
     rank** `countdownRank M Δ := M - Δ` **strictly decreases** (`M - (Δ + 2) < M - Δ`) whenever
-    `Δ < M`. -/
+    `Δ < M`.
+    **Explicit Stopping-Boundary Requirement**: Once `M ≤ Δ`, natural-number subtraction saturates
+    at `0` (`countdownRank_saturates_at_boundary`). Thus `countdownRank M` yields a complete
+    refutation (`countdown_descent_complete_of_boundary_refuted`) only when paired with a boundary
+    refutation theorem `∀ d, M ≤ d → ¬ Survives d`. -/
 def countdownRank (M delta : Nat) : Nat :=
   M - delta
 
@@ -325,6 +329,62 @@ theorem countdownRank_strict_decrease {M delta : Nat} (hLt : delta < M) :
     countdownRank M (delta + 2) < countdownRank M delta := by
   unfold countdownRank
   omega
+
+/-- **Stopping-Boundary Saturation Theorem (`0 sorry`)**:
+    Once `M ≤ delta`, `countdownRank M delta = 0` and `countdownRank M (delta + 2) = 0`,
+    confirming that `countdownRank` requires a boundary refutation at `M ≤ delta`. -/
+theorem countdownRank_saturates_at_boundary {M delta : Nat} (hGe : M ≤ delta) :
+    countdownRank M delta = 0 ∧ countdownRank M (delta + 2) = 0 := by
+  unfold countdownRank
+  omega
+
+/-- Helper recursion for `countdown_descent_complete_of_boundary_refuted`. -/
+theorem no_survivor_of_step_two_and_boundary_cap_aux
+    (Survives : Nat → Prop) (M : Nat)
+    (hStep : ∀ d, Survives d → Survives (d + 2))
+    (hCap : ∀ d, M ≤ d → ¬ Survives d) :
+    ∀ (r d : Nat), countdownRank M d ≤ r → ¬ Survives d
+  | 0, d, hRank, hSurv => by
+      unfold countdownRank at hRank
+      have hGe : M ≤ d := by omega
+      exact hCap d hGe hSurv
+  | r + 1, d, hRank, hSurv => by
+      by_cases hLt : d < M
+      · have hNextSurv := hStep d hSurv
+        have hDec := countdownRank_strict_decrease hLt
+        have hNextLe : countdownRank M (d + 2) ≤ r := by omega
+        exact no_survivor_of_step_two_and_boundary_cap_aux Survives M hStep hCap r (d + 2) hNextLe hNextSurv
+      · have hGe : M ≤ d := by omega
+        exact hCap d hGe hSurv
+
+/-- **Complete Countdown Descent Under Stopping-Boundary Refutation (`0 sorry`)**:
+    If `Survives : Nat → Prop` propagates via `d ↦ d + 2` (`hStep`) AND is refuted at or beyond
+    the stopping boundary `M` (`hCap : ∀ d, M ≤ d → ¬ Survives d`), then `¬ Survives d` holds
+    for all `d : Nat`. -/
+theorem countdown_descent_complete_of_boundary_refuted
+    (Survives : Nat → Prop) (M : Nat)
+    (hStep : ∀ d, Survives d → Survives (d + 2))
+    (hCap : ∀ d, M ≤ d → ¬ Survives d)
+    (d : Nat) :
+    ¬ Survives d :=
+  no_survivor_of_step_two_and_boundary_cap_aux Survives M hStep hCap (countdownRank M d) d (Nat.le_refl _)
+
+/-- **VLIW RAW-Hazard Light-Cone Readiness Predicate (`VLIW_OPTIMIZATION/modular/kernel_builder.py`, `0 sorry`)**:
+    In `KernelBuilder._get_slot_dependencies`, an instruction slot can execute in the current bundle
+    iff all of its `reads` have already been written (`reads ⊆ fixed`). For a Rule 30 sub-diagonal
+    check `(s, j)` at `d = 2*n + 2 + s, r = s + j`, the maximum carrier index read in `b[n + k]`
+    is `maxReadOffset s j = s + 1 + j / 2`. Thus `(s, j)` is RAW-safe at fixed prefix width `W`
+    iff `s + 1 + j / 2 < W`. -/
+def vliwSubDiagMaxReadOffset (s j : Nat) : Nat :=
+  s + 1 + j / 2
+
+def vliwSubDiagRawSafe (s j fixedWidth : Nat) : Bool :=
+  decide (vliwSubDiagMaxReadOffset s j < fixedWidth)
+
+theorem vliwSubDiagRawSafe_iff (s j fixedWidth : Nat) :
+    vliwSubDiagRawSafe s j fixedWidth = true ↔ s + 1 + j / 2 < fixedWidth := by
+  unfold vliwSubDiagRawSafe vliwSubDiagMaxReadOffset
+  simp
 
 #print axioms stepBoundaryBlock_matches_global
 #print axioms wolfram_five_cell_example_00000
@@ -337,5 +397,8 @@ theorem countdownRank_strict_decrease {M delta : Nat} (hLt : delta < M) :
 #print axioms no_admissible_state_of_strict_rank_descent
 #print axioms problem1_of_block_tree_decreasing_rank
 #print axioms countdownRank_strict_decrease
+#print axioms countdownRank_saturates_at_boundary
+#print axioms countdown_descent_complete_of_boundary_refuted
+#print axioms vliwSubDiagRawSafe_iff
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

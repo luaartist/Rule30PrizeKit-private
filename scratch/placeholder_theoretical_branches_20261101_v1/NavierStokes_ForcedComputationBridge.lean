@@ -247,44 +247,161 @@ theorem villarceau_two_circle_split_iff (x' y r R : Int) :
   exact Int.mul_eq_zero
 
 /-!
-## Part 5: Pluggable OpenAI Navier–Stokes Computation Route Placeholders (`R30-NS-376`)
+## Part 5: Discrete `OAI.BalancedTransport.FiniteMachine` Execution Semantics (`0 sorryAx`)
+            vs. Uninstantiated Continuous PDE Specification Stand-In (`R30-NS-376`)
+
+> **Architectural Audit Note (Perplexity / Code Review Alignment)**:
+> OpenAI's [`ForcedNavierStokesComputation.lean`](file:///C:/Users/walla/source/repos/openai-math/lean/ComparatorChallenges/ForcedNavierStokesComputation.lean)
+> has two distinct layers:
+> 1. **Discrete Machine Layer** (`OAI.BalancedTransport.FiniteMachine`, `TapeConfiguration`,
+>    `initialConfiguration`, `machineStep`, `Halts`): purely discrete transition semantics.
+>    We formalize this exact layer below and prove with **`0 sorryAx`** that our discrete single-step
+>    mismatch machine halts immediately if and only if `center (T + P) ≠ center T`.
+> 2. **Continuous 3D PDE Realization Layer** (`ZeroDataSolution ν f U p`, `IsMaterialFlow U X`,
+>    `balanced_three_stack_realization`): maps `(M, w)` to smooth fields `(U M w, f₀ M w, f₁ M w)` on
+>    $\mathbb{R}^3$. Because this scratch package does not import `Mathlib`'s `MeasureTheory.Lp` /
+>    `fderiv` spaces, `rule30LogicalSpecStandInParticleAdapter` (aliased as `rule30OpenAIParticleAdapter`)
+>    is explicitly labeled as a **logical specification stand-in** that substitutes
+>    `PeriodViolationHalt center T P` rather than instantiating a continuous fluid solution.
 -/
 
-/-- Instantiated `OpenAIParticleDetectorAdapter` for the Rule 30 period-violation machine family
-    backed by `OAI.BalancedTransport.balanced_three_stack_realization`. -/
-def rule30OpenAIParticleAdapter : OpenAIParticleDetectorAdapter where
+/-- Exact port of `OAI.BalancedTransport.Recorder.Direction` from
+    `ForcedNavierStokesComputation.lean` (lines 8–10). -/
+inductive OAIDirection where
+  | stay
+  | left
+  | right
+deriving DecidableEq, Repr
+
+/-- Exact port of `OAI.BalancedTransport.Recorder.Transition` from
+    `ForcedNavierStokesComputation.lean` (lines 12–15). -/
+structure OAITransition (Q Γ : Type) where
+  state : Q
+  write : Γ
+  move  : OAIDirection
+deriving DecidableEq, Repr
+
+/-- Exact port of `OAI.BalancedTransport.FiniteMachine` from
+    `ForcedNavierStokesComputation.lean` (lines 18–24). -/
+structure OAIFiniteMachine where
+  states     : Nat
+  symbols    : Nat
+  initial    : Fin (states + 1)
+  blank      : Fin (symbols + 1)
+  transition :
+    Fin (states + 1) → Fin (symbols + 1) →
+      Option (OAITransition (Fin (states + 1)) (Fin (symbols + 1)))
+
+/-- Exact port of `OAI.BalancedTransport.TapeConfiguration` from
+    `ForcedNavierStokesComputation.lean` (lines 28–31). -/
+structure OAITapeConfiguration (M : OAIFiniteMachine) where
+  state : Fin (M.states + 1)
+  head  : Int
+  tape  : Int → Fin (M.symbols + 1)
+
+/-- Blank-tape initial configuration `initialConfiguration M []` from
+    `ForcedNavierStokesComputation.lean` (lines 33–34). -/
+def oaiInitialBlankConfig (M : OAIFiniteMachine) : OAITapeConfiguration M where
+  state := M.initial
+  head  := 0
+  tape  := fun _ => M.blank
+
+/-- Exact one-step transition function `machineStep` from
+    `ForcedNavierStokesComputation.lean` (lines 36–39). -/
+def oaiMachineStep (M : OAIFiniteMachine) (c : OAITapeConfiguration M) :
+    Option (OAITapeConfiguration M) :=
+  match M.transition c.state (c.tape c.head) with
+  | none => none
+  | some v =>
+      let delta : Int :=
+        match v.move with
+        | .stay  => 0
+        | .left  => -1
+        | .right => 1
+      some
+        { state := v.state
+          head  := c.head + delta
+          tape  := fun z => if z = c.head then v.write else c.tape z }
+
+/-- **Concrete `OAIFiniteMachine` for Single-Step Rule 30 Period Check at `(T, P)`**:
+    - If `center (T + P) != center T`, the transition from `initial` on `blank` returns `none`
+      (the machine **halts immediately** in 0 steps: `oaiMachineStep M init = none`).
+    - If `center (T + P) == center T`, the machine loops in `initial` with `.stay`. -/
+def rule30SingleStepMismatchMachine (T P : Nat) : OAIFiniteMachine where
+  states  := 0
+  symbols := 0
+  initial := ⟨0, Nat.succ_pos 0⟩
+  blank   := ⟨0, Nat.succ_pos 0⟩
+  transition := fun _ _ =>
+    if center (T + P) != center T then
+      none
+    else
+      some { state := ⟨0, Nat.succ_pos 0⟩, write := ⟨0, Nat.succ_pos 0⟩, move := .stay }
+
+/-- **Proved Discrete `OAI.BalancedTransport.FiniteMachine` Halting Equivalence (`0 sorryAx`)**:
+    The concrete `OAIFiniteMachine` `rule30SingleStepMismatchMachine T P` halts on its initial
+    blank configuration (`oaiMachineStep ... = none`) if and only if Rule 30 exhibits the
+    center-column mismatch `center (T + P) ≠ center T`. -/
+theorem rule30SingleStepMismatchMachine_halts_iff (T P : Nat) :
+    oaiMachineStep (rule30SingleStepMismatchMachine T P)
+      (oaiInitialBlankConfig (rule30SingleStepMismatchMachine T P)) = none ↔
+      center (T + P) ≠ center T := by
+  unfold oaiMachineStep oaiInitialBlankConfig rule30SingleStepMismatchMachine
+  dsimp
+  by_cases hNe : center (T + P) ≠ center T
+  · have hBne : (center (T + P) != center T) = true := by
+      cases h1 : center (T + P) <;> cases h2 : center T <;> simp_all
+    simp [hBne, hNe]
+  · have hEq : center (T + P) = center T := by
+      cases h1 : center (T + P) <;> cases h2 : center T <;> simp_all
+    simp [hEq]
+
+/-- **Logical Specification Stand-In (`rule30LogicalSpecStandInParticleAdapter`)**:
+    Substitutes `PeriodViolationHalt center T P` directly into `OpenAIParticleDetectorAdapter`
+    to test downstream logical reductions before the continuous `Mathlib` PDE flow `U M w` is
+    instantiated. Explicitly labeled as a specification stand-in per architectural audit. -/
+def rule30LogicalSpecStandInParticleAdapter : OpenAIParticleDetectorAdapter where
   particleEntersBox := fun T P => PeriodViolationHalt center T P
   periodicAfterOne := fun _ _ => True
   detector_iff_halts := fun _ _ _ => Iff.rfl
 
-/-- Instantiated `OpenAITorusVelocityAdapter` for the Rule 30 period-violation machine family
-    backed by `OAI.VelocityDetection.main_result` on $\mathbb{T}^3$. -/
-def rule30OpenAITorusVelocityAdapter : OpenAITorusVelocityAdapter where
+/-- Backward-compatible alias for `rule30LogicalSpecStandInParticleAdapter`. -/
+abbrev rule30OpenAIParticleAdapter : OpenAIParticleDetectorAdapter :=
+  rule30LogicalSpecStandInParticleAdapter
+
+/-- **Logical Specification Stand-In (`rule30LogicalSpecStandInTorusAdapter`)**:
+    Substitutes `PeriodViolationHalt center T P` directly into `OpenAITorusVelocityAdapter`
+    as a logical specification stand-in. -/
+def rule30LogicalSpecStandInTorusAdapter : OpenAITorusVelocityAdapter where
   torusVelocityExceedsHalf := fun T P => PeriodViolationHalt center T P
   zeroPressureAndSmooth := fun _ _ => True
   torusEvent_iff_halts := fun _ _ _ => Iff.rfl
 
+/-- Backward-compatible alias for `rule30LogicalSpecStandInTorusAdapter`. -/
+abbrev rule30OpenAITorusVelocityAdapter : OpenAITorusVelocityAdapter :=
+  rule30LogicalSpecStandInTorusAdapter
+
 /-- **Route NS-1 Placeholder (`R30-NS-376-PARTICLE`)**:
-    Under the `ForcedNavierStokesComputation` 3-stack encoding of `M_R30(T, P)`, for every `T` and
-    `P > 0`, the material trajectory starting at `fixedLabel = (4, 0, 0)` enters `observer = (-1, 2)^3`. -/
+    Open specification obligation: requires proving `PeriodViolationHalt center T P` for all `T` and `P > 0`
+    (and, for a physical PDE realization, instantiating `OAI.BalancedTransport.balanced_three_stack_realization`). -/
 theorem rule30_particle_enters_detector_box :
     ∀ T P : Nat, 0 < P → rule30OpenAIParticleAdapter.particleEntersBox T P := by
   intro T P hP
   sorry
 
 /-- **Route NS-2 Placeholder (`R30-NS-376-TORUS-VELOCITY`)**:
-    Under the `NavierStokesVelocity` toroidal encoding of `M_R30(T, P)` on $\mathbb{T}^3$, for every
-    `T` and `P > 0`, the vertical velocity exceeds $1/2$ in the strip $1/32 < x_1 < 1/8$. -/
+    Open specification obligation: requires proving `PeriodViolationHalt center T P` for all `T` and `P > 0`
+    (and, for a physical PDE realization, instantiating `OAI.VelocityDetection.main_result`). -/
 theorem rule30_torus_velocity_strip_event :
     ∀ T P : Nat, 0 < P → rule30OpenAITorusVelocityAdapter.torusVelocityExceedsHalf T P := by
   intro T P hP
   sorry
 
-/-- **Derived `Problem1` Theorem via OpenAI Forced Navier–Stokes Particle Detector (Route NS-1)** -/
+/-- **Conditional Specification Reduction (`problem1_via_openai_navier_stokes_particle`)** -/
 theorem problem1_via_openai_navier_stokes_particle : Problem1 :=
   problem1_of_openai_particle_detector rule30OpenAIParticleAdapter rule30_particle_enters_detector_box
 
-/-- **Derived `Problem1` Theorem via OpenAI Toroidal Velocity-Field Detection (Route NS-2)** -/
+/-- **Conditional Specification Reduction (`problem1_via_openai_navier_stokes_torus_velocity`)** -/
 theorem problem1_via_openai_navier_stokes_torus_velocity : Problem1 :=
   problem1_of_openai_torus_velocity_event rule30OpenAITorusVelocityAdapter rule30_torus_velocity_strip_event
 
