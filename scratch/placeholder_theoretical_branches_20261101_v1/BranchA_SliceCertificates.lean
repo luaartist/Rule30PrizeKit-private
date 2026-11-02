@@ -918,11 +918,312 @@ def delta10CertificateSpec : SliceCertificateSpec 10 :=
 def delta11CertificateSpec : SliceCertificateSpec 11 :=
   { rootModulus := 64, stageHorizon := 13, forestFalse := [], forestTrue := [] }
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- General Period-64 Wavefront Diagonals k = 9, 10, 11 & Zero-Sorry Δ = 6 Proof
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- General period-64 pattern along the $k = 9$ wavefront diagonal `d + r = 2 * n + 9`
+    parameterized by `(b (n + 2), b (n + 3))` under Golden-Mean (`(b2 && b3) = false`). -/
+def diagK9Val (b2 b3 : Bool) (m : Nat) : Bool :=
+  let mask : Nat :=
+    match b2, b3 with
+    | false, false => 0xa2b575555d4a8aaa
+    | false, true  => 0xd4d2a9982b2d5667
+    | true,  false => 0xaaa2b575555d4a8a
+    | true,  true  => 0
+  Nat.testBit mask m
+
+theorem diagK9_general_step_fin :
+    ∀ (b2 b3 : Bool), (b2 && b3) = false → ∀ (m : Fin 64),
+      recoverLeftBit
+        (diagK8Val b2 b3 ((m.1 + 2) % 32))
+        (diagK7Val b2 ((m.1 + 1) % 32))
+        (diagK9Val b2 b3 ((m.1 + 2) % 64)) =
+      diagK9Val b2 b3 ((m.1 + 3) % 64) := by
+  decide
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    Along the $k = 9$ wavefront diagonal `d + r = 2 * n + 9` under Golden-Mean `(b (n + 2) && b (n + 3)) = false`,
+    `reconLeft b d r = diagK9Val (b (n + 2)) (b (n + 3)) (d % 64)` for all $d \ge 1$. -/
+theorem reconLeft_diag_k9 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true)
+    (hbn1 : b (n + 1) = false)
+    (hGM2 : (b (n + 2) && b (n + 3)) = false) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 9 →
+      reconLeft b d r = diagK9Val (b (n + 2)) (b (n + 3)) (d % 64)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 8 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hEven : (2 * n + 8) % 2 = 0 := by omega
+      have hOdd : (2 * n + 8 + 1) % 2 = 1 := by omega
+      simp [hEven, hOdd]
+      revert hGM2
+      generalize b (n + 2) = b2
+      generalize b (n + 3) = b3
+      decide +revert
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n + 7 := by omega
+      subst hr
+      have hq := reconLeft_diag_k8 b n hPrefix hbn hbn1 1 (by omega) (2 * n + 7) (by omega)
+      have hnq := reconLeft_diag_k9 b n hPrefix hbn hbn1 hGM2 1 (by omega) (2 * n + 8) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n + 7), hq, hnq]
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 7) % 2 = 1 := by omega
+      simp [hOdd]
+      revert hGM2
+      generalize b (n + 2) = b2
+      generalize b (n + 3) = b3
+      decide +revert
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_diag_k8 b n hPrefix hbn hbn1 (d + 2) (by omega) r (by omega)
+      have hnq := reconLeft_diag_k9 b n hPrefix hbn hbn1 hGM2 (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_diag_k7 b n hPrefix hbn hbn1 (d + 1) (by omega) r (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      let m : Fin 64 := ⟨d % 64, Nat.mod_lt d (by decide)⟩
+      have hm1 : (d + 1) % 32 = (m.1 + 1) % 32 := by dsimp [m]; omega
+      have hm2 : (d + 2) % 32 = (m.1 + 2) % 32 := by dsimp [m]; omega
+      have hm3 : (d + 2) % 64 = (m.1 + 2) % 64 := by dsimp [m]; omega
+      have hm4 : (d + 3) % 64 = (m.1 + 3) % 64 := by dsimp [m]; omega
+      rw [hm1, hm2, hm3, hm4]
+      exact diagK9_general_step_fin (b (n + 2)) (b (n + 3)) hGM2 m
+
+/-- General period-64 pattern along the $k = 10$ wavefront diagonal `d + r = 2 * n + 10`
+    parameterized by `(b (n + 2), b (n + 3), b (n + 4))` under Golden-Mean. -/
+def diagK10Val (b2 b3 b4 : Bool) (m : Nat) : Bool :=
+  let mask : Nat :=
+    match b2, b3, b4 with
+    | false, false, false => 0xc355599aaa8ceaaa
+    | false, false, true  => 0x3caaa66555731555
+    | false, true,  false => 0x96a54d2faa29ab4a
+    | true,  false, false => 0xaac355599aaa8cea
+    | true,  false, true  => 0x553caaa665557315
+    | _,     _,     _     => 0
+  Nat.testBit mask m
+
+theorem diagK10_general_step_fin :
+    ∀ (b2 b3 b4 : Bool),
+      (b2 && b3) = false →
+      (b3 && b4) = false →
+      ∀ (m : Fin 64),
+        recoverLeftBit
+          (diagK9Val b2 b3 ((m.1 + 2) % 64))
+          (diagK8Val b2 b3 ((m.1 + 1) % 32))
+          (diagK10Val b2 b3 b4 ((m.1 + 2) % 64)) =
+        diagK10Val b2 b3 b4 ((m.1 + 3) % 64) := by
+  decide
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    Along the $k = 10$ wavefront diagonal `d + r = 2 * n + 10` under Golden-Mean,
+    `reconLeft b d r = diagK10Val (b (n + 2)) (b (n + 3)) (b (n + 4)) (d % 64)` for all $d \ge 1$. -/
+theorem reconLeft_diag_k10 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true)
+    (hbn1 : b (n + 1) = false)
+    (hGM2 : (b (n + 2) && b (n + 3)) = false)
+    (hGM3 : (b (n + 3) && b (n + 4)) = false) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 10 →
+      reconLeft b d r = diagK10Val (b (n + 2)) (b (n + 3)) (b (n + 4)) (d % 64)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 9 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 9) % 2 = 1 := by omega
+      have hEven : (2 * n + 9 + 1) % 2 = 0 := by omega
+      have hDiv : (2 * n + 9) / 2 = n + 4 := by omega
+      simp [hOdd, hEven, hDiv]
+      revert hGM2 hGM3
+      generalize b (n + 2) = b2
+      generalize b (n + 3) = b3
+      generalize b (n + 4) = b4
+      decide +revert
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n + 8 := by omega
+      subst hr
+      have hq := reconLeft_diag_k9 b n hPrefix hbn hbn1 hGM2 1 (by omega) (2 * n + 8) (by omega)
+      have hnq := reconLeft_diag_k10 b n hPrefix hbn hbn1 hGM2 hGM3 1 (by omega) (2 * n + 9) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n + 8), hq, hnq]
+      dsimp [reconLeft, recoverLeftBit]
+      have hEven : (2 * n + 8) % 2 = 0 := by omega
+      simp [hEven]
+      revert hGM2 hGM3
+      generalize b (n + 2) = b2
+      generalize b (n + 3) = b3
+      generalize b (n + 4) = b4
+      decide +revert
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_diag_k9 b n hPrefix hbn hbn1 hGM2 (d + 2) (by omega) r (by omega)
+      have hnq := reconLeft_diag_k10 b n hPrefix hbn hbn1 hGM2 hGM3 (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_diag_k8 b n hPrefix hbn hbn1 (d + 1) (by omega) r (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      let m : Fin 64 := ⟨d % 64, Nat.mod_lt d (by decide)⟩
+      have hm1 : (d + 1) % 32 = (m.1 + 1) % 32 := by dsimp [m]; omega
+      have hm2 : (d + 2) % 64 = (m.1 + 2) % 64 := by dsimp [m]; omega
+      have hm3 : (d + 3) % 64 = (m.1 + 3) % 64 := by dsimp [m]; omega
+      rw [hm1, hm2, hm3]
+      exact diagK10_general_step_fin (b (n + 2)) (b (n + 3)) (b (n + 4)) hGM2 hGM3 m
+
+/-- General period-64 pattern along the $k = 11$ wavefront diagonal `d + r = 2 * n + 11`
+    parameterized by `(b (n + 2), b (n + 3), b (n + 4))` under Golden-Mean. -/
+def diagK11Val (b2 b3 b4 : Bool) (m : Nat) : Bool :=
+  let mask : Nat :=
+    match b2, b3, b4 with
+    | false, false, false => 0x85aaad2cd316aaaa
+    | false, false, true  => 0x56b34b4aaaa5e666
+    | false, true,  false => 0xd53995d55452ca8a
+    | true,  false, false => 0xaa85aaad2cd316aa
+    | true,  false, true  => 0x6656b34b4aaaa5e6
+    | _,     _,     _     => 0
+  Nat.testBit mask m
+
+theorem diagK11_general_step_fin :
+    ∀ (b2 b3 b4 : Bool),
+      (b2 && b3) = false →
+      (b3 && b4) = false →
+      ∀ (m : Fin 64),
+        recoverLeftBit
+          (diagK10Val b2 b3 b4 ((m.1 + 2) % 64))
+          (diagK9Val b2 b3 ((m.1 + 1) % 64))
+          (diagK11Val b2 b3 b4 ((m.1 + 2) % 64)) =
+        diagK11Val b2 b3 b4 ((m.1 + 3) % 64) := by
+  decide
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    Along the $k = 11$ wavefront diagonal `d + r = 2 * n + 11` under Golden-Mean,
+    `reconLeft b d r = diagK11Val (b (n + 2)) (b (n + 3)) (b (n + 4)) (d % 64)` for all $d \ge 1$. -/
+theorem reconLeft_diag_k11 (b : Nat → Bool) (n : Nat)
+    (hPrefix : ∀ i : Nat, i < n → b i = false)
+    (hbn : b n = true)
+    (hbn1 : b (n + 1) = false)
+    (hGM2 : (b (n + 2) && b (n + 3)) = false)
+    (hGM3 : (b (n + 3) && b (n + 4)) = false) :
+    ∀ (d : Nat), 1 ≤ d → ∀ (r : Nat), d + r = 2 * n + 11 →
+      reconLeft b d r = diagK11Val (b (n + 2)) (b (n + 3)) (b (n + 4)) (d % 64)
+  | 1, _, r, hSum => by
+      have hr : r = 2 * n + 10 := by omega
+      subst hr
+      dsimp [reconLeft, recoverLeftBit]
+      have hEven : (2 * n + 10) % 2 = 0 := by omega
+      have hOdd : (2 * n + 10 + 1) % 2 = 1 := by omega
+      simp [hEven, hOdd]
+      revert hGM2 hGM3
+      generalize b (n + 2) = b2
+      generalize b (n + 3) = b3
+      generalize b (n + 4) = b4
+      decide +revert
+  | 2, _, r, hSum => by
+      have hr : r = 2 * n + 9 := by omega
+      subst hr
+      have hq := reconLeft_diag_k10 b n hPrefix hbn hbn1 hGM2 hGM3 1 (by omega) (2 * n + 9) (by omega)
+      have hnq := reconLeft_diag_k11 b n hPrefix hbn hbn1 hGM2 hGM3 1 (by omega) (2 * n + 10) (by omega)
+      rw [reconLeft_succ_succ b 0 (2 * n + 9), hq, hnq]
+      dsimp [reconLeft, recoverLeftBit]
+      have hOdd : (2 * n + 9) % 2 = 1 := by omega
+      simp [hOdd]
+      revert hGM2 hGM3
+      generalize b (n + 2) = b2
+      generalize b (n + 3) = b3
+      generalize b (n + 4) = b4
+      decide +revert
+  | d + 3, _, r, hSum => by
+      have hq := reconLeft_diag_k10 b n hPrefix hbn hbn1 hGM2 hGM3 (d + 2) (by omega) r (by omega)
+      have hnq := reconLeft_diag_k11 b n hPrefix hbn hbn1 hGM2 hGM3 (d + 2) (by omega) (r + 1) (by omega)
+      have hright := reconLeft_diag_k9 b n hPrefix hbn hbn1 hGM2 (d + 1) (by omega) r (by omega)
+      rw [reconLeft_succ_succ b (d + 1) r, hq, hnq, hright]
+      let m : Fin 64 := ⟨d % 64, Nat.mod_lt d (by decide)⟩
+      have hm1 : (d + 1) % 64 = (m.1 + 1) % 64 := by dsimp [m]; omega
+      have hm2 : (d + 2) % 64 = (m.1 + 2) % 64 := by dsimp [m]; omega
+      have hm3 : (d + 3) % 64 = (m.1 + 3) % 64 := by dsimp [m]; omega
+      rw [hm1, hm2, hm3]
+      exact diagK11_general_step_fin (b (n + 2)) (b (n + 3)) (b (n + 4)) hGM2 hGM3 m
+
+/-- Finite period-32 models of `subDiag b (2 * n + 6) j s` for $s \in \{0, 1, 2\}, j \in \{0, 1\}$. -/
+def delta6SubDiagModel00 (b2 : Bool) (m : Nat) : Bool :=
+  xor b2 (diagK6BaseVal ((2 * m + 6) % 16))
+
+def delta6SubDiagModel01 (b2 : Bool) (m : Nat) : Bool :=
+  diagK7Val b2 ((2 * m + 6) % 32)
+
+def delta6SubDiagModel10 (b2 b3 : Bool) (m : Nat) : Bool :=
+  diagK8Val b2 b3 ((2 * m + 7) % 32)
+
+def delta6SubDiagModel11 (b2 b3 : Bool) (m : Nat) : Bool :=
+  diagK9Val b2 b3 ((2 * m + 7) % 64)
+
+def delta6SubDiagModel20 (b2 b3 b4 : Bool) (m : Nat) : Bool :=
+  diagK10Val b2 b3 b4 ((2 * m + 8) % 64)
+
+def delta6SubDiagModel21 (b2 b3 b4 : Bool) (m : Nat) : Bool :=
+  diagK11Val b2 b3 b4 ((2 * m + 8) % 64)
+
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    For every residue $m = n \bmod 32 \in \mathrm{Fin}\ 32$ and every Golden-Mean triple $(b_2, b_3, b_4)$,
+    at least one sub-diagonal check $(s, j)$ with $s \le 2, j \in \{0, 1\}$ evaluates to `false`. -/
+theorem delta6_model_refutes_all :
+    ∀ (m : Fin 32) (b2 b3 b4 : Bool),
+      (b2 && b3) = false →
+      (b3 && b4) = false →
+      delta6SubDiagModel00 b2 m.1 = false ∨
+      delta6SubDiagModel01 b2 m.1 = false ∨
+      delta6SubDiagModel10 b2 b3 m.1 = false ∨
+      delta6SubDiagModel11 b2 b3 m.1 = false ∨
+      delta6SubDiagModel20 b2 b3 b4 m.1 = false ∨
+      delta6SubDiagModel21 b2 b3 b4 m.1 = false := by
+  decide
+
 theorem delta5_certificate_valid : SliceCertificateValid 5 delta5CertificateSpec := by
   sorry
 
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    Complete slice certificate validity for $\Delta = 6$ (`rootModulus = 32, stageHorizon = 2`)
+    via wavefront diagonals $k = 6, 7, 8, 9, 10, 11$. -/
 theorem delta6_certificate_valid : SliceCertificateValid 6 delta6CertificateSpec := by
-  sorry
+  refine ⟨by decide, ?_⟩
+  intro b n _hn hPref hbn hbn1 hGM
+  have hGM2 : (b (n + 2) && b (n + 3)) = false := hGM (n + 2)
+  have hGM3 : (b (n + 3) && b (n + 4)) = false := hGM (n + 3)
+  let m : Fin 32 := ⟨n % 32, Nat.mod_lt n (by decide)⟩
+  have h00 : subDiag b (2 * n + 6) 0 0 = delta6SubDiagModel00 (b (n + 2)) m.1 := by
+    unfold subDiag delta6SubDiagModel00
+    have hVal := reconLeft_diag_k6 b n hPref hbn hbn1 (2 * n + 6 + 0) (by omega) (0 + 0) (by omega)
+    rw [hVal]
+    unfold diagK6Base diagK6BaseVal
+    have hm : (2 * n + 6 + 0) % 16 = (2 * m.1 + 6) % 16 := by dsimp [m]; omega
+    rw [hm]
+  have h01 : subDiag b (2 * n + 6) 1 0 = delta6SubDiagModel01 (b (n + 2)) m.1 := by
+    unfold subDiag delta6SubDiagModel01
+    have hVal := reconLeft_diag_k7 b n hPref hbn hbn1 (2 * n + 6 + 0) (by omega) (0 + 1) (by omega)
+    have hm : (2 * n + 6 + 0) % 32 = (2 * m.1 + 6) % 32 := by dsimp [m]; omega
+    rw [hVal, hm]
+  have h10 : subDiag b (2 * n + 6) 0 1 = delta6SubDiagModel10 (b (n + 2)) (b (n + 3)) m.1 := by
+    unfold subDiag delta6SubDiagModel10
+    have hVal := reconLeft_diag_k8 b n hPref hbn hbn1 (2 * n + 6 + 1) (by omega) (1 + 0) (by omega)
+    have hm : (2 * n + 6 + 1) % 32 = (2 * m.1 + 7) % 32 := by dsimp [m]; omega
+    rw [hVal, hm]
+  have h11 : subDiag b (2 * n + 6) 1 1 = delta6SubDiagModel11 (b (n + 2)) (b (n + 3)) m.1 := by
+    unfold subDiag delta6SubDiagModel11
+    have hVal := reconLeft_diag_k9 b n hPref hbn hbn1 hGM2 (2 * n + 6 + 1) (by omega) (1 + 1) (by omega)
+    have hm : (2 * n + 6 + 1) % 64 = (2 * m.1 + 7) % 64 := by dsimp [m]; omega
+    rw [hVal, hm]
+  have h20 : subDiag b (2 * n + 6) 0 2 = delta6SubDiagModel20 (b (n + 2)) (b (n + 3)) (b (n + 4)) m.1 := by
+    unfold subDiag delta6SubDiagModel20
+    have hVal := reconLeft_diag_k10 b n hPref hbn hbn1 hGM2 hGM3 (2 * n + 6 + 2) (by omega) (2 + 0) (by omega)
+    have hm : (2 * n + 6 + 2) % 64 = (2 * m.1 + 8) % 64 := by dsimp [m]; omega
+    rw [hVal, hm]
+  have h21 : subDiag b (2 * n + 6) 1 2 = delta6SubDiagModel21 (b (n + 2)) (b (n + 3)) (b (n + 4)) m.1 := by
+    unfold subDiag delta6SubDiagModel21
+    have hVal := reconLeft_diag_k11 b n hPref hbn hbn1 hGM2 hGM3 (2 * n + 6 + 2) (by omega) (2 + 1) (by omega)
+    have hm : (2 * n + 6 + 2) % 64 = (2 * m.1 + 8) % 64 := by dsimp [m]; omega
+    rw [hVal, hm]
+  have hRef := delta6_model_refutes_all m (b (n + 2)) (b (n + 3)) (b (n + 4)) hGM2 hGM3
+  rcases hRef with c00 | c01 | c10 | c11 | c20 | c21
+  · exact ⟨0, by decide, Or.inl (by rw [h00, c00])⟩
+  · exact ⟨0, by decide, Or.inr (by rw [h01, c01])⟩
+  · exact ⟨1, by decide, Or.inl (by rw [h10, c10])⟩
+  · exact ⟨1, by decide, Or.inr (by rw [h11, c11])⟩
+  · exact ⟨2, by decide, Or.inl (by rw [h20, c20])⟩
+  · exact ⟨2, by decide, Or.inr (by rw [h21, c21])⟩
 
 theorem delta7_certificate_valid : SliceCertificateValid 7 delta7CertificateSpec := by
   sorry
@@ -943,6 +1244,8 @@ theorem delta5_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 5 :=
   slice_certificate_refutes_branch_a delta5CertificateSpec delta5_certificate_valid b n
 
+/-- **PROVED (Zero `sorry`, Zero `native_decide`)**:
+    $\Delta = 6$ is unconditionally excluded for all $n$. -/
 theorem delta6_branch_a_complete_exclusion (b : Nat → Bool) (n : Nat) :
     ¬ BranchACandidateSurvives b n 6 :=
   slice_certificate_refutes_branch_a delta6CertificateSpec delta6_certificate_valid b n

@@ -105,12 +105,12 @@ FILE 3: Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101
 ```
 - **Path:** [`C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\placeholder_theoretical_branches_20261101_v1\BranchA_SliceCertificates.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/BranchA_SliceCertificates.lean)
 - **Current State:**
-  - **100% PROVED for all $\Delta \le 4$ (`0 sorryAx`, pure `[propext, Quot.sound]`)**:
-    - Proved `reconLeft_diag_k6`, `reconLeft_diag_k7`, `reconLeft_diag_k8`, `reconLeft_diag_k9_false_true`, and `reconLeft_diag_k10_false_true_false` (`0 sorryAx`).
-    - Proved `delta2_branch_a_exclusion_div4`, `delta2_branch_a_exclusion`, and `branch_a_delta_le_4_exclusion` (`0 sorryAx`).
+  - **100% PROVED for all $\Delta \le 4$ AND $\Delta = 6$ (`0 sorryAx`, pure `[propext, Quot.sound]`)**:
+    - Proved `reconLeft_diag_k6`, `reconLeft_diag_k7`, `reconLeft_diag_k8`, general Golden-Mean `reconLeft_diag_k9`, `reconLeft_diag_k10`, and `reconLeft_diag_k11` (`0 sorryAx`, `0 native_decide`).
+    - Proved `delta2_branch_a_exclusion_div4`, `delta2_branch_a_exclusion`, `branch_a_delta_le_4_exclusion`, `delta6_certificate_valid`, and `delta6_branch_a_complete_exclusion` (`0 sorryAx`, pure `[propext, Quot.sound]`).
     - Promoted Node `S1-N5-Delta2-Div4-DeepWavefront` in [`ErrorConnector_Section1_PeriodTwoAndSlice.lean`](file:///C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/placeholder_theoretical_branches_20261101_v1/ErrorConnector_Section1_PeriodTwoAndSlice.lean) to `.provedClosed` (`+1`), bringing the global 4-section VLIW ledger to **`13 Proved (+1) / 4 Gated (0) / 3 Open (-1)`** (`44/44` Lake jobs passing).
   - Proved `slice_certificate_refutes_branch_a` framework.
-  - Contains `sorry` placeholders for `delta5..delta11_certificate_valid` in the lightweight scratch stub (verified separately in the standalone `Rule30Delta5..11SliceCertificateChecker.lean` modules).
+  - Contains `sorry` placeholders for the remaining 6 finite slice certificates `delta5, 7, 8, 9, 10, 11_certificate_valid` in the lightweight scratch module (whose full decision trees are verified in the standalone root `Rule30Delta5..11SliceCertificateChecker.lean` modules).
 - **Refactoring Theory:**
   1. Wire the compiled `.olean` certificates from `Rule30Delta5..11SliceCertificateChecker` into `BranchA_SliceCertificates.lean` so the scratch harness directly imports the verified $\Delta \in [5, 11]$ certificates.
 

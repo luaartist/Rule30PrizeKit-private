@@ -353,7 +353,7 @@ def run_certificate_search_arm(
         cur_len = len(cur_prefix)
         surv_before = current_survivors()
 
-        if arm_name == "reservoir_vliw_active":
+        if arm_name in ("vliw_stagger_sieve_only", "reservoir_vliw_active"):
             valid_actions = [
                 idx for idx, (s, j) in enumerate(cand_checks)
                 if checker.vliw_subdiag_raw_safe(task.delta, s, j, cur_len)
@@ -382,8 +382,22 @@ def run_certificate_search_arm(
         elif arm_name == "deterministic_lex":
             chosen_action = int(valid_actions[lex_cursor % len(valid_actions)])
             lex_cursor += 1
-        else:
-            # Reservoir active policy with Compartment-11 fatal_signatures sieve & limit-cycle escape
+        elif arm_name == "vliw_stagger_sieve_only":
+            # Ablation Arm 3: VLIW RAW-safe pre-filter + Compartment-11 fatal-signature sieve ONLY (no 729-D reservoir scoring)
+            non_fatal = [
+                a for a in valid_actions
+                if (cur_prefix, a) not in fatal_signatures
+            ]
+            if len(non_fatal) < len(valid_actions):
+                sieve_count += 1
+            candidates = non_fatal if non_fatal else valid_actions
+            raw_safe_checks = [a for a in candidates if a < num_check_actions]
+            if raw_safe_checks:
+                chosen_action = int(raw_safe_checks[0])
+            else:
+                chosen_action = action_split_id if (action_split_id in candidates) else int(candidates[0])
+        elif arm_name in ("reservoir_729d_only", "reservoir_vliw_active"):
+            # Ablation Arm 4 (reservoir_729d_only: no VLIW RAW filter) & Arm 5 (reservoir_vliw_active: combined)
             non_fatal = [
                 a for a in valid_actions
                 if (cur_prefix, a) not in fatal_signatures
@@ -392,21 +406,23 @@ def run_certificate_search_arm(
                 sieve_count += 1
             candidates = non_fatal if non_fatal else valid_actions
 
-            raw_safe_checks = [a for a in candidates if a < num_check_actions]
-            if raw_safe_checks:
-                if stuck and len(raw_safe_checks) > 1:
+            check_candidates = [a for a in candidates if a < num_check_actions]
+            if check_candidates:
+                if stuck and len(check_candidates) > 1:
                     recent = set(last_actions[-4:])
-                    esc = [a for a in raw_safe_checks if a not in recent] or raw_safe_checks
+                    esc = [a for a in check_candidates if a not in recent] or check_candidates
                     k = len(esc)
                     scores = [float(np.mean(state_vec[j::k])) for j in range(k)]
                     chosen_action = int(esc[int(np.argmax(scores))])
                     escape_count += 1
                 else:
-                    k = len(raw_safe_checks)
+                    k = len(check_candidates)
                     scores = [float(np.mean(state_vec[j::k])) for j in range(k)]
-                    chosen_action = int(raw_safe_checks[int(np.argmax(scores))])
+                    chosen_action = int(check_candidates[int(np.argmax(scores))])
             else:
                 chosen_action = action_split_id if (action_split_id in candidates) else int(candidates[0])
+        else:
+            raise ValueError(f"Unknown arm_name: {arm_name}")
 
         last_action_id = chosen_action
         last_actions.append(chosen_action)
@@ -572,7 +588,13 @@ def main() -> None:
         TaskSpec("B4_Delta2_Div4_n16", delta=2, n_rep=16, target_width=8, max_stage_s=5, budget_steps=60, is_known_checked=False),
     ]
 
-    arms = ["null_random", "deterministic_lex", "reservoir_vliw_active"]
+    arms = [
+        "null_random",
+        "deterministic_lex",
+        "vliw_stagger_sieve_only",
+        "reservoir_729d_only",
+        "reservoir_vliw_active",
+    ]
     all_results: List[Dict[str, Any]] = []
     last_res_vec = np.zeros(RES_DIM, dtype=np.float32)
     total_leaves = 0
@@ -587,7 +609,7 @@ def main() -> None:
             res_clean = {k: v for k, v in res.items() if k != "final_reservoir_state"}
             all_results.append(res_clean)
             print(
-                f"  [{arm:21s}] Complete={str(res['certificate_complete']):5s} | "
+                f"  [{arm:23s}] Complete={str(res['certificate_complete']):5s} | "
                 f"Refuted={res['refuted_survivors']:2d}/{res['initial_golden_mean_survivors']:2d} ({res['refuted_fraction']*100:5.1f}%) | "
                 f"Steps={res['steps_taken']:2d} | Leaves={res['verified_refutation_leaves']:2d} | "
                 f"ForcedBits={res['forced_carrier_bits']}"
@@ -612,9 +634,40 @@ def main() -> None:
             "suite_b_mean_refuted_fraction": round(float(np.mean([r["refuted_fraction"] for r in suite_b])), 4),
         }
 
+    component_attribution = {
+        "suite_b_step_reduction_breakdown": {
+            "deterministic_lex_mean_steps": summary["deterministic_lex"]["suite_b_mean_steps"],
+            "vliw_stagger_sieve_only_mean_steps": summary["vliw_stagger_sieve_only"]["suite_b_mean_steps"],
+            "reservoir_729d_only_mean_steps": summary["reservoir_729d_only"]["suite_b_mean_steps"],
+            "reservoir_vliw_active_mean_steps": summary["reservoir_vliw_active"]["suite_b_mean_steps"],
+            "steps_saved_by_vliw_stagger_sieve_alone": round(
+                summary["deterministic_lex"]["suite_b_mean_steps"]
+                - summary["vliw_stagger_sieve_only"]["suite_b_mean_steps"],
+                2,
+            ),
+            "steps_saved_by_reservoir_729d_alone": round(
+                summary["deterministic_lex"]["suite_b_mean_steps"]
+                - summary["reservoir_729d_only"]["suite_b_mean_steps"],
+                2,
+            ),
+            "additional_steps_saved_by_combining_reservoir_and_vliw": round(
+                summary["vliw_stagger_sieve_only"]["suite_b_mean_steps"]
+                - summary["reservoir_vliw_active"]["suite_b_mean_steps"],
+                2,
+            ),
+        },
+        "suite_a_step_reduction_breakdown": {
+            "deterministic_lex_mean_steps": summary["deterministic_lex"]["suite_a_mean_steps"],
+            "vliw_stagger_sieve_only_mean_steps": summary["vliw_stagger_sieve_only"]["suite_a_mean_steps"],
+            "reservoir_729d_only_mean_steps": summary["reservoir_729d_only"]["suite_a_mean_steps"],
+            "reservoir_vliw_active_mean_steps": summary["reservoir_vliw_active"]["suite_a_mean_steps"],
+        },
+    }
+
     out_payload = {
         "benchmark_timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "summary_by_arm": summary,
+        "component_attribution_ablation": component_attribution,
         "task_results": all_results,
         "vliw_and_iter006_integration": vliw_iter006_report,
     }
