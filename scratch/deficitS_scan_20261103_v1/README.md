@@ -74,6 +74,21 @@ Output hashes, compared against the prefixes the author published:
 
 This is worth stating as a rule, because it nearly falsified a correct reproduction: **the same text file hashes differently on Windows and Linux** under Python's default text-mode newline translation. A SHA-256 quoted for a text artifact is therefore *not* evidence of equality across platforms unless the writer pins the newline (`open(..., newline="")`) or the comparison normalises first. Both this folder's README and the sibling ledger record the rule.
 
+## Wrapper artifact — deleted after cloning, as its name instructed
+
+The transport file
+`scratch/slack_horizon_sharpness_20261103_v1/provenance_artifact_for refactor_and_split_etc_then_delete_after_cloned.md`
+(34,727 bytes, SHA-256 `93E33920E8A0073175ACEFC3280655643306F3C9F01F9B0929DB9A0AE82D0300`) was the wrapper, not a record: lines 1–605 were the script verbatim and lines 608–613 were a chat fragment.
+
+Sequence followed, and it matters for the audit:
+
+1. **Extract** — lines 1–605 written to `probe_deficitS_scan.py` as LF.
+2. **Verify** — extracted file hashes to `C370436C…`, matching the author's published prefix exactly. This is the gate; the wrapper is not touched until it passes.
+3. **Clone** — committed as `41e7cb5` together with this README, the run streams and `out/`.
+4. **Delete** — only then was the wrapper removed.
+
+So nothing of its content is lost, and if the extraction had been wrong the wrapper would still be here. The deletion is recorded here rather than performed silently, and it is the only deletion in this folder's history.
+
 ## Related
 
 - `../slack_horizon_sharpness_20261103_v1/README.md` — author's record + our addendum (tie-operator table, range artifact, iid null).
