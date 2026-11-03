@@ -6369,7 +6369,7 @@ theorem bandAgree_implies_row_u_spatial_shift_eq_of_dvd_div_five {W t u k : Nat}
        shifts the horizon-to-width gap from `u - (W + j)` to `(u + j) - W = (u - (W + j)) + 2 * j`. -/
 theorem bandCollision_pair_forces_wider_bandAgree_and_window {T P W t1 t2 t3 : Nat}
     (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
-    (h23 : t2 < t3)
+    (_h23 : t2 < t3)
     (hcol12 : BandCollision T P W t1 t2)
     (hcol13 : BandCollision T P W t1 t3) :
     T ≤ t2 ∧ T ≤ t3 ∧ t2 % P = t3 % P ∧
@@ -6676,6 +6676,338 @@ theorem minimal_bandCollision_and_col_minus_one_discrepancy_under_hcenter {T P t
   have hrefl := bandCollision_forces_center_false_and_col_plus_one_discrepancy hcenter hcol
   exact ⟨d, hd25, hcol, hrefl.1, hrefl.2.1, hrefl.2.2.1, hrefl.2.2.2.1⟩
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1j. Compensating-Discrepancy Control via Right-to-Left Transfer Across `hcenter`
+--      & Global Ceiling-Referenced Progress Across Refinement Branches
+--      (`0 sorryAx`, `0 Classical.choice`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- Spatial agreement of width `W` on the **right** half-plane (`columns +1, +2, ..., +W`)
+    between rows `t` and `u`. -/
+def RightBandAgree (W t u : Nat) : Prop :=
+  ∀ d : Nat, d < W → cell t ((d + 1 : Nat) : Int) = cell u ((d + 1 : Nat) : Int)
+
+/-- **Section 3 Proof-Mined Theorem 35bh (`0 sorry`, Constructive, `0 Classical.choice`) — Right-Half-Plane Cone Shrinkage & Column-`+1` Window Agreement Under `hcenter`**:
+    Because the center column `x = 0` separates `x ≥ 1` from `x ≤ -1` in the radius-1 Rule 30
+    stencil, under `hcenter` (`∀ step, T ≤ step → cell (step + P) 0 = cell step 0`) at phase-aligned
+    times `T ≤ t, u` (`t % P = u % P`):
+    1. (`rightBandAgree_succ_shrink_step`): `RightBandAgree (W + 1) t u` and `cell t 0 = cell u 0`
+       imply `RightBandAgree W (t + 1) (u + 1)`.
+    2. (`rightBandAgree_cone_shrink_phase_aligned`): `RightBandAgree (W + k) t u` implies
+       `RightBandAgree W (t + k) (u + k)` for all `k, W : Nat`.
+    3. (`rightBandAgree_implies_col_plus_one_sameWindow`): `RightBandAgree W t u` forces
+       `SameWindow (fun s => cell s 1) W t u` (`∀ k < W, cell (t + k) 1 = cell (u + k) 1`),
+       eliminating the compensating discrepancy `cell (t + k) 1 ≠ cell (u + k) 1` across `[0, W)`! -/
+theorem rightBandAgree_succ_shrink_step {W t u : Nat}
+    (hrightBand : RightBandAgree (W + 1) t u)
+    (hcenter0 : cell t 0 = cell u 0) :
+    RightBandAgree W (t + 1) (u + 1) := by
+  intro d hd
+  have hleft : cell t (((d + 1 : Nat) : Int) - 1) =
+      cell u (((d + 1 : Nat) : Int) - 1) := by
+    cases d with
+    | zero => exact hcenter0
+    | succ d' =>
+        have hidx : (((d' + 1 + 1 : Nat) : Int) - 1) = ((d' + 1 : Nat) : Int) := by omega
+        rw [hidx]
+        exact hrightBand d' (by omega)
+  have hmid : cell t ((d + 1 : Nat) : Int) = cell u ((d + 1 : Nat) : Int) :=
+    hrightBand d (by omega)
+  have hright : cell t (((d + 1 : Nat) : Int) + 1) =
+      cell u (((d + 1 : Nat) : Int) + 1) := by
+    have hidx : (((d + 1 : Nat) : Int) + 1) = ((d + 2 : Nat) : Int) := by omega
+    rw [hidx]
+    exact hrightBand (d + 1) (by omega)
+  change rule (cell t (((d + 1 : Nat) : Int) - 1))
+      (cell t ((d + 1 : Nat) : Int)) (cell t (((d + 1 : Nat) : Int) + 1)) =
+    rule (cell u (((d + 1 : Nat) : Int) - 1))
+      (cell u ((d + 1 : Nat) : Int)) (cell u (((d + 1 : Nat) : Int) + 1))
+  rw [hleft, hmid, hright]
+
+theorem rightBandAgree_cone_shrink_phase_aligned {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P) :
+    ∀ (k W : Nat),
+      RightBandAgree (W + k) t u →
+      RightBandAgree W (t + k) (u + k)
+  | 0, _W, hrightBand => by simpa using hrightBand
+  | k + 1, W, hrightBand => by
+      have hprev := rightBandAgree_cone_shrink_phase_aligned hcenter ht hu hphase k (W + 1)
+        (fun d hd => hrightBand d (by omega))
+      have hc := periodic_center_eq_of_phase_aligned hcenter ht hu hphase k
+      have hstep := rightBandAgree_succ_shrink_step hprev hc
+      simpa only [Nat.add_assoc] using hstep
+
+theorem rightBandAgree_implies_col_plus_one_sameWindow {T P W t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P)
+    (hrightBand : RightBandAgree W t u) :
+    SameWindow (fun s => cell s 1) W t u := by
+  intro k hk
+  have hshrink := rightBandAgree_cone_shrink_phase_aligned hcenter ht hu hphase k (W - k)
+    (fun d hd => hrightBand d (by omega))
+  exact hshrink 0 (by omega)
+
+/-- **Section 3 Proof-Mined Theorem 35bi (`0 sorry`, Constructive, `0 Classical.choice`) — Global Right-to-Left Transfer Across `hcenter`: `RightBandAgree W t u` Blocks Compensating Discrepancies and Forces `BandAgree W t u`**:
+    Despite Rule 30's one-way left-bijective asymmetry, under `hcenter` at phase-aligned times
+    `T ≤ t, u` (`t % P = u % P`), spatial agreement `RightBandAgree W t u` on the **right** band
+    (`+1 .. +W`) forces `cell (t + j) 1 = cell (u + j) 1` for all `j < W`, which completely blocks
+    the compensating-discrepancy case in `bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter`
+    and forces **both** `BandAgree W t u` on the **left** band (`-1 .. -W`) and
+    `SameWindow (fun s => cell s (-1)) W t u`! -/
+theorem rightBandAgree_blocks_compensating_discrepancy_and_forces_left_bandAgree {T P W t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P)
+    (hrightBand : RightBandAgree W t u) :
+    BandAgree W t u ∧ SameWindow (fun s => cell s (-1)) W t u := by
+  have hwin1 : SameWindow (fun s => cell s 1) W t u :=
+    rightBandAgree_implies_col_plus_one_sameWindow hcenter ht hu hphase hrightBand
+  have hband0 : BandAgree 0 t u := fun _ hd => by omega
+  have hsteps := (bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter
+    hcenter ht hu hphase W 0 hband0
+    (fun j hj => Or.inr (by simpa using hwin1 j hj))).1
+  have hbandW : BandAgree W t u := by simpa using hsteps
+  have hwinLeft : SameWindow (fun s => cell s (-1)) W t u :=
+    (bandAgree_iff_col_minus_one_sameWindow hcenter ht hu hphase W).mp hbandW
+  exact ⟨hbandW, hwinLeft⟩
+
+/-- **Section 3 Proof-Mined Theorem 35bj (`0 sorry`, Constructive, `0 Classical.choice`) — Universal `(u - 25)` Right-Band Non-Agreement & Horizon Bound Under `hcenter`**:
+    Transfers the universal `(u - 25)` left-subcone impossibility theorem across the periodic center
+    into the right half-plane: under `hcenter`, for EVERY phase-aligned pair `T ≤ t < u` with
+    `54 ≤ u` (`t % P = u % P`):
+    1. `RightBandAgree W t u` forces `W + 25 < u` (`0 < sub25HorizonGap W u`), and
+    2. `¬ RightBandAgree (u - 25) t u` holds unconditionally! -/
+theorem rightBandAgree_imp_add_twenty_five_lt_under_hcenter {T P W t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (hphase : t % P = u % P)
+    (hrightBand : RightBandAgree W t u) :
+    W + 25 < u ∧ 0 < sub25HorizonGap W u := by
+  have hu : T ≤ u := by omega
+  have hband : BandAgree W t u :=
+    (rightBandAgree_blocks_compensating_discrepancy_and_forces_left_bandAgree
+      hcenter ht hu hphase hrightBand).1
+  have hlt := bandAgree_imp_add_twenty_five_lt htu hu54 hband
+  unfold sub25HorizonGap
+  exact ⟨hlt, by omega⟩
+
+theorem universal_not_rightBandAgree_sub_twenty_five_under_hcenter {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (hphase : t % P = u % P) :
+    ¬ RightBandAgree (u - 25) t u := by
+  intro hrightBand
+  have hlt := (rightBandAgree_imp_add_twenty_five_lt_under_hcenter
+    hcenter ht htu hu54 hphase hrightBand).1
+  omega
+
+/-- **Section 3 Proof-Mined Theorem 35bk (`0 sorry`, Constructive, `0 Classical.choice`) — Compensating-Discrepancy Origin Theorem (`r_min ≤ d_min < u - 25`)**:
+    Proves constructively (`0 Classical.choice`) that whenever `BandCollision T P d t u` occurs at
+    left depth `d` under `hcenter`, its compensating discrepancy `cell (t + d) 1 ≠ cell (u + d) 1`
+    must originate from a minimal right-band spatial discrepancy at depth `r ≤ d`
+    (`RightBandAgree r t u ∧ BandAgree r t u ∧ cell t (r + 1) ≠ cell u (r + 1)`).
+    Consequently, for every phase-aligned pair `T ≤ t < u` (`54 ≤ u`), the first right-half-plane
+    discrepancy `r` occurs at depth `r ≤ d < u - 25` — at least as close to the center column as
+    the first left-half-plane collision `d`! -/
+theorem rightBandAgree_or_exists_minimal_discrepancy (t u : Nat) :
+    ∀ (W : Nat), RightBandAgree W t u ∨
+      (∃ r : Nat, r < W ∧ RightBandAgree r t u ∧
+        cell t ((r + 1 : Nat) : Int) ≠ cell u ((r + 1 : Nat) : Int))
+  | 0 => Or.inl (fun _ hd => by omega)
+  | W + 1 => by
+      rcases rightBandAgree_or_exists_minimal_discrepancy t u W with hW | ⟨r, hrW, hright, hne⟩
+      · by_cases heq : cell t ((W + 1 : Nat) : Int) = cell u ((W + 1 : Nat) : Int)
+        · left
+          intro d hd
+          by_cases hdW : d < W
+          · exact hW d hdW
+          · have hdEq : d = W := by omega
+            subst hdEq
+            exact heq
+        · exact Or.inr ⟨W, by omega, hW, heq⟩
+      · exact Or.inr ⟨r, by omega, hright, hne⟩
+
+theorem compensating_discrepancy_forces_earlier_right_band_discrepancy {T P d t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hcol : BandCollision T P d t u) :
+    ∃ r : Nat,
+      r ≤ d ∧
+      RightBandAgree r t u ∧
+      BandAgree r t u ∧
+      cell t ((r + 1 : Nat) : Int) ≠ cell u ((r + 1 : Nat) : Int) := by
+  rcases hcol with ⟨ht, hu, hphase, _hband_d, hne_d⟩
+  rcases rightBandAgree_or_exists_minimal_discrepancy t u (d + 1) with
+    hright_all | ⟨r, hrd, hright_r, hne_r⟩
+  · exfalso
+    have hband_succ : BandAgree (d + 1) t u :=
+      (rightBandAgree_blocks_compensating_discrepancy_and_forces_left_bandAgree
+        hcenter ht hu hphase hright_all).1
+    exact hne_d (hband_succ d (by omega))
+  · have hband_r : BandAgree r t u :=
+      (rightBandAgree_blocks_compensating_discrepancy_and_forces_left_bandAgree
+        hcenter ht hu hphase hright_r).1
+    exact ⟨r, by omega, hright_r, hband_r, hne_r⟩
+
+/-- **Section 3 Proof-Mined Theorem 35bl (`0 sorry`, Constructive, `0 Classical.choice`) — Global Ceiling-Referenced Gap Descent Across All Three Refinement Branches**:
+    Proves that for any three phase-aligned times `T ≤ t1 < t2 < t3` (`54 ≤ t3`, `t1 % P = t2 % P`,
+    `t1 % P = t3 % P`) agreeing on `BandAgree W`, the refined witness `(t', u')` at width `W + 1`
+    satisfies **strict global descent of the ceiling-referenced horizon gap `sub25HorizonGap W t3`
+    across ALL THREE branches**:
+    - `sub25HorizonGap (W + 1) u' < sub25HorizonGap W t3`, and
+    - `sub25HorizonGap (W + 1) u' + 1 ≤ sub25HorizonGap W t3`,
+    while in Branch 3 (where both `(t1, t2)` and `(t1, t3)` experience compensating collisions at
+    width `W`, yielding `(t', u') = (t2, t3)`), the pair span `u' - t'` also strictly decreases by
+    `t2 - t1` (`(u' - t') + (t2 - t1) = t3 - t1`). -/
+theorem three_way_refinement_global_ceiling_gap_strict_descent {T P W t1 t2 t3 : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht1 : T ≤ t1) (h12 : t1 < t2) (h23 : t2 < t3) (ht3_54 : 54 ≤ t3)
+    (hphase12 : t1 % P = t2 % P) (hphase13 : t1 % P = t3 % P)
+    (hband12 : BandAgree W t1 t2) (hband13 : BandAgree W t1 t3) :
+    ∃ t' u' : Nat,
+      t1 ≤ t' ∧ t' < u' ∧ u' ≤ t3 ∧ t' % P = u' % P ∧
+      BandAgree (W + 1) t' u' ∧
+      SameWindow (fun s => cell s (-1)) (W + 1) t' u' ∧
+      sub25HorizonGap (W + 1) u' < sub25HorizonGap W t3 ∧
+      sub25HorizonGap (W + 1) u' + 1 ≤ sub25HorizonGap W t3 ∧
+      (u' < t3 ∨ (u' = t3 ∧ (u' - t') + (t' - t1) = t3 - t1)) := by
+  obtain ⟨t', u', ht1', htu', hu3', hphase', hband', hwin'⟩ :=
+    three_way_bandAgree_refines_to_succ_width_and_window
+      hcenter ht1 h12 h23 hphase12 hphase13 hband12 hband13
+  have hlt_t3 : W + 25 < t3 :=
+    bandAgree_imp_add_twenty_five_lt (by omega) ht3_54 hband13
+  have hgap_lt : sub25HorizonGap (W + 1) u' < sub25HorizonGap W t3 := by
+    unfold sub25HorizonGap
+    omega
+  have hgap_le : sub25HorizonGap (W + 1) u' + 1 ≤ sub25HorizonGap W t3 := by
+    unfold sub25HorizonGap
+    omega
+  refine ⟨t', u', ht1', htu', hu3', hphase', hband', hwin', hgap_lt, hgap_le, ?_⟩
+  by_cases hu_eq : u' = t3
+  · exact Or.inr ⟨hu_eq, by omega⟩
+  · exact Or.inl (by omega)
+
+/-- Spatial boundary bit at column `-(W + 1)` used to partition a pool of times at width `W`. -/
+def poolBit (W t : Nat) : Bool :=
+  cell t (-((W + 1 : Nat) : Int))
+
+/-- Computable majority-branch pool refinement step at spatial column `-(W + 1)`:
+    partitions a pool `L : List Nat` of phase-aligned times into `L_true` and `L_false` by
+    `poolBit W t = cell t (-(W + 1))` and selects the larger subpool. -/
+def refinePoolStep (W : Nat) (L : List Nat) : List Nat :=
+  match decide ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length) with
+  | true => L.filter (poolBit W)
+  | false => L.filter (fun t => !(poolBit W t))
+
+/-- Iterated `m`-step computable pool refinement starting at width `W`. -/
+def refinePoolSteps : Nat → Nat → List Nat → List Nat
+  | _W, 0, L => L
+  | W, m + 1, L => refinePoolSteps (W + 1) m (refinePoolStep W L)
+
+/-- **Section 3 Proof-Mined Lemma 35bm (`0 sorry`, Constructive, `0 Classical.choice`) — Exact Pool Partition Conservation & Single-Step Global Refinement Invariants**:
+    For any `W : Nat` and `L : List Nat`:
+    1. (`filter_bool_length_sum`): `(L.filter p).length + (L.filter (fun x => !(p x))).length = L.length`.
+    2. (`refinePoolStep_invariants`):
+       - `L.length ≤ 2 * (refinePoolStep W L).length` (so `2 * k + 1 ≤ L.length → k + 1 ≤ (refinePoolStep W L).length`),
+       - Every `t ∈ refinePoolStep W L` satisfies `t ∈ L` (preserving any upper ceiling `t ≤ U`), and
+       - If all `t, u ∈ L` satisfy `BandAgree W t u`, then all `t, u ∈ refinePoolStep W L` satisfy
+         **`BandAgree (W + 1) t u`**! -/
+theorem filter_bool_length_sum (p : Nat → Bool) :
+    ∀ (L : List Nat),
+      (L.filter p).length + (L.filter (fun x => !(p x))).length = L.length
+  | [] => rfl
+  | a :: L => by
+      have ih := filter_bool_length_sum p L
+      cases hp : p a <;> simp [List.filter, hp] <;> omega
+
+theorem refinePoolStep_invariants (W : Nat) (L : List Nat) :
+    L.length ≤ 2 * (refinePoolStep W L).length ∧
+    (∀ t : Nat, t ∈ refinePoolStep W L → t ∈ L) ∧
+    ((∀ t u : Nat, t ∈ L → u ∈ L → BandAgree W t u) →
+      ∀ t u : Nat, t ∈ refinePoolStep W L → u ∈ refinePoolStep W L → BandAgree (W + 1) t u) := by
+  have hsum := filter_bool_length_sum (poolBit W) L
+  unfold refinePoolStep
+  cases hcmp : decide ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length)
+  · have hgt : ¬ ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length) :=
+      of_decide_eq_false hcmp
+    dsimp
+    refine ⟨by omega, ?_, ?_⟩
+    · intro t ht
+      exact (List.mem_filter.mp ht).1
+    · intro hbandW t u ht hu d hd
+      have ht_mem := (List.mem_filter.mp ht).1
+      have hu_mem := (List.mem_filter.mp hu).1
+      have ht_val := (List.mem_filter.mp ht).2
+      have hu_val := (List.mem_filter.mp hu).2
+      by_cases hdW : d < W
+      · exact hbandW t u ht_mem hu_mem d hdW
+      · have hdEq : d = W := by omega
+        rw [hdEq]
+        change poolBit W t = poolBit W u
+        revert ht_val hu_val
+        cases poolBit W t <;> cases poolBit W u <;> decide
+  · have hle : (L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length :=
+      of_decide_eq_true hcmp
+    dsimp
+    refine ⟨by omega, ?_, ?_⟩
+    · intro t ht
+      exact (List.mem_filter.mp ht).1
+    · intro hbandW t u ht hu d hd
+      have ht_mem := (List.mem_filter.mp ht).1
+      have hu_mem := (List.mem_filter.mp hu).1
+      have ht_val := (List.mem_filter.mp ht).2
+      have hu_val := (List.mem_filter.mp hu).2
+      by_cases hdW : d < W
+      · exact hbandW t u ht_mem hu_mem d hdW
+      · have hdEq : d = W := by omega
+        rw [hdEq]
+        change poolBit W t = poolBit W u
+        rw [ht_val, hu_val]
+
+/-- **Section 3 Proof-Mined Theorem 35bn (`0 sorry`, Constructive, `0 Classical.choice`) — Multi-Step Global Refinement Progress Across All Branches Under a Fixed Ceiling `U`**:
+    For EVERY `m : Nat`, `W : Nat`, and pool `L : List Nat` of phase-aligned times in `[T, U]`
+    pairwise agreeing on `BandAgree W`:
+    1. Every `t ∈ refinePoolSteps W m L` satisfies `t ∈ L` (so `T ≤ t ≤ U`, **never increasing the ceiling `U` across any branch**),
+    2. Every pair `t, u ∈ refinePoolSteps W m L` satisfies **`BandAgree (W + m) t u`**,
+    3. For every `u ∈ refinePoolSteps W m L` (with `u ≤ U`), the horizon gap satisfies the
+       **uniform `m`-step global reduction**:
+       `sub25HorizonGap (W + m) u ≤ sub25HorizonGap W U - m`, and
+    4. `L.length ≤ 2 ^ m * (refinePoolSteps W m L).length` (so `2 ^ m + 1 ≤ L.length → 2 ≤ (refinePoolSteps W m L).length`). -/
+theorem refinePoolSteps_global_horizon_gap_descent :
+    ∀ (m W : Nat) (L : List Nat),
+      L.length ≤ 2 ^ m * (refinePoolSteps W m L).length ∧
+      (∀ t : Nat, t ∈ refinePoolSteps W m L → t ∈ L) ∧
+      ((∀ t u : Nat, t ∈ L → u ∈ L → BandAgree W t u) →
+        ∀ t u : Nat, t ∈ refinePoolSteps W m L → u ∈ refinePoolSteps W m L → BandAgree (W + m) t u) ∧
+      (∀ U u : Nat, u ∈ refinePoolSteps W m L → u ≤ U →
+        sub25HorizonGap (W + m) u ≤ sub25HorizonGap W U - m)
+  | 0, W, L => by
+      refine ⟨by simp [refinePoolSteps], fun t ht => ht, ?_, ?_⟩
+      · intro hband t u ht hu
+        simpa using hband t u ht hu
+      · intro U u _hu huU
+        unfold sub25HorizonGap
+        omega
+  | m + 1, W, L => by
+      have hstep := refinePoolStep_invariants W L
+      have ih := refinePoolSteps_global_horizon_gap_descent m (W + 1) (refinePoolStep W L)
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · have hmul : 2 * (refinePoolStep W L).length ≤ 2 * (2 ^ m * (refinePoolSteps (W + 1) m (refinePoolStep W L)).length) :=
+          Nat.mul_le_mul_left 2 ih.1
+        have hpow : 2 ^ (m + 1) * (refinePoolSteps (W + 1) m (refinePoolStep W L)).length =
+            2 * (2 ^ m * (refinePoolSteps (W + 1) m (refinePoolStep W L)).length) := by
+          rw [Nat.pow_succ, Nat.mul_comm (2 ^ m) 2, Nat.mul_assoc]
+        dsimp [refinePoolSteps]
+        omega
+      · intro t ht
+        exact hstep.2.1 t (ih.2.1 t ht)
+      · intro hbandW t u ht hu
+        have hband1 := hstep.2.2 hbandW
+        have hband_m := ih.2.2.1 hband1 t u ht hu
+        have hid : (W + 1) + m = W + (m + 1) := by omega
+        rw [hid] at hband_m
+        exact hband_m
+      · intro U u _hu huU
+        unfold sub25HorizonGap
+        omega
+
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
@@ -6947,6 +7279,18 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms sub25HorizonGap_strict_decrease_of_fixed_pair_succ
 #print axioms bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter
 #print axioms minimal_bandCollision_and_col_minus_one_discrepancy_under_hcenter
+#print axioms rightBandAgree_succ_shrink_step
+#print axioms rightBandAgree_cone_shrink_phase_aligned
+#print axioms rightBandAgree_implies_col_plus_one_sameWindow
+#print axioms rightBandAgree_blocks_compensating_discrepancy_and_forces_left_bandAgree
+#print axioms rightBandAgree_imp_add_twenty_five_lt_under_hcenter
+#print axioms universal_not_rightBandAgree_sub_twenty_five_under_hcenter
+#print axioms rightBandAgree_or_exists_minimal_discrepancy
+#print axioms compensating_discrepancy_forces_earlier_right_band_discrepancy
+#print axioms three_way_refinement_global_ceiling_gap_strict_descent
+#print axioms filter_bool_length_sum
+#print axioms refinePoolStep_invariants
+#print axioms refinePoolSteps_global_horizon_gap_descent
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
