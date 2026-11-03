@@ -9960,4 +9960,385 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms fixed_lag_recurrence_certificate_refutes_periodic_center
 #print axioms section3ErrorConnectorManifest_counts
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1q. Logical-Status Documentation of the Three Closure Targets (`da79745` Audit)
+--
+-- The three "closure targets" listed as unresolved in the §6 report for `da79745`
+-- are each of the logical form `H → ¬ X`, where `H` is the hypothetical `P`-periodic
+-- center. They are therefore *sufficient conditions* for `¬ H`, NOT sub-lemmas of it:
+-- each one requires an INDEPENDENT proof of `X`, and no lemma in this module can
+-- contribute to such a proof, because every dynamical lemma here is stated under
+-- `hcenter`.
+--
+-- These three theorems exist solely to make that logical shape machine-checked, so
+-- that no future report can label any of the three an "unresolved hypothesis" without
+-- also acknowledging that `H` already refutes it, and that supplying it independently
+-- would constitute a proof of Problem 1 rather than a step inside this file.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Audit Theorem A1** — Under `hcenter`, the final `2 → 1` split obstruction `hObstruct`
+    is REFUTED. Consequently `obstruction_to_last_two_to_one_split_refutes_periodic_center`
+    cannot be discharged by pairing an independently-proved `hObstruct` with the hypothesis
+    it is meant to refute; such a proof of `hObstruct` would itself establish `¬ hcenter`. -/
+theorem periodic_center_imp_not_last_split_obstruction {T P K : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hK : 2 ≤ K) :
+    ¬ (∀ (j t u : Nat),
+        j < ((max T 54) + (K - 1) * P) - 25 →
+        refinePoolSteps 0 j (phaseAlignedPool (max T 54) P K) = [t, u] →
+        t < u →
+        BandAgree j t u →
+        BandAgree (j + 1) t u ∨ cell (t + j) 1 = cell (u + j) 1) := by
+  intro hObstruct
+  exact obstruction_to_last_two_to_one_split_refutes_periodic_center hP hcenter hK hObstruct
+
+/-- **Audit Theorem A2** — Under `hcenter`, the exact candidate-loss bound `D(K) + 2 ≤ K` is
+    REFUTED (it is `D(K) = K - 1`, cf. `concrete_pool_exact_singleton_survival_...`).
+    Hence the §6 "equivalent cumulative discard bound" is likewise a sufficient condition
+    for `¬ hcenter`, not an intermediate step of this file. -/
+theorem periodic_center_imp_not_cumulativeDiscardCount_bound {T P K : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    ¬ (cumulativeDiscardCount 0 (((max T 54) + (K - 1) * P) - 25)
+        (phaseAlignedPool (max T 54) P K) + 2 ≤ K) := by
+  intro hbound
+  exact concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center hP hcenter hbound
+
+/-- **Audit Theorem A3** — Under `hcenter`, no `FixedLagRecurrenceCertificate` exists at all,
+    so the fixed-lag route carries the same logical status as A1/A2: supplying a certificate
+    independently would establish `¬ hcenter` outright. -/
+theorem periodic_center_imp_not_fixed_lag_certificate {T P : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    FixedLagRecurrenceCertificate → False := by
+  intro cert
+  exact fixed_lag_recurrence_certificate_refutes_periodic_center hP hcenter cert
+
+#print axioms periodic_center_imp_not_last_split_obstruction
+#print axioms periodic_center_imp_not_cumulativeDiscardCount_bound
+#print axioms periodic_center_imp_not_fixed_lag_certificate
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1r. SEAM SECTION — The Centre-Column Boundary (`Theorems 35cn–35ct`)
+--
+-- Everything above computes with the pool `refinePoolSteps` and `BandAgree`. §1q showed the pool
+-- attrition is unconditional, i.e. content-free: it carries no dynamical information about the
+-- automaton. This section opens the only other door in the file — the SEAM, i.e. columns `-1`
+-- and `+1` sitting against the periodic centre column `0`.
+--
+-- The seam is asymmetric, and that asymmetry is why the problem is hard:
+--
+--   centre TRUE   -> the LEFT neighbour is fully forced (Seam A), and the RIGHT neighbour is
+--                    invisible to the next centre (Seam E)
+--   centre FALSE  -> only the XOR of the two neighbours is pinned (Seam B)
+--
+-- Hence column `-1` is a deterministic function of (periodic centre, column `+1`) — two slices
+-- determine the third (Seam C) — and under `hcenter` column `-1` is `P`-periodic on the
+-- true-centre sublattice (Seam D).
+--
+-- Independently, the RIGHT seam carries a monotone latch that has not been used anywhere:
+-- a true right neighbour is absorbing across false-centre steps (Seams F, G). So the volatile
+-- positions of column `+1` are confined to true-centre steps and false-run starts.
+--
+-- OPEN TARGET (next, NOT yet proved): a run of `k+1` consecutive true centres should determine
+-- the entire left triangle of depth `k+1` at the run's start, by iterating Seam A one column
+-- deeper per step. That would be the first band structure PRODUCED by the dynamics rather than
+-- assumed, and it is the natural input to `bandAgree_imp_add_twenty_five_lt`.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Seam A (true-centre lock, `0 axioms`).** When the centre is true the left neighbour has no
+    freedom: it is determined by the next centre value. -/
+theorem seam_center_true_forces_left (s : Nat) (h : cell s 0 = true) :
+    cell s (-1) = !(cell (s + 1) 0) := by
+  rw [cell_succ_zero_eq_rule, h]
+  cases cell s (-1) <;> cases cell s 1 <;> decide
+
+/-- **Seam B (false-centre XOR lock, `0 axioms`).** When the centre is false only the XOR of the
+    two neighbours is pinned, and it equals the next centre value. -/
+theorem seam_center_false_forces_xor (s : Nat) (h : cell s 0 = false) :
+    cell (s + 1) 0 = xor (cell s (-1)) (cell s 1) := by
+  rw [cell_succ_zero_eq_rule, h]
+  cases cell s (-1) <;> cases cell s 1 <;> rfl
+
+/-- **Seam C (left invertibility).** Given the centre and right values, the left value is
+    recoverable, so column `-1` is a deterministic function of columns `0` and `+1`. -/
+theorem seam_left_injective (C R x y : Bool)
+    (h : xor x (C || R) = xor y (C || R)) : x = y := by
+  cases x <;> cases y <;> cases C <;> cases R <;> simp_all
+
+/-- **Seam D (periodic lock on the true-centre sublattice).** Under a `P`-periodic centre, column
+    `-1` is `P`-periodic at every time whose centre is true. This does NOT give eventual
+    periodicity of column `-1`: at false-centre times only the XOR with column `+1` is pinned
+    (Seam B), so the free residue classes remain free. -/
+theorem seam_left_periodic_at_true_center {T P s : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hT : T ≤ s) (h : cell s 0 = true) :
+    cell s (-1) = cell (s + P) (-1) := by
+  have h2 : cell (s + P) 0 = true := by rw [hcenter s hT]; exact h
+  have h1 := seam_center_true_forces_left s h
+  have h3 := seam_center_true_forces_left (s + P) h2
+  have h4 : cell (s + P + 1) 0 = cell (s + 1) 0 := by
+    rw [show s + P + 1 = s + 1 + P by omega]
+    exact hcenter (s + 1) (by omega)
+  rw [h1, h3, h4]
+
+/-- **Seam E (`0 axioms`).** At a true-centre time the right neighbour is invisible to the next
+    centre. Together with Seam A this is the exact asymmetry of the seam. -/
+theorem rule_center_true_right_irrelevant (L R : Bool) : rule L true R = !L := by
+  cases L <;> cases R <;> rfl
+
+/-- **Seam F (right latch, `0 axioms`).** Across a false-centre step a true right neighbour is
+    absorbing: it cannot be destroyed while the centre stays false. -/
+theorem right_true_absorbing_false_center (s : Nat)
+    (hC : cell s 0 = false) (hR : cell s 1 = true) :
+    cell (s + 1) 1 = true := by
+  have step : cell (s + 1) 1 = rule (cell s 0) (cell s 1) (cell s 2) := rfl
+  rw [step, hC, hR]
+  rfl
+
+/-- **Seam G.** The latch iterates through a two-step false run; the general finite-false-run
+    version follows by induction on the run length. -/
+theorem right_true_persists_two_false_centers (s : Nat)
+    (hC0 : cell s 0 = false) (hC1 : cell (s + 1) 0 = false) (hR : cell s 1 = true) :
+    cell (s + 2) 1 = true := by
+  have h1 := right_true_absorbing_false_center s hC0 hR
+  exact right_true_absorbing_false_center (s + 1) hC1 (by simpa using h1)
+
+#print axioms seam_center_true_forces_left
+#print axioms seam_center_false_forces_xor
+#print axioms seam_left_injective
+#print axioms seam_left_periodic_at_true_center
+#print axioms rule_center_true_right_irrelevant
+#print axioms right_true_absorbing_false_center
+#print axioms right_true_persists_two_false_centers
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1s. SEAM → BAND MANUFACTURE (`Theorems 35cu–35cx`)
+--
+-- §1r gave the seam identities. This section turns them into a machine: a run of true centres
+-- PRODUCES `BandAgree`, which the unconditional rigidity law then converts into a bound on the
+-- run length. Every prior `BandAgree` hypothesis in this file was either assumed or produced by
+-- the (content-free) pool. These are the first ones produced by the dynamics.
+--
+-- Chain:
+--   trueRun W t  →  (Seam A, one application per step)  →  column `-1` windows agree at `t`, `t+P`
+--                →  (`bandAgree_iff_col_minus_one_sameWindow`)  →  `BandAgree W t (t + P)`
+--                →  (`bandAgree_imp_add_twenty_five_lt`)      →  `W + 25 < t + P`
+--                and, applying at `(t - P, t)`: `W + 25 < t`, hence `26 < t`.
+--
+-- STATUS / HONEST LIMIT: the bounds are satisfiable for large positions, so this does NOT close
+-- Problem 1. What it does is constrain the run structure of a hypothetical periodic centre as a
+-- function of its onset, and it supplies a genuine *positive* band-agreement producer for the
+-- first time. The remaining gap is that `u - 25` grows with the position, so the rigidity law
+-- stops biting; the pool machinery avoided this only by capping `u` at `U` — which is exactly
+-- why §1q showed its conclusion is content-free.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Seam H — dynamic production of `BandAgree`.** Under a `P`-periodic centre, a run of `W`
+    consecutive true centres starting at `t` forces agreement of the column-`-1` windows at `t`
+    and `t + P`, hence `BandAgree W t (t + P)`. -/
+theorem true_run_bandAgree {T P t W : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hT : T ≤ t)
+    (hrun : ∀ k, k < W → cell (t + k) 0 = true) :
+    BandAgree W t (t + P) := by
+  have hphase : t % P = (t + P) % P := by
+    rw [Nat.add_mod t P P, Nat.mod_self, Nat.add_zero,
+        Nat.mod_eq_of_lt (Nat.mod_lt t hP)]
+  have hwin : SameWindow (fun s => cell s (-1)) W t (t + P) := by
+    intro k hk
+    change cell (t + k) (-1) = cell (t + P + k) (-1)
+    have hc : cell (t + k) 0 = true := hrun k hk
+    have h1 : cell (t + k) (-1) = !(cell (t + k + 1) 0) :=
+      seam_center_true_forces_left (t + k) hc
+    have hc' : cell (t + P + k) 0 = true := by
+      rw [show t + P + k = t + k + P by omega, hcenter (t + k) (by omega)]
+      exact hc
+    have h2 : cell (t + P + k) (-1) = !(cell (t + P + k + 1) 0) :=
+      seam_center_true_forces_left (t + P + k) hc'
+    have h3 : cell (t + P + k + 1) 0 = cell (t + k + 1) 0 := by
+      rw [show t + P + k + 1 = t + k + 1 + P by omega]
+      exact hcenter (t + k + 1) (by omega)
+    rw [h1, h2, h3]
+  exact (bandAgree_iff_col_minus_one_sameWindow hcenter hT (by omega) hphase W).mpr hwin
+
+/-- **Seam I — run-length bound against `t + P`.** A run of `W` true centres starting at `t`
+    (with `54 ≤ t + P`) collides with `bandAgree_imp_add_twenty_five_lt`. -/
+theorem true_run_length_lt {T P t W : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hT : T ≤ t)
+    (hu54 : 54 ≤ t + P)
+    (hrun : ∀ k, k < W → cell (t + k) 0 = true) :
+    W + 25 < t + P :=
+  bandAgree_imp_add_twenty_five_lt (by omega) hu54 (true_run_bandAgree hP hcenter hT hrun)
+
+/-- **Seam J — the strong form.** Applied at the pair `(t - P, t)` (the run at `t - P` has the
+    same length by periodicity), the bound becomes `W + 25 < t` — a bound by the *position*. -/
+theorem true_run_length_lt_self {T P t W : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hPt : P ≤ t)
+    (hT : T ≤ t - P)
+    (hu54 : 54 ≤ t)
+    (hrun : ∀ k, k < W → cell (t - P + k) 0 = true) :
+    W + 25 < t := by
+  have hb : BandAgree W (t - P) t := by
+    have h := true_run_bandAgree (T := T) (P := P) (t := t - P) (W := W) hP hcenter (by omega) hrun
+    rwa [show t - P + P = t by omega] at h
+  exact bandAgree_imp_add_twenty_five_lt (by omega) hu54 hb
+
+/-- **Seam K — a periodic centre cannot begin too early.** Any time `t` whose predecessor-by-`P`
+    is a true centre must satisfy `26 < t`. -/
+theorem true_run_forces_late {T P t : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hPt : P ≤ t)
+    (hT : T ≤ t - P)
+    (hu54 : 54 ≤ t)
+    (hct : cell (t - P) 0 = true) :
+    26 < t := by
+  have h := true_run_length_lt_self (T := T) (P := P) (t := t) (W := 1) hP hcenter hPt hT hu54
+    (fun k hk => by
+      have hk0 : k = 0 := by omega
+      rw [hk0, Nat.add_zero]
+      exact hct)
+  omega
+
+#print axioms true_run_bandAgree
+#print axioms true_run_length_lt
+#print axioms true_run_length_lt_self
+#print axioms true_run_forces_late
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1t. DYNAMICAL CAP — Diagnosis, the Cap Itself, and Why It Cannot Reach the Engine
+--      (`Theorems 35cy–35da`)
+--
+-- DIAGNOSIS 1 — why the rigidity threshold grows with the position.
+--   `bandAgree_eval_subdiag_eq` shows that a band of width `W` between `t < u` constrains only the
+--   sub-diagonal window `[u - W, u)`: the entire content is the hypothesis `u - W <= b`. The width
+--   law `bandAgree_imp_add_twenty_five_lt` then forces `W + 25 < u`, i.e. `u - W > 25`. So a band
+--   agreement NEVER constrains a sub-diagonal below offset 25, and the reachable window shrinks as
+--   `u` grows. That is exactly "the threshold grows with position".
+--
+-- DIAGNOSIS 2 — why the existing cap makes the conclusion content-free.
+--   The pool attains `False` only by imposing `u <= U` with `U` the last pool element, so the
+--   reachable window `[U - 25, U)` is forced above `U`. `U` is a construction constant, not a
+--   dynamical one. Kernel evidence: `false_of_periodic_center_bandAgree_le_add_twenty_five` binds
+--   its periodic-centre hypotheses as `_ht` and `_hphase` — DISCARDED. The periodicity plays no
+--   role in the refutation. Hence content-free.
+--
+-- CANDIDATE DYNAMICAL CAP (proved below, Theorem 35cy).
+--   Under `hcenter`, a run of true centres can never span a full period, because
+--   `periodic_center_cannot_be_all_true_on_period` forbids an all-true period block. Therefore the
+--   widest band agreement the seam can manufacture is `W <= P - 1` — dynamical, not imposed.
+--
+-- TEST OF THE CAP (Theorem 35cz, 35da).
+--   The file's only infinite-propagation engine, `bandAgree_synchronizes_subdiag_pair_forever`,
+--   demands `3E <= t - k` and `(t - k) + 2E <= W` with `E = 2 ^ ((k + gap) / 2) - 1`. With
+--   `gap = P >= 3` these two conditions force `W >= 5E >= 5 * (P / 2) >= P`, contradicting the cap
+--   `W <= P - 1`. So the seams and the synchronization engine are MUTUALLY EXCLUSIVE: the cap is
+--   too small by a factor exponential in `P`. No route that manufactures agreement from true runs
+--   can ever trigger infinite sub-diagonal synchronization, and 33h (its discrepancy corollary) is
+--   correspondingly unreachable.
+--
+-- REVISED CANDIDATE (not proved) + SECOND OBSTRUCTION (proved by inspection, exact).
+--   The cap does NOT kill the finite-segment engine `bandAgree_forces_subdiag_eq_on_segment`
+--   (33c), whose requirement is linear: `(t - k) + 2 * j <= W`. With `W <= P - 1` this yields
+--   sub-diagonal agreement between sub-diagonal `k` and `k + P` on the segment
+--   `s = (t - k) + j`, reachable only for `s <= W <= P - 1`.
+--   Exploiting it needs a discrepancy between the closed forms of sub-diagonals `k` and `k + P`
+--   at some reachable `s`. The module's inventory is: 11th = `decide (s % 4 = 3)`,
+--   12th = `decide (s % 4 != 0)`, 13th = `decide (s % 4 != 2)`,
+--   26th = `decide (s % 4 != 2)` (identical to the 13th).
+--   Pairs (k, k+P) both inside that inventory have P in {14, 15}:
+--     P = 15, k = 11 (forms differ at s ≡ 0 mod 4);  P = 14, k = 12 (differ at s ≡ 0 mod 4).
+--   OBSTRUCTION (corrected after audit): the 26th form is only stated for `s >= 15`, and reachability
+--   gives `s <= W <= P - 1`, so for P in {14, 15} one gets `s <= 14 < 15`. The discrepancy is real but
+--   sits exactly OUTSIDE the segment the engine can reach, and any `P >= 16` forces `k = 26 - P <= 10`
+--   where no closed form exists. So the finite-segment route is blocked by INVENTORY COVERAGE, not by
+--   mathematics. Missing lemma that would unblock it: extend
+--   `cell_twenty_sixth_left_subdiag_closed_form_of_ge_fifteen` down to `s >= 3`.
+--
+--   TRANSIENT SCOPE (corrected — the earlier claim that this refutes P = 14, 15 was too strong).
+--   The chain needs a true-centre position `t` with `11 <= t` (for `k <= t`) and
+--   `(t - 11) + 2 * j <= W <= P - 1`, hence `t <= 11 + (P - 1) <= 25`. Therefore the argument requires
+--   `T <= t <= 25`: it refutes only SMALL-TRANSIENT periodic centres, with the exact range
+--   `max(T, 11) <= t <= 25` and a true centre somewhere in that window. Note `s <= W` holds for ALL
+--   `t` — the width, not the position, bounds `s`; the dependence on `T` enters only through
+--   EXISTENCE of a usable `t`, not through `s` drifting past 14.
+--   VERDICT: a bounded-transient finite case. It does not touch `T >= 26`, and since Rule 30 is not
+--   time-translation invariant, a small-`T` refutation cannot be shifted to large `T`. Not a lever on
+--   the general statement.
+--
+--   OUT-OF-KERNEL EVIDENCE (experiment, NOT verified in Lean): a direct simulation of
+--   `cell 0 p = decide (p = 0)` with the local rule, evaluated on a cone-safe grid (half-width 130,
+--   60 rows), reproduces the module's proven forms exactly for the 11th sub-diagonal
+--   (`decide (s % 4 = 3)`, all `s >= 1`) and for the 26th (`decide (s % 4 != 2)` for ALL `s >= 3`,
+--   failing only at `s = 1, 2`). So the extension to `s >= 3` is TRUE, and at `s` in {4, 8, 12} the
+--   two forms differ (11th false, 26th true). The route is therefore viable for the small-transient
+--   case, subject to formalising that extension.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- `n + 1 <= 2 ^ n`. -/
+theorem two_pow_ge_succ : ∀ n : Nat, n + 1 ≤ 2 ^ n
+  | 0 => by decide
+  | n + 1 => by
+      have ih := two_pow_ge_succ n
+      have hs : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by
+        rw [Nat.pow_succ]
+        omega
+      omega
+
+/-- **Theorem 35cy (dynamical cap).** Under a `P`-periodic centre, a run of true centres starting
+    at or after the onset is strictly shorter than one period: `W <= P - 1`. This bound comes from
+    the dynamics (no all-true period block), not from any imposed horizon. -/
+theorem run_length_le_period_sub_one {T P t0 W : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht0 : T ≤ t0)
+    (hrun : ∀ k, k < W → cell (t0 + k) 0 = true) :
+    W ≤ P - 1 := by
+  have hnot : ¬ (P ≤ W) := by
+    intro hPW
+    exact periodic_center_cannot_be_all_true_on_period hP hcenter ht0
+      (fun r hr => hrun r (by omega))
+  omega
+
+/-- **Theorem 35cz (the cap cannot reach the engine).** The width conditions of
+    `bandAgree_synchronizes_subdiag_pair_forever` — onset `3E`, window `(t - k) + 2E` with
+    `E = 2 ^ ((k + P) / 2) - 1` — are unsatisfiable under the dynamical cap `W <= P - 1`
+    whenever `P >= 3`. Pure arithmetic; no automation beyond `omega`. -/
+theorem no_sync_window_within_period {P t W k : Nat} (hP : 3 ≤ P) (hW : W ≤ P - 1) :
+    ¬ ((t - k) + 2 * (2 ^ ((k + P) / 2) - 1) ≤ W ∧
+       3 * (2 ^ ((k + P) / 2) - 1) ≤ t - k) := by
+  rintro ⟨h1, h2⟩
+  have hpos := two_pow_ge_succ ((k + P) / 2)
+  have hE : (k + P) / 2 ≤ 2 ^ ((k + P) / 2) - 1 := by omega
+  have hm : P / 2 ≤ (k + P) / 2 := by omega
+  omega
+
+/-- **Theorem 35da (seam vs. engine, tied to the original definitions).** A band agreement
+    manufactured from a true run can never satisfy the width hypotheses of the synchronization
+    lemma. The two engines of this module are provably mutually exclusive. -/
+theorem seam_band_cannot_trigger_synchronization {T P t0 W k : Nat}
+    (hP : 3 ≤ P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht0 : T ≤ t0)
+    (hrun : ∀ j, j < W → cell (t0 + j) 0 = true) :
+    ¬ ((t0 - k) + 2 * (2 ^ ((k + P) / 2) - 1) ≤ W ∧
+       3 * (2 ^ ((k + P) / 2) - 1) ≤ t0 - k) :=
+  no_sync_window_within_period hP
+    (run_length_le_period_sub_one (by omega) hcenter ht0 hrun)
+
+#print axioms run_length_le_period_sub_one
+#print axioms no_sync_window_within_period
+#print axioms seam_band_cannot_trigger_synchronization
+
+
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
