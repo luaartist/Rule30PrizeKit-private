@@ -27,6 +27,27 @@ Append-only. Existing entries are cross-referenced, not restated. New entries ar
 
 ---
 
+## Added after the uniform-baseline deviation test (2026-11-03) — `DEVIATION_TEST.md`
+
+Two more connectors. Both were mine, both would have shipped as findings, and neither was a coding bug — they were *analysis* bugs.
+
+| ID | Assumption probed | Where it breaks | Status |
+|---|---|---|---|
+| **`EC-BASELINE-MISMATCH`** | a "uniform baseline" can be compared using continuous formulae | the survivor rank is **discrete** on `K` points. Using `n/10` as the bin baseline produced a phantom U-shape (extremes "2.6× over", actually 1.19× and 0.92×); using `1/√12` as the sd baseline produced phantom over-dispersion (0.3737 "vs 0.2887", actual 0.3650). Two phantoms from one mistake | **NEW** — logged. Discrete distributions get discrete baselines, computed per configuration |
+| **`EC-ALIAS-COLLISION`** | any function name can be defined | `Measure` is a built-in alias for `Measure-Object`, and **aliases outrank functions** in PowerShell command resolution — so `function Measure` was silently never called and the probe reported 0 configurations | **NEW** — logged. Check `Get-Alias` before naming a function |
+
+Also recorded: `Measure-Object -StandardDeviation` is PowerShell 7+ and this host is 5.1; replaced with manual variance accumulation.
+
+### What these two cost
+
+Together they generated two false findings that read as interesting deviations: "boundary-seeking survivor position" and "over-dispersed rank distribution". Both collapsed once the baseline was discrete. **The rule: before reporting a deviation, compute the baseline by the same discrete procedure that generated the data** — enumerate the `K` admissible ranks per configuration, weight each by `1/K`, and sum.
+
+### And the deviation that survived
+
+`mean r` grouped by `t0` swings from **0.3003 (`t0=60`) to 0.6067 (`t0=54`)**, while grouping by `P` stays inside 0.42–0.52. Independence cannot be assumed — all 324 configurations come from one diagram — so this is a target, not a result. But it is the right kind of target: it says survivor position tracks **absolute time**, which is what "decided by the seam bits" predicts and what "decided by pool geometry" forbids.
+
+---
+
 ## Added after the notation test (2026-11-03) — `AUDIT.md` §A8
 
 The three observables (`collapseWidth`, `survivor`, `deficit`) were tested against the 14 traces before any correlation hunting. Result: 14/14 exact on every recorded quantity. The test then produced one new connector and upgraded two existing ones.

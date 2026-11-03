@@ -46,6 +46,8 @@ No violation in 324. So `splits ∈ [⌈log₂ K⌉, ⌈log₂ K⌉ + 2]` here: 
 
 Roughly `2.5·K` on average, but the minimum is **0 at every `K`** — there is no `K`-forced lower bound on the deficit. Against `P` the trend is weak and non-monotone (means 7.6, 14.1, 17.1, 20.6, 25.3, 23.7 for `P = 3…8`), so `K` dominates.
 
+> **RETRACTED 2026-11-03 — the growth is the baseline, not structure.** Under a uniform survivor, `E[DeficitS] = P(K−1)/2`, i.e. `2.75(K−1)` on this grid. Observed-vs-baseline ratios are **0.97–1.16** for every `K`. See `DEVIATION_TEST.md` §D1. The correct statement is only: *the minimum is 0 at every `K`; the mean tracks the uniform baseline to within 16 %.*
+
 ## F4. **The survivor has no positional bias — and this corrects my own claim**
 
 | statement | count (n = 324) |

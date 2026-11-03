@@ -1,0 +1,52 @@
+calibration OK: cell(14,-3) = True
+
+configurations with a surviving singleton: 324
+
+D1. mean DeficitS vs uniform baseline 2.75*(K-1)
+   K= 2  observed=  3.19  baseline=  2.75  delta=  0.44  ratio= 1.16
+   K= 3  observed=  5.67  baseline=  5.50  delta=  0.17  ratio= 1.03
+   K= 4  observed=  8.75  baseline=  8.25  delta=  0.50  ratio= 1.06
+   K= 5  observed= 11.00  baseline= 11.00  delta=  0.00  ratio= 1.00
+   K= 6  observed= 14.97  baseline= 13.75  delta=  1.22  ratio= 1.09
+   K= 8  observed= 21.83  baseline= 19.25  delta=  2.58  ratio= 1.13
+   K=10  observed= 23.94  baseline= 24.75  delta= -0.81  ratio= 0.97
+   K=12  observed= 32.06  baseline= 30.25  delta=  1.81  ratio= 1.06
+   K=16  observed= 41.22  baseline= 41.25  delta= -0.03  ratio= 1.00
+
+D2. normalised rank r in [0,1]
+   mean r = 0.4761   baseline 0.5000
+   sd     = 0.3737   baseline 0.3650   (discrete-uniform mixture, not 1/sqrt(12)=0.2887)
+
+D3. decile histogram of r  (baseline is the DISCRETE uniform rank, computed per K)
+   [0.0,0.1)  obs=  84  exp=  70.8  ratio= 1.19
+   [0.1,0.2)  obs=  16  exp=  13.4  ratio= 1.20
+   [0.2,0.3)  obs=  23  exp=  28.8  ratio= 0.80
+   [0.3,0.4)  obs=  17  exp=  17.9  ratio= 0.95
+   [0.4,0.5)  obs=  20  exp=  21.6  ratio= 0.93
+   [0.5,0.6)  obs=  27  exp=  32.6  ratio= 0.83
+   [0.6,0.7)  obs=  25  exp=  26.1  ratio= 0.96
+   [0.7,0.8)  obs=  26  exp=  20.6  ratio= 1.27
+   [0.8,0.9)  obs=  21  exp=  21.6  ratio= 0.97
+   [0.9,1.0)  obs=  65  exp=  70.8  ratio= 0.92
+
+D4. survivor = pool top
+   observed 62/324 = 19.1%   expected under uniformity 65.6 = 20.2%
+   rank = 0 (earliest candidate): observed 77  expected 65.6
+   rank = K-1 (latest candidate): observed 62  expected 65.6
+   either endpoint: observed 139/324 = 42.9%   expected 131.1 = 40.5%
+
+D5. mean normalised rank by parameter (looking for dependence)
+   by t0:
+     t0= 54  mean r=0.6067  n=54
+     t0= 57  mean r=0.4959  n=54
+     t0= 60  mean r=0.3003  n=54
+     t0= 63  mean r=0.5449  n=54
+     t0= 66  mean r=0.5030  n=54
+     t0= 75  mean r=0.4058  n=54
+   by P:
+     P= 3   mean r=0.5160  n=54
+     P= 4   mean r=0.4261  n=54
+     P= 5   mean r=0.5075  n=54
+     P= 6   mean r=0.5220  n=54
+     P= 7   mean r=0.4227  n=54
+     P= 8   mean r=0.4623  n=54
