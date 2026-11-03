@@ -64,102 +64,13 @@ theorem one_free_bit_conjecture {T P : Nat} (hP : 1 < P)
   Case-splitting the two `Bool` values first eliminates `by_contra` and yields a choice-free
   determinism lemma (`occursThen_ofFn`, `determined_of_not_rightSpecial`, and
   `predictiveWindow_of_not_rightSpecial` all land at `[propext]` only — `0 sorryAx`,
-  `0 Classical.choice`, `0 Quot.sound`). -/
-
-/-- The word `w` occurs in `b` at some position `i` and is followed there by the letter `a`.
-    Ported verbatim from `equivalents/Rule30Equivalents/WordsAutomata.lean:434`. -/
-def OccursThen (b : Nat → Bool) (w : List Bool) (a : Bool) : Prop :=
-  ∃ i : Nat, (∀ j (hj : j < w.length), b (i + j) = w[j]) ∧ b (i + w.length) = a
-
-/-- `w` is a right-special factor of `b`: both `w 0` and `w 1` occur in `b`.
-    Ported verbatim from `equivalents/Rule30Equivalents/WordsAutomata.lean:438`. -/
-def RightSpecial (b : Nat → Bool) (w : List Bool) : Prop :=
-  OccursThen b w false ∧ OccursThen b w true
-
-/-- **Theorem 35dq — Window-occurrence witness (`[propext]`, `0 Classical.choice`).**
-    The window of length `n` at position `i` occurs at `i`, followed by `b (i + n)`.
-    Core port of `WordsAutomata.occursThen_ofFn` (`WordsAutomata.lean:442`). -/
-theorem occursThen_ofFn (b : Nat → Bool) (i n : Nat) :
-    OccursThen b (List.ofFn fun j : Fin n => b (i + j.val)) (b (i + n)) :=
-  ⟨i, fun _ hj => (List.getElem_ofFn hj).symm,
-    congrArg (fun k => b (i + k)) List.length_ofFn⟩
-
-/-- **Theorem 35dr — Determinism from absence of right-special factors (`[propext]`, `0 Classical.choice`).**
-    If no word of length `n` is right-special, the letter after a window of length `n` is a
-    function of the window.
-    Constructive port of `WordsAutomata.determined_of_not_rightSpecial` (`WordsAutomata.lean:448`):
-    case-splitting `b (i + n)` and `b (i' + n)` before contradiction eliminates `by_contra` and
-    `Classical.choice`. -/
-theorem determined_of_not_rightSpecial {b : Nat → Bool} {n : Nat}
-    (h : ¬ ∃ w : List Bool, w.length = n ∧ RightSpecial b w) {i i' : Nat}
-    (hw : ∀ j < n, b (i + j) = b (i' + j)) : b (i + n) = b (i' + n) := by
-  let w : List Bool := List.ofFn fun j : Fin n => b (i' + j.val)
-  have h1 : OccursThen b w (b (i + n)) :=
-    ⟨i, fun j hj =>
-      (hw j (Nat.lt_of_lt_of_eq hj List.length_ofFn)).trans
-        (List.getElem_ofFn hj).symm,
-      congrArg (fun k => b (i + k)) List.length_ofFn⟩
-  have h2 : OccursThen b w (b (i' + n)) := occursThen_ofFn b i' n
-  cases hb : b (i + n) <;> cases hb' : b (i' + n)
-  · rfl
-  · rw [hb] at h1
-    rw [hb'] at h2
-    exact False.elim (h ⟨w, List.length_ofFn, ⟨h1, h2⟩⟩)
-  · rw [hb] at h1
-    rw [hb'] at h2
-    exact False.elim (h ⟨w, List.length_ofFn, ⟨h2, h1⟩⟩)
-  · rfl
-
-/-- **Theorem 35ds — Bridge to `Rule30GeneralPeriod.PredictiveWindow` (`[propext]`, `0 Classical.choice`).**
-    Absence of right-special words of length `n` is immediately `PredictiveWindow b 0 n`. -/
-theorem predictiveWindow_of_not_rightSpecial {b : Nat → Bool} {n : Nat}
-    (h : ¬ ∃ w : List Bool, w.length = n ∧ RightSpecial b w) :
-    PredictiveWindow b 0 n :=
-  fun _ _ _ _ hw => determined_of_not_rightSpecial h hw
-
-#print axioms occursThen_ofFn
-#print axioms determined_of_not_rightSpecial
-#print axioms predictiveWindow_of_not_rightSpecial
-
-/-- **Theorem 35dt — H4 × 35do Single-Phase Specialization (`[RESTATEMENT]`, `0 sorryAx`, `0 Classical.choice`).**
-    Verdict: **restatement (vocabulary specialization of `35dc` + `35do`, not new mathematics)**.
-    When `r < P` is the unique false phase in the period block (`hone`), `35dc` and `35do`
-    collapse the universal quantifier over all false phases to the single decimated sequence
-    `fun m => cell (T + r + m * P) 1`. -/
-theorem one_free_bit_iff_decimated_col_plus_one {T P r : Nat} (hP : 0 < P)
-    (hcenter : ∀ s, T ≤ s → cell (s + P) 0 = cell s 0)
-    (hr : r < P) (hc : cell (T + r) 0 = false)
-    (huniq : ∀ r', r' < P → cell (T + r') 0 = false → r' = r) :
-    EventuallyPeriodic (fun n => cell n (-1)) ↔
-      EventuallyPeriodic (fun m => cell (T + r + m * P) 1) := by
-  rw [← or_center_neighbour_iff_col_minus_one hP hcenter,
-      center_or_neighbour_iff_false_phases hP hcenter]
-  constructor
-  · intro hall
-    exact hall r hr hc
-  · intro hdec r' hr' hc'
-    rw [huniq r' hr' hc']
-    exact hdec
-
-/-- **Theorem 35du — H4 Single-False-Phase Nonperiodicity (`[RESTATEMENT]`, `0 sorryAx`, `0 Classical.choice`).**
-    Verdict: **restatement (direct specialization of `35dp` via `huniq`, not a new lever)**.
-    Under `hcenter` and a unique false phase `r < P`, the single decimated sequence
-    `fun m => cell (T + r + m * P) 1` cannot be eventually periodic. -/
-theorem not_eventuallyPeriodic_decimated_of_one_free_bit {T P r : Nat} (hP : 0 < P)
-    (hcenter : ∀ s, T ≤ s → cell (s + P) 0 = cell s 0)
-    (huniq : ∀ r', r' < P → cell (T + r') 0 = false → r' = r) :
-    ¬ EventuallyPeriodic (fun m => cell (T + r + m * P) 1) := by
-  intro hdec
-  apply false_of_false_phases_decimated hP hcenter
-  intro r' hr' hc'
-  rw [huniq r' hr' hc']
-  exact hdec
-
-#print axioms one_free_bit_iff_decimated_col_plus_one
-#print axioms not_eventuallyPeriodic_decimated_of_one_free_bit
+  `0 Classical.choice`, `0 Quot.sound`), now promoted byte-identically from bench commit `861c4e0`
+  into `§1w` (`Theorems 35dq–35du`) of `ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean`. -/
 
 /-- Forward closure lemma (`WordsAutomata.lean:474–477` + `Rule30PredictiveWindow.lean:43`):
-    if no word of length `n` is right-special in `b`, then `b` is eventually periodic. -/
+    if no word of length `n` is right-special in `b`, then `b` is eventually periodic.
+    (Kept on the bench because `eventuallyPeriodic_of_predictive_window` uses `Rule30Jen.pigeonhole`,
+    which touches `Classical.byContradiction`.) -/
 theorem eventuallyPeriodic_of_not_rightSpecial {b : Nat → Bool} {n : Nat}
     (h : ¬ ∃ w : List Bool, w.length = n ∧ RightSpecial b w) :
     EventuallyPeriodic b :=
