@@ -10687,6 +10687,83 @@ theorem all_residues_iff_eventuallyPeriodic {f : Nat → Bool} {P : Nat} (hP : 0
 #print axioms eventuallyPeriodic_of_all_residues
 #print axioms all_residues_iff_eventuallyPeriodic
 
+/-! ### 35dm–35dp. The corrected `§1u` form: decimation over every false phase -/
+
+/-- On a false-centre phase the centre is false all along that class. -/
+theorem center_shifted_false {T P r n : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hc : cell (T + r) 0 = false) :
+    cell (T + r + n * P) 0 = false := by
+  have hp := periodic_mul (f := fun s => cell s 0) (T := T) (P := P) hcenter n (T + r) (by omega)
+  rw [hp, hc]
+
+/-- On a true-centre phase the centre is true all along that class. -/
+theorem center_shifted_true {T P r n : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hc : cell (T + r) 0 = true) :
+    cell (T + r + n * P) 0 = true := by
+  have hp := periodic_mul (f := fun s => cell s 0) (T := T) (P := P) hcenter n (T + r) (by omega)
+  rw [hp, hc]
+
+/-- **Theorem 35do — the corrected restatement of `§1u`.** `e.p.(c || r)` holds iff column `+1`
+    is eventually periodic on **every** false-centre phase. Quantifying all phases (not one) is
+    what makes this an equivalence rather than a sufficient condition; it is a restatement of 35dc,
+    not new ground. -/
+theorem center_or_neighbour_iff_false_phases {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    EventuallyPeriodic (fun n => cell n 0 || cell n 1) ↔
+      ∀ r, r < P → cell (T + r) 0 = false →
+        EventuallyPeriodic (fun n => cell (T + r + n * P) 1) := by
+  constructor
+  · intro hM r _hc hf
+    have hdec := residue_class_eventuallyPeriodic hM P (T + r)
+    have heq : (fun n => cell (T + r + n * P) 0 || cell (T + r + n * P) 1)
+        = (fun n => cell (T + r + n * P) 1) := by
+      funext n
+      rw [center_shifted_false hcenter hf]
+      rfl
+    rwa [heq] at hdec
+  · intro h
+    have hshift : EventuallyPeriodic (fun n => cell (T + n) 0 || cell (T + n) 1) := by
+      refine (all_residues_iff_eventuallyPeriodic
+        (f := fun m => cell (T + m) 0 || cell (T + m) 1) hP).mpr ?_
+      intro r hr
+      by_cases hc : cell (T + r) 0 = false
+      · have hres := h r hr hc
+        have heq : (fun n => cell (T + (r + n * P)) 0 || cell (T + (r + n * P)) 1)
+            = (fun n => cell (T + r + n * P) 1) := by
+          funext n
+          have e : T + (r + n * P) = T + r + n * P := by omega
+          rw [e, center_shifted_false hcenter hc]
+          rfl
+        rwa [heq]
+      · have hcT : cell (T + r) 0 = true := by
+          cases h : cell (T + r) 0
+          · exact absurd h hc
+          · rfl
+        refine ⟨0, 1, by decide, ?_⟩
+        intro n _
+        have e1 : T + (r + (n + 1) * P) = T + r + (n + 1) * P := by omega
+        have e2 : T + (r + n * P) = T + r + n * P := by omega
+        show (cell (T + (r + (n + 1) * P)) 0 || cell (T + (r + (n + 1) * P)) 1)
+            = (cell (T + (r + n * P)) 0 || cell (T + (r + n * P)) 1)
+        rw [e1, e2, center_shifted_true hcenter hcT, center_shifted_true hcenter hcT]
+        rfl
+    exact (shift_eventuallyPeriodic_iff (fun m => cell m 0 || cell m 1) T).mpr hshift
+
+/-- **Theorem 35dp — the closure with the corrected hypothesis.** -/
+theorem false_of_false_phases_decimated {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (h : ∀ r, r < P → cell (T + r) 0 = false →
+           EventuallyPeriodic (fun n => cell (T + r + n * P) 1)) : False :=
+  false_of_or_center_neighbour_eventuallyPeriodic hP hcenter
+    ((center_or_neighbour_iff_false_phases hP hcenter).mpr h)
+
+#print axioms center_shifted_false
+#print axioms center_shifted_true
+#print axioms center_or_neighbour_iff_false_phases
+#print axioms false_of_false_phases_decimated
+
 
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

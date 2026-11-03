@@ -192,3 +192,69 @@ theorem eventuallyPeriodic_of_residues_uniform {f : Nat → Bool} {P Q S : Nat}
     (h : ∀ r, r < P → ∀ n, S ≤ n → f (r + (n + Q) * P) = f (r + n * P)) :
     EventuallyPeriodic f := by
   sorry
+
+/-! ### 7. The corrected §1u form — phase decimation -/
+
+/-- On a false-centre phase, the centre stays false all along the class. -/
+theorem center_shifted_false {T P r n : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hc : cell (T + r) 0 = false) :
+    cell (T + r + n * P) 0 = false := by
+  have hp := periodic_mul hcenter n (T + r) (by omega)
+  rw [hp, hc]
+
+/-- On a true-centre phase, the centre stays true all along the class. -/
+theorem center_shifted_true {T P r n : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hc : cell (T + r) 0 = true) :
+    cell (T + r + n * P) 0 = true := by
+  have hp := periodic_mul hcenter n (T + r) (by omega)
+  rw [hp, hc]
+
+theorem center_or_neighbour_iff_false_phases {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    EventuallyPeriodic (fun n => cell n 0 || cell n 1) ↔
+      ∀ r, r < P → cell (T + r) 0 = false →
+        EventuallyPeriodic (fun n => cell (T + r + n * P) 1) := by
+  constructor
+  · intro hM r _hc hf
+    have hdec := residue_class_eventuallyPeriodic hM P (T + r)
+    have heq : (fun n => cell (T + r + n * P) 0 || cell (T + r + n * P) 1)
+        = (fun n => cell (T + r + n * P) 1) := by
+      funext n
+      rw [center_shifted_false hcenter hf]
+      rfl
+    rwa [heq] at hdec
+  · intro h
+    have hshift : EventuallyPeriodic (fun n => cell (T + n) 0 || cell (T + n) 1) := by
+      refine (all_residues_iff_eventuallyPeriodic
+        (f := fun m => cell (T + m) 0 || cell (T + m) 1) hP).mpr ?_
+      intro r hr
+      by_cases hc : cell (T + r) 0 = false
+      · have hres := h r hr hc
+        have heq : (fun n => cell (T + (r + n * P)) 0 || cell (T + (r + n * P)) 1)
+            = (fun n => cell (T + r + n * P) 1) := by
+          funext n
+          have e : T + (r + n * P) = T + r + n * P := by omega
+          rw [e, center_shifted_false hcenter hc]
+          rfl
+        rwa [heq]
+      · have hcT : cell (T + r) 0 = true := by cases cell (T + r) 0 <;> simp_all
+        refine ⟨0, 1, by decide, ?_⟩
+        intro n _
+        have e1 : T + (r + (n + 1) * P) = T + r + (n + 1) * P := by omega
+        have e2 : T + (r + n * P) = T + r + n * P := by omega
+        show (cell (T + (r + (n + 1) * P)) 0 || cell (T + (r + (n + 1) * P)) 1)
+            = (cell (T + (r + n * P)) 0 || cell (T + (r + n * P)) 1)
+        rw [e1, e2, center_shifted_true hcenter hcT, center_shifted_true hcenter hcT]
+        rfl
+    exact (shift_eventuallyPeriodic_iff (fun m => cell m 0 || cell m 1) T).mpr hshift
+
+/-! ### 8. Closure -/
+
+theorem false_of_false_phases_decimated {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (h : ∀ r, r < P → cell (T + r) 0 = false →
+           EventuallyPeriodic (fun n => cell (T + r + n * P) 1)) : False :=
+  false_of_or_center_neighbour_eventuallyPeriodic hP hcenter
+    ((center_or_neighbour_iff_false_phases hP hcenter).mpr h)
