@@ -6046,6 +6046,636 @@ theorem not_onsetControlledWallWitness (T P : Nat) :
   rintro ⟨K, T_wall, W, t, u, hwall, _ht, hcone, honset, hwidth, _hphase, hband⟩
   exact not_bandAgree_of_allTrueSubdiagWall hwall honset hcone hwidth hband
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1h. Mechanism 2 & Mechanism 1 Analysis (`MSG-149`): Unconditional Left-Bijective Backward
+--      Sub-Diagonal Synchronization Descent & Same-Subdiagonal Periodicity Transfer
+--      (`0 sorryAx`, `0 Classical.choice`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Section 3 Proof-Mined Lemma 35aq (`0 sorry`, Constructive, `0 Classical.choice`) — Two Consecutive All-`true` Sub-Diagonals Force Predecessor Sub-Diagonal All-`false`**:
+    If sub-diagonal `m + 1` and sub-diagonal `m + 2` are both identically `true` for all `u ≥ t0`,
+    then `subdiag_step_eq_rule m` (`rule l true true = !l`) forces sub-diagonal `m` to be identically
+    `false` for all `u ≥ t0 + 2`. -/
+theorem two_consecutive_all_true_forces_pred_all_false {m t0 : Nat}
+    (ht1 : ∀ u : Nat, t0 ≤ u → cell (u + (m + 1)) (-(u : Int)) = true)
+    (ht2 : ∀ u : Nat, t0 ≤ u → cell (u + (m + 2)) (-(u : Int)) = true) :
+    ∀ u : Nat, t0 + 2 ≤ u → cell (u + m) (-(u : Int)) = false := by
+  intro u hu
+  have hrule := subdiag_step_eq_rule m (u - 2)
+  have hid2 : (u - 2) + 2 = u := by omega
+  have hid1 : (u - 2) + 1 = u - 1 := by omega
+  rw [hid2, hid1] at hrule
+  have h1 : cell ((u - 1) + (m + 1)) (-((u - 1 : Nat) : Int)) = true := ht1 (u - 1) (by omega)
+  have h2a : cell ((u - 1) + (m + 2)) (-((u - 1 : Nat) : Int)) = true := ht2 (u - 1) (by omega)
+  have h2b : cell ((u - 2) + (m + 2)) (-((u - 2 : Nat) : Int)) = true := ht2 (u - 2) (by omega)
+  rw [h1, h2a, h2b] at hrule
+  revert hrule
+  cases cell (u + m) (-(u : Int)) <;> decide
+
+/-- **Section 3 Proof-Mined Lemma 35ar (`0 sorry`, Constructive, `0 Classical.choice`) — All-`false` Plus All-`true` Sub-Diagonals Force Predecessor Sub-Diagonal All-`false`**:
+    If sub-diagonal `m + 1` is identically `false` for all `u ≥ t0` and sub-diagonal `m + 2` is
+    identically `true` for all `u ≥ t0`, then `subdiag_step_eq_rule m` (`rule l false true = !l`)
+    forces sub-diagonal `m` to be identically `false` for all `u ≥ t0 + 2`. -/
+theorem all_false_and_all_true_forces_pred_all_false {m t0 : Nat}
+    (hf1 : ∀ u : Nat, t0 ≤ u → cell (u + (m + 1)) (-(u : Int)) = false)
+    (ht2 : ∀ u : Nat, t0 ≤ u → cell (u + (m + 2)) (-(u : Int)) = true) :
+    ∀ u : Nat, t0 + 2 ≤ u → cell (u + m) (-(u : Int)) = false := by
+  intro u hu
+  have hrule := subdiag_step_eq_rule m (u - 2)
+  have hid2 : (u - 2) + 2 = u := by omega
+  have hid1 : (u - 2) + 1 = u - 1 := by omega
+  rw [hid2, hid1] at hrule
+  have h1 : cell ((u - 1) + (m + 1)) (-((u - 1 : Nat) : Int)) = false := hf1 (u - 1) (by omega)
+  have h2a : cell ((u - 1) + (m + 2)) (-((u - 1 : Nat) : Int)) = true := ht2 (u - 1) (by omega)
+  have h2b : cell ((u - 2) + (m + 2)) (-((u - 2 : Nat) : Int)) = true := ht2 (u - 2) (by omega)
+  rw [h1, h2a, h2b] at hrule
+  revert hrule
+  cases cell (u + m) (-(u : Int)) <;> decide
+
+/-- **Section 3 Proof-Mined Lemma 35as (`0 sorry`, Constructive, `0 Classical.choice`) — Two Consecutive All-`false` Sub-Diagonals Force Predecessor Sub-Diagonal All-`false`**:
+    If sub-diagonal `m + 1` and sub-diagonal `m + 2` are both identically `false` for all `u ≥ t0`,
+    then `all_zero_subdiag_forces_parent_shift_eq` forces sub-diagonal `m` to be identically `false`
+    for all `u ≥ t0 + 2`. -/
+theorem two_consecutive_all_false_forces_pred_all_false {m t0 : Nat}
+    (hf1 : ∀ u : Nat, t0 ≤ u → cell (u + (m + 1)) (-(u : Int)) = false)
+    (hf2 : ∀ u : Nat, t0 ≤ u → cell (u + (m + 2)) (-(u : Int)) = false) :
+    ∀ u : Nat, t0 + 2 ≤ u → cell (u + m) (-(u : Int)) = false := by
+  intro u hu
+  have hshift := all_zero_subdiag_forces_parent_shift_eq hf2 (u - 2) (by omega)
+  have hid2 : (u - 2) + 2 = u := by omega
+  have hid1 : (u - 2) + 1 = u - 1 := by omega
+  rw [hid2, hid1] at hshift
+  rw [hshift]
+  exact hf1 (u - 1) (by omega)
+
+/-- **Section 3 Proof-Mined Theorem 35at (`0 sorry`, Constructive, `0 Classical.choice`) — Universal Impossibility of Two Consecutive All-`false` Left Sub-Diagonals**:
+    For EVERY `m : Nat` and EVERY onset `t0 : Nat`, sub-diagonals `m` and `m + 1` cannot both be
+    identically `false` for all `u ≥ t0` (descending by induction on `m` to `m = 0`, where
+    `cell_left_edge` is `true`). -/
+theorem no_two_consecutive_all_false_subdiags :
+    ∀ (m t0 : Nat),
+      (∀ u : Nat, t0 ≤ u → cell (u + m) (-(u : Int)) = false) →
+      (∀ u : Nat, t0 ≤ u → cell (u + (m + 1)) (-(u : Int)) = false) →
+      False
+  | 0, t0, hf0, _hf1 => by
+      have h0 := hf0 t0 (Nat.le_refl t0)
+      have htrue := cell_left_edge t0
+      rw [Nat.add_zero] at h0
+      rw [h0] at htrue
+      exact Bool.noConfusion htrue
+  | m + 1, t0, hf1, hf2 => by
+      have hf0 : ∀ u : Nat, t0 + 2 ≤ u → cell (u + m) (-(u : Int)) = false :=
+        two_consecutive_all_false_forces_pred_all_false hf1 hf2
+      have hf1' : ∀ u : Nat, t0 + 2 ≤ u → cell (u + (m + 1)) (-(u : Int)) = false :=
+        fun u hu => hf1 u (by omega)
+      exact no_two_consecutive_all_false_subdiags m (t0 + 2) hf0 hf1'
+
+/-- **Section 3 Proof-Mined Theorem 35au (`0 sorry`, Constructive, `0 Classical.choice`) — Universal Impossibility of Two Consecutive All-`true` Left Sub-Diagonals Beyond the Left Edge (`d > 0`)**:
+    For EVERY positive offset `d > 0` (`1 ≤ d`) and EVERY onset `t0 : Nat`, sub-diagonals `d` and
+    `d + 1` cannot both be identically `true` for all `u ≥ t0`!
+    - At `d = 1`, `d + 1 = 2` contradicts `cell_second_left_subdiag_all` (`cell (t0 + 2) (-t0) = false`).
+    - At `d = m + 2`, Lemmas 35aq and 35ar force sub-diagonals `m + 1` and `m` to be all-`false`
+      from `t0 + 4`, contradicting `no_two_consecutive_all_false_subdiags`! -/
+theorem no_two_consecutive_all_true_subdiags_of_pos {d t0 : Nat} (hd : 0 < d)
+    (ht1 : ∀ u : Nat, t0 ≤ u → cell (u + d) (-(u : Int)) = true)
+    (ht2 : ∀ u : Nat, t0 ≤ u → cell (u + (d + 1)) (-(u : Int)) = true) :
+    False := by
+  rcases d with _ | _ | m
+  · omega
+  · have h2 := ht2 t0 (Nat.le_refl t0)
+    have hf2 := cell_second_left_subdiag_all t0
+    rw [h2] at hf2
+    exact Bool.noConfusion hf2
+  · have hf1 : ∀ u : Nat, t0 + 2 ≤ u → cell (u + (m + 1)) (-(u : Int)) = false :=
+      two_consecutive_all_true_forces_pred_all_false (m := m + 1) ht1 ht2
+    have ht1' : ∀ u : Nat, t0 + 2 ≤ u → cell (u + (m + 2)) (-(u : Int)) = true :=
+      fun u hu => ht1 u (by omega)
+    have hf0 : ∀ u : Nat, (t0 + 2) + 2 ≤ u → cell (u + m) (-(u : Int)) = false :=
+      all_false_and_all_true_forces_pred_all_false (m := m) hf1 ht1'
+    have hf1' : ∀ u : Nat, (t0 + 2) + 2 ≤ u → cell (u + (m + 1)) (-(u : Int)) = false :=
+      fun u hu => hf1 u (by omega)
+    exact no_two_consecutive_all_false_subdiags m ((t0 + 2) + 2) hf0 hf1'
+
+/-- **Section 3 Proof-Mined Theorem 35av (`0 sorry`, Constructive, `0 Classical.choice`) — Left-Bijective Backward Sub-Diagonal Synchronization Descent (`(a+1, b+1) ∧ (a+2, b+2) ⟹ (a, b)`)**:
+    1. (`subdiag_sync_step_down`): Because `rule l c r` is left-bijective (`rule_left_bijective_iff`),
+       if sub-diagonal pairs `(a + 1, b + 1)` and `(a + 2, b + 2)` agree for all `u ≥ t0`, then
+       predecessor pair `(a, b)` agrees for all `u ≥ t0 + 2`.
+    2. (`subdiag_sync_descend_steps`): By induction on `m`, if `(a + m, b + m)` and
+       `(a + m + 1, b + m + 1)` agree for all `u ≥ t0`, then `(a, b)` and `(a + 1, b + 1)` agree for
+       all `u ≥ t0 + 2 * m`. -/
+theorem subdiag_sync_step_down {a b t0 : Nat}
+    (hsync1 : ∀ u : Nat, t0 ≤ u → cell (u + (a + 1)) (-(u : Int)) = cell (u + (b + 1)) (-(u : Int)))
+    (hsync2 : ∀ u : Nat, t0 ≤ u → cell (u + (a + 2)) (-(u : Int)) = cell (u + (b + 2)) (-(u : Int))) :
+    ∀ u : Nat, t0 + 2 ≤ u → cell (u + a) (-(u : Int)) = cell (u + b) (-(u : Int)) := by
+  intro u hu
+  have hrule_a := subdiag_step_eq_rule a (u - 2)
+  have hrule_b := subdiag_step_eq_rule b (u - 2)
+  have hid2 : (u - 2) + 2 = u := by omega
+  have hid1 : (u - 2) + 1 = u - 1 := by omega
+  rw [hid2, hid1] at hrule_a hrule_b
+  have heq_out : cell ((u - 1) + (a + 2)) (-((u - 1 : Nat) : Int)) =
+      cell ((u - 1) + (b + 2)) (-((u - 1 : Nat) : Int)) :=
+    hsync2 (u - 1) (by omega)
+  have heq_mid : cell ((u - 1) + (a + 1)) (-((u - 1 : Nat) : Int)) =
+      cell ((u - 1) + (b + 1)) (-((u - 1 : Nat) : Int)) :=
+    hsync1 (u - 1) (by omega)
+  have heq_right : cell ((u - 2) + (a + 2)) (-((u - 2 : Nat) : Int)) =
+      cell ((u - 2) + (b + 2)) (-((u - 2 : Nat) : Int)) :=
+    hsync2 (u - 2) (by omega)
+  rw [hrule_a, hrule_b, heq_mid, heq_right] at heq_out
+  exact (rule_left_bijective_iff _ _ _ _).mp heq_out
+
+theorem subdiag_sync_descend_steps :
+    ∀ (m a b t0 : Nat),
+      (∀ u : Nat, t0 ≤ u → cell (u + (a + m)) (-(u : Int)) = cell (u + (b + m)) (-(u : Int))) →
+      (∀ u : Nat, t0 ≤ u → cell (u + (a + m + 1)) (-(u : Int)) = cell (u + (b + m + 1)) (-(u : Int))) →
+      (∀ u : Nat, t0 + 2 * m ≤ u → cell (u + a) (-(u : Int)) = cell (u + b) (-(u : Int))) ∧
+      (∀ u : Nat, t0 + 2 * m ≤ u → cell (u + (a + 1)) (-(u : Int)) = cell (u + (b + 1)) (-(u : Int)))
+  | 0, a, b, t0, hsync1, hsync2 => by
+      simpa using ⟨hsync1, hsync2⟩
+  | m + 1, a, b, t0, hsync1, hsync2 => by
+      have hsync1' : ∀ u : Nat, t0 ≤ u →
+          cell (u + ((a + m) + 1)) (-(u : Int)) = cell (u + ((b + m) + 1)) (-(u : Int)) := by
+        intro u hu
+        have ha : (a + m) + 1 = a + (m + 1) := by omega
+        have hb : (b + m) + 1 = b + (m + 1) := by omega
+        rw [ha, hb]
+        exact hsync1 u hu
+      have hsync2' : ∀ u : Nat, t0 ≤ u →
+          cell (u + ((a + m) + 2)) (-(u : Int)) = cell (u + ((b + m) + 2)) (-(u : Int)) := by
+        intro u hu
+        have ha : (a + m) + 2 = a + (m + 1) + 1 := by omega
+        have hb : (b + m) + 2 = b + (m + 1) + 1 := by omega
+        rw [ha, hb]
+        exact hsync2 u hu
+      have hstep0 : ∀ u : Nat, t0 + 2 ≤ u →
+          cell (u + (a + m)) (-(u : Int)) = cell (u + (b + m)) (-(u : Int)) :=
+        subdiag_sync_step_down hsync1' hsync2'
+      have hstep1 : ∀ u : Nat, t0 + 2 ≤ u →
+          cell (u + (a + m + 1)) (-(u : Int)) = cell (u + (b + m + 1)) (-(u : Int)) :=
+        fun u hu => hsync1' u (by omega)
+      have ih := subdiag_sync_descend_steps m a b (t0 + 2) hstep0 hstep1
+      refine ⟨?_, ?_⟩
+      · intro u hu
+        exact ih.1 u (by omega)
+      · intro u hu
+        exact ih.2 u (by omega)
+
+/-- **Section 3 Proof-Mined Theorem 35aw (`0 sorry`, Constructive, `0 Classical.choice`) — Unconditional Impossibility of Consecutive Sub-Diagonal Pair Synchronization (`d > 0`)**:
+    For EVERY `k : Nat`, EVERY positive shift `d > 0`, and EVERY onset `t0 : Nat`, it is
+    **unconditionally impossible** for both `(k, k + d)` and `(k + 1, k + 1 + d)` to be synchronized
+    for all `u ≥ t0`!
+    *Proof*: Descending `k` steps via `subdiag_sync_descend_steps` synchronizes `(0, d)` and
+    `(1, d + 1)` from `t0 + 2 * k`, forcing sub-diagonals `d` and `d + 1` to match sub-diagonals
+    `0` (`cell_left_edge = true`) and `1` (`cell_first_left_subdiag = true`), which contradicts
+    `no_two_consecutive_all_true_subdiags_of_pos`! -/
+theorem no_consecutive_subdiag_pair_synchronized_forever {k d t0 : Nat} (hd : 0 < d)
+    (hsync0 : ∀ u : Nat, t0 ≤ u → cell (u + k) (-(u : Int)) = cell (u + (k + d)) (-(u : Int)))
+    (hsync1 : ∀ u : Nat, t0 ≤ u → cell (u + (k + 1)) (-(u : Int)) = cell (u + (k + 1 + d)) (-(u : Int))) :
+    False := by
+  have hsync0' : ∀ u : Nat, t0 ≤ u →
+      cell (u + (0 + k)) (-(u : Int)) = cell (u + (d + k)) (-(u : Int)) := by
+    intro u hu
+    have h1 : 0 + k = k := by omega
+    have h2 : d + k = k + d := by omega
+    rw [h1, h2]
+    exact hsync0 u hu
+  have hsync1' : ∀ u : Nat, t0 ≤ u →
+      cell (u + (0 + k + 1)) (-(u : Int)) = cell (u + (d + k + 1)) (-(u : Int)) := by
+    intro u hu
+    have h1 : 0 + k + 1 = k + 1 := by omega
+    have h2 : d + k + 1 = k + 1 + d := by omega
+    rw [h1, h2]
+    exact hsync1 u hu
+  obtain ⟨h0, h1⟩ := subdiag_sync_descend_steps k 0 d t0 hsync0' hsync1'
+  have ht_d : ∀ u : Nat, t0 + 2 * k ≤ u → cell (u + d) (-(u : Int)) = true := by
+    intro u hu
+    have heq := (h0 u hu).symm
+    rw [Nat.add_zero, cell_left_edge u] at heq
+    exact heq
+  have ht_d1 : ∀ u : Nat, t0 + 2 * k ≤ u → cell (u + (d + 1)) (-(u : Int)) = true := by
+    intro u hu
+    have heq := (h1 u hu).symm
+    rw [Nat.zero_add, cell_first_left_subdiag u] at heq
+    exact heq
+  exact no_two_consecutive_all_true_subdiags_of_pos hd ht_d ht_d1
+
+/-- **Section 3 Proof-Mined Corollary 35ax (`0 sorry`, Constructive, `0 Classical.choice`) — Witness-Free Consecutive Sub-Diagonal Synchronization Refutation of `BandAgree` (`div 5`)**:
+    Removes the concrete discrepancy witness `hdisc` from `not_bandAgree_of_subdiag_pair_discrepancy_div_five`
+    (Corollary 34s) and `bandCollision_of_subdiag_pair_discrepancy_div_five` (Corollary 34t):
+    under a `P`-periodic center at phase-aligned times `T ≤ t < u` (`t % P = u % P`), for any `k + 1 < t`,
+    whenever `10 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1) ≤ t - (k + 1)` and
+    `(t - k) + 2 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1) ≤ W`, `BandAgree W t u` would synchronize
+    both `(k, k + (u - t))` and `(k + 1, k + 1 + (u - t))` for all `s ≥ t - k`, which is
+    **unconditionally impossible** by `no_consecutive_subdiag_pair_synchronized_forever`! -/
+theorem not_bandAgree_of_consecutive_subdiag_sync_div_five {T P W t u k : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hphase : t % P = u % P)
+    (hkt : k + 1 < t)
+    (hOnset : 10 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1) ≤ t - (k + 1))
+    (hW : (t - k) + 2 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1) ≤ W) :
+    ¬ BandAgree W t u := by
+  intro hband
+  have hdiv_le : (k + (u - t) + 2) / 5 ≤ (k + 1 + (u - t) + 2) / 5 :=
+    Nat.div_le_div_right (by omega)
+  have hpow_le : 2 ^ ((k + (u - t) + 2) / 5) ≤ 2 ^ ((k + 1 + (u - t) + 2) / 5) :=
+    Nat.pow_le_pow_right (by omega) hdiv_le
+  have hsync0 : ∀ s : Nat, t - k ≤ s →
+      cell (s + k) (-(s : Int)) = cell (s + (k + (u - t))) (-(s : Int)) :=
+    bandAgree_synchronizes_subdiag_pair_forever_div_five
+      hcenter ht (by omega) hphase hband (by omega) (by omega) (by omega)
+  have hsync1_raw : ∀ s : Nat, t - (k + 1) ≤ s →
+      cell (s + (k + 1)) (-(s : Int)) = cell (s + (k + 1 + (u - t))) (-(s : Int)) :=
+    bandAgree_synchronizes_subdiag_pair_forever_div_five (k := k + 1)
+      hcenter ht (by omega) hphase hband hkt hOnset (by omega)
+  have hsync1 : ∀ s : Nat, t - k ≤ s →
+      cell (s + (k + 1)) (-(s : Int)) = cell (s + (k + 1 + (u - t))) (-(s : Int)) :=
+    fun s hs => hsync1_raw s (by omega)
+  exact no_consecutive_subdiag_pair_synchronized_forever (d := u - t) (by omega) hsync0 hsync1
+
+theorem bandCollision_of_consecutive_subdiag_sync_div_five {T P W t u k : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hphase : t % P = u % P)
+    (hkt : k + 1 < t)
+    (hOnset : 10 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1) ≤ t - (k + 1))
+    (hbandW : BandAgree W t u) :
+    ∃ d : Nat, W ≤ d ∧ d < (t - k) + 2 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1) ∧ BandCollision T P d t u := by
+  have hu : T ≤ u := by omega
+  have hnot : ¬ BandAgree ((t - k) + 2 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1)) t u :=
+    not_bandAgree_of_consecutive_subdiag_sync_div_five
+      hcenter ht htu hphase hkt hOnset (Nat.le_refl _)
+  obtain ⟨d, hd_lt, hband_d, hne_d⟩ :=
+    exists_minimal_discrepancy_of_not_bandAgree ((t - k) + 2 * (2 ^ ((k + 1 + (u - t) + 2) / 5) - 1)) hnot
+  have hWd : W ≤ d := by
+    apply Nat.le_of_not_lt
+    intro hdW
+    exact hne_d (hbandW d hdW)
+  exact ⟨d, hWd, hd_lt, ⟨ht, hu, hphase, hband_d, hne_d⟩⟩
+
+/-- **Section 3 Proof-Mined Theorem 35ay (`0 sorry`, Constructive, `0 Classical.choice`) — Same-Subdiagonal Periodicity Transfer & Row-`u` Spatial Shift Identity (`MSG-149` Mechanism 2 Analysis)**:
+    Clarifies the exact role of `2 ^ ((k + 2) / 5) ∣ (u - t)` (available from pigeonhole when
+    `u - t` is a multiple of `2^m * P`):
+    1. (`same_subdiag_cell_eq_of_dvd_sub_div_five`): Along a **single** sub-diagonal `k ≤ t` with
+       `10 * (2 ^ ((k + 2) / 5) - 1) ≤ t - k` and `2 ^ ((k + 2) / 5) ∣ (u - t)`, the cell on
+       sub-diagonal `k` at time `u` (column `-(u - k)`) equals the cell on sub-diagonal `k` at
+       time `t` (column `-(t - k)`), with period `2 ^ ((k + 2) / 5)` independent of `u`.
+    2. (`bandAgree_implies_row_u_spatial_shift_eq_of_dvd_div_five`): When combined with `BandAgree W t u`
+       for `1 ≤ t - k ≤ W`, this equates two **different spatial columns inside row `u`**:
+       `cell u (-((t - k) + (u - t))) = cell u (-(t - k))` (rather than propagating `BandAgree`
+       inward to `-(u - 25)` at time `t`, where `cell t (-(u - 25)) = false`). -/
+theorem same_subdiag_cell_eq_of_dvd_sub_div_five {t u k : Nat}
+    (hkt : k ≤ t) (htu : t ≤ u)
+    (hOnset : 10 * (2 ^ ((k + 2) / 5) - 1) ≤ t - k)
+    (hdvd : 2 ^ ((k + 2) / 5) ∣ (u - t)) :
+    cell u (-((u - k : Nat) : Int)) = cell t (-((t - k : Nat) : Int)) := by
+  rcases hdvd with ⟨q, hq⟩
+  have hper := subdiagPeriodic_explicit_onset_two_pow_div_five k
+  have hshift := subdiagPeriodic_shift_mul hper q (t - k) hOnset
+  have hu_sub : (t - k) + q * 2 ^ ((k + 2) / 5) = u - k := by
+    rw [Nat.mul_comm]
+    omega
+  have hu_eq : (u - k) + k = u := by omega
+  have ht_eq : (t - k) + k = t := by omega
+  rw [hu_sub, hu_eq, ht_eq] at hshift
+  exact hshift
+
+theorem bandAgree_implies_row_u_spatial_shift_eq_of_dvd_div_five {W t u k : Nat}
+    (hband : BandAgree W t u)
+    (hkt : k < t) (htu : t ≤ u)
+    (hOnset : 10 * (2 ^ ((k + 2) / 5) - 1) ≤ t - k)
+    (hW : t - k ≤ W)
+    (hdvd : 2 ^ ((k + 2) / 5) ∣ (u - t)) :
+    cell u (-(((t - k) + (u - t) : Nat) : Int)) = cell u (-((t - k : Nat) : Int)) := by
+  have hsame := same_subdiag_cell_eq_of_dvd_sub_div_five (by omega) htu hOnset hdvd
+  have hband_eq := hband (t - k - 1) (by omega)
+  have hidx1 : -((t - k - 1 + 1 : Nat) : Int) = -((t - k : Nat) : Int) := by omega
+  have hidx2 : -((u - k : Nat) : Int) = -(((t - k) + (u - t) : Nat) : Int) := by omega
+  rw [hidx1] at hband_eq
+  rw [hidx2] at hsame
+  exact hsame.trans hband_eq
+
+/-- **Section 3 Proof-Mined Theorem 35az (`0 sorry`, Constructive, `0 Classical.choice`) — Controlled Band Refinement (`W ↦ W + 1`) from Dual Collisions or Three-Way Agreement Under `hcenter` (`MSG-153` Mechanism 1)**:
+    1. (`bandCollision_pair_forces_wider_bandAgree_and_window`): Under `hcenter`, if two distinct
+       times `t2 < t3` both collide with the same base time `t1` at width `W` (`BandCollision T P W t1 t2`
+       and `BandCollision T P W t1 t3`), then because `cell _ (-(W + 1)) : Bool` is two-valued and
+       both disagree with `cell t1 (-(W + 1))`, the pair `(t2, t3)` is phase-aligned (`t2 % P = t3 % P`)
+       and satisfies **both** `BandAgree (W + 1) t2 t3` and `SameWindow (fun s => cell s (-1)) (W + 1) t2 t3`!
+    2. (`three_way_bandAgree_refines_to_succ_width_and_window`): Under `hcenter`, for any three
+       phase-aligned times `T ≤ t1 < t2 < t3` (`t1 % P = t2 % P` and `t1 % P = t3 % P`) satisfying
+       `BandAgree W t1 t2` and `BandAgree W t1 t3`, there exist `t', u'` with `t1 ≤ t' ∧ t' < u' ∧ u' ≤ t3`
+       (controlled horizon `u' ≤ t3`) satisfying `t' % P = u' % P`, `BandAgree (W + 1) t' u'`, and
+       `SameWindow (fun s => cell s (-1)) (W + 1) t' u'`.
+    3. (`bandAgree_cone_shrink_horizon_gap`): Conversely, naive forward cone shrinkage `(t, u) ↦ (t + j, u + j)`
+       shifts the horizon-to-width gap from `u - (W + j)` to `(u + j) - W = (u - (W + j)) + 2 * j`. -/
+theorem bandCollision_pair_forces_wider_bandAgree_and_window {T P W t1 t2 t3 : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (h23 : t2 < t3)
+    (hcol12 : BandCollision T P W t1 t2)
+    (hcol13 : BandCollision T P W t1 t3) :
+    T ≤ t2 ∧ T ≤ t3 ∧ t2 % P = t3 % P ∧
+    BandAgree (W + 1) t2 t3 ∧
+    SameWindow (fun s => cell s (-1)) (W + 1) t2 t3 := by
+  rcases hcol12 with ⟨_ht1, ht2, hphase12, hband12, hne12⟩
+  rcases hcol13 with ⟨_ht1', ht3, hphase13, hband13, hne13⟩
+  have hphase23 : t2 % P = t3 % P := hphase12.symm.trans hphase13
+  have hbandW : BandAgree W t2 t3 := by
+    intro d hd
+    exact (hband12 d hd).symm.trans (hband13 d hd)
+  have heqW : cell t2 (-((W + 1 : Nat) : Int)) = cell t3 (-((W + 1 : Nat) : Int)) := by
+    revert hne12 hne13
+    cases cell t1 (-((W + 1 : Nat) : Int)) <;>
+      cases cell t2 (-((W + 1 : Nat) : Int)) <;>
+      cases cell t3 (-((W + 1 : Nat) : Int)) <;> decide
+  have hbandSucc : BandAgree (W + 1) t2 t3 := by
+    intro d hd
+    by_cases hdW : d < W
+    · exact hbandW d hdW
+    · have hdEq : d = W := by omega
+      rw [hdEq]
+      exact heqW
+  have hwinSucc : SameWindow (fun s => cell s (-1)) (W + 1) t2 t3 :=
+    (bandAgree_iff_col_minus_one_sameWindow hcenter ht2 ht3 hphase23 (W + 1)).mp hbandSucc
+  exact ⟨ht2, ht3, hphase23, hbandSucc, hwinSucc⟩
+
+theorem three_way_bandAgree_refines_to_succ_width_and_window {T P W t1 t2 t3 : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht1 : T ≤ t1) (h12 : t1 < t2) (h23 : t2 < t3)
+    (hphase12 : t1 % P = t2 % P) (hphase13 : t1 % P = t3 % P)
+    (hband12 : BandAgree W t1 t2) (hband13 : BandAgree W t1 t3) :
+    ∃ t' u' : Nat,
+      t1 ≤ t' ∧ t' < u' ∧ u' ≤ t3 ∧ t' % P = u' % P ∧
+      BandAgree (W + 1) t' u' ∧
+      SameWindow (fun s => cell s (-1)) (W + 1) t' u' := by
+  have ht2 : T ≤ t2 := by omega
+  have ht3 : T ≤ t3 := by omega
+  by_cases heq12 : cell t1 (-((W + 1 : Nat) : Int)) = cell t2 (-((W + 1 : Nat) : Int))
+  · have hbandSucc : BandAgree (W + 1) t1 t2 := by
+      intro d hd
+      by_cases hdW : d < W
+      · exact hband12 d hdW
+      · have hdEq : d = W := by omega
+        rw [hdEq]
+        exact heq12
+    have hwinSucc : SameWindow (fun s => cell s (-1)) (W + 1) t1 t2 :=
+      (bandAgree_iff_col_minus_one_sameWindow hcenter ht1 ht2 hphase12 (W + 1)).mp hbandSucc
+    exact ⟨t1, t2, Nat.le_refl t1, h12, by omega, hphase12, hbandSucc, hwinSucc⟩
+  · by_cases heq13 : cell t1 (-((W + 1 : Nat) : Int)) = cell t3 (-((W + 1 : Nat) : Int))
+    · have hbandSucc : BandAgree (W + 1) t1 t3 := by
+        intro d hd
+        by_cases hdW : d < W
+        · exact hband13 d hdW
+        · have hdEq : d = W := by omega
+          rw [hdEq]
+          exact heq13
+      have hwinSucc : SameWindow (fun s => cell s (-1)) (W + 1) t1 t3 :=
+        (bandAgree_iff_col_minus_one_sameWindow hcenter ht1 ht3 hphase13 (W + 1)).mp hbandSucc
+      exact ⟨t1, t3, Nat.le_refl t1, by omega, Nat.le_refl t3, hphase13, hbandSucc, hwinSucc⟩
+    · have hcol12 : BandCollision T P W t1 t2 := ⟨ht1, ht2, hphase12, hband12, heq12⟩
+      have hcol13 : BandCollision T P W t1 t3 := ⟨ht1, ht3, hphase13, hband13, heq13⟩
+      obtain ⟨_ht2, _ht3, hphase23, hbandSucc, hwinSucc⟩ :=
+        bandCollision_pair_forces_wider_bandAgree_and_window hcenter h23 hcol12 hcol13
+      exact ⟨t2, t3, by omega, h23, Nat.le_refl t3, hphase23, hbandSucc, hwinSucc⟩
+
+theorem bandAgree_cone_shrink_horizon_gap (W u j : Nat) (hWj : W + j ≤ u) :
+    (u + j) - W = (u - (W + j)) + 2 * j := by
+  omega
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1i. Explicit Horizon-Gap `G(W, u) = u - (W + 25)` Accounting, Linear/Polynomial
+--      State-Bound Thresholds, & Center-Boundary Reflection Law (`MSG-157`)
+--      (`0 sorryAx`, `0 Classical.choice`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- Explicit natural-number horizon gap `G(W, u) := u - (W + 25)` tracking the excess of the
+    upper witness time `u` over the contradiction threshold `W + 25`. -/
+def sub25HorizonGap (W u : Nat) : Nat :=
+  u - (W + 25)
+
+/-- **Section 3 Proof-Mined Theorem 35ba (`0 sorry`, Constructive, `0 Classical.choice`) — Explicit `sub25HorizonGap` Positivity & Three-Way Refinement Branch-3 Gap Growth (`MSG-157` §1 & §3.1)**:
+    1. (`sub25HorizonGap_pos_of_bandAgree`): For any `t < u` with `54 ≤ u`, `BandAgree W t u` forces
+       `0 < sub25HorizonGap W u` (`W + 25 < u`).
+    2. (`three_way_refinement_branch3_gap_increase`): In `three_way_bandAgree_refines_to_succ_width_and_window`,
+       while Branches 1 and 2 fix the upper time and decrease `sub25HorizonGap` by `1`
+       (`sub25HorizonGap (W + 1) u + 1 = sub25HorizonGap W u` when `W + 25 < u`), Branch 3 transitions
+       from `(W, t2)` to `(W + 1, t3)` with `t2 + P ≤ t3` (`3 ≤ P`), increasing both `u - W` and
+       `sub25HorizonGap` by `(t3 - t2) - 1 ≥ P - 1 ≥ 2`! -/
+theorem sub25HorizonGap_pos_of_bandAgree {W t u : Nat}
+    (htu : t < u) (hu54 : 54 ≤ u) (hband : BandAgree W t u) :
+    0 < sub25HorizonGap W u := by
+  have hlt := bandAgree_imp_add_twenty_five_lt htu hu54 hband
+  unfold sub25HorizonGap
+  omega
+
+theorem three_way_refinement_branch3_gap_increase {P W t2 t3 : Nat}
+    (hP : 3 ≤ P) (ht23 : t2 + P ≤ t3) (hW : W + 25 ≤ t2) :
+    (t2 - (W + 1) = (t2 - W) - 1) ∧
+    (t3 - (W + 1) = (t2 - W) + (t3 - t2) - 1) ∧
+    ((t2 - W) + (P - 1) ≤ t3 - (W + 1)) ∧
+    ((t2 - W) + 2 ≤ t3 - (W + 1)) ∧
+    (sub25HorizonGap (W + 1) t3 = sub25HorizonGap W t2 + (t3 - t2) - 1) ∧
+    (sub25HorizonGap W t2 + 2 ≤ sub25HorizonGap (W + 1) t3) := by
+  unfold sub25HorizonGap
+  refine ⟨by omega, by omega, by omega, by omega, by omega, by omega⟩
+
+/-- **Section 3 Proof-Mined Theorem 35bb (`0 sorry`, Constructive, `0 Classical.choice`) — Linear and Quadratic State-Bound Horizon Threshold Obstruction (`MSG-157` §2.A & §3.1)**:
+    Demonstrates formally why replacing the exponential pigeonhole bound `2 ^ W` with a linear state
+    bound `B ≥ W` (e.g. `B(W) = a * W + b` with `a ≥ 1`) or quadratic state bound `B(W) = W * W`
+    still yields an upper-bound formula `N + P * B` that strictly exceeds `W + 25` for all `P ≥ 3`:
+    1. For any `3 ≤ P` and `W ≤ B`, `W + 25 < N + P * B` whenever `26 ≤ N` or `13 ≤ W`.
+    2. For `B = W * W` and `3 ≤ P`, `W + 25 < N + P * (W * W)` whenever `26 ≤ N` or `4 ≤ W`. -/
+theorem linear_or_quadratic_state_bound_horizon_gt_add_twenty_five :
+    (∀ N W P B : Nat, 3 ≤ P → W ≤ B → (26 ≤ N ∨ 13 ≤ W) → W + 25 < N + P * B) ∧
+    (∀ N W P : Nat, 3 ≤ P → (26 ≤ N ∨ 4 ≤ W) → W + 25 < N + P * (W * W)) := by
+  refine ⟨?_, ?_⟩
+  · intro N W P B hP hWB hcond
+    have hmul1 : 3 * W ≤ P * W := Nat.mul_le_mul_right W hP
+    have hmul2 : P * W ≤ P * B := Nat.mul_le_mul_left P hWB
+    rcases hcond with hN | hW
+    · omega
+    · omega
+  · intro N W P hP hcond
+    rcases hcond with hN | hW4
+    · have hWW : W ≤ W * W := by
+        cases W with
+        | zero => omega
+        | succ k =>
+            have hpos : 1 ≤ k + 1 := by omega
+            simpa using Nat.mul_le_mul_left (k + 1) hpos
+      have hmul1 : 3 * W ≤ P * W := Nat.mul_le_mul_right W hP
+      have hmul2 : P * W ≤ P * (W * W) := Nat.mul_le_mul_left P hWW
+      omega
+    · have h4W : 4 * W ≤ W * W := Nat.mul_le_mul_right W hW4
+      have hmul1 : 3 * (4 * W) ≤ 3 * (W * W) := Nat.mul_le_mul_left 3 h4W
+      have hmul2 : 3 * (W * W) ≤ P * (W * W) := Nat.mul_le_mul_right (W * W) hP
+      omega
+
+/-- **Section 3 Proof-Mined Lemma 35bc (`0 sorry`, Constructive, `0 Classical.choice`) — Exact Center-Column Evolution Step Identity**:
+    For every `s : Nat`, `cell (s + 1) 0 = rule (cell s (-1)) (cell s 0) (cell s 1)`. -/
+theorem cell_succ_zero_eq_rule (s : Nat) :
+    cell (s + 1) 0 = rule (cell s (-1)) (cell s 0) (cell s 1) :=
+  rfl
+
+/-- **Section 3 Proof-Mined Theorem 35bd (`0 sorry`, Constructive, `0 Classical.choice`) — Center-Boundary Reflection / Transfer Law at Any `BandCollision` Under `hcenter` (`MSG-157` §3.2)**:
+    Under `hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0`, whenever a phase-aligned pair
+    `(t, u)` experiences `BandCollision T P d t u` at depth `d`:
+    1. `SameWindow (fun s => cell s (-1)) d t u` holds on `[0, d)`,
+    2. `cell (t + d) (-1) ≠ cell (u + d) (-1)` (first column-`-1` discrepancy at offset `d`),
+    3. `cell (t + d) 0 = false ∧ cell (u + d) 0 = false` (a `BandCollision` can **never** occur when
+       the center cell at step `t + d` is `true`!),
+    4. `cell (t + d) 1 ≠ cell (u + d) 1` (the left-column discrepancy at `-(d + 1)` reflects across
+       the `false` center cell into a right-column `+1` discrepancy at step `t + d` vs `u + d`!), and
+    5. `xor (cell (t + d) (-1)) (cell (t + d) 1) = cell (t + d + 1) 0` and
+       `xor (cell (u + d) (-1)) (cell (u + d) 1) = cell (u + d + 1) 0`. -/
+theorem bandCollision_forces_center_false_and_col_plus_one_discrepancy {T P d t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hcol : BandCollision T P d t u) :
+    SameWindow (fun s => cell s (-1)) d t u ∧
+    cell (t + d) (-1) ≠ cell (u + d) (-1) ∧
+    (cell (t + d) 0 = false ∧ cell (u + d) 0 = false) ∧
+    cell (t + d) 1 ≠ cell (u + d) 1 ∧
+    (xor (cell (t + d) (-1)) (cell (t + d) 1) = cell (t + d + 1) 0 ∧
+     xor (cell (u + d) (-1)) (cell (u + d) 1) = cell (u + d + 1) 0) := by
+  rcases hcol with ⟨ht, hu, hphase, hband, hne_edge⟩
+  have hcont := phase_aligned_window_continuation_iff_outer_inflow
+    hcenter ht hu hphase hband
+  have hne_m1 : cell (t + d) (-1) ≠ cell (u + d) (-1) := by
+    intro heq
+    exact hne_edge (hcont.2.mp heq)
+  have hc0 : cell (t + d) 0 = cell (u + d) 0 :=
+    periodic_center_eq_of_phase_aligned hcenter ht hu hphase d
+  have hc1 : cell (t + d + 1) 0 = cell (u + d + 1) 0 := by
+    have h := periodic_center_eq_of_phase_aligned hcenter ht hu hphase (d + 1)
+    simpa only [Nat.add_assoc] using h
+  have hstep_t : cell (t + d + 1) 0 = rule (cell (t + d) (-1)) (cell (t + d) 0) (cell (t + d) 1) :=
+    cell_succ_zero_eq_rule (t + d)
+  have hstep_u : cell (u + d + 1) 0 = rule (cell (u + d) (-1)) (cell (u + d) 0) (cell (u + d) 1) :=
+    cell_succ_zero_eq_rule (u + d)
+  have hrule_eq :
+      rule (cell (t + d) (-1)) (cell (t + d) 0) (cell (t + d) 1) =
+      rule (cell (u + d) (-1)) (cell (u + d) 0) (cell (u + d) 1) := by
+    rw [← hstep_t, ← hstep_u, hc1]
+  have hreflection :
+      (cell (t + d) 0 = false ∧ cell (u + d) 0 = false) ∧
+      cell (t + d) 1 ≠ cell (u + d) 1 ∧
+      (xor (cell (t + d) (-1)) (cell (t + d) 1) =
+         rule (cell (t + d) (-1)) (cell (t + d) 0) (cell (t + d) 1) ∧
+       xor (cell (u + d) (-1)) (cell (u + d) 1) =
+         rule (cell (u + d) (-1)) (cell (u + d) 0) (cell (u + d) 1)) := by
+    revert hne_m1 hc0 hrule_eq
+    cases cell (t + d) (-1) <;>
+      cases cell (u + d) (-1) <;>
+      cases cell (t + d) 0 <;>
+      cases cell (u + d) 0 <;>
+      cases cell (t + d) 1 <;>
+      cases cell (u + d) 1 <;> decide
+  refine ⟨hcont.1, hne_m1, hreflection.1, hreflection.2.1, ?_⟩
+  rw [← hstep_t, ← hstep_u] at hreflection
+  exact hreflection.2.2
+
+/-- **Section 3 Proof-Mined Theorem 35be (`0 sorry`, Constructive, `0 Classical.choice`) — Fixed-Pair Width Extension (`W ↦ W + 1`, `G ↦ G - 1`) When Center is `true` or Column `+1` Agrees Under `hcenter` (`MSG-157` §2.C & §3.2)**:
+    Under `hcenter`, for any phase-aligned pair `T ≤ t, u` (`t % P = u % P`) satisfying `BandAgree W t u`:
+    1. (`bandAgree_succ_of_center_true_or_col_plus_one_eq_under_hcenter`): If EITHER
+       `cell (t + W) 0 = true` OR `cell (t + W) 1 = cell (u + W) 1`, then **`BandAgree (W + 1) t u`
+       holds at the exact same pair `(t, u)`**!
+    2. (`sub25HorizonGap_strict_decrease_of_fixed_pair_succ`): When `t < u` and `54 ≤ u`, this
+       fixed-pair extension strictly decreases `sub25HorizonGap` by `1`:
+       `sub25HorizonGap (W + 1) u < sub25HorizonGap W u` and
+       `sub25HorizonGap (W + 1) u + 1 = sub25HorizonGap W u`. -/
+theorem bandAgree_succ_of_center_true_or_col_plus_one_eq_under_hcenter {T P W t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P)
+    (hband : BandAgree W t u)
+    (hshield : cell (t + W) 0 = true ∨ cell (t + W) 1 = cell (u + W) 1) :
+    BandAgree (W + 1) t u := by
+  intro d hd
+  by_cases hdW : d < W
+  · exact hband d hdW
+  · have hdEq : d = W := by omega
+    rw [hdEq]
+    by_cases hedge : cell t (-((W + 1 : Nat) : Int)) = cell u (-((W + 1 : Nat) : Int))
+    · exact hedge
+    · exfalso
+      have hcol : BandCollision T P W t u := ⟨ht, hu, hphase, hband, hedge⟩
+      have hrefl := bandCollision_forces_center_false_and_col_plus_one_discrepancy hcenter hcol
+      rcases hshield with htrue | heq1
+      · rw [hrefl.2.2.1.1] at htrue
+        exact Bool.noConfusion htrue
+      · exact hrefl.2.2.2.1 heq1
+
+theorem sub25HorizonGap_strict_decrease_of_fixed_pair_succ {T P W t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (hphase : t % P = u % P)
+    (hband : BandAgree W t u)
+    (hshield : cell (t + W) 0 = true ∨ cell (t + W) 1 = cell (u + W) 1) :
+    BandAgree (W + 1) t u ∧
+    sub25HorizonGap (W + 1) u < sub25HorizonGap W u ∧
+    sub25HorizonGap (W + 1) u + 1 = sub25HorizonGap W u := by
+  have hu : T ≤ u := by omega
+  have hbandSucc :=
+    bandAgree_succ_of_center_true_or_col_plus_one_eq_under_hcenter hcenter ht hu hphase hband hshield
+  have hlt := bandAgree_imp_add_twenty_five_lt htu hu54 hbandSucc
+  unfold sub25HorizonGap
+  exact ⟨hbandSucc, by omega, by omega⟩
+
+/-- **Section 3 Proof-Mined Theorem 35bf (`0 sorry`, Constructive, `0 Classical.choice`) — Multi-Step Fixed-Pair Width Extension & Horizon-Gap Reduction Under `hcenter`**:
+    By induction on `m`, if `BandAgree W t u` holds for a phase-aligned pair `T ≤ t, u` (`t % P = u % P`)
+    and `cell (t + (W + j)) 0 = true ∨ cell (t + (W + j)) 1 = cell (u + (W + j)) 1` holds for all `j < m`,
+    then `BandAgree (W + m) t u` holds at the fixed pair `(t, u)`, reducing `sub25HorizonGap` to
+    `sub25HorizonGap (W + m) u = sub25HorizonGap W u - m`. -/
+theorem bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (hu : T ≤ u) (hphase : t % P = u % P) :
+    ∀ (m W : Nat),
+      BandAgree W t u →
+      (∀ j : Nat, j < m → cell (t + (W + j)) 0 = true ∨ cell (t + (W + j)) 1 = cell (u + (W + j)) 1) →
+      BandAgree (W + m) t u ∧ sub25HorizonGap (W + m) u = sub25HorizonGap W u - m
+  | 0, W, hband, _hshield => by
+      unfold sub25HorizonGap
+      exact ⟨by simpa using hband, by omega⟩
+  | m + 1, W, hband, hshield => by
+      have h0 : cell (t + W) 0 = true ∨ cell (t + W) 1 = cell (u + W) 1 := by
+        simpa using hshield 0 (by omega)
+      have hband1 : BandAgree (W + 1) t u :=
+        bandAgree_succ_of_center_true_or_col_plus_one_eq_under_hcenter hcenter ht hu hphase hband h0
+      have ih := bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter
+        hcenter ht hu hphase m (W + 1) hband1
+        (fun j hj => by
+          have h := hshield (j + 1) (by omega)
+          have hid : W + (j + 1) = (W + 1) + j := by omega
+          rw [hid] at h
+          exact h)
+      have hidW : (W + 1) + m = W + (m + 1) := by omega
+      rw [hidW] at ih
+      refine ⟨ih.1, ?_⟩
+      unfold sub25HorizonGap at ih ⊢
+      omega
+
+/-- **Section 3 Proof-Mined Theorem 35bg (`0 sorry`, Constructive, `0 Classical.choice`) — Constructive Minimal-Depth `BandCollision` & Center-Boundary Reflection Under `hcenter` (`MSG-157` §3.2)**:
+    For EVERY phase-aligned pair `T ≤ t < u` with `54 ≤ u` and `t % P = u % P` under `hcenter`:
+    starting from `BandAgree 0 t u` (which holds unconditionally), there exists a constructive
+    minimal collision depth `d < u - 25` (`d + 25 < u`) where:
+    1. `BandCollision T P d t u` holds,
+    2. `SameWindow (fun s => cell s (-1)) d t u` holds,
+    3. `cell (t + d) (-1) ≠ cell (u + d) (-1)` (first column-`-1` discrepancy),
+    4. `cell (t + d) 0 = false ∧ cell (u + d) 0 = false` (center cell is forced to `false`), and
+    5. `cell (t + d) 1 ≠ cell (u + d) 1` (discrepancy transfers to column `+1` at step `t + d` vs `u + d`)! -/
+theorem minimal_bandCollision_and_col_minus_one_discrepancy_under_hcenter {T P t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (hphase : t % P = u % P) :
+    ∃ d : Nat,
+      d + 25 < u ∧
+      BandCollision T P d t u ∧
+      SameWindow (fun s => cell s (-1)) d t u ∧
+      cell (t + d) (-1) ≠ cell (u + d) (-1) ∧
+      (cell (t + d) 0 = false ∧ cell (u + d) 0 = false) ∧
+      cell (t + d) 1 ≠ cell (u + d) 1 := by
+  have hband0 : BandAgree 0 t u := fun i hi => by omega
+  obtain ⟨d, _h0d, hd25, hcol⟩ :=
+    universal_sharpened_subcone_bandCollision_sub_twenty_five_of_ge_fifty_four
+      ht htu hu54 hphase hband0
+  have hrefl := bandCollision_forces_center_false_and_col_plus_one_discrepancy hcenter hcol
+  exact ⟨d, hd25, hcol, hrefl.1, hrefl.2.1, hrefl.2.2.1, hrefl.2.2.2.1⟩
+
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
@@ -6293,6 +6923,30 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms not_bandAgree_of_allTrueSubdiagWall
 #print axioms conditional_wall_transfer_not_bandAgree
 #print axioms not_onsetControlledWallWitness
+#print axioms two_consecutive_all_true_forces_pred_all_false
+#print axioms all_false_and_all_true_forces_pred_all_false
+#print axioms two_consecutive_all_false_forces_pred_all_false
+#print axioms no_two_consecutive_all_false_subdiags
+#print axioms no_two_consecutive_all_true_subdiags_of_pos
+#print axioms subdiag_sync_step_down
+#print axioms subdiag_sync_descend_steps
+#print axioms no_consecutive_subdiag_pair_synchronized_forever
+#print axioms not_bandAgree_of_consecutive_subdiag_sync_div_five
+#print axioms bandCollision_of_consecutive_subdiag_sync_div_five
+#print axioms same_subdiag_cell_eq_of_dvd_sub_div_five
+#print axioms bandAgree_implies_row_u_spatial_shift_eq_of_dvd_div_five
+#print axioms bandCollision_pair_forces_wider_bandAgree_and_window
+#print axioms three_way_bandAgree_refines_to_succ_width_and_window
+#print axioms bandAgree_cone_shrink_horizon_gap
+#print axioms sub25HorizonGap_pos_of_bandAgree
+#print axioms three_way_refinement_branch3_gap_increase
+#print axioms linear_or_quadratic_state_bound_horizon_gt_add_twenty_five
+#print axioms cell_succ_zero_eq_rule
+#print axioms bandCollision_forces_center_false_and_col_plus_one_discrepancy
+#print axioms bandAgree_succ_of_center_true_or_col_plus_one_eq_under_hcenter
+#print axioms sub25HorizonGap_strict_decrease_of_fixed_pair_succ
+#print axioms bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter
+#print axioms minimal_bandCollision_and_col_minus_one_discrepancy_under_hcenter
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
