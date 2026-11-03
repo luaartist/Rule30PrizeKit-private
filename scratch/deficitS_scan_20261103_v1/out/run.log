@@ -1,0 +1,151 @@
+run_utc=2026-11-03T17:40:36.035344+00:00 seed=20261103 perms=20000 null_reps=2000 python=3.11.5
+
+[1] structural calibration
+  cell(14,-3)==1: True
+  left edge cell(t,-t)==1 for t<=TMAX: True
+  right edge cell(t,t)==1 for t<=TMAX: True
+  outside cone == 0: True
+
+[2] trace calibration against the 14 recorded rows
+  t0= 54 P= 3 K= 4  recorded=(63, 1, 2, 57, 60, 59)  got=(63, 1, 2, 57, 60, 59)  OK
+  t0= 54 P= 3 K= 8  recorded=(75, 2, 3, 60, 75, 73)  got=(75, 2, 3, 60, 75, 73)  OK
+  t0= 54 P= 3 K=16  recorded=(99, 7, 8, 63, 90, 83)  got=(99, 7, 8, 63, 90, 83)  OK
+  t0= 54 P= 4 K= 4  recorded=(66, 2, 3, 54, 66, 64)  got=(66, 2, 3, 54, 66, 64)  OK
+  t0= 54 P= 4 K= 8  recorded=(82, 4, 5, 66, 74, 70)  got=(82, 4, 5, 66, 74, 70)  OK
+  t0= 54 P= 5 K= 4  recorded=(69, 6, 7, 59, 69, 63)  got=(69, 6, 7, 59, 69, 63)  OK
+  t0= 54 P= 5 K= 8  recorded=(89, 6, 7, 59, 69, 63)  got=(89, 6, 7, 59, 69, 63)  OK
+  t0= 54 P= 6 K= 8  recorded=(96, 4, 5, 66, 96, 92)  got=(96, 4, 5, 66, 96, 92)  OK
+  t0= 54 P= 7 K= 8  recorded=(103, 7, 8, 75, 89, 82)  got=(103, 7, 8, 75, 89, 82)  OK
+  t0= 54 P= 8 K= 8  recorded=(110, 5, 6, 86, 110, 105)  got=(110, 5, 6, 86, 110, 105)  OK
+  t0= 54 P=10 K= 8  recorded=(124, 4, 5, 74, 104, 100)  got=(124, 4, 5, 74, 104, 100)  OK
+  t0= 54 P=12 K= 8  recorded=(138, 3, 4, 66, 102, 99)  got=(138, 3, 4, 66, 102, 99)  OK
+  t0= 60 P= 3 K= 8  recorded=(81, 2, 3, 60, 75, 73)  got=(81, 2, 3, 60, 75, 73)  OK
+  t0= 75 P= 5 K= 8  recorded=(110, 4, 5, 85, 95, 91)  got=(110, 4, 5, 85, 95, 91)  OK
+  14/14 rows reproduce exactly.
+
+[3] observables (deficitS_* is the labelled reading U - survivor)
+             t0             P             K             U      survivor             u      deficitU deficitS_time  deficitS_idx     first_1_W        splits    null_steps          ties   keepF_steps excess_splits
+             54             3             4            63            60            60             3             3             1             2             2             0             2             0             0
+             54             3             8            75            60            75             0            15             5             3             3             0             3             0             0
+             54             3            16            99            90            90             9             9             3             8             5             3             1             2             1
+             54             4             4            66            66            66             0             0             0             3             3             0             1             2             1
+             54             4             8            82            66            74             8            16             4             5             4             1             1             2             1
+             54             5             4            69            59            69             0            10             2             7             2             5             2             2             0
+             54             5             8            89            59            69            20            30             6             7             4             3             2             2             1
+             54             6             8            96            66            96             0            30             5             5             5             0             1             2             2
+             54             7             8           103            75            89            14            28             4             8             4             4             2             3             1
+             54             8             8           110            86           110             0            24             3             6             5             1             1             4             2
+             54            10             8           124           104           104            20            20             2             5             5             0             1             2             2
+             54            12             8           138            66           102            36            72             6             4             4             0             2             2             1
+             60             3             8            81            60            75             6            21             7             3             3             0             3             0             0
+             75             5             8           110            85            95            15            25             5             5             4             1             2             1             1
+
+  majority keeps >= half each split, so splits >= ceil(log2 K): holds in all rows = True
+
+[4] correlation scan
+  tests (excluding contrast) = 27; Bonferroni alpha = 0.0019
+  slice                            y              x           pearson       p    spear       p  kendall       p  loo-spearman      stable
+  all14                            deficitS_time  K            +0.162  0.5120   +0.422  0.1416   +0.338  0.1533  [+0.242,+0.733] True
+  all14                            deficitS_time  P            +0.756  0.0028   +0.667  0.0113   +0.468  0.0257  [+0.582,+0.730] True
+  all14                            deficitS_time  splits       +0.362  0.2138   +0.455  0.1062   +0.350  0.1200  [+0.334,+0.645] True
+  all14                            deficitS_time  first_1_W    +0.092  0.7802   +0.276  0.3380   +0.177  0.4393  [+0.101,+0.444] True
+  all14                            deficitS_time  t0           +0.052  0.7862   +0.159  0.5967   +0.148  0.5917  [+0.077,+0.236] True
+  all14                            deficitS_idx   K            +0.350  0.2511   +0.520  0.0594   +0.416  0.0887  [+0.371,+0.714] True
+  all14                            deficitS_idx   P            +0.104  0.7286   +0.068  0.8167   +0.024  0.9341  [-0.091,+0.271] False
+  all14                            deficitS_idx   splits       +0.228  0.4582   +0.125  0.6732   +0.013  0.9781  [-0.086,+0.241] False
+  all14                            deficitS_idx   first_1_W    +0.062  0.8436   -0.005  0.9893   -0.049  0.8429  [-0.253,+0.136] False
+  all14                            deficitS_idx   t0           +0.295  0.3380   +0.444  0.1288   +0.371  0.1336  [+0.234,+0.503] True
+  all14                            deficitS_norm  K            -0.013  0.9664   +0.176  0.5512   +0.148  0.5546  [-0.068,+0.492] False
+  all14                            deficitS_norm  P            +0.096  0.7465   +0.082  0.7757   +0.024  0.9395  [-0.072,+0.285] False
+  all14                            deficitS_norm  splits       -0.101  0.7378   -0.163  0.5779   -0.154  0.5132  [-0.348,-0.035] True
+  all14                            deficitS_norm  first_1_W    -0.008  0.9785   -0.109  0.7092   -0.121  0.6022  [-0.315,+0.045] False
+  all14                            deficitS_norm  t0           +0.273  0.3678   +0.443  0.1291   +0.367  0.1416  [+0.233,+0.501] True
+  t0=54,K=8 (P varies)             deficitS_time  P            +0.710  0.0368   +0.539  0.1762   +0.327  0.3279  [+0.306,+0.667] True
+  t0=54,K=8 (P varies)             deficitS_time  splits       +0.003  1.0000   +0.230  0.5914   +0.177  0.6655  [-0.218,+0.409] False
+  t0=54,K=8 (P varies)             deficitS_idx   P            -0.187  0.6570   -0.206  0.6291   -0.265  0.4662  [-0.727,-0.037] True
+  t0=54,K=8 (P varies)             deficitS_idx   splits       -0.538  0.2045   -0.531  0.1665   -0.459  0.2179  [-0.710,-0.358] True
+  t0=54,K=8 (P varies)             deficitS_norm  P            -0.187  0.6624   -0.206  0.6292   -0.265  0.4550  [-0.727,-0.037] True
+  t0=54,K=8 (P varies)             deficitS_norm  splits       -0.538  0.2060   -0.531  0.1652   -0.459  0.2147  [-0.710,-0.358] True
+  t0=54,P in 3..5 (K varies)       deficitS_time  K            +0.266  0.5286   +0.501  0.2571   +0.394  0.3429  [+0.278,+0.878] True
+  t0=54,P in 3..5 (K varies)       deficitS_time  splits       +0.413  0.3730   +0.385  0.4127   +0.309  0.4540  [+0.206,+0.717] True
+  t0=54,P in 3..5 (K varies)       deficitS_idx   K            +0.433  0.4143   +0.694  0.1143   +0.507  0.2000  [+0.555,+0.878] True
+  t0=54,P in 3..5 (K varies)       deficitS_idx   splits       +0.485  0.2984   +0.514  0.2508   +0.309  0.4540  [+0.383,+0.618] True
+  t0=54,P in 3..5 (K varies)       deficitS_norm  K            -0.062  0.9143   +0.193  0.7000   +0.169  0.7571  [-0.154,+0.683] False
+  t0=54,P in 3..5 (K varies)       deficitS_norm  splits       -0.061  0.8921   -0.037  0.9460   +0.000  1.0000  [-0.294,+0.359] False
+  all14 contrast: deficitU         deficitU       K            +0.240  0.3961   +0.434  0.1236   +0.358  0.1500  [+0.337,+0.488] True
+  all14 contrast: deficitU         deficitU       P            +0.674  0.0108   +0.375  0.1876   +0.298  0.1791  [+0.211,+0.524] True
+  all14 contrast: deficitU         deficitU       splits       +0.309  0.2946   +0.308  0.2789   +0.265  0.2569  [+0.212,+0.502] True
+
+[5] agitation
+  A1 tie rule flipped (keep FALSE on ties)
+    t0= 54 P= 3 K= 4 survivor 60->54 deficitS_idx 1->3 splits 2->2  CHANGED
+    t0= 54 P= 3 K= 8 survivor 60->54 deficitS_idx 5->7 splits 3->3  CHANGED
+    t0= 54 P= 3 K=16 survivor 90->63 deficitS_idx 3->12 splits 5->5  CHANGED
+    t0= 54 P= 4 K= 4 survivor 66->54 deficitS_idx 0->3 splits 3->3  CHANGED
+    t0= 54 P= 4 K= 8 survivor 66->74 deficitS_idx 4->2 splits 4->4  CHANGED
+    t0= 54 P= 5 K= 4 survivor 59->54 deficitS_idx 2->3 splits 2->2  CHANGED
+    t0= 54 P= 5 K= 8 survivor 59->84 deficitS_idx 6->1 splits 4->4  CHANGED
+    t0= 54 P= 6 K= 8 survivor 66->96 deficitS_idx 5->0 splits 5->5  CHANGED
+    t0= 54 P= 7 K= 8 survivor 75->96 deficitS_idx 4->1 splits 4->4  CHANGED
+    t0= 54 P= 8 K= 8 survivor 86->110 deficitS_idx 3->0 splits 5->5  CHANGED
+    t0= 54 P=10 K= 8 survivor 104->74 deficitS_idx 2->5 splits 5->5  CHANGED
+    t0= 54 P=12 K= 8 survivor 66->54 deficitS_idx 6->7 splits 4->4  CHANGED
+    t0= 60 P= 3 K= 8 survivor 60->72 deficitS_idx 7->3 splits 3->4  CHANGED
+    t0= 75 P= 5 K= 8 survivor 85->110 deficitS_idx 5->0 splits 4->3  CHANGED
+    survivor changed in 14/14 rows
+    tie-flipped deficitS_idx~K: spearman +0.092 p=0.7571
+    tie-flipped deficitS_idx~P: spearman -0.307 p=0.2796
+    tie-flipped deficitS_idx~splits: spearman -0.091 p=0.7573
+  A2 iid fair-bit null, 2000 replicates per row
+    spearman(deficitS_idx,K) observed +0.520; iid-null 95% band [-0.073,+0.765]; p=0.3783
+    spearman(deficitS_idx,P) observed +0.068; iid-null 95% band [-0.465,+0.557]; p=0.8086
+    spearman(deficitS_idx,splits) observed +0.125; iid-null 95% band [-0.224,+0.751]; p=0.8511
+    rows whose deficitS_idx is outside the per-row iid 95% band: 0/14
+  A3 extended grid t0=40..80, P=3..12, K in {4,8,16}
+    configurations = 1228
+    grid spearman(deficitS_idx,K) = +0.541  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_time,K) = +0.494  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_norm,K) = -0.013  p=0.6492 (monte-carlo(2000))
+    grid spearman(deficitS_idx,P) = -0.018  p=0.5342 (monte-carlo(2000))
+    grid spearman(deficitS_time,P) = +0.284  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_norm,P) = -0.032  p=0.2689 (monte-carlo(2000))
+    grid spearman(deficitS_idx,splits) = +0.503  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_time,splits) = +0.459  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_norm,splits) = +0.001  p=0.9700 (monte-carlo(2000))
+    grid spearman(deficitS_idx,first_1_W) = +0.370  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_time,first_1_W) = +0.353  p=0.0005 (monte-carlo(2000))
+    grid spearman(deficitS_norm,first_1_W) = +0.009  p=0.7391 (monte-carlo(2000))
+    grid spearman(deficitS_idx,t0) = -0.020  p=0.4873 (monte-carlo(2000))
+    grid spearman(deficitS_time,t0) = -0.015  p=0.5972 (monte-carlo(2000))
+    grid spearman(deficitS_norm,t0) = -0.034  p=0.2494 (monte-carlo(2000))
+    K= 4 n=410 mean deficitS_idx=1.410 (uniform rank would give 1.5) hist=[119, 102, 91, 98]
+    K= 8 n=410 mean deficitS_idx=3.393 (uniform rank would give 3.5) hist=[60, 53, 49, 49, 50, 49, 52, 48]
+    K=16 n=408 mean deficitS_idx=6.772 (uniform rank would give 7.5) hist=[29, 37, 38, 29, 24, 27, 20, 24, 30, 27, 20, 17, 18, 20, 22, 26]
+  A3b within fixed K (removes the range artifact and the K confound)
+    K= 4 n=410 spearman(deficitS_idx,P) = -0.054  p=0.2799
+    K= 4 n=410 spearman(deficitS_idx,splits) = -0.008  p=0.8656
+    K= 4 n=410 spearman(deficitS_idx,first_1_W) = +0.018  p=0.7276
+    K= 4 n=410 spearman(deficitS_idx,t0) = -0.026  p=0.6077
+    K= 8 n=410 spearman(deficitS_idx,P) = -0.013  p=0.7901
+    K= 8 n=410 spearman(deficitS_idx,splits) = +0.032  p=0.5092
+    K= 8 n=410 spearman(deficitS_idx,first_1_W) = +0.028  p=0.5727
+    K= 8 n=410 spearman(deficitS_idx,t0) = -0.027  p=0.5902
+    K=16 n=408 spearman(deficitS_idx,P) = -0.028  p=0.5642
+    K=16 n=408 spearman(deficitS_idx,splits) = +0.039  p=0.4458
+    K=16 n=408 spearman(deficitS_idx,first_1_W) = -0.005  p=0.9090
+    K=16 n=408 spearman(deficitS_idx,t0) = -0.048  p=0.3513
+  A3c survivor-position uniformity per K (chi-square, Monte Carlo p under uniform)
+    K= 4 n=410 chi2=4.15 df=3 p=0.2452 mean=1.410 vs 1.5
+    K= 8 n=410 chi2=2.10 df=7 p=0.9576 mean=3.393 vs 3.5
+    K=16 n=408 chi2=22.51 df=15 p=0.0918 mean=6.772 vs 7.5
+
+[6] error-connector probe (deviations)
+  EC-TIE-OPERATOR: survivor identity (hence deficit S) depends on the tie operator in 14/14 rows  | kills: any deficit-S law stated without fixing the tie rule
+  EC-HIDDEN-deficitS_time-K: invisible at n=14 (spearman +0.422, p=0.1416) but present on the grid (spearman +0.494, p=0.0005) [range check: deficitS_norm~K on grid = -0.013, p=0.6492]  | kills: the claim that deficitS_time does not track K
+  EC-HIDDEN-deficitS_time-splits: invisible at n=14 (spearman +0.455, p=0.1062) but present on the grid (spearman +0.459, p=0.0005) [range check: deficitS_norm~splits on grid = +0.001, p=0.9700]  | kills: the claim that deficitS_time does not track splits
+  EC-HIDDEN-deficitS_time-first_1_W: invisible at n=14 (spearman +0.276, p=0.3380) but present on the grid (spearman +0.353, p=0.0005) [range check: deficitS_norm~first_1_W on grid = +0.009, p=0.7391]  | kills: the claim that deficitS_time does not track first_1_W
+  EC-HIDDEN-deficitS_idx-K: invisible at n=14 (spearman +0.520, p=0.0594) but present on the grid (spearman +0.541, p=0.0005) [range check: deficitS_norm~K on grid = -0.013, p=0.6492]  | kills: the claim that deficitS_idx does not track K
+  EC-HIDDEN-deficitS_idx-splits: invisible at n=14 (spearman +0.125, p=0.6732) but present on the grid (spearman +0.503, p=0.0005) [range check: deficitS_norm~splits on grid = +0.001, p=0.9700]  | kills: the claim that deficitS_idx does not track splits
+  EC-HIDDEN-deficitS_idx-first_1_W: invisible at n=14 (spearman -0.005, p=0.9893) but present on the grid (spearman +0.370, p=0.0005) [range check: deficitS_norm~first_1_W on grid = +0.009, p=0.7391]  | kills: the claim that deficitS_idx does not track first_1_W
+  EC-SIGNFLIP-deficitS_idx-t0: sign of 14-row spearman (+0.444) is opposite to grid (-0.020)  | kills: any monotone deficitS_idx~t0 reading of the 14 rows
+  EC-SIGNFLIP-deficitS_norm-t0: sign of 14-row spearman (+0.443) is opposite to grid (-0.034)  | kills: any monotone deficitS_norm~t0 reading of the 14 rows
