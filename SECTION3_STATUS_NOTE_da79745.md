@@ -156,5 +156,42 @@ unconditional width law `bandAgree_imp_add_twenty_five_lt`. Hence:
   the larger of any surviving pair to be the pool maximum `U` (this last step is not yet
   formalized).
 
-Status label unchanged: **Blocked.** What changed is that the attrition is now understood to be
-content-free, so no further work inside the `k = 0` regime can possibly contribute.
+## Addendum 2 (2026-11-03): §1u retracted and §1v — decimation closes the correction
+
+Two claims in §1u were wrong and are retracted (module line 10361, original text kept verbatim):
+
+1. the subset form quantified **one** false-centre phase — a period block generally has several, and
+   the OR equals column `+1` on all of them;
+2. it was described as "strictly weaker" — with every phase quantified it is **equivalent** to
+   `e.p.(c ∥ r)` by decimation, so it is a restatement of 35dc, not new ground.
+
+The §1u proofs (35db–35dd) are untouched and correct.
+
+§1v adds 35de–35dp, all `0 sorryAx`, `0 Classical.choice`, axioms `[propext, Quot.sound]` except two
+which are **0 axioms**:
+
+- 35de/35df — locality radius of column `c` is `|c| + 1`, checked at `c = 0` (radius 1) and `c = 1`
+  (radius 2). This is the obstruction in quantitative form.
+- 35dg `period_mul_right` and 35dj `exists_covering_period` — the merge of per-residue periods into a
+  single `(Q, N)`, done by `Prop`-valued induction on `k < P` carrying `∃ Q N`, combining witnesses
+  with `Exists.elim` and multiplying periods. **No function `r ↦ Q_r` is built, hence no choice.**
+- 35dh/35di/35dk/35dl — decimation forward, onset re-basing, the general converse (via
+  `Nat.div_add_mod` and `Nat.le_div_iff_mul_le`), and the biconditional.
+- 35dm–35dp — the corrected iff over **all** false phases and its closure through 35dd.
+
+Obligation status: items 1–9 and 11 proved. Item 10 (uniform-period fallback) was never needed — the
+general converse landed — and stays `sorry`'d in `lean_archive/`, outside the module. Item 12
+(a `windowWeight` invariant) is **not stated**; no candidate was written down, and guessing one was
+not done.
+
+Ten compile failures occurred across the work; **none was a mathematical obstruction**. Each is
+recorded with its type (tactic / library gap / syntax-precedence / over-rewriting / substitution) in
+`scratch/section3_lever_provenance_20261103_v1/provenance_notes.md`. The two that came closest to
+content: the product-of-periods step is exactly where a choice function would have appeared, and the
+division/remainder alignment is the only genuinely delicate step (resolved by never substituting `t`
+in place).
+
+Status label unchanged: **Blocked** at the discovery of a new structural argument. What §1v adds is
+that the correction is now complete and the corrected statement is *sharper*, not easier — 35do is an
+iff, so proving it is proving column `−1` periodic. That is the hard core, now stated for every `T`.
+
