@@ -5170,6 +5170,600 @@ theorem sharpened_subcone_bandCollision_of_lt_sub_thirty {T P W t u : Nat}
     exact hne_d (hbandW d hdW)
   exact ⟨d, hWd, hd_lt, ⟨ht, hu, hphase, hband_d, hne_d⟩⟩
 
+/-- **Section 3 Proof-Mined Theorem 35m (`0 sorry`, Constructive, `0 Classical.choice`) — Complementary-Zero Pair Law for 21st and 22nd Sub-Diagonals (`34 ≤ u`)**:
+    For EVERY `u ≥ 34`, at least one of `cell u (-(u - 21))` and `cell u (-(u - 22))` is `true`! -/
+theorem cell_twenty_first_or_twenty_second_left_subdiag_true_of_ge_thirty_four {u : Nat} (hu34 : 34 ≤ u) :
+    cell u (-((u - 21 : Nat) : Int)) = true ∨
+    cell u (-((u - 22 : Nat) : Int)) = true := by
+  by_cases hm2 : (u - 21) % 4 = 2
+  · right
+    have hu_eq : u = (u - 22) + 22 := by omega
+    have hsub := cell_twenty_second_left_subdiag_closed_form_of_ge_twelve (u - 22) (by omega)
+    rw [← hu_eq] at hsub
+    rw [hsub]
+    have hm12 : (u - 22) % 4 = 1 ∨ (u - 22) % 4 = 2 := by omega
+    simp [hm12]
+  · left
+    have hu_eq : u = (u - 21) + 21 := by omega
+    have hsub := cell_twenty_first_left_subdiag_closed_form_of_ge_twelve (u - 21) (by omega)
+    rw [← hu_eq] at hsub
+    rw [hsub]
+    simp [hm2]
+
+/-- **Section 3 Proof-Mined Theorem 35n (`0 sorry`, Constructive, `0 Classical.choice`) — `(u - 21)` Subcone Non-Agreement via 21st/22nd Complementary-Zero Pair (`t + 22 < u`, `34 ≤ u`)**:
+    For ANY `t, u : Nat` with `t + 22 < u` and `34 ≤ u`, `BandAgree (u - 21) t u` is impossible! -/
+theorem not_bandAgree_sub_twenty_one_of_lt_sub_twenty_two {t u : Nat}
+    (hgt22 : t + 22 < u) (hu34 : 34 ≤ u) :
+    ¬ BandAgree (u - 21) t u := by
+  intro hband
+  rcases cell_twenty_first_or_twenty_second_left_subdiag_true_of_ge_thirty_four hu34 with h21 | h22
+  · have heq := hband (u - 22) (by omega)
+    have hidx : -((u - 22 + 1 : Nat) : Int) = -((u - 21 : Nat) : Int) := by omega
+    rw [hidx, h21] at heq
+    have hfalse := cell_eq_false_of_lt t (-((u - 21 : Nat) : Int)) (by omega)
+    rw [hfalse] at heq
+    contradiction
+  · have heq := hband (u - 23) (by omega)
+    have hidx : -((u - 23 + 1 : Nat) : Int) = -((u - 22 : Nat) : Int) := by omega
+    rw [hidx, h22] at heq
+    have hfalse := cell_eq_false_of_lt t (-((u - 22 : Nat) : Int)) (by omega)
+    rw [hfalse] at heq
+    contradiction
+
+/-- **Section 3 Proof-Mined Theorem 35o (`0 sorry`, Constructive, `0 Classical.choice`) — Complementary-Zero Pair Law for 25th and 26th Sub-Diagonals (`41 ≤ u`)**:
+    For EVERY `u ≥ 41`, at least one of `cell u (-(u - 25))` and `cell u (-(u - 26))` is `true`! -/
+theorem cell_twenty_fifth_or_twenty_sixth_left_subdiag_true_of_ge_forty_one {u : Nat} (hu41 : 41 ≤ u) :
+    cell u (-((u - 25 : Nat) : Int)) = true ∨
+    cell u (-((u - 26 : Nat) : Int)) = true := by
+  by_cases hm2 : (u - 26) % 4 = 2
+  · left
+    have hu_eq : u = (u - 25) + 25 := by omega
+    have hsub := cell_twenty_fifth_left_subdiag_closed_form_of_ge_fifteen (u - 25) (by omega)
+    rw [← hu_eq] at hsub
+    rw [hsub]
+    have hm23 : (u - 25) % 4 = 2 ∨ (u - 25) % 4 = 3 := by omega
+    simp [hm23]
+  · right
+    have hu_eq : u = (u - 26) + 26 := by omega
+    have hsub := cell_twenty_sixth_left_subdiag_closed_form_of_ge_fifteen (u - 26) (by omega)
+    rw [← hu_eq] at hsub
+    rw [hsub]
+    simp [hm2]
+
+/-- **Section 3 Proof-Mined Theorem 35p (`0 sorry`, Constructive, `0 Classical.choice`) — `(u - 25)` Subcone Non-Agreement via 25th/26th Complementary-Zero Pair (`t + 26 < u`, `41 ≤ u`)**:
+    For ANY `t, u : Nat` with `t + 26 < u` and `41 ≤ u`, `BandAgree (u - 25) t u` is impossible! -/
+theorem not_bandAgree_sub_twenty_five_of_lt_sub_twenty_six {t u : Nat}
+    (hgt26 : t + 26 < u) (hu41 : 41 ≤ u) :
+    ¬ BandAgree (u - 25) t u := by
+  intro hband
+  rcases cell_twenty_fifth_or_twenty_sixth_left_subdiag_true_of_ge_forty_one hu41 with h25 | h26
+  · have heq := hband (u - 26) (by omega)
+    have hidx : -((u - 26 + 1 : Nat) : Int) = -((u - 25 : Nat) : Int) := by omega
+    rw [hidx, h25] at heq
+    have hfalse := cell_eq_false_of_lt t (-((u - 25 : Nat) : Int)) (by omega)
+    rw [hfalse] at heq
+    contradiction
+  · have heq := hband (u - 27) (by omega)
+    have hidx : -((u - 27 + 1 : Nat) : Int) = -((u - 26 : Nat) : Int) := by omega
+    rw [hidx, h26] at heq
+    have hfalse := cell_eq_false_of_lt t (-((u - 26 : Nat) : Int)) (by omega)
+    rw [hfalse] at heq
+    contradiction
+
+/-- Exact period-4 specification table `subdiagMod4Spec k r` for left sub-diagonals
+    `k ∈ {0..28, 30}` at residue `r = s % 4`. -/
+def subdiagMod4Spec (k r : Nat) : Bool :=
+  match k with
+  | 0 => true
+  | 1 => true
+  | 2 => false
+  | 3 => decide (r % 2 = 0)
+  | 4 => true
+  | 5 => decide (r % 2 = 0)
+  | 6 => decide (r % 2 = 1)
+  | 7 => false
+  | 8 => decide (r = 0 ∨ r = 1)
+  | 9 => true
+  | 10 => decide (r = 1 ∨ r = 2)
+  | 11 => decide (r = 3)
+  | 12 => decide (r ≠ 0)
+  | 13 => decide (r ≠ 2)
+  | 14 => decide (r = 2 ∨ r = 3)
+  | 15 => decide (r = 0 ∨ r = 1)
+  | 16 => decide (r ≠ 1)
+  | 17 => decide (r = 2)
+  | 18 => decide (r = 0 ∨ r = 3)
+  | 19 => decide (r = 0 ∨ r = 3)
+  | 20 => decide (r = 0 ∨ r = 1)
+  | 21 => decide (r ≠ 2)
+  | 22 => decide (r = 1 ∨ r = 2)
+  | 23 => decide (r = 1 ∨ r = 3)
+  | 24 => decide (r = 3)
+  | 25 => decide (r = 2 ∨ r = 3)
+  | 26 => decide (r ≠ 2)
+  | 27 => decide (r ≠ 1)
+  | 28 => false
+  | 30 => true
+  | _ => false
+
+/-- **Section 3 Proof-Mined Theorem 35q (`0 sorry`, Constructive, `0 Classical.choice`) — Unified Period-4 Evaluation Law for All Left Sub-Diagonals `k ∈ {0..28, 30}` (`20 ≤ s`)**:
+    For every `k ≤ 30` with `k ≠ 29` and every spatial depth `s ≥ 20`,
+    `cell (s + k) (-s) = subdiagMod4Spec k (s % 4)`. -/
+theorem cell_subdiag_eq_subdiagMod4Spec_of_ge_twenty {k s : Nat}
+    (hk : k ≤ 30) (hk29 : k ≠ 29) (hs : 20 ≤ s) :
+    cell (s + k) (-(s : Int)) = subdiagMod4Spec k (s % 4) := by
+  have hmod2 : (s % 4) % 2 = s % 2 := by omega
+  rcases k with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ |
+                _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | k
+  · have hid : s + 0 = s := by omega
+    rw [hid]
+    exact cell_left_edge s
+  · exact cell_first_left_subdiag s
+  · exact cell_second_left_subdiag_all s
+  · change cell (s + 3) (-(s : Int)) = decide ((s % 4) % 2 = 0)
+    rw [hmod2]
+    exact cell_third_left_subdiag_closed_form s
+  · exact cell_fourth_left_subdiag_true s
+  · change cell (s + 5) (-(s : Int)) = decide ((s % 4) % 2 = 0)
+    rw [hmod2]
+    exact cell_fifth_left_subdiag_closed_form s
+  · change cell (s + 6) (-(s : Int)) = decide ((s % 4) % 2 = 1)
+    rw [hmod2]
+    exact cell_sixth_left_subdiag_closed_form s
+  · exact cell_seventh_left_subdiag_false s
+  · exact cell_eighth_left_subdiag_closed_form s
+  · exact cell_ninth_left_subdiag_true s
+  · exact cell_tenth_left_subdiag_closed_form s
+  · exact cell_eleventh_left_subdiag_closed_form s
+  · exact cell_twelfth_left_subdiag_closed_form_of_ge_three s (by omega)
+  · exact cell_thirteenth_left_subdiag_closed_form_of_ge_three s (by omega)
+  · exact cell_fourteenth_left_subdiag_closed_form_of_ge_six s (by omega)
+  · exact cell_fifteenth_left_subdiag_closed_form_of_ge_six s (by omega)
+  · exact cell_sixteenth_left_subdiag_closed_form_of_ge_eight s (by omega)
+  · exact cell_seventeenth_left_subdiag_closed_form_of_ge_eight s (by omega)
+  · exact cell_eighteenth_left_subdiag_closed_form_of_ge_ten s (by omega)
+  · exact cell_nineteenth_left_subdiag_closed_form_of_ge_eleven s (by omega)
+  · exact cell_twentieth_left_subdiag_closed_form_of_ge_eleven s (by omega)
+  · exact cell_twenty_first_left_subdiag_closed_form_of_ge_twelve s (by omega)
+  · exact cell_twenty_second_left_subdiag_closed_form_of_ge_twelve s (by omega)
+  · exact cell_twenty_third_left_subdiag_closed_form_of_ge_thirteen s (by omega)
+  · exact cell_twenty_fourth_left_subdiag_closed_form_of_ge_fourteen s (by omega)
+  · exact cell_twenty_fifth_left_subdiag_closed_form_of_ge_fifteen s (by omega)
+  · exact cell_twenty_sixth_left_subdiag_closed_form_of_ge_fifteen s (by omega)
+  · exact cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen s (by omega)
+  · exact cell_twenty_eighth_left_subdiag_false_of_ge_fifteen s (by omega)
+  · exact absurd rfl hk29
+  · exact cell_thirtieth_left_subdiag_true_of_ge_twenty s hs
+  · omega
+
+/-- **Section 3 Proof-Mined Lemma 35r (`0 sorry`, Constructive, `0 Classical.choice`) — Direct Single-Point Sub-Diagonal Pair Extraction from `BandAgree`**:
+    If `BandAgree W t u` holds and `b < u` with `u - W ≤ b` and `t + b = u + a`, then sub-diagonal `a`
+    and sub-diagonal `b` agree at step `s = u - b`. -/
+theorem bandAgree_eval_subdiag_eq {W t u a b : Nat}
+    (hband : BandAgree W t u)
+    (hb_lt : b < u) (hbW : u - W ≤ b) (hab : t + b = u + a) :
+    cell ((u - b) + a) (-((u - b : Nat) : Int)) =
+      cell ((u - b) + b) (-((u - b : Nat) : Int)) := by
+  have heq := hband (u - b - 1) (by omega)
+  have hidx : -((u - b - 1 + 1 : Nat) : Int) = -((u - b : Nat) : Int) := by omega
+  have ht_eq : t = (u - b) + a := by omega
+  have hu_eq : u = (u - b) + b := by omega
+  rw [hidx] at heq
+  rw [← ht_eq, ← hu_eq]
+  exact heq
+
+/-- **Section 3 Proof-Mined Theorem 35s (`0 sorry`, Constructive, `0 Classical.choice`) — Symbolic Modulo-4 Sub-Diagonal Agreement Equation**:
+    Under `BandAgree W t u` with `t ≤ u`, `u - t = d`, and `u % 4 = r`, for any `b ≤ 30` with `d ≤ b`,
+    `b ≠ 29`, `b - d ≠ 29`, `20 ≤ u - b`, and `u - W ≤ b`, the period-4 table values
+    `subdiagMod4Spec (b - d) ((r + 32 - b) % 4)` and `subdiagMod4Spec b ((r + 32 - b) % 4)` must agree! -/
+theorem bandAgree_forces_subdiagMod4Spec_mod_eq {W t u d r b : Nat}
+    (hband : BandAgree W t u)
+    (htu : t ≤ u) (hd : u - t = d) (hr : u % 4 = r)
+    (hdb : d ≤ b) (hb30 : b ≤ 30) (hb29 : b ≠ 29) (ha29 : b - d ≠ 29)
+    (hs20 : 20 ≤ u - b) (hbW : u - W ≤ b) :
+    subdiagMod4Spec (b - d) ((r + 32 - b) % 4) = subdiagMod4Spec b ((r + 32 - b) % 4) := by
+  have heq := bandAgree_eval_subdiag_eq hband (a := b - d) (b := b) (by omega) hbW (by omega)
+  rw [cell_subdiag_eq_subdiagMod4Spec_of_ge_twenty (by omega) ha29 hs20,
+      cell_subdiag_eq_subdiagMod4Spec_of_ge_twenty hb30 hb29 hs20] at heq
+  have hmod : (u - b) % 4 = (r + 32 - b) % 4 := by omega
+  rw [hmod] at heq
+  exact heq
+
+/-- Explicit sub-diagonal witness lookup table `witnessSubdiag25 d r ∈ {25, 26, 27, 28, 30}`
+    for every period gap `1 ≤ d ≤ 25` and residue `r = u % 4 < 4`. -/
+def witnessSubdiag25 (d r : Nat) : Nat :=
+  match d, r with
+  | 1, 0 => 28
+  | 1, 1 => 27
+  | 1, 2 => 28
+  | 1, 3 => 28
+  | 2, _ => 30
+  | 3, 0 => 25
+  | 3, 1 => 27
+  | 3, 2 => 28
+  | 3, 3 => 28
+  | 4, 0 => 30
+  | 4, 1 => 25
+  | 4, 2 => 25
+  | 4, 3 => 28
+  | 5, _ => 25
+  | 6, 0 => 30
+  | 6, 1 => 28
+  | 6, 2 => 28
+  | 6, 3 => 30
+  | 7, 0 => 28
+  | 7, 1 => 28
+  | 7, 2 => 30
+  | 7, 3 => 28
+  | 8, 0 => 28
+  | 8, 1 => 28
+  | 8, 2 => 30
+  | 8, 3 => 26
+  | 9, _ => 26
+  | 10, _ => 25
+  | 11, 0 => 30
+  | 11, 1 => 26
+  | 11, 2 => 28
+  | 11, 3 => 30
+  | 12, 0 => 28
+  | 12, 1 => 25
+  | 12, 2 => 28
+  | 12, 3 => 28
+  | 13, 0 => 28
+  | 13, 1 => 28
+  | 13, 2 => 30
+  | 13, 3 => 30
+  | 14, 0 => 26
+  | 14, 1 => 27
+  | 14, 2 => 28
+  | 14, 3 => 28
+  | 15, 0 => 28
+  | 15, 1 => 28
+  | 15, 2 => 25
+  | 15, 3 => 28
+  | 16, 0 => 26
+  | 16, 1 => 28
+  | 16, 2 => 28
+  | 16, 3 => 28
+  | 17, _ => 25
+  | 18, 0 => 25
+  | 18, 1 => 28
+  | 18, 2 => 28
+  | 18, 3 => 25
+  | 19, _ => 28
+  | 20, 0 => 28
+  | 20, 1 => 28
+  | 20, 2 => 30
+  | 20, 3 => 27
+  | 21, 0 => 26
+  | 21, 1 => 25
+  | 21, 2 => 25
+  | 21, 3 => 26
+  | 22, 0 => 30
+  | 22, 1 => 28
+  | 22, 2 => 27
+  | 22, 3 => 28
+  | 23, _ => 30
+  | 24, _ => 28
+  | 25, 0 => 28
+  | 25, 1 => 30
+  | 25, 2 => 28
+  | 25, 3 => 30
+  | _, _ => 25
+
+/-- **Section 3 Proof-Mined Lemma 35t (`0 sorry`, Constructive, `0 Classical.choice`) — Exhaustive Finite Verification of `witnessSubdiag25` for `1 ≤ d ≤ 25`, `r < 4`**:
+    For every gap `1 ≤ d ≤ 25` and every residue `r < 4`, `b = witnessSubdiag25 d r` lies in
+    `{25, 26, 27, 28, 30}`, avoids `29` in both `b` and `b - d`, and produces a strict boolean
+    discrepancy between sub-diagonal `b - d` and sub-diagonal `b` at residue `(r + 32 - b) % 4`. -/
+theorem witnessSubdiag25_spec {d r : Nat}
+    (hd1 : 1 ≤ d) (hd25 : d ≤ 25) (hr : r < 4) :
+    25 ≤ witnessSubdiag25 d r ∧
+    witnessSubdiag25 d r ≤ 30 ∧
+    witnessSubdiag25 d r ≠ 29 ∧
+    witnessSubdiag25 d r - d ≠ 29 ∧
+    subdiagMod4Spec (witnessSubdiag25 d r - d) ((r + 32 - witnessSubdiag25 d r) % 4) ≠
+      subdiagMod4Spec (witnessSubdiag25 d r) ((r + 32 - witnessSubdiag25 d r) % 4) := by
+  rcases d with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ |
+                _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | d <;>
+    rcases r with _ | _ | _ | _ | r <;>
+    first | decide | omega
+
+/-- **Section 3 Proof-Mined Theorem 35u (`0 sorry`, Constructive, `0 Classical.choice`) — `(u - 25)` Subcone Non-Agreement for All Gaps `1 ≤ u - t ≤ 25` (`50 ≤ u`)**:
+    For ANY `t < u` with `u - t ≤ 25` and `50 ≤ u`, `BandAgree (u - 25) t u` is impossible! -/
+theorem not_bandAgree_sub_twenty_five_of_le_twenty_five {t u : Nat}
+    (htu : t < u) (hd25 : u - t ≤ 25) (hu50 : 50 ≤ u) :
+    ¬ BandAgree (u - 25) t u := by
+  intro hband
+  obtain ⟨hb25, hb30, hb29, ha29, hne⟩ :=
+    witnessSubdiag25_spec (d := u - t) (r := u % 4) (by omega) hd25 (by omega)
+  exact hne (bandAgree_forces_subdiagMod4Spec_mod_eq hband (by omega) rfl rfl
+    (by omega) hb30 hb29 ha29 (by omega) (by omega))
+
+/-- **Section 3 Proof-Mined Theorem 35v (`0 sorry`, Constructive, `0 Classical.choice`) — `(u - 25)` Subcone Non-Agreement for All `t < u` with `u - t ≠ 26` (`50 ≤ u`)**:
+    Combining `not_bandAgree_sub_twenty_five_of_le_twenty_five` (`1 ≤ u - t ≤ 25`) with
+    `not_bandAgree_sub_twenty_five_of_lt_sub_twenty_six` (`u - t ≥ 27`) proves `¬ BandAgree (u - 25) t u`
+    for ALL `t < u` with `u - t ≠ 26` and `50 ≤ u`! -/
+theorem not_bandAgree_sub_twenty_five_of_ne_twenty_six {t u : Nat}
+    (htu : t < u) (hne26 : u - t ≠ 26) (hu50 : 50 ≤ u) :
+    ¬ BandAgree (u - 25) t u := by
+  by_cases hd25 : u - t ≤ 25
+  · exact not_bandAgree_sub_twenty_five_of_le_twenty_five htu hd25 hu50
+  · exact not_bandAgree_sub_twenty_five_of_lt_sub_twenty_six (by omega) (by omega)
+
+/-- **Section 3 Proof-Mined Theorem 35w (`0 sorry`, Constructive, `0 Classical.choice`) — Universal `(u - 21)` Subcone Non-Agreement for ALL `t < u` (`50 ≤ u`)**:
+    Combining `not_bandAgree_sub_twenty_five_of_le_twenty_five` (`1 ≤ u - t ≤ 25`) with
+    `not_bandAgree_sub_twenty_one_of_lt_sub_twenty_two` (`u - t ≥ 23`) proves `¬ BandAgree (u - 21) t u`
+    for **EVERY** `t < u` with `50 ≤ u` (with zero restriction on the period gap `u - t` and zero
+    center-periodicity or phase-alignment hypotheses)! -/
+theorem universal_not_bandAgree_sub_twenty_one_of_lt_of_ge_fifty {t u : Nat}
+    (htu : t < u) (hu50 : 50 ≤ u) :
+    ¬ BandAgree (u - 21) t u := by
+  by_cases hd25 : u - t ≤ 25
+  · intro hband21
+    apply not_bandAgree_sub_twenty_five_of_le_twenty_five htu hd25 hu50
+    intro d hd
+    exact hband21 d (by omega)
+  · exact not_bandAgree_sub_twenty_one_of_lt_sub_twenty_two (by omega) (by omega)
+
+/-- **Section 3 Proof-Mined Corollary 35x (`0 sorry`, Constructive, `0 Classical.choice`) — Universal `(u - 21)` Subcone `BandCollision` Extraction for ALL `t < u` (`50 ≤ u`)**:
+    For ANY phase-aligned pair `T ≤ t < u` with `50 ≤ u` and `t % P = u % P` (with zero restriction
+    on the period gap `u - t`), any `BandAgree W t u` produces an exact `BandCollision T P d t u`
+    at depth `W ≤ d < u - 21` (`d + 21 < u`), sharpening `universal_sharpened_subcone_bandCollision_of_ge_fifteen`
+    from `u - 9` by 12 full spatial steps to `u - 21`! -/
+theorem universal_sharpened_subcone_bandCollision_sub_twenty_one_of_ge_fifty {T P W t u : Nat}
+    (ht : T ≤ t) (htu : t < u) (hu50 : 50 ≤ u) (hphase : t % P = u % P)
+    (hbandW : BandAgree W t u) :
+    ∃ d : Nat, W ≤ d ∧ d + 21 < u ∧ BandCollision T P d t u := by
+  have hu : T ≤ u := by omega
+  have hnot21 : ¬ BandAgree (u - 21) t u :=
+    universal_not_bandAgree_sub_twenty_one_of_lt_of_ge_fifty htu hu50
+  obtain ⟨d, hd_lt, hband_d, hne_d⟩ :=
+    exists_minimal_discrepancy_of_not_bandAgree (u - 21) hnot21
+  have hWd : W ≤ d := by
+    apply Nat.le_of_not_lt
+    intro hdW
+    exact hne_d (hbandW d hdW)
+  exact ⟨d, hWd, by omega, ⟨ht, hu, hphase, hband_d, hne_d⟩⟩
+
+/-- **Section 3 Proof-Mined Lemma 35y (`0 sorry`, Constructive, `0 Classical.choice`) — Symbolic 1-Step Recurrence for the 29th Left Sub-Diagonal (`15 ≤ s`)**:
+    For all `s ≥ 15`, `cell ((s + 1) + 29) (-(s + 1)) = xor (decide ((s + 2) % 4 ≠ 1)) (cell (s + 29) (-s))`. -/
+theorem cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen (s : Nat) (hs : 15 ≤ s) :
+    cell ((s + 1) + 29) (-((s + 1 : Nat) : Int)) =
+      xor (decide ((s + 2) % 4 ≠ 1)) (cell (s + 29) (-(s : Int))) := by
+  have hrule := subdiag_step_eq_rule 27 s
+  have hL := cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen (s + 2) (by omega)
+  have hM := cell_twenty_eighth_left_subdiag_false_of_ge_fifteen (s + 1) (by omega)
+  change cell ((s + 1) + (27 + 2)) (-((s + 1 : Nat) : Int)) = _
+  rw [hrule]
+  change rule (cell ((s + 2) + 27) (-((s + 2 : Nat) : Int)))
+              (cell ((s + 1) + 28) (-((s + 1 : Nat) : Int)))
+              (cell (s + 29) (-(s : Int))) = _
+  rw [hL, hM]
+  cases decide ((s + 2) % 4 ≠ 1) <;> cases cell (s + 29) (-(s : Int)) <;> rfl
+
+/-- **Section 3 Proof-Mined Theorem 35z (`0 sorry`, Constructive, `0 Classical.choice`) — 31st Left Sub-Diagonal Negated Shift Law and Period-8 Anti-Periodicity (`20 ≤ t`)**:
+    For all `t ≥ 20`:
+    1. `cell (t + 31) (-t) = !(cell ((t + 1) + 29) (-(t + 1)))` (exact negated `+1`-shift of the 29th sub-diagonal), and
+    2. `cell ((t + 4) + 31) (-(t + 4)) = !(cell (t + 31) (-t))` (half-period-4 anti-periodicity, period 8). -/
+theorem cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty (t : Nat) (ht : 20 ≤ t) :
+    cell (t + 31) (-(t : Int)) = !(cell ((t + 1) + 29) (-((t + 1 : Nat) : Int))) ∧
+    cell ((t + 4) + 31) (-((t + 4 : Nat) : Int)) = !(cell (t + 31) (-(t : Int))) := by
+  have hk27 : SubdiagPeriodic 27 4 15 := by
+    intro s hs
+    rw [cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen (s + 4) (by omega),
+        cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen s hs]
+    have hmod : (s + 4) % 4 = s % 4 := by omega
+    rw [hmod]
+  have hzero28 : ∀ s : Nat, 15 ≤ s →
+      cell ((s + 1) + 28) (-((s + 1 : Nat) : Int)) = false := by
+    intro s hs
+    exact cell_twenty_eighth_left_subdiag_false_of_ge_fifteen (s + 1) (by omega)
+  have hstrict29 : xor (cell ((15 + 4) + 29) (-((15 + 4 : Nat) : Int)))
+                       (cell (15 + 29) (-(15 : Int))) = true := by
+    rw [cell_twenty_ninth_left_subdiag_step_four_neg_of_ge_fifteen 15 (Nat.le_refl 15)]
+    cases cell (15 + 29) (-(15 : Int)) <;> rfl
+  have hneg := (strict_period_doubling_forces_all_true_and_neg_shift hk27 hzero28 hstrict29).2
+  have h1 : cell (t + 31) (-(t : Int)) = !(cell ((t + 1) + 29) (-((t + 1 : Nat) : Int))) := by
+    have hu := hneg (t - 1) (by omega)
+    have hid1 : (t - 1) + 1 = t := by omega
+    have hid2 : (t - 1) + 2 = t + 1 := by omega
+    rw [hid1, hid2] at hu
+    exact hu
+  have h2 : cell ((t + 4) + 31) (-((t + 4 : Nat) : Int)) =
+      !(cell (((t + 4) + 1) + 29) (-(((t + 4) + 1 : Nat) : Int))) := by
+    have hu := hneg (t + 3) (by omega)
+    have hid1 : (t + 3) + 1 = t + 4 := by omega
+    have hid2 : (t + 3) + 2 = (t + 4) + 1 := by omega
+    rw [hid1, hid2] at hu
+    exact hu
+  refine ⟨h1, ?_⟩
+  have hid4 : (t + 4) + 1 = (t + 1) + 4 := by omega
+  rw [h2, hid4, cell_twenty_ninth_left_subdiag_step_four_neg_of_ge_fifteen (t + 1) (by omega), h1]
+
+/-- **Section 3 Proof-Mined Theorem 35aa (`0 sorry`, Constructive, `0 Classical.choice`) — Five-Sub-Diagonal Period-8 Lock for Sub-Diagonals 29..33**:
+    Applying `strict_period_doubling_plus_five_and_six_periodic` to `k = 27, M = 4, t0 = 15` proves
+    that all five sub-diagonals `k = 29, 30, 31, 32, 33` lock to period `8` (`SubdiagPeriodic 29 8 15`,
+    `SubdiagPeriodic 30 8 20`, `SubdiagPeriodic 31 8 20`, `SubdiagPeriodic 32 8 24`, `SubdiagPeriodic 33 8 30`)! -/
+theorem subdiagPeriodic_twenty_nine_to_thirty_three_period_eight :
+    SubdiagPeriodic 29 8 15 ∧
+    SubdiagPeriodic 30 8 20 ∧
+    SubdiagPeriodic 31 8 20 ∧
+    SubdiagPeriodic 32 8 24 ∧
+    SubdiagPeriodic 33 8 30 := by
+  have hk27 : SubdiagPeriodic 27 4 15 := by
+    intro s hs
+    rw [cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen (s + 4) (by omega),
+        cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen s hs]
+    have hmod : (s + 4) % 4 = s % 4 := by omega
+    rw [hmod]
+  have hzero28 : ∀ s : Nat, 15 ≤ s →
+      cell ((s + 1) + 28) (-((s + 1 : Nat) : Int)) = false := by
+    intro s hs
+    exact cell_twenty_eighth_left_subdiag_false_of_ge_fifteen (s + 1) (by omega)
+  have hstrict29 : xor (cell ((15 + 4) + 29) (-((15 + 4 : Nat) : Int)))
+                       (cell (15 + 29) (-(15 : Int))) = true := by
+    rw [cell_twenty_ninth_left_subdiag_step_four_neg_of_ge_fifteen 15 (Nat.le_refl 15)]
+    cases cell (15 + 29) (-(15 : Int)) <;> rfl
+  have h29 : SubdiagPeriodic 29 8 15 := all_zero_subdiag_period_doubling hk27 hzero28
+  have h30 : SubdiagPeriodic 30 8 20 := by
+    intro t ht
+    rw [cell_thirtieth_left_subdiag_true_of_ge_twenty (t + 8) (by omega),
+        cell_thirtieth_left_subdiag_true_of_ge_twenty t ht]
+  have h31 : SubdiagPeriodic 31 8 20 := by
+    intro t ht
+    have hid8 : t + 8 = (t + 4) + 4 := by omega
+    rw [hid8,
+        (cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty (t + 4) (by omega)).2,
+        (cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty t ht).2]
+    cases cell (t + 31) (-(t : Int)) <;> rfl
+  have h56 := strict_period_doubling_plus_five_and_six_periodic (by omega) hk27 hzero28 hstrict29
+  exact ⟨h29, h30, h31, h56.2.1, h56.2.2⟩
+
+/-- **Section 3 Proof-Mined Theorem 35ab (`0 sorry`, Constructive, `0 Classical.choice`) — Closing the `u - t = 26` Gap via Symbolic 29th/31st/32nd Sub-Diagonal Cascade (`54 ≤ u`)**:
+    When `u - t = 26` and `54 ≤ u`, `BandAgree (u - 25) t u` is refuted across all four residue
+    classes `u % 4 ∈ {0, 1, 2, 3}` without evaluating any base cell of sub-diagonal 29:
+    - `u % 4 = 0`: refuted at `b = 26` (`a = 0` is `true` while sub-diagonal 26 is `false`);
+    - `u % 4 = 3`: refuted at `b = 25` (`t < u - 25` is outside the light cone while sub-diagonal 25 is `true`);
+    - `u % 4 = 1`: refuted by `b = 29` (`a = 3`) and `b = 31` (`a = 5`), where `cell u (-(u - 29)) = !(cell u (-(u - 31)))`
+      while `cell t (-(u - 29)) = true = cell t (-(u - 31))`;
+    - `u % 4 = 2`: refuted by `b = 29` (`a = 3`) and `b = 32` (`a = 6`), where `cell ((u - 29) + 29) = false`
+      forces `cell ((u - 32) + 31) = false` and `cell ((u - 33) + 31) = true`, which via `rule true true _ = false`
+      and `rule true false false = true` forces `cell ((u - 32) + 32) = true ≠ false = cell ((u - 32) + 6)`. -/
+theorem not_bandAgree_sub_twenty_five_of_eq_twenty_six {t u : Nat}
+    (hd26 : u - t = 26) (hu54 : 54 ≤ u) :
+    ¬ BandAgree (u - 25) t u := by
+  intro hband
+  by_cases hm0 : u % 4 = 0
+  · have heq := bandAgree_eval_subdiag_eq hband (a := 0) (b := 26) (by omega) (by omega) (by omega)
+    have hid0 : (u - 26) + 0 = u - 26 := by omega
+    rw [hid0, cell_left_edge (u - 26),
+        cell_twenty_sixth_left_subdiag_closed_form_of_ge_fifteen (u - 26) (by omega)] at heq
+    have hf : decide ((u - 26) % 4 ≠ 2) = false := decide_eq_false (by omega)
+    rw [hf] at heq
+    exact Bool.noConfusion heq
+  · by_cases hm3 : u % 4 = 3
+    · have heq := hband (u - 26) (by omega)
+      have hidx : -((u - 26 + 1 : Nat) : Int) = -((u - 25 : Nat) : Int) := by omega
+      rw [hidx] at heq
+      have hfalse : cell t (-((u - 25 : Nat) : Int)) = false :=
+        cell_eq_false_of_lt t (-((u - 25 : Nat) : Int)) (by omega)
+      have hu_eq : u = (u - 25) + 25 := by omega
+      have hsub := cell_twenty_fifth_left_subdiag_closed_form_of_ge_fifteen (u - 25) (by omega)
+      rw [← hu_eq] at hsub
+      have ht25 : decide ((u - 25) % 4 = 2 ∨ (u - 25) % 4 = 3) = true := decide_eq_true (by omega)
+      rw [hfalse, hsub, ht25] at heq
+      exact Bool.noConfusion heq
+    · by_cases hm1 : u % 4 = 1
+      · have heq29 := bandAgree_eval_subdiag_eq hband (a := 3) (b := 29) (by omega) (by omega) (by omega)
+        have heq31 := bandAgree_eval_subdiag_eq hband (a := 5) (b := 31) (by omega) (by omega) (by omega)
+        rw [cell_third_left_subdiag_closed_form (u - 29)] at heq29
+        rw [cell_fifth_left_subdiag_closed_form (u - 31)] at heq31
+        have ht29 : decide ((u - 29) % 2 = 0) = true := decide_eq_true (by omega)
+        have ht31 : decide ((u - 31) % 2 = 0) = true := decide_eq_true (by omega)
+        rw [ht29] at heq29
+        rw [ht31] at heq31
+        have h31 := (cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty (u - 31) (by omega)).1
+        have hid30 : (u - 31) + 1 = u - 30 := by omega
+        rw [hid30, ← heq31] at h31
+        have hstep29 := cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen (u - 30) (by omega)
+        have hid29 : (u - 30) + 1 = u - 29 := by omega
+        have hf28 : decide (((u - 30) + 2) % 4 ≠ 1) = false := decide_eq_false (by omega)
+        rw [hid29, hf28, ← heq29] at hstep29
+        revert h31 hstep29
+        cases cell ((u - 30) + 29) (-((u - 30 : Nat) : Int)) <;> decide
+      · have hm2 : u % 4 = 2 := by omega
+        have heq29 := bandAgree_eval_subdiag_eq hband (a := 3) (b := 29) (by omega) (by omega) (by omega)
+        have heq32 := bandAgree_eval_subdiag_eq hband (a := 6) (b := 32) (by omega) (by omega) (by omega)
+        rw [cell_third_left_subdiag_closed_form (u - 29)] at heq29
+        rw [cell_sixth_left_subdiag_closed_form (u - 32)] at heq32
+        have hf29 : decide ((u - 29) % 2 = 0) = false := decide_eq_false (by omega)
+        have hf32 : decide ((u - 32) % 2 = 1) = false := decide_eq_false (by omega)
+        rw [hf29] at heq29
+        rw [hf32] at heq32
+        have hstep30 := cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen (u - 30) (by omega)
+        have hid29 : (u - 30) + 1 = u - 29 := by omega
+        have ht28 : decide (((u - 30) + 2) % 4 ≠ 1) = true := decide_eq_true (by omega)
+        rw [hid29, ht28, ← heq29] at hstep30
+        have hc30 : cell ((u - 30) + 29) (-((u - 30 : Nat) : Int)) = true := by
+          revert hstep30
+          cases cell ((u - 30) + 29) (-((u - 30 : Nat) : Int)) <;> decide
+        have hstep31 := cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen (u - 31) (by omega)
+        have hid30 : (u - 31) + 1 = u - 30 := by omega
+        have hf29_mod : decide (((u - 31) + 2) % 4 ≠ 1) = false := decide_eq_false (by omega)
+        rw [hid30, hf29_mod, hc30] at hstep31
+        have hc31 : cell ((u - 31) + 29) (-((u - 31 : Nat) : Int)) = true := by
+          revert hstep31
+          cases cell ((u - 31) + 29) (-((u - 31 : Nat) : Int)) <;> decide
+        have hstep32 := cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen (u - 32) (by omega)
+        have hid31 : (u - 32) + 1 = u - 31 := by omega
+        have ht30_mod : decide (((u - 32) + 2) % 4 ≠ 1) = true := decide_eq_true (by omega)
+        rw [hid31, ht30_mod, hc31] at hstep32
+        have hc32 : cell ((u - 32) + 29) (-((u - 32 : Nat) : Int)) = false := by
+          revert hstep32
+          cases cell ((u - 32) + 29) (-((u - 32 : Nat) : Int)) <;> decide
+        have h31_at_32 := (cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty (u - 32) (by omega)).1
+        rw [hid31, hc31] at h31_at_32
+        have h31_at_33 := (cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty (u - 33) (by omega)).1
+        have hid32 : (u - 33) + 1 = u - 32 := by omega
+        rw [hid32, hc32] at h31_at_33
+        have hrule33 := subdiag_step_eq_rule 30 (u - 34)
+        have hid33 : (u - 34) + 1 = u - 33 := by omega
+        have hid32_2 : (u - 34) + 2 = u - 32 := by omega
+        change cell (((u - 34) + 1) + 32) (-(((u - 34) + 1 : Nat) : Int)) =
+          rule (cell (((u - 34) + 2) + 30) (-(((u - 34) + 2 : Nat) : Int)))
+               (cell (((u - 34) + 1) + 31) (-(((u - 34) + 1 : Nat) : Int)))
+               (cell ((u - 34) + 32) (-((u - 34 : Nat) : Int))) at hrule33
+        rw [hid33, hid32_2,
+            cell_thirtieth_left_subdiag_true_of_ge_twenty (u - 32) (by omega),
+            h31_at_33] at hrule33
+        have hc33_32 : cell ((u - 33) + 32) (-((u - 33 : Nat) : Int)) = false := by
+          rw [hrule33]
+          cases cell ((u - 34) + 32) (-((u - 34 : Nat) : Int)) <;> rfl
+        have hrule32 := subdiag_step_eq_rule 30 (u - 33)
+        have hid31_2 : (u - 33) + 2 = u - 31 := by omega
+        change cell (((u - 33) + 1) + 32) (-(((u - 33) + 1 : Nat) : Int)) =
+          rule (cell (((u - 33) + 2) + 30) (-(((u - 33) + 2 : Nat) : Int)))
+               (cell (((u - 33) + 1) + 31) (-(((u - 33) + 1 : Nat) : Int)))
+               (cell ((u - 33) + 32) (-((u - 33 : Nat) : Int))) at hrule32
+        rw [hid32, hid31_2,
+            cell_thirtieth_left_subdiag_true_of_ge_twenty (u - 31) (by omega),
+            h31_at_32, hc33_32] at hrule32
+        have htrue32 : cell ((u - 32) + 32) (-((u - 32 : Nat) : Int)) = true := hrule32
+        rw [← heq32] at htrue32
+        exact Bool.noConfusion htrue32
+
+/-- **Section 3 Proof-Mined Theorem 35ac (`0 sorry`, Constructive, `0 Classical.choice`) — Unconditional Universal `(u - 25)` Subcone Non-Agreement for ALL `t < u` (`54 ≤ u`)**:
+    Combining `not_bandAgree_sub_twenty_five_of_ne_twenty_six` (`u - t ≠ 26`) with
+    `not_bandAgree_sub_twenty_five_of_eq_twenty_six` (`u - t = 26`) proves `¬ BandAgree (u - 25) t u`
+    for **EVERY** `t < u` with `54 ≤ u` (with zero restriction on the period gap `u - t` and zero
+    center-periodicity or phase-alignment hypotheses)! -/
+theorem universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four {t u : Nat}
+    (htu : t < u) (hu54 : 54 ≤ u) :
+    ¬ BandAgree (u - 25) t u := by
+  by_cases hd26 : u - t = 26
+  · exact not_bandAgree_sub_twenty_five_of_eq_twenty_six hd26 hu54
+  · exact not_bandAgree_sub_twenty_five_of_ne_twenty_six htu hd26 (by omega)
+
+/-- **Section 3 Proof-Mined Corollary 35ad (`0 sorry`, Constructive, `0 Classical.choice`) — Unconditional Universal `(u - 25)` Subcone `BandCollision` Extraction for ALL `t < u` (`54 ≤ u`)**:
+    For ANY phase-aligned pair `T ≤ t < u` with `54 ≤ u` and `t % P = u % P` (with zero restriction
+    on the period gap `u - t`), any `BandAgree W t u` produces an exact `BandCollision T P d t u`
+    at depth `W ≤ d < u - 25` (`d + 25 < u`), sharpening the universal subcone collision bound by
+    16 full spatial steps from `u - 9` to `u - 25`! -/
+theorem universal_sharpened_subcone_bandCollision_sub_twenty_five_of_ge_fifty_four {T P W t u : Nat}
+    (ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (hphase : t % P = u % P)
+    (hbandW : BandAgree W t u) :
+    ∃ d : Nat, W ≤ d ∧ d + 25 < u ∧ BandCollision T P d t u := by
+  have hu : T ≤ u := by omega
+  have hnot25 : ¬ BandAgree (u - 25) t u :=
+    universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four htu hu54
+  obtain ⟨d, hd_lt, hband_d, hne_d⟩ :=
+    exists_minimal_discrepancy_of_not_bandAgree (u - 25) hnot25
+  have hWd : W ≤ d := by
+    apply Nat.le_of_not_lt
+    intro hdW
+    exact hne_d (hbandW d hdW)
+  exact ⟨d, hWd, by omega, ⟨ht, hu, hphase, hband_d, hne_d⟩⟩
+
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -5382,6 +5976,24 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms cell_thirtieth_left_subdiag_true_of_ge_twenty
 #print axioms not_bandAgree_sub_thirty_of_lt_sub_thirty
 #print axioms sharpened_subcone_bandCollision_of_lt_sub_thirty
+#print axioms cell_twenty_first_or_twenty_second_left_subdiag_true_of_ge_thirty_four
+#print axioms not_bandAgree_sub_twenty_one_of_lt_sub_twenty_two
+#print axioms cell_twenty_fifth_or_twenty_sixth_left_subdiag_true_of_ge_forty_one
+#print axioms not_bandAgree_sub_twenty_five_of_lt_sub_twenty_six
+#print axioms cell_subdiag_eq_subdiagMod4Spec_of_ge_twenty
+#print axioms bandAgree_eval_subdiag_eq
+#print axioms bandAgree_forces_subdiagMod4Spec_mod_eq
+#print axioms witnessSubdiag25_spec
+#print axioms not_bandAgree_sub_twenty_five_of_le_twenty_five
+#print axioms not_bandAgree_sub_twenty_five_of_ne_twenty_six
+#print axioms universal_not_bandAgree_sub_twenty_one_of_lt_of_ge_fifty
+#print axioms universal_sharpened_subcone_bandCollision_sub_twenty_one_of_ge_fifty
+#print axioms cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen
+#print axioms cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty
+#print axioms subdiagPeriodic_twenty_nine_to_thirty_three_period_eight
+#print axioms not_bandAgree_sub_twenty_five_of_eq_twenty_six
+#print axioms universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four
+#print axioms universal_sharpened_subcone_bandCollision_sub_twenty_five_of_ge_fifty_four
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
