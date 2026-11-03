@@ -1,0 +1,26 @@
+# Error-connector ledger — additive, 2026-11-03
+
+Append-only. Existing entries are cross-referenced, not restated. New entries are marked **NEW**. Nothing here is imported by the module; this is an L1 record.
+
+| ID | Assumption probed | Where it breaks | Status |
+|---|---|---|---|
+| `EC-DF-1` | a DynaFlux-derived number can parametrise the survivor bound | `slack_horizon_pair_bound` is already `∀ k`; substituting a computed `k` is a specialisation and adds nothing | logged, closed (README Part 1) |
+| `EC-DF-2` | DynaFlux's error-history term models the Rule 30 seam memory | sign flip: DynaFlux contracts (`×0.524`), Rule 30's required window grows (`1 + n·P`) | logged, closed (README Part 1) |
+| `EC-DF-3` | a periodic scalar driver can trigger Jen | Jen needs an adjacent periodic **column**; a scalar driver gives periodicity of itself only | logged, closed (README Part 1) |
+| `EC-POOL-DIRECTION` | refining outward from column −1 reaches the width where the Sub-25 law bites | confirmed by `bandAgree_eval_subdiag_eq`: a band only constrains `[u−W, u)`; refinement walks away from it | logged, **correct** — best diagnosis of the session |
+| `EC-INWARD-BRIDGE` | the moving-frame signature `cell(t, −t+d)` can be bridged to fixed-column agreement | the bridge is `bandAgree_synchronizes_subdiag_pair_forever` (33g) / `not_bandAgree_of_subdiag_pair_discrepancy` (33h); their exponential width condition is unsatisfiable under `W ≤ P−1` by `no_sync_window_within_period` (35cz) and `seam_band_cannot_trigger_synchronization` (35da) | logged, **pre-emptively refuted by an existing theorem** |
+| **`EC-HORIZON-DECORATION`** | the pool theorems' horizon `U − 25` is where the behaviour lives | collapse occurs at `first_1_W ∈ [2, 8]` while `U − 25 ∈ [38, 113]`; the pool is a singleton 30–105 columns early. Also `j*` is not bounded by `P` (`j* = 7` at `P = 3`), so the `k = P` slack regime is not privileged either | **NEW** — logged, open as vocabulary |
+| **`EC-RECENCY`** | survival favours the most recent candidate (so a survivor law could key on `U`) | the top candidate `U` survives in only **5/14** configurations; deficit `U − u` ranges `0…36`; row 1's survivor is `60`, the third of four. `slack_horizon_at_k_eq_P_forces_u_eq_U` is vacuous because only one candidate survives | **NEW** — logged, heuristic **refuted** |
+| **`EC-VOCABULARY-GAP`** | the module can state what the data shows | the module defines none of: *collapse width* (`least W, \|refinePoolSteps 0 W L0\| = 1`), *the survivor* (as a function of `(t0,P,K)`), *the deficit* `U − u`. Observations therefore have nowhere to live | **NEW** — logged; this is the actual gap |
+| **`EC-SIM-CASE`** | a simulation disagreement indicates a defect in the other party's data | PowerShell is case-insensitive: `$T`/`$t`, `$W`/`$w` are the same variable, so a grid loop can silently run zero times; and reading past an array end returns `$null` which compares as `false`. Both produced a false accusation against a correct table | **NEW** — tooling connector, logged so it is not repeated |
+
+## Why `EC-HORIZON-DECORATION` and `EC-RECENCY` are separate from `EC-POOL-DIRECTION`
+
+`EC-POOL-DIRECTION` says *why* the refinement dies early: it walks away from where the rigidity law lives. `EC-HORIZON-DECORATION` says something different — that the theorems' **parameter** is not the phenomenon's **scale**. And `EC-RECENCY` refutes a heuristic that never had a theorem behind it but was silently driving the H4 framing. Three distinct failures: direction, scale, identity.
+
+## Kill criteria
+
+- **`EC-HORIZON-DECORATION`**: any pool theorem must state its width relative to the collapse width, not to `U − 25`. If it cannot, it is not about the real orbit.
+- **`EC-RECENCY`**: no bench entry may assume survival favours recent candidates. A survivor law must key on the seam bits `cell(·, −1), cell(·, −2), …`, not on pool position.
+- **`EC-VOCABULARY-GAP`**: before proposing another survivor theorem, define the three missing quantities. A theorem about an undefined object is a wish.
+- **`EC-SIM-CASE`**: any simulation claim must first reproduce a value the module **proves** (`cell(14,−3)=True` is the current calibration), with distinct variable names and array bounds checked.

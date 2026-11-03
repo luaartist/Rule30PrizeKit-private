@@ -112,3 +112,77 @@ None of the above erases the results. Three things stand:
 3. **The three DynaFlux connectors** are three named bridge failures, correctly scoped — worth keeping as `EC-DF-1..3`.
 
 The open target is unchanged and is the review's point 4: the exact `P`-step update for `u_n = cell(T + r + nP, 1)`, with inputs separated into fixed-by-period / free / implied-by-orbit / genuinely-necessary.
+
+---
+
+## A6. Independent replication — the README's 14 rows reproduce exactly
+
+**Method.** PowerShell Rule 30 simulator, cone half-width `C = 160`, 142 rows, single seed `cell 0 p = (p = 0)`, flat `bool[]` indexed `t * (2C+1) + (c + C)`. Calibrated first against a value the module *proves*: `cell(14, −3) = True` (`cell_thirteenth_left_subdiag_closed_form_of_ge_three` at `t = 3`). Then `phaseAlignedPool t0 P K` and `refinePoolStep` replicated verbatim, including the `decide (#false ≤ #true)` tie-break.
+
+**Result: 14/14 exact match** on `j*`, `first_1_W`, last surviving pair, and `u − j*`. Full sweep:
+
+| t0 | P | K | U | j* | first_1_W | last pair | u − j* |
+|---:|---:|---:|---:|---:|---:|:---|---:|
+| 54 | 3 | 4 | 63 | 1 | 2 | [57,60] | 59 |
+| 54 | 3 | 8 | 75 | 2 | 3 | [60,75] | 73 |
+| 54 | 3 | 16 | 99 | 7 | 8 | [63,90] | 83 |
+| 54 | 4 | 4 | 66 | 2 | 3 | [54,66] | 64 |
+| 54 | 4 | 8 | 82 | 4 | 5 | [66,74] | 70 |
+| 54 | 5 | 4 | 69 | 6 | 7 | [59,69] | 63 |
+| 54 | 5 | 8 | 89 | 6 | 7 | [59,69] | 63 |
+| 54 | 6 | 8 | 96 | 4 | 5 | [66,96] | 92 |
+| 54 | 7 | 8 | 103 | 7 | 8 | [75,89] | 82 |
+| 54 | 8 | 8 | 110 | 5 | 6 | [86,110] | 105 |
+| 54 | 10 | 8 | 124 | 4 | 5 | [74,104] | 100 |
+| 54 | 12 | 8 | 138 | 3 | 4 | [66,102] | 99 |
+| 60 | 3 | 8 | 81 | 2 | 3 | [60,75] | 73 |
+| 75 | 5 | 8 | 110 | 4 | 5 | [85,95] | 91 |
+
+**Correction to my own record.** I reported mid-session that "row 2 does not match" and that the README's table might be wrong. That was **my** bug, twice over, and I want it on file:
+
+1. PowerShell is case-insensitive: `$T`/`$t` and `$W`/`$w` are the *same* variable. The grid-build loop `for($t=0; $t -lt $T; $t++)` therefore evaluated `$t -lt $t` and ran **zero** iterations, leaving only the seed cell. Every bit read `false`.
+2. After fixing that, the second trace used `$ROWS = 72` while `U = 75`. Candidates with `t > 72` read past the array end, returned `$null`, and were treated as `false` — biasing the trace toward the false class. Row 1 (`U = 63 < 72`) was unaffected, which is exactly why it matched while row 2 did not.
+
+With `C = 160`, `ROWS = 142` the table reproduces in full. **The agent's data was right; my A2 criticism was aimed at the interpretation ("maximally chaotic"), not the numbers.**
+
+---
+
+## A7. Four correlations the statements do not capture
+
+This is the part worth keeping. The 14 rows contain structure that no theorem in the module is shaped to express.
+
+### C1. The horizon is decoration
+
+`first_1_W ∈ [2, 8]`; the horizon `U − 25 ∈ [38, 113]`. The pool is a **singleton 30 to 105 columns before** any theorem that mentions `U − 25` fires. Every pool theorem in the module is parameterised by the horizon and describes a phenomenon that is 2–8 columns wide.
+
+### C2. The collapse is near-optimal, so this measures the seam, not chaos
+
+Excess over the pigeonhole floor `⌈log₂ K⌉`:
+
+| `K` | `⌈log₂ K⌉` | observed `first_1_W` | excess |
+|---:|---:|---|---|
+| 4 | 2 | 2, 3, 7 | 0–5 |
+| 8 | 3 | 3, 4, 5, 5, 5, 6, 7, 8 | 0–5 |
+| 16 | 4 | 8 | 4 |
+
+Never more than `⌈log₂ K⌉ + 5` columns, never past 8. The refinement is extracting close to the maximum information per column — a property of the seam bits, requiring no chaos hypothesis.
+
+### C3. There is no recency bias — the top candidate survives in only 5 of 14
+
+`u = U` in rows 2, 4, 6, 8, 10 — **5/14**. The deficit `U − u` ranges over `0 … 36`. The module has **no statement at all** about *which* candidate survives, and `slack_horizon_at_k_eq_P_forces_u_eq_U` is vacuous here because only one candidate survives.
+
+Row 1 is the clean example: `L0 = [54,57,60,63]`, the survivor is **60** — the third of four, not the most recent. So any bench entry built on "survival favours recent candidates" is wrong about two-thirds of the time.
+
+### C4. `j*` is not bounded by `P`, so the `k = P` regime is not privileged
+
+`j* = 7` at `P = 3` (row 3); `j* = 6` at `P = 5` (rows 6, 7). The slack horizon at `k = P` is `W = U − 25 − P`, which is 30–110 columns past the collapse in every row. So `k = P` is not a distinguished width — the phenomenon lives at `W ∈ [2, 8]` regardless of `P`.
+
+### Why these fall through the net
+
+The module has no definition of the three quantities the data is about:
+
+1. **collapse width** — the least `W` with `|refinePoolSteps 0 W L0| = 1`;
+2. **the survivor** — the unique element, as a function of `(t0, P, K)`;
+3. **the deficit** `U − u` at the last split.
+
+Without those three, the observation has nowhere to live in Lean. That is the actual gap, and it is a *vocabulary* gap before it is a theorem gap — which is exactly the kind of thing worth logging as a connector rather than trying to force into a statement it does not fit.
