@@ -149,3 +149,13 @@ A hypothetical periodic centre cannot satisfy **all** of the left evolution, the
 the centre equation — but a contradiction may come from the **left alone**, the **right alone**, or
 the two **combined**. No assumption that all three are needed, and no assumption about which side is
 the weak one. T1 and T2 are how that gets decided rather than guessed.
+
+
+## 7. Certified Empty-Right Clock Window (`B = 274`), Two-Convention Identity, and `AntidiagState` Probe (2026-11-03)
+
+| Artifact | Status | Summary |
+|---|---|---|
+| `PeriodicWordClassifierP3to8.lean` & `T1_PERIODIC_WORDS_P3_TO_8_LEDGER.md` | `EXIT: 0`, `0 sorryAx`, `0 Classical.choice` | Complete `T1` 504-word classifier (`P ∈ {3..8}`), importing `TriangleProved`, separating the 12 unconditional `p_min = 1` constant words from the 6 `p_min = 2` alternating words conditional on `Rule30PeriodTwo.Q01`. |
+| `EmptyRightClockWindow274.lean` | `EXIT: 0`, `0 sorryAx`, `0 Classical.choice` | Certifies the 1-step vacuum shift identity `drv_bnot_altCol_empty_succ`, the full-time period-14 crystal `drv_altCol_empty_period14_window_2_291`, the sampled period-7 windows `u_empty_period7_window_1_145` (Convention A: `altCol(2s) = true`) and `u_bnot_altCol_empty_period7_window_1_145` (Convention B: `!altCol(2s) = false`), endpoint sharpness (`s = 0` and `s = 146`), and the clock margin bound `Psi_empty_last_black_ge_274` / `not_Psi_empty_supported_below_274` (`W ≥ 274`). |
+| `EMPTY_RIGHT_CLOCK_WINDOW_274_REPORT.md`, `probe_empty_right_clock.py`, `probe_empty_right_clock.wls` | Verified in Python & Wolfram | Documents why the one-line phase flip between `altCol(2s) = false` (`Rule30PeriodTwo.lean`) and `altCol(2s) = true` (`Rule30PeriodTwoCoupled.lean` / `Rule30PeriodTwoSideways.lean`) shifts `drv` on `empty` by 1 step while preserving the exact window `1 ≤ s ≤ 145` and margin `B = 274`, and confirms the finite plateau at `B = 274` up to `s = 2500`. |
+| `probe_antidiag_pure_step.py` & `antidiag_pure_step_experiment.json` | Verified in Python | Reproduces `delta12InitStates` (5/5 seeds) and `delta12RankingCert` (9 reachable states) bit-for-bit from `BranchA_TailDescent.lean`, and exports full trajectories and failure reasons (`GM_only`, `probe_only`, `both`) for `Delta ∈ {12..24}`. |
