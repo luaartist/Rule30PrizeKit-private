@@ -187,9 +187,9 @@ theorem branch_c_delta2_non_mod7_1_exclusion
   · have h := hs0.2; rw [h10, hm6] at h; revert h; decide
 
 /-- **Section 2 Proof-Mined Theorem 8 (`0 sorry`)**:
-    Stage-0 fault-line exclusion of `M = 2 * k0 + 3` for `(2 * k0 + 3) % 7 ∈ {1, 2}`:
-    - `(2 * k0 + 3) % 7 = 2` fails at `(M, 0)` inside the alternating triangle `d + r = 2 * k0 + 3`.
-    - `(2 * k0 + 3) % 7 = 1` fails at `(M, 1)` on the fault line `d + r = 2 * k0 + 4` via `fault_line_exact_complement_all_d`. -/
+    Stage-0 exclusion of `M = 2 * k0 + 3` (`Δ_C = 3`) for `(2 * k0 + 3) % 7 ∈ {1, 2}` (`k0 % 7 ∈ {3, 6}`):
+    - `(2 * k0 + 3) % 7 = 2` (`k0 % 7 = 3`) fails at `(M, 0)` inside the alternating triangle `d + r = 2 * k0 + 3`.
+    - `(2 * k0 + 3) % 7 = 1` (`k0 % 7 = 6`) fails at `(M, 1)` on the fault line `d + r = 2 * k0 + 4` via `fault_line_exact_complement_all_d`. -/
 theorem branch_c_delta3_stage0_exclusion
     (b : Nat → Bool) (k0 : Nat)
     (hMod : (2 * k0 + 3) % 7 = 1 ∨ (2 * k0 + 3) % 7 = 2) :
@@ -198,23 +198,19 @@ theorem branch_c_delta3_stage0_exclusion
   have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
   have hEven : k0 % 2 = 0 := hSurv.2.1
   have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have h00 : subDiag b (2 * k0 + 3) 0 0 = alternatingTriangleValue ((2 * k0 + 3) % 7) 0 := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.add_zero, hTri (2 * k0 + 3) 0 (by omega)]
+    exact alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 0
+  have h10 : subDiag b (2 * k0 + 3) 1 0 = !(alternatingTriangleValue ((2 * k0 + 3) % 7) 1) := by
+    unfold subDiag
+    rw [Nat.add_zero, Nat.zero_add]
+    rw [fault_line_exact_complement_all_d b k0 hEven hTri hz1 (2 * k0 + 3) (by omega) 1 (by omega)]
+    rw [alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 1]
   have hs0 := hSurv.2.2.2.2.2.2.2.2 0
   rcases hMod with hm1 | hm2
-  · have h10 : subDiag b (2 * k0 + 3) 1 0 = !(alternatingTriangleValue ((2 * k0 + 3) % 7) 1) := by
-      unfold subDiag
-      rw [Nat.add_zero, Nat.zero_add]
-      rw [fault_line_exact_complement_all_d b k0 hEven hTri hz1 (2 * k0 + 3) (by omega) 1 (by omega)]
-      rw [alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 1]
-    have h := hs0.2
-    rw [h10, hm1] at h
-    revert h; decide
-  · have h00 : subDiag b (2 * k0 + 3) 0 0 = alternatingTriangleValue ((2 * k0 + 3) % 7) 0 := by
-      unfold subDiag
-      rw [Nat.add_zero, Nat.add_zero, hTri (2 * k0 + 3) 0 (by omega)]
-      exact alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 0
-    have h := hs0.1
-    rw [h00, hm2] at h
-    revert h; decide
+  · have h := hs0.2; rw [h10, hm1] at h; revert h; decide
+  · have h := hs0.1; rw [h00, hm2] at h; revert h; decide
 
 /-- **Section 2 Proof-Mined Theorem 9 (`0 sorry`)**:
     Stage-0 fault-line exclusion of `M = 2 * k0 + 4` across all 6/7 residue classes `(2 * k0 + 4) % 7 ≠ 2`!
@@ -1341,6 +1337,307 @@ theorem branch_c_delta4_complete_exclusion
   · exact branch_c_delta4_non_mod112_20_exclusion b k0 h20
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1D. Branch C `Δ_C = 3` (`M = 2 * k0 + 3`) Stage-3 Post-Fault Reduction,
+--      Complete Mod-7 Family Exclusions (`k0 % 7 ∈ {0, 3, 5, 6}`), and
+--      51/56 Mod-112 & 103/224 Mod-224 Exclusions (`0 sorryAx`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+theorem reconLeft_eq_postFaultVec_v1
+    (b : Nat → Bool) (k0 : Nat)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false)
+    (t r : Nat) (hSum : t + r = 2 * k0 + 4) :
+    reconLeft b (t + 1) r = (postFaultVec (b (k0 + 2)) (b (k0 + 3)) (t % 224) (r % 4)).v1 := by
+  have hVec := postFaultVec_eq_reconLeft b k0 hEven hTri hz1 t r hSum
+  have hProj := congrArg PostFaultState.v1 hVec
+  dsimp only at hProj
+  rw [← hProj, postFaultVec_mod_224_four]
+
+/-- Combined stage `s ≤ 3` necessity predicate for `M = 2 * k0 + 3` (`Δ_C = 3`),
+    indexed purely by `m112 = k0 % 112` and `(b2, b3) = (b (k0 + 2), b (k0 + 3))`. -/
+def delta3SurvivesStage3 (m112 : Nat) (b2 b3 : Bool) : Bool :=
+  !(b2 && b3) &&
+  alternatingTriangleValue ((2 * m112 + 3) % 7) 0 &&
+  !(alternatingTriangleValue ((2 * m112 + 3) % 7) 1) &&
+  (postFaultVec b2 b3 ((2 * m112 + 3) % 224) 1).v1 &&
+  (postFaultVec b2 b3 ((2 * m112 + 2) % 224) 2).v2 &&
+  (postFaultVec b2 b3 ((2 * m112 + 2) % 224) 2).v3 &&
+  (postFaultVec b2 b3 ((2 * m112 + 1) % 224) 3).v4 &&
+  (postFaultVec b2 b3 ((2 * m112 + 1) % 224) 3).v5
+
+/-- Ground boolean certificate that all pairs `(b2, b3)` are refuted by stage `s ≤ 3`
+    at `M = 2 * k0 + 3` (`Δ_C = 3`) for residue class `m = k0 % 112`. -/
+def delta3Stage3RefutesMod112 (m : Nat) : Bool :=
+  !delta3SurvivesStage3 m false false &&
+  !delta3SurvivesStage3 m false true &&
+  !delta3SurvivesStage3 m true false &&
+  !delta3SurvivesStage3 m true true
+
+theorem not_delta3SurvivesStage3_of_refutesMod112
+    (m : Nat) (b2 b3 : Bool)
+    (hRef : delta3Stage3RefutesMod112 m = true)
+    (hSurv : delta3SurvivesStage3 m b2 b3 = true) :
+    False := by
+  unfold delta3Stage3RefutesMod112 at hRef
+  cases b2 <;> cases b3 <;>
+    (revert hRef hSurv;
+     generalize delta3SurvivesStage3 m false false = s00;
+     generalize delta3SurvivesStage3 m false true = s01;
+     generalize delta3SurvivesStage3 m true false = s10;
+     generalize delta3SurvivesStage3 m true true = s11;
+     cases s00 <;> cases s01 <;> cases s10 <;> cases s11 <;> decide)
+
+/-- **Section 2 Proof-Mined Theorem 32 (`0 sorry`) — Stage-3 Mod-112 Reduction for `Δ_C = 3` (`M = 2 * k0 + 3`)**:
+    Every `k0 : Nat` surviving `BranchCSurvives b (2 * k0 + 3) k0` satisfies
+    `delta3SurvivesStage3 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) = true`. -/
+theorem branch_c_delta3_stage3_necessity
+    (b : Nat → Bool) (k0 : Nat)
+    (hSurv : BranchCSurvives b (2 * k0 + 3) k0) :
+    delta3SurvivesStage3 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) = true := by
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  have hGM2 : (b (k0 + 2) && b (k0 + 3)) = false := hSurv.2.2.2.2.2.2.2.1 (k0 + 2)
+  have hm7 : (2 * k0 + 3) % 7 = (2 * (k0 % 112) + 3) % 7 := by omega
+  have ht3 : (2 * k0 + 3) % 224 = (2 * (k0 % 112) + 3) % 224 := by omega
+  have ht2 : (2 * k0 + 2) % 224 = (2 * (k0 % 112) + 2) % 224 := by omega
+  have ht1 : (2 * k0 + 1) % 224 = (2 * (k0 % 112) + 1) % 224 := by omega
+  have hs0_0 : alternatingTriangleValue ((2 * (k0 % 112) + 3) % 7) 0 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 0).1
+    unfold subDiag at h
+    rw [Nat.add_zero, Nat.add_zero, hTri (2 * k0 + 3) 0 (by omega),
+        alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 0, hm7] at h
+    exact h
+  have hs0_1 : (!(alternatingTriangleValue ((2 * (k0 % 112) + 3) % 7) 1)) = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 0).2
+    unfold subDiag at h
+    rw [Nat.add_zero, Nat.zero_add,
+        fault_line_exact_complement_all_d b k0 hEven hTri hz1 (2 * k0 + 3) (by omega) 1 (by omega),
+        alternatingTriangleValue_mod_seven_four (2 * k0 + 3) 1, hm7] at h
+    exact h
+  have hs1_0 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * (k0 % 112) + 3) % 224) 1).v1 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 1).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 1 = (2 * k0 + 3) + 1 := rfl
+    have hR : 1 + 0 = 1 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v1 b k0 hEven hTri hz1 (2 * k0 + 3) 1 (by omega), ht3] at h
+    exact h
+  have hs1_1 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * (k0 % 112) + 2) % 224) 2).v2 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 1).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 1 = (2 * k0 + 2) + 2 := by omega
+    have hR : 1 + 1 = 2 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v2 b k0 hEven hTri hz1 (2 * k0 + 2) 2 (by omega), ht2] at h
+    exact h
+  have hs2_0 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * (k0 % 112) + 2) % 224) 2).v3 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 2).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 2 = (2 * k0 + 2) + 3 := by omega
+    have hR : 2 + 0 = 2 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v3 b k0 hEven hTri hz1 (2 * k0 + 2) 2 (by omega), ht2] at h
+    exact h
+  have hs2_1 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * (k0 % 112) + 1) % 224) 3).v4 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 2).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 2 = (2 * k0 + 1) + 4 := by omega
+    have hR : 2 + 1 = 3 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v4 b k0 hEven hTri hz1 (2 * k0 + 1) 3 (by omega), ht1] at h
+    exact h
+  have hs3_0 : (postFaultVec (b (k0 + 2)) (b (k0 + 3)) ((2 * (k0 % 112) + 1) % 224) 3).v5 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 3).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 3 = (2 * k0 + 1) + 5 := by omega
+    have hR : 3 + 0 = 3 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec_v5 b k0 hEven hTri hz1 (2 * k0 + 1) 3 (by omega), ht1] at h
+    exact h
+  unfold delta3SurvivesStage3
+  rw [hGM2, hs0_0, hs0_1, hs1_0, hs1_1, hs2_0, hs2_1, hs3_0]
+  rfl
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Theorem 33 (`0 sorry`) — Complete Exclusion of `k0 % 7 = 5` (`k0 % 14 = 12`) at `Δ_C = 3`**:
+    Every `k0` with `k0 % 7 = 5` (`k0 % 112 ∈ {12, 26, 40, 54, 68, 82, 96, 110}`) is unconditionally
+    excluded within stage `s ≤ 3` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod7_5_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod7 : k0 % 7 = 5) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hSt3 := branch_c_delta3_stage3_necessity b k0 hSurv
+  have hRef : delta3Stage3RefutesMod112 (k0 % 112) = true := by
+    have hm : k0 % 112 = 12 ∨ k0 % 112 = 26 ∨ k0 % 112 = 40 ∨ k0 % 112 = 54 ∨
+              k0 % 112 = 68 ∨ k0 % 112 = 82 ∨ k0 % 112 = 96 ∨ k0 % 112 = 110 := by omega
+    rcases hm with h | h | h | h | h | h | h | h <;> (rw [h]; decide)
+  exact not_delta3SurvivesStage3_of_refutesMod112 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) hRef hSt3
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Theorem 34 (`0 sorry`) — Complete Exclusion of `k0 % 7 = 0` (`k0 % 14 = 0`) at `Δ_C = 3`**:
+    Every `k0` with `k0 % 7 = 0` (`k0 % 112 ∈ {0, 14, 28, 42, 56, 70, 84, 98}`) is unconditionally
+    excluded within stage `s ≤ 3` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod7_0_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod7 : k0 % 7 = 0) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hSt3 := branch_c_delta3_stage3_necessity b k0 hSurv
+  have hRef : delta3Stage3RefutesMod112 (k0 % 112) = true := by
+    have hm : k0 % 112 = 0 ∨ k0 % 112 = 14 ∨ k0 % 112 = 28 ∨ k0 % 112 = 42 ∨
+              k0 % 112 = 56 ∨ k0 % 112 = 70 ∨ k0 % 112 = 84 ∨ k0 % 112 = 98 := by omega
+    rcases hm with h | h | h | h | h | h | h | h <;> (rw [h]; decide)
+  exact not_delta3SurvivesStage3_of_refutesMod112 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) hRef hSt3
+
+/-- **Section 2 Proof-Mined Corollary 35 (`0 sorry`) — Complete Exclusion of 4/7 Mod-7 Families `k0 % 7 ∈ {0, 3, 5, 6}` at `Δ_C = 3`**:
+    Combines stage-0 exclusion (`k0 % 7 ∈ {3, 6}`) with stage-3 post-fault exclusion (`k0 % 7 ∈ {0, 5}`)
+    to unconditionally exclude 4 out of 7 complete mod-7 families at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod7_0_3_5_6_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod7 : k0 % 7 = 0 ∨ k0 % 7 = 3 ∨ k0 % 7 = 5 ∨ k0 % 7 = 6) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  rcases hMod7 with h0 | h3 | h5 | h6
+  · exact branch_c_delta3_mod7_0_exclusion b k0 h0
+  · exact branch_c_delta3_stage0_exclusion b k0 (by omega)
+  · exact branch_c_delta3_mod7_5_exclusion b k0 h5
+  · exact branch_c_delta3_stage0_exclusion b k0 (by omega)
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Theorem 36 (`0 sorry`) — 6/8 Exclusion of `k0 % 14 = 2` (`k0 % 7 = 2`) at `Δ_C = 3`**:
+    Within `k0 % 14 = 2`, every `k0` with `k0 % 112 ∉ {16, 72}` (`k0 % 112 ∈ {2, 30, 44, 58, 86, 100}`)
+    is unconditionally excluded within stage `s ≤ 3` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod14_2_stage3_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod14 : k0 % 14 = 2)
+    (h16 : k0 % 112 ≠ 16) (h72 : k0 % 112 ≠ 72) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hSt3 := branch_c_delta3_stage3_necessity b k0 hSurv
+  have hRef : delta3Stage3RefutesMod112 (k0 % 112) = true := by
+    have hm : k0 % 112 = 2 ∨ k0 % 112 = 30 ∨ k0 % 112 = 44 ∨
+              k0 % 112 = 58 ∨ k0 % 112 = 86 ∨ k0 % 112 = 100 := by omega
+    rcases hm with h | h | h | h | h | h <;> (rw [h]; decide)
+  exact not_delta3SurvivesStage3_of_refutesMod112 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) hRef hSt3
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Theorem 37 (`0 sorry`) — 6/8 Exclusion of `k0 % 14 = 4` (`k0 % 7 = 4`) at `Δ_C = 3`**:
+    Within `k0 % 14 = 4`, every `k0` with `k0 % 112 ∉ {32, 88}` (`k0 % 112 ∈ {4, 18, 46, 60, 74, 102}`)
+    is unconditionally excluded within stage `s ≤ 3` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod14_4_stage3_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod14 : k0 % 14 = 4)
+    (h32 : k0 % 112 ≠ 32) (h88 : k0 % 112 ≠ 88) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hSt3 := branch_c_delta3_stage3_necessity b k0 hSurv
+  have hRef : delta3Stage3RefutesMod112 (k0 % 112) = true := by
+    have hm : k0 % 112 = 4 ∨ k0 % 112 = 18 ∨ k0 % 112 = 46 ∨
+              k0 % 112 = 60 ∨ k0 % 112 = 74 ∨ k0 % 112 = 102 := by omega
+    rcases hm with h | h | h | h | h | h <;> (rw [h]; decide)
+  exact not_delta3SurvivesStage3_of_refutesMod112 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) hRef hSt3
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Theorem 38 (`0 sorry`) — 7/8 Exclusion of `k0 % 14 = 8` (`k0 % 7 = 1`) at `Δ_C = 3`**:
+    Within `k0 % 14 = 8`, every `k0` with `k0 % 112 ≠ 50` (`k0 % 112 ∈ {8, 22, 36, 64, 78, 92, 106}`)
+    is unconditionally excluded within stage `s ≤ 3` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod14_8_stage3_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod14 : k0 % 14 = 8)
+    (h50 : k0 % 112 ≠ 50) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hSt3 := branch_c_delta3_stage3_necessity b k0 hSurv
+  have hRef : delta3Stage3RefutesMod112 (k0 % 112) = true := by
+    have hm : k0 % 112 = 8 ∨ k0 % 112 = 22 ∨ k0 % 112 = 36 ∨ k0 % 112 = 64 ∨
+              k0 % 112 = 78 ∨ k0 % 112 = 92 ∨ k0 % 112 = 106 := by omega
+    rcases hm with h | h | h | h | h | h | h <;> (rw [h]; decide)
+  exact not_delta3SurvivesStage3_of_refutesMod112 (k0 % 112) (b (k0 + 2)) (b (k0 + 3)) hRef hSt3
+
+/-- **Section 2 Proof-Mined Theorem 39 (`0 sorry`) — 51/56 Exclusion of Even `k0` (107/112 of All `k0`) at `Δ_C = 3` (`M = 2 * k0 + 3`)**:
+    Across all 56 even residue classes mod 112, every `k0` with `k0 % 112 ∉ {16, 32, 50, 72, 88}`
+    (51 out of 56 even residue classes mod 112, or 107 out of 112 of all `k0 : Nat`) is unconditionally
+    excluded within stage `s ≤ 3` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod112_51_of_56_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (h16 : k0 % 112 ≠ 16) (h32 : k0 % 112 ≠ 32) (h50 : k0 % 112 ≠ 50)
+    (h72 : k0 % 112 ≠ 72) (h88 : k0 % 112 ≠ 88) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have h14 : k0 % 14 = 0 ∨ k0 % 14 = 2 ∨ k0 % 14 = 4 ∨ k0 % 14 = 6 ∨
+             k0 % 14 = 8 ∨ k0 % 14 = 10 ∨ k0 % 14 = 12 := by omega
+  rcases h14 with hm0 | hm2 | hm4 | hm6 | hm8 | hm10 | hm12
+  · exact branch_c_delta3_mod7_0_exclusion b k0 (by omega) hSurv
+  · exact branch_c_delta3_mod14_2_stage3_exclusion b k0 hm2 h16 h72 hSurv
+  · exact branch_c_delta3_mod14_4_stage3_exclusion b k0 hm4 h32 h88 hSurv
+  · exact branch_c_delta3_stage0_exclusion b k0 (by omega) hSurv
+  · exact branch_c_delta3_mod14_8_stage3_exclusion b k0 hm8 h50 hSurv
+  · exact branch_c_delta3_stage0_exclusion b k0 (by omega) hSurv
+  · exact branch_c_delta3_mod7_5_exclusion b k0 (by omega) hSurv
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 800000 in
+/-- **Section 2 Proof-Mined Lemma 40 (`0 sorry`) — Stage-3 Bit Forcing for `k0 % 112 = 50` at `M = 2 * k0 + 3`**:
+    Whenever `k0 % 112 = 50` and `BranchCSurvives b (2 * k0 + 3) k0`, stage `s ≤ 3` uniquely forces
+    `b (k0 + 2) = true` and `b (k0 + 3) = false`. -/
+theorem branch_c_delta3_mod112_50_forces_b2_b3
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod112 : k0 % 112 = 50)
+    (hSurv : BranchCSurvives b (2 * k0 + 3) k0) :
+    b (k0 + 2) = true ∧ b (k0 + 3) = false := by
+  have hSt3 := branch_c_delta3_stage3_necessity b k0 hSurv
+  rw [hMod112] at hSt3
+  revert hSt3
+  generalize b (k0 + 2) = b2; generalize b (k0 + 3) = b3
+  cases b2 <;> cases b3 <;> decide
+
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 1600000 in
+/-- **Section 2 Proof-Mined Theorem 41 (`0 sorry`) — Exclusion of `k0 % 224 = 50` (`k0 % 448 ∈ {50, 274}`) at `M = 2 * k0 + 3`**:
+    Within `k0 % 112 = 50`, every `k0` with `k0 % 224 = 50` has forced prefix `(b2, b3) = (true, false)`
+    and is unconditionally refuted across stages `s ∈ {3, 4}` (`v6` at `s = 3, j = 1` and `v7` at `s = 4, j = 0` of `postFaultVec9`)! -/
+theorem branch_c_delta3_mod224_50_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod224 : k0 % 224 = 50) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  rcases branch_c_delta3_mod112_50_forces_b2_b3 b k0 (by omega) hSurv with ⟨hb2, hb3⟩
+  have hs3_1 : (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) ((2 * k0) % 896) 0).v6 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 3).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 3 = (2 * k0) + 6 := by omega
+    have hR : 3 + 1 = 4 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec9_v6 b k0 hEven hTri hz1 hb2 hb3 (2 * k0) 4 (by omega)] at h
+    exact h
+  have hs4_0 : (postFaultVec9 (b (k0 + 4)) (b (k0 + 5)) ((2 * k0) % 896) 0).v7 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 4).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 4 = (2 * k0) + 7 := by omega
+    have hR : 4 + 0 = 4 := rfl
+    rw [hD, hR, reconLeft_eq_postFaultVec9_v7 b k0 hEven hTri hz1 hb2 hb3 (2 * k0) 4 (by omega)] at h
+    exact h
+  have hMod448 : k0 % 448 = 50 ∨ k0 % 448 = 274 := by omega
+  rcases hMod448 with h50 | h274
+  · have ht0 : (2 * k0) % 896 = 100 := by omega
+    rw [ht0] at hs3_1 hs4_0
+    revert hs3_1 hs4_0
+    generalize b (k0 + 4) = b4; generalize b (k0 + 5) = b5
+    cases b4 <;> cases b5 <;> decide
+  · have ht0 : (2 * k0) % 896 = 548 := by omega
+    rw [ht0] at hs3_1 hs4_0
+    revert hs3_1 hs4_0
+    generalize b (k0 + 4) = b4; generalize b (k0 + 5) = b5
+    cases b4 <;> cases b5 <;> decide
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 2 Modular Error Connector Manifest (`section2ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -1430,6 +1727,16 @@ theorem section2ErrorConnectorManifest_counts :
 #print axioms postFaultVec9_add_896
 #print axioms branch_c_delta4_mod112_20_exclusion
 #print axioms branch_c_delta4_complete_exclusion
+#print axioms branch_c_delta3_stage3_necessity
+#print axioms branch_c_delta3_mod7_5_exclusion
+#print axioms branch_c_delta3_mod7_0_exclusion
+#print axioms branch_c_delta3_mod7_0_3_5_6_exclusion
+#print axioms branch_c_delta3_mod14_2_stage3_exclusion
+#print axioms branch_c_delta3_mod14_4_stage3_exclusion
+#print axioms branch_c_delta3_mod14_8_stage3_exclusion
+#print axioms branch_c_delta3_mod112_51_of_56_exclusion
+#print axioms branch_c_delta3_mod112_50_forces_b2_b3
+#print axioms branch_c_delta3_mod224_50_exclusion
 #print axioms section2ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
