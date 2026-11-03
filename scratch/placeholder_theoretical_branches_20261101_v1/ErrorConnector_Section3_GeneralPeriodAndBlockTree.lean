@@ -9156,6 +9156,440 @@ theorem constructed_rightBandAgree_candidate_loss_accounting {T P t0 : Nat}
   rw [hzero_left.2.2]
   exact ⟨fun _ => by omega, fun _ => by omega⟩
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1p. Active-Cone Bound Audit (`A(W) ≥ |L_W| - 1`), Final `2 → 1` Split Decomposition
+--      & Structural Obstruction Target, and Fixed-Lag Recurrence Certificate
+--      (`Theorems 35cj–35cm`, `0 sorryAx`, `0 Classical.choice`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+theorem filter_length_eq_of_all_true (p : Nat → Bool) :
+    ∀ (L : List Nat), (∀ x : Nat, x ∈ L → p x = true) → (L.filter p).length = L.length
+  | [], _hall => rfl
+  | a :: tl, hall => by
+      have ha : p a = true := hall a (List.Mem.head _)
+      have ih := filter_length_eq_of_all_true p tl (fun x hx => hall x (List.Mem.tail a hx))
+      simp only [List.filter, ha, List.length, ih]
+
+/-- **Section 3 Proof-Mined Theorem 35cj (`0 sorry`, Constructive, `0 Classical.choice`) — Explicit Test of the Active-Cone Bound Along Sorted `BandAgree W` Pools (`|L| - 1 ≤ A(W)`)**:
+    Answers the immediate test of the active-cone bound (`stepDiscardCount W L ≤ A(W)`):
+    1. (`activeConeCount_ge_length_sub_one_of_bandAgree_sortedLt`): For any sorted pool `L`
+       (`SortedLt L`) of candidate times `≥ 54` satisfying pairwise `BandAgree W`, **at most one**
+       candidate in `L` (namely its minimum element `head`) can ever satisfy `t ≤ W + 25` (or `t ≤ W`),
+       because any non-minimum candidate `u ∈ tl` satisfies `head < u`, `54 ≤ u`, and `BandAgree W head u`,
+       which by `bandAgree_imp_add_twenty_five_lt` forces `W + 25 < u` (and hence `W < u`).
+       Consequently, the active-cone count satisfies:
+       `L.length - 1 ≤ (L.filter (fun t => decide (W < t))).length`.
+    2. (`minority_bound_le_activeConeCount_of_bandAgree_sortedLt`): For every nonempty sorted pool
+       `1 ≤ L.length` of times `≥ 54` satisfying pairwise `BandAgree W`, the ordinary minority bound
+       is always at least as tight as the active-cone bound:
+       `stepDiscardCount W L ≤ L.length / 2 ∧ L.length / 2 ≤ L.length - 1 ∧ L.length - 1 ≤ (L.filter (fun t => decide (W < t))).length`.
+    3. (`concrete_trajectory_activeConeCount_ge_length_sub_one_under_hcenter`): Along the concrete
+       refinement trajectory `L_W := refinePoolSteps 0 W (phaseAlignedPool (max T 54) P K)` under
+       `hcenter` (`0 < P`), at every width `W`, `L_W.length - 1 ≤ (L_W.filter (fun t => decide (W < t))).length`.
+       Thus the active-cone bound alone does not reduce the cumulative loss bound below `K - 1`. -/
+theorem activeConeCount_ge_length_sub_one_of_bandAgree_sortedLt (W : Nat) :
+    ∀ (L : List Nat),
+      SortedLt L →
+      (∀ t : Nat, t ∈ L → 54 ≤ t) →
+      (∀ t u : Nat, t ∈ L → u ∈ L → BandAgree W t u) →
+      L.length - 1 ≤ (L.filter (fun t => decide (W < t))).length
+  | [], _hsort, _h54, _hband => by simp
+  | a :: tl, hsort, h54, hband => by
+      have hall_tl : ∀ u : Nat, u ∈ tl → decide (W < u) = true := by
+        intro u hu
+        have hau : a < u := hsort.1 u hu
+        have hu54 : 54 ≤ u := h54 u (List.Mem.tail a hu)
+        have hband_au : BandAgree W a u :=
+          hband a u (List.Mem.head _) (List.Mem.tail a hu)
+        have hlt25 : W + 25 < u := bandAgree_imp_add_twenty_five_lt hau hu54 hband_au
+        exact decide_eq_true (by omega)
+      have htl_eq : (tl.filter (fun t => decide (W < t))).length = tl.length :=
+        filter_length_eq_of_all_true (fun t => decide (W < t)) tl hall_tl
+      simp only [List.length, Nat.add_sub_cancel]
+      unfold List.filter
+      cases decide (W < a) <;> simp only [List.length, htl_eq] <;> omega
+
+theorem minority_bound_le_activeConeCount_of_bandAgree_sortedLt (W : Nat) (L : List Nat)
+    (hlen : 1 ≤ L.length)
+    (hsort : SortedLt L)
+    (h54 : ∀ t : Nat, t ∈ L → 54 ≤ t)
+    (hband : ∀ t u : Nat, t ∈ L → u ∈ L → BandAgree W t u) :
+    stepDiscardCount W L ≤ L.length / 2 ∧
+    L.length / 2 ≤ L.length - 1 ∧
+    L.length - 1 ≤ (L.filter (fun t => decide (W < t))).length := by
+  have h2 := (refinePoolStep_length_add_stepDiscardCount W L).2
+  have hact := activeConeCount_ge_length_sub_one_of_bandAgree_sortedLt W L hsort h54 hband
+  refine ⟨by omega, by omega, hact⟩
+
+theorem concrete_trajectory_activeConeCount_ge_length_sub_one_under_hcenter
+    {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (K W : Nat) :
+    let L0 := phaseAlignedPool (max T 54) P K
+    let LW := refinePoolSteps 0 W L0
+    LW.length - 1 ≤ (LW.filter (fun t => decide (W < t))).length := by
+  dsimp only
+  let t0 := max T 54
+  let L0 := phaseAlignedPool t0 P K
+  have ht0_T : T ≤ t0 := Nat.le_max_left T 54
+  have ht0_54 : 54 ≤ t0 := Nat.le_max_right T 54
+  have hsort0 : SortedLt L0 := phaseAlignedPool_sortedLt K t0 P hP
+  have halign_weak : ∀ t : Nat, t ∈ L0 → T ≤ t ∧ t % P = t0 % P := by
+    intro t ht
+    have hb := phaseAlignedPool_mem_bounds_and_mod K t0 P t ht
+    exact ⟨Nat.le_trans ht0_T hb.1, hb.2.2⟩
+  have hband0 : ∀ a b : Nat, a ∈ L0 → b ∈ L0 → BandAgree 0 a b :=
+    fun a b _ha _hb => bandAgree_zero a b
+  have hadapt_eq := (actualSplitCount_le_falseCenterCount_and_adaptive_eq
+    hcenter ht0_T W 0 L0 halign_weak hband0).1
+  have hprog := adaptiveRefinePoolSteps_global_progress_under_hcenter
+    hcenter ht0_T W 0 L0 halign_weak
+  have hsortW : SortedLt (refinePoolSteps 0 W L0) := by
+    rw [← hadapt_eq]
+    exact hprog.2.2.2.1 hsort0
+  have hinvW := refinePoolSteps_global_horizon_gap_descent W 0 L0
+  have h54W : ∀ t : Nat, t ∈ refinePoolSteps 0 W L0 → 54 ≤ t := by
+    intro t ht
+    have ht0_le : t0 ≤ t := (phaseAlignedPool_mem_bounds_and_mod K t0 P t (hinvW.2.1 t ht)).1
+    omega
+  have hbandW : ∀ t u : Nat, t ∈ refinePoolSteps 0 W L0 → u ∈ refinePoolSteps 0 W L0 →
+      BandAgree W t u := by
+    intro t u ht hu
+    have hb := hinvW.2.2.1 hband0 t u ht hu
+    simpa using hb
+  exact activeConeCount_ge_length_sub_one_of_bandAgree_sortedLt
+    W (refinePoolSteps 0 W L0) hsortW h54W hbandW
+
+/-- **Section 3 Proof-Mined Theorem 35ck (`0 sorry`, Constructive, `0 Classical.choice`) — Exact `2 → 1` Last-Split Decomposition of Any Trajectory Ending in a Singleton**:
+    Formalizes the structural reduction of §4:
+    1. (`two_le_refinePoolStep_of_three_le`): If `3 ≤ L.length`, then `2 ≤ (refinePoolStep W L).length`
+       (no refinement step can jump directly from `≥ 3` candidates to `1`).
+    2. (`singleton_pool_no_split` / `singleton_pool_steps_unchanged`): If `L.length = 1`, then
+       `isActualPoolSplit W L = false`, `stepDiscardCount W L = 0`, `refinePoolSteps W m L = L`,
+       `actualSplitCount W m L = 0`, and `cumulativeDiscardCount W m L = 0` (a singleton never splits).
+    3. (`exists_last_two_to_one_split_of_singleton_final`): Every refinement trajectory
+       `refinePoolSteps W m L` starting with `2 ≤ L.length` and ending in a singleton
+       `(refinePoolSteps W m L).length = 1` passes through a **last actual split** at some step
+       `j < m` where the surviving pool `L_j := refinePoolSteps W j L` has **exact size `2`**
+       (`L_j.length = 2`), experiences an actual `2 → 1` split (`isActualPoolSplit (W + j) L_j = true`,
+       `stepDiscardCount (W + j) L_j = 1`, `(refinePoolStep (W + j) L_j).length = 1`), and remains
+       that exact singleton with `0` splits for all remaining `m - (j + 1)` steps! -/
+theorem two_le_refinePoolStep_of_three_le (W : Nat) (L : List Nat) (h3 : 3 ≤ L.length) :
+    2 ≤ (refinePoolStep W L).length := by
+  have h2 := (refinePoolStep_invariants W L).1
+  omega
+
+theorem singleton_pool_no_split (W : Nat) (L : List Nat) (h1 : L.length = 1) :
+    isActualPoolSplit W L = false ∧
+    poolActuallySplits W L = false ∧
+    stepDiscardCount W L = 0 ∧
+    refinePoolStep W L = L := by
+  have hsum := filter_bool_length_sum (poolBit W) L
+  have hno_act : poolActuallySplits W L = false := by
+    unfold poolActuallySplits
+    cases hd1 : decide (0 < (L.filter (poolBit W)).length)
+    · rfl
+    · rw [Bool.true_and]
+      apply decide_eq_false
+      have hpos1 : 0 < (L.filter (poolBit W)).length := of_decide_eq_true hd1
+      omega
+  have hno_is : isActualPoolSplit W L = false := hno_act
+  exact ⟨hno_is, hno_act,
+         stepDiscardCount_eq_zero_of_not_isActualPoolSplit W L hno_is,
+         refinePoolStep_eq_self_of_not_isActualPoolSplit W L hno_is⟩
+
+theorem singleton_pool_steps_unchanged :
+    ∀ (m W : Nat) (L : List Nat),
+      L.length = 1 →
+      refinePoolSteps W m L = L ∧
+      actualSplitCount W m L = 0 ∧
+      cumulativeDiscardCount W m L = 0
+  | 0, _W, _L, _h1 => ⟨rfl, rfl, rfl⟩
+  | m + 1, W, L, h1 => by
+      have hstep := singleton_pool_no_split W L h1
+      have ih := singleton_pool_steps_unchanged m (W + 1) L h1
+      unfold refinePoolSteps actualSplitCount cumulativeDiscardCount
+      rw [hstep.1, hstep.2.2.1, hstep.2.2.2]
+      dsimp
+      exact ⟨ih.1, ih.2.1, by omega⟩
+
+theorem exists_last_two_to_one_split_of_singleton_final :
+    ∀ (m W : Nat) (L : List Nat),
+      2 ≤ L.length →
+      (refinePoolSteps W m L).length = 1 →
+      ∃ j : Nat,
+        j < m ∧
+        (refinePoolSteps W j L).length = 2 ∧
+        isActualPoolSplit (W + j) (refinePoolSteps W j L) = true ∧
+        stepDiscardCount (W + j) (refinePoolSteps W j L) = 1 ∧
+        (refinePoolStep (W + j) (refinePoolSteps W j L)).length = 1 ∧
+        refinePoolSteps W m L = refinePoolStep (W + j) (refinePoolSteps W j L) ∧
+        actualSplitCount (W + j + 1) (m - (j + 1))
+          (refinePoolStep (W + j) (refinePoolSteps W j L)) = 0
+  | 0, _W, L, h2, hfinal => by
+      simp [refinePoolSteps] at hfinal
+      omega
+  | m + 1, W, L, h2, hfinal => by
+      have hge1 : 1 ≤ (refinePoolStep W L).length := by
+        have hstep := (refinePoolStep_invariants W L).1
+        omega
+      rcases Nat.lt_or_ge (refinePoolStep W L).length 2 with hlt2 | hge2
+      · have heq1 : (refinePoolStep W L).length = 1 := by omega
+        have hlen2 : L.length = 2 := by
+          rcases Nat.lt_or_ge L.length 3 with hlt3 | hge3
+          · omega
+          · have h2' := two_le_refinePoolStep_of_three_le W L hge3
+            omega
+        have hdisc1 : stepDiscardCount W L = 1 := by
+          have hadd := (refinePoolStep_length_add_stepDiscardCount W L).1
+          omega
+        have hsplit : isActualPoolSplit W L = true := by
+          cases hsp : isActualPoolSplit W L
+          · have hz := stepDiscardCount_eq_zero_of_not_isActualPoolSplit W L hsp
+            omega
+          · rfl
+        have hsing := singleton_pool_steps_unchanged m (W + 1) (refinePoolStep W L) heq1
+        refine ⟨0, Nat.zero_lt_succ m, ?_, ?_, ?_, ?_, ?_, ?_⟩
+        · simpa [refinePoolSteps] using hlen2
+        · simpa [refinePoolSteps] using hsplit
+        · simpa [refinePoolSteps] using hdisc1
+        · simpa [refinePoolSteps] using heq1
+        · simpa [refinePoolSteps] using hsing.1
+        · simpa [refinePoolSteps] using hsing.2.1
+      · have ih := exists_last_two_to_one_split_of_singleton_final
+          m (W + 1) (refinePoolStep W L) hge2 hfinal
+        rcases ih with ⟨j, hjm, hlen2, hsplit, hdisc1, heq1, hfinal_eq, hrem0⟩
+        have hid1 : W + (j + 1) = (W + 1) + j := by omega
+        have hid3 : (m + 1) - (j + 1 + 1) = m - (j + 1) := by omega
+        refine ⟨j + 1, Nat.succ_lt_succ hjm, ?_, ?_, ?_, ?_, ?_, ?_⟩
+        · simpa [refinePoolSteps] using hlen2
+        · rw [hid1]
+          simpa [refinePoolSteps] using hsplit
+        · rw [hid1]
+          simpa [refinePoolSteps] using hdisc1
+        · rw [hid1]
+          simpa [refinePoolSteps] using heq1
+        · rw [hid1]
+          simpa [refinePoolSteps] using hfinal_eq
+        · rw [hid1, hid3]
+          simpa [refinePoolSteps] using hrem0
+
+theorem eq_pair_of_length_eq_two_of_sortedLt (L : List Nat)
+    (hlen : L.length = 2) (hsort : SortedLt L) :
+    ∃ t u : Nat, L = [t, u] ∧ t < u := by
+  cases L with
+  | nil => cases hlen
+  | cons t tl =>
+      cases tl with
+      | nil => cases hlen
+      | cons u tl2 =>
+          cases tl2 with
+          | nil =>
+              have htu : t < u := hsort.1 u (List.Mem.head _)
+              exact ⟨t, u, rfl, htu⟩
+          | cons w tl3 =>
+              cases hlen
+
+theorem poolBit_ne_of_isActualPoolSplit_pair (W t u : Nat)
+    (hsplit : isActualPoolSplit W [t, u] = true) :
+    poolBit W t ≠ poolBit W u := by
+  intro heq
+  have hpair : ∀ a b : Nat, a ∈ [t, u] → b ∈ [t, u] → poolBit W a = poolBit W b := by
+    intro a b ha hb
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb
+    rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+    · rfl
+    · exact heq
+    · exact heq.symm
+    · rfl
+  have hno : poolActuallySplits W [t, u] = false :=
+    poolActuallySplits_eq_false_of_pairwise_poolBit_eq W [t, u] hpair
+  have hno_is : isActualPoolSplit W [t, u] = false := hno
+  rw [hsplit] at hno_is
+  contradiction
+
+/-- **Section 3 Proof-Mined Theorem 35cl (`0 sorry`, Constructive, `0 Classical.choice`) — Structural Anatomy of the Final `2 → 1` Split Under `hcenter` & Direct Obstruction Reduction**:
+    Applies Theorem 35ck to the concrete initial pool `L0 := phaseAlignedPool (max T 54) P K` (`2 ≤ K`)
+    under a `P`-periodic center (`0 < P`):
+    1. (`concrete_pool_last_two_to_one_split_under_hcenter`): Extracts the exact last `2 → 1` split
+       step `j < U - 25` and the unique surviving two-element pool `refinePoolSteps 0 j L0 = [t, u]`
+       (`t < u`), proving simultaneously:
+       - `BandAgree j t u` holds with `j + 25 < u` (`j ≤ u - 26 ≤ U - 26`),
+       - **Accumulated False-Center Agreement**: At every earlier step `d < j` with
+         `cell (t + d) 0 = false`, `cell (t + d) (-1) = cell (u + d) (-1)` and
+         `cell (t + d) 1 = cell (u + d) 1`,
+       - **Final `2 → 1` Collision & Right-Cone Discrepancy Origin**: At step `j`,
+         `BandCollision T P j t u` holds with `cell (t + j) 0 = false`,
+         `cell (t + j) (-1) ≠ cell (u + j) (-1)`, `cell (t + j) 1 ≠ cell (u + j) 1`, and there exists
+         a minimal right-band discrepancy depth `r ≤ j` (`RightBandAgree r t u ∧ cell t (r + 1) ≠ cell u (r + 1)`),
+       - **Next-Step Center XOR Self-Symmetry**:
+         `cell (t + j + 1) 0 = xor (cell (t + j) (-1)) (cell (t + j) 1) ∧ cell (u + j + 1) 0 = xor (cell (u + j) (-1)) (cell (u + j) 1)`.
+    2. (`obstruction_to_last_two_to_one_split_refutes_periodic_center`): Any structural theorem that
+       prevents the final `2 → 1` split of `refinePoolSteps 0 j L0 = [t, u]` (equivalently, forces
+       `BandAgree (j + 1) t u` or `cell (t + j) 1 = cell (u + j) 1` on the last surviving pair `[t, u]`)
+       immediately refutes `hcenter` (`False`)! -/
+theorem concrete_pool_last_two_to_one_split_under_hcenter {T P K : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hK : 2 ≤ K) :
+    let t0 := max T 54
+    let U := t0 + (K - 1) * P
+    let L0 := phaseAlignedPool t0 P K
+    ∃ j t u : Nat,
+      j < U - 25 ∧
+      refinePoolSteps 0 j L0 = [t, u] ∧
+      t ∈ L0 ∧ u ∈ L0 ∧
+      t0 ≤ t ∧ t < u ∧ u ≤ U ∧ t % P = u % P ∧
+      BandAgree j t u ∧
+      j + 25 < u ∧
+      (∀ d : Nat, d < j → cell (t + d) 0 = false →
+        cell (t + d) (-1) = cell (u + d) (-1) ∧ cell (t + d) 1 = cell (u + d) 1) ∧
+      BandCollision T P j t u ∧
+      cell (t + j) 0 = false ∧
+      cell (t + j) (-1) ≠ cell (u + j) (-1) ∧
+      cell (t + j) 1 ≠ cell (u + j) 1 ∧
+      cell (t + j + 1) 0 = xor (cell (t + j) (-1)) (cell (t + j) 1) ∧
+      cell (u + j + 1) 0 = xor (cell (u + j) (-1)) (cell (u + j) 1) ∧
+      (∃ r : Nat, r ≤ j ∧ RightBandAgree r t u ∧
+        cell t (((r + 1 : Nat) : Int)) ≠ cell u (((r + 1 : Nat) : Int))) ∧
+      actualSplitCount (j + 1) ((U - 25) - (j + 1)) (refinePoolStep j [t, u]) = 0 := by
+  dsimp only
+  let t0 := max T 54
+  let U := t0 + (K - 1) * P
+  let L0 := phaseAlignedPool t0 P K
+  have ht0_T : T ≤ t0 := Nat.le_max_left T 54
+  have ht0_54 : 54 ≤ t0 := Nat.le_max_right T 54
+  have hlen0 : L0.length = K := phaseAlignedPool_length t0 P K
+  have hsort0 : SortedLt L0 := phaseAlignedPool_sortedLt K t0 P hP
+  have hsing := (concrete_pool_exact_singleton_survival_and_discard_eq_sub_one_under_hcenter
+    (T := T) (P := P) (K := K) hP hcenter (by omega)).1
+  have hlast := exists_last_two_to_one_split_of_singleton_final
+    (U - 25) 0 L0 (by omega) hsing
+  rcases hlast with ⟨j, hj_lt, hlen2, hsplit, _hdisc1, _heq1, _hfinal_eq, hrem0⟩
+  have halign_weak : ∀ s : Nat, s ∈ L0 → T ≤ s ∧ s % P = t0 % P := by
+    intro s hs
+    have hb := phaseAlignedPool_mem_bounds_and_mod K t0 P s hs
+    exact ⟨Nat.le_trans ht0_T hb.1, hb.2.2⟩
+  have hband0 : ∀ a b : Nat, a ∈ L0 → b ∈ L0 → BandAgree 0 a b :=
+    fun a b _ha _hb => bandAgree_zero a b
+  have hadapt_eq := (actualSplitCount_le_falseCenterCount_and_adaptive_eq
+    hcenter ht0_T j 0 L0 halign_weak hband0).1
+  have hprog := adaptiveRefinePoolSteps_global_progress_under_hcenter
+    hcenter ht0_T j 0 L0 halign_weak
+  have hsort_j : SortedLt (refinePoolSteps 0 j L0) := by
+    rw [← hadapt_eq]
+    exact hprog.2.2.2.1 hsort0
+  obtain ⟨t, u, hpair_eq, htu⟩ :=
+    eq_pair_of_length_eq_two_of_sortedLt (refinePoolSteps 0 j L0) hlen2 hsort_j
+  have hinv_j := refinePoolSteps_global_horizon_gap_descent j 0 L0
+  have ht_in_j : t ∈ refinePoolSteps 0 j L0 := by
+    rw [hpair_eq]
+    exact List.Mem.head _
+  have hu_in_j : u ∈ refinePoolSteps 0 j L0 := by
+    rw [hpair_eq]
+    exact List.Mem.tail t (List.Mem.head _)
+  have ht_L0 : t ∈ L0 := hinv_j.2.1 t ht_in_j
+  have hu_L0 : u ∈ L0 := hinv_j.2.1 u hu_in_j
+  have ht_b := phaseAlignedPool_mem_bounds_and_mod K t0 P t ht_L0
+  have hu_b := phaseAlignedPool_mem_bounds_and_mod K t0 P u hu_L0
+  have ht_T : T ≤ t := Nat.le_trans ht0_T ht_b.1
+  have hu_T : T ≤ u := Nat.le_trans ht0_T hu_b.1
+  have hmod_tu : t % P = u % P := ht_b.2.2.trans hu_b.2.2.symm
+  have hband_j : BandAgree j t u := by
+    have hb := hinv_j.2.2.1 hband0 t u ht_in_j hu_in_j
+    simpa using hb
+  have hj25_lt : j + 25 < u :=
+    bandAgree_imp_add_twenty_five_lt htu (by omega) hband_j
+  have haccum : ∀ d : Nat, d < j → cell (t + d) 0 = false →
+      cell (t + d) (-1) = cell (u + d) (-1) ∧ cell (t + d) 1 = cell (u + d) 1 := by
+    intro d hd hfalse_d
+    have hwin_m1 := (bandAgree_iff_col_minus_one_sameWindow
+      hcenter ht_T hu_T hmod_tu j).mp hband_j
+    have hm1 : cell (t + d) (-1) = cell (u + d) (-1) := hwin_m1 d hd
+    have hp1 : cell (t + d) 1 = cell (u + d) 1 :=
+      bandAgree_forces_col_plus_one_eq_at_center_false
+        hcenter ht_T hu_T hmod_tu hband_j hd hfalse_d
+    exact ⟨hm1, hp1⟩
+  have hsplit_pair : isActualPoolSplit j [t, u] = true := by
+    have hid : 0 + j = j := Nat.zero_add j
+    rw [hid, hpair_eq] at hsplit
+    exact hsplit
+  have hne_edge : cell t (-((j + 1 : Nat) : Int)) ≠ cell u (-((j + 1 : Nat) : Int)) :=
+    poolBit_ne_of_isActualPoolSplit_pair j t u hsplit_pair
+  have hcoll : BandCollision T P j t u :=
+    ⟨ht_T, hu_T, hmod_tu, hband_j, hne_edge⟩
+  have hrefl := bandCollision_forces_center_false_and_col_plus_one_discrepancy hcenter hcoll
+  have hc_t : cell (t + j) 0 = false := hrefl.2.2.1.1
+  have hc_u : cell (u + j) 0 = false := hrefl.2.2.1.2
+  have hxor_t : cell (t + j + 1) 0 = xor (cell (t + j) (-1)) (cell (t + j) 1) := by
+    have hstep := cell_succ_zero_eq_rule (t + j)
+    rw [hstep, hc_t]
+    cases cell (t + j) (-1) <;> cases cell (t + j) 1 <;> rfl
+  have hxor_u : cell (u + j + 1) 0 = xor (cell (u + j) (-1)) (cell (u + j) 1) := by
+    have hstep := cell_succ_zero_eq_rule (u + j)
+    rw [hstep, hc_u]
+    cases cell (u + j) (-1) <;> cases cell (u + j) 1 <;> rfl
+  have horig := compensating_discrepancy_forces_earlier_right_band_discrepancy hcenter hcoll
+  rcases horig with ⟨r, hr_le, hr_agree, _hr_band, hr_ne⟩
+  have hrem0' : actualSplitCount (j + 1) ((U - 25) - (j + 1)) (refinePoolStep j [t, u]) = 0 := by
+    have hid1 : 0 + j = j := Nat.zero_add j
+    rw [hid1, hpair_eq] at hrem0
+    exact hrem0
+  exact ⟨j, t, u, hj_lt, hpair_eq, ht_L0, hu_L0, ht_b.1, htu, hu_b.2.1, hmod_tu,
+         hband_j, hj25_lt, haccum, hcoll, hc_t, hrefl.2.1, hrefl.2.2.2.1,
+         hxor_t, hxor_u, ⟨r, hr_le, hr_agree, hr_ne⟩, hrem0'⟩
+
+theorem obstruction_to_last_two_to_one_split_refutes_periodic_center {T P K : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hK : 2 ≤ K)
+    (hObstruct : ∀ (j t u : Nat),
+      j < ((max T 54) + (K - 1) * P) - 25 →
+      refinePoolSteps 0 j (phaseAlignedPool (max T 54) P K) = [t, u] →
+      t < u →
+      BandAgree j t u →
+      BandAgree (j + 1) t u ∨ cell (t + j) 1 = cell (u + j) 1) :
+    False := by
+  obtain ⟨j, t, u, hj_lt, hpair_eq, _ht_L0, _hu_L0, _ht0_le, htu, _hu_le, _hmod,
+          hband_j, _hj25_lt, _haccum, hcoll, _hc_t, _hne_m1, hne_p1, _hxor_t, _hxor_u,
+          _horig, _hrem0⟩ :=
+    concrete_pool_last_two_to_one_split_under_hcenter hP hcenter hK
+  have hobs := hObstruct j t u hj_lt hpair_eq htu hband_j
+  rcases hobs with hband_succ | heq1
+  · exact hcoll.2.2.2.2 (hband_succ j (Nat.lt_succ_self j))
+  · exact hne_p1 heq1
+
+/-- Explicit 4-component specification for the Fixed-Lag Discrepancy Route (§5):
+    packages (1) fixed positive lag `d = u - t > 0` (`t < u`), (2) positive discrepancy period `q > 0`,
+    (3) explicit onset `S0 : Nat`, and (4) all-offsets recurrence of `pairColDiscrepancy c t u`
+    for `c = 1` or `c = -1`. -/
+structure FixedLagRecurrenceCertificate : Type where
+  t : Nat
+  u : Nat
+  q : Nat
+  S0 : Nat
+  htu : t < u
+  hq : 0 < q
+  recurrence :
+    (∀ s : Nat, S0 ≤ s → pairColDiscrepancy 1 t u (s + q) = pairColDiscrepancy 1 t u s) ∨
+    (∀ s : Nat, S0 ≤ s → pairColDiscrepancy (-1) t u (s + q) = pairColDiscrepancy (-1) t u s)
+
+/-- **Section 3 Proof-Mined Theorem 35cm (`0 sorry`, Constructive, `0 Classical.choice`) — Fixed-Lag Recurrence Certificate Audit & Immediate Jen Contradiction Under `hcenter`**:
+    Formalizes the 4-component fixed-lag recurrence boundary of §5: any `FixedLagRecurrenceCertificate`
+    under a hypothetical `P`-periodic center (`0 < P`) immediately yields `False` via
+    `no_fixed_pair_col_plus_one_discrepancy_eventuallyPeriodic_under_hcenter` or
+    `no_fixed_pair_col_minus_one_discrepancy_eventuallyPeriodic_under_hcenter`. -/
+theorem fixed_lag_recurrence_certificate_refutes_periodic_center {T P : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (cert : FixedLagRecurrenceCertificate) :
+    False := by
+  rcases cert.recurrence with hrec1 | hrecm1
+  · exact no_fixed_pair_col_plus_one_discrepancy_eventuallyPeriodic_under_hcenter
+      hP hcenter cert.htu ⟨cert.S0, cert.q, cert.hq, hrec1⟩
+  · exact no_fixed_pair_col_minus_one_discrepancy_eventuallyPeriodic_under_hcenter
+      hP hcenter cert.htu ⟨cert.S0, cert.q, cert.hq, hrecm1⟩
+
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
@@ -9512,6 +9946,18 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms refineRightPoolStep_length_le
 #print axioms rightCumulativeDiscardCount_telescoping
 #print axioms constructed_rightBandAgree_candidate_loss_accounting
+#print axioms activeConeCount_ge_length_sub_one_of_bandAgree_sortedLt
+#print axioms minority_bound_le_activeConeCount_of_bandAgree_sortedLt
+#print axioms concrete_trajectory_activeConeCount_ge_length_sub_one_under_hcenter
+#print axioms two_le_refinePoolStep_of_three_le
+#print axioms singleton_pool_no_split
+#print axioms singleton_pool_steps_unchanged
+#print axioms exists_last_two_to_one_split_of_singleton_final
+#print axioms eq_pair_of_length_eq_two_of_sortedLt
+#print axioms poolBit_ne_of_isActualPoolSplit_pair
+#print axioms concrete_pool_last_two_to_one_split_under_hcenter
+#print axioms obstruction_to_last_two_to_one_split_refutes_periodic_center
+#print axioms fixed_lag_recurrence_certificate_refutes_periodic_center
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
