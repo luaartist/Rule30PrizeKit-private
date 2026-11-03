@@ -48,6 +48,28 @@ Together they generated two false findings that read as interesting deviations: 
 
 ---
 
+## Added after the external cross-run (2026-11-03) — `README.md` addendum
+
+| ID | Assumption probed | Where it breaks | Status |
+|---|---|---|---|
+| **`EC-TIE-OPERATOR`** | the survivor is an object of Rule 30 | flipping the tie rule (keep FALSE instead of TRUE on `#F = #T`) changes the survivor in **14/14 rows** — 60→54, 90→63, 66→74, 59→84, 104→74, … Verified independently here on the calibrated grid. The survivor is an invariant of `refinePoolStep`'s tie-break, not of the automaton | **NEW, VERIFIED** — kills any survivor law that does not name its convention, and any claim that the survivor is a Rule-30 invariant |
+| **`EC-RANGE-ARTIFACT`** | growth of `deficitS_idx` with `K` / `splits` / width is structure | `deficitS_idx ∈ [0, K−1]` **by construction**. On 1,228 configurations raw Spearman `+0.541` (K), `+0.503` (splits), `+0.370` (width), all `p = 0.0005` → normalised `−0.013`, `+0.001`, `+0.009`. Within fixed `K`, all twelve correlations have `\|ρ\| ≤ 0.054` | **NEW** — kills any raw-deficit trend read as a law |
+| **`EC-CROSS-RUN`** | an external result can be adopted on presentation | conditions for adoption: independent implementation, full calibration before analysis, byte-identical reruns, SHA-256 on outputs, and **independent re-verification of the single headline claim in-repo**. All six met this time; the headline (tie-flip 14/14) was re-derived here | **NEW** — the adoption protocol |
+| `EC-RECENCY` — final form | (see above) | consistent with a uniform baseline in every aggregate tested; the surviving signal is `t0`-dependence, not position | retired as a positional claim |
+
+### The iid null, which is the sharpest single result
+
+Replacing the Rule 30 bits with fair coin flips leaves every observed correlation inside the 95 % null band (`p = 0.38 / 0.81 / 0.85` for K / P / splits) and puts **0/14** rows outside their own per-row band. So the pool refinement on the real orbit is statistically indistinguishable from the same refinement on iid bits. Whatever this machinery is measuring, it is not the automaton.
+
+### Standing after this
+
+- `collapseWidth ≤ 9` (`K ≤ 16`) — the one bounded observation. **Stands.**
+- `splits ≥ ⌈log₂K⌉` — **counting only**, majority retention keeps `≥ ⌈n/2⌉`. Not a Rule 30 fact.
+- Survivor position uniform — consistent (per-K χ² `p = 0.25 / 0.96 / 0.092`).
+- K = 16 lean (mean index 6.77 vs 7.5) — `p = 0.092`, **below threshold**; needs a decorrelated rerun before use.
+
+---
+
 ## Added after the notation test (2026-11-03) — `AUDIT.md` §A8
 
 The three observables (`collapseWidth`, `survivor`, `deficit`) were tested against the 14 traces before any correlation hunting. Result: 14/14 exact on every recorded quantity. The test then produced one new connector and upgraded two existing ones.

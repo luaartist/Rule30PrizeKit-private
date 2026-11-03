@@ -95,3 +95,19 @@ Both are the same mistake in two costumes: **using a continuous baseline for a d
 2. **`Measure-Object -StandardDeviation` is PowerShell 7+**; this host is 5.1. Replaced with a manual variance accumulation.
 
 `dev_out.txt` / `dev_err.txt` kept from the final run.
+
+---
+
+## Cross-check against the external Python run (2026-11-03)
+
+A separate implementation (pure Python 3, run outside this repo) reached the same conclusion by a different route and added two things this probe did not test.
+
+**Agreement on the aggregates.** On 1,228 configurations it found raw Spearman correlations of `+0.541` (K), `+0.503` (splits), `+0.370` (width), all `p = 0.0005` — which collapse to `−0.013`, `+0.001`, `+0.009` once normalised for the built-in range `deficitS_idx ∈ [0, K−1]`. Within each fixed `K`, all twelve remaining correlations satisfy `|ρ| ≤ 0.054`, `p ≥ 0.28`. That is the same verdict as §D1–D3 here: no aggregate signal.
+
+**The iid null, which this probe lacked.** Substituting fair coin flips for the Rule 30 bits puts every observed correlation inside the 95 % band (`p = 0.38 / 0.81 / 0.85`) and leaves **0/14** rows outside their own per-row band. The pool refinement on the real orbit cannot be distinguished from the same refinement on iid bits.
+
+**Per-K uniformity, which is finer than D3's pooled histogram.** χ² `p = 0.25` (K=4), `0.96` (K=8), `0.092` (K=16). The K=16 group leans mildly toward the top of the pool (mean index 6.77 vs uniform 7.5) but sits **below** the logging threshold. It needs a rerun on disjoint time windows before anyone treats it as a deviation — the 1,228 configurations share Rule 30 cells, so the p-values are optimistic.
+
+**What this does to D5.** The `t0` dependence I flagged (mean `r` from 0.3003 to 0.6067) is not contradicted, but the external run found the 14-row `t0` Spearman to have the *opposite sign* to the grid's `−0.02…−0.03`. So D5's reading is a small-sample sign instability, logged as `EC-SIGNFLIP`, not a signal. My "tracks absolute time" sentence is downgraded from *target* to *unresolved*.
+
+**And the result this probe missed entirely:** the tie rule changes the survivor in **14/14 rows** (`EC-TIE-OPERATOR`). Both probes fix the convention, so neither saw it; flipping it moves every answer.

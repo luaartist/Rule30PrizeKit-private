@@ -36,6 +36,8 @@ Optional: `-Cone 220 -Rows 200 -MaxW 60`. Defaults `-Cone 200 -Rows 188 -MaxW 40
 
 No violation in 324. So `splits ∈ [⌈log₂ K⌉, ⌈log₂ K⌉ + 2]` here: the refinement is within two splits of optimal at every size.
 
+> **QUALIFIED 2026-11-03.** This is **only the counting bound**. Majority retention keeps `≥ ⌈n/2⌉`, so `⌈log₂ K⌉` splits are forced by pigeonhole alone; the observation is that the refinement never needs more than two extra. The external cross-run makes the same point in its own words: "That is only the counting lower bound from majority refinement. It does not explain why collapse happens early." F2 is therefore **not** a fact about Rule 30 — F1's `collapseWidth ≤ 9` is the only bounded observation that is.
+
 ## F3. `DeficitS` grows monotonically in `K`, but its minimum is always 0
 
 | `K` | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 16 |

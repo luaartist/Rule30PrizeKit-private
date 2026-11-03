@@ -61,3 +61,63 @@ We tested the two possible outcomes across 14 configurations `(t0, P, K)`:
    - Near the center (`W = 0 … 7`), Rule 30 columns are maximally chaotic, so an initial pool of size `K = 4, 8, 16` suffers `≈ log₂ K` splits within the very first `2 … 8` columns and is already reduced to a singleton `|L| = 1` by `W ≤ 8`.
    - Meanwhile, the Sub-25 rigidity theorem (`bandAgree_imp_add_twenty_five_lt`) only constrains columns near the **outer left light-cone edge** `-(u - d)` (`d ≤ 25`, i.e., `W ≈ u - 25`). Because the center-outward pool refinement is already dead (`|L| = 1`) by `W = 8`, it never reaches `W ≈ U - 25` with `≥ 2` survivors!
 
+---
+
+## Addendum (2026-11-03) — external cross-run, and the tie-operator result
+
+The body above is the author's original record, restored verbatim and unaltered. This addendum is appended; nothing above has been edited.
+
+### 1. Independent cross-run reproduced all 14 rows
+
+A separate implementation — pure Python 3, standard library only, written and run outside this repo on a different machine — reproduced every recorded quantity for all 14 configurations: `U`, `j*`, `first_1_W`, the last pair, and `u − j*`. It additionally checked structural calibrations that our PowerShell probe does not: both light-cone edges equal to 1, zeros outside the cone, up to `t = 260`. It writes a per-width trace log comparable to ours. Two runs of it were byte-identical.
+
+### 2. The tie operator determines the survivor in **14/14** rows
+
+This is the strongest robustness result on the pool, and my own probes never tested it — I had only checked its effect on the *first* pair of one configuration. Verified independently here, on the calibrated grid:
+
+| t0 | P | K | keep TRUE on tie | keep FALSE on tie |
+|---:|---:|---:|---:|---:|
+| 54 | 3 | 4 | 60 | 54 |
+| 54 | 3 | 8 | 60 | 54 |
+| 54 | 3 | 16 | 90 | 63 |
+| 54 | 4 | 4 | 66 | 54 |
+| 54 | 4 | 8 | 66 | 74 |
+| 54 | 5 | 4 | 59 | 54 |
+| 54 | 5 | 8 | 59 | 84 |
+| 54 | 6 | 8 | 66 | 96 |
+| 54 | 7 | 8 | 75 | 96 |
+| 54 | 8 | 8 | 86 | 110 |
+| 54 | 10 | 8 | 104 | 74 |
+| 54 | 12 | 8 | 66 | 54 |
+| 60 | 3 | 8 | 60 | 72 |
+| 75 | 5 | 8 | 85 | 110 |
+
+**Every single survivor changes.** The Lean definition fixes the convention (`decide (#false ≤ #true)`, true-preferred), so there is no ambiguity *inside* the module — but it follows that **the survivor is not an invariant of Rule 30, it is an invariant of `refinePoolStep`'s tie-break.** Any "survivor law" is a statement about our convention. Changing the convention changes the object, and the object carries no automaton-level meaning.
+
+### 3. The deficit's growth was a range artifact, not structure
+
+`deficitS_idx = (U − survivor)/P` lies in `[0, K−1]` **by construction**, so raw correlations with `K`, `splits` or `first_1_W` are built in. On a 1,228-configuration grid the raw Spearman values are `+0.541` (K), `+0.503` (splits), `+0.370` (width), all `p = 0.0005`; normalised they become `−0.013`, `+0.001`, `+0.009`. Within each fixed `K`, all twelve correlations of `deficitS_idx` with `P`, `splits`, `first_1_W`, `t0` have `|ρ| ≤ 0.054`, `p ≥ 0.28`.
+
+This agrees with our own deviation test (`DEVIATION_TEST.md`), which found observed-vs-uniform-baseline ratios of 0.97–1.16 and bin ratios 0.80–1.27. Both routes say the same thing: **no aggregate signal.**
+
+### 4. Coin-flip null
+
+Replacing the Rule 30 bits with fair coin flips (2,000 replicates) leaves every observed correlation inside the 95 % band (`p = 0.38`, `0.81`, `0.85` for K, P, splits), and no row's deficit falls outside its own band (0/14). So the pool refinement on the real orbit is indistinguishable from the same refinement on iid bits — which is another way of saying it is measuring the refinement, not the automaton.
+
+### 5. What is left standing, and it is thin
+
+| claim | status after the cross-run |
+|---|---|
+| `collapseWidth ≤ 9` for `K ≤ 16` (our 324-config scan) | **stands** — the one bounded observation |
+| `splits ≥ ⌈log₂K⌉` | **stands but is only counting** — majority retention keeps `≥ ⌈n/2⌉`; it is not a fact about Rule 30 |
+| survivor position uniform | **consistent** — per-K χ²: `p = 0.25` (K=4), `0.96` (K=8), `0.092` (K=16) |
+| K = 16 mild lean toward the top (mean index 6.77 vs 7.5) | `p = 0.092`, **below the logging threshold**. Needs a decorrelated rerun (disjoint time windows) before anyone builds on it |
+
+### 6. No conflict on the definition — and the ambiguity we logged reappears
+
+The external run used `deficitS = U − survivor`, because our pinned definition was not visible to it. That is exactly our `DeficitS` and not our `DeficitU`; the two coincide in only 4 of 14 rows. This is the same ambiguity logged as `EC-DEFICIT-AMBIGUITY`, now with two independent implementations on the correct side of it.
+
+### 7. Provenance gap — stated plainly
+
+**The external script is not in this repository.** Its outputs carry SHA-256 prefixes `6808b1db` (results.json), `bc131ea2` (grid.csv), `50661816` (traces_14.txt), script `c370436c`. Until it is ingested, the table above is the only in-repo record of it, and the run cannot be reproduced from the repo. **Pending: copy into `scratch/deficitS_scan_20261103_v1/` and commit on `seam-exploration`.**
+
