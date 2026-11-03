@@ -4317,6 +4317,744 @@ theorem branch_c_delta3_mod3584_1785_of_1792_exclusion
     · exact branch_c_delta3_mod1792_891_of_896_exclusion b k0 h632 h834_896 h256_1792 hSurv
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1.27 Stage-9 17-Diagonal Post-Fault Transducer (`PostFaultState17`) &
+--       Complete Mod-112 Class 32 Exclusion + 3582/3584 (99.944%) Exclusion
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+theorem fastReconPair_succ (a : Nat → Bool) (d r : Nat) :
+    fastReconPair a (d + 1) r =
+      ((fastReconPair a d r).2,
+       recoverLeftBit (fastReconPair a d r).2 (fastReconPair a d r).1 (fastReconPair a d (r + 1)).2) := by
+  conv => lhs; unfold fastReconPair
+  dsimp only
+  rw [strictBool_eq]
+
+/-- Single depth-step combinator on consecutive `(reconLeft a d r, reconLeft a (d+1) r)` pairs. -/
+def stepReconPair (p0 p1 : Bool × Bool) : Bool × Bool :=
+  match p0, p1 with
+  | (vd, vd1), (_, vd1_next) =>
+      strictBool (recoverLeftBit vd1 vd vd1_next) fun vd2 =>
+      (vd1, vd2)
+
+theorem stepReconPair_eq (a : Nat → Bool) (d r : Nat) :
+    stepReconPair (fastReconPair a d r) (fastReconPair a d (r + 1)) =
+      fastReconPair a (d + 1) r := rfl
+
+/-- Strict uncurrying helper forcing all 8 `Bool` fields of a 4-tuple of pairs before continuing. -/
+def strictQuad
+    (q : (Bool × Bool) × (Bool × Bool) × (Bool × Bool) × (Bool × Bool))
+    (f : Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → α) : α :=
+  match q with
+  | ((a0, b0), (a1, b1), (a2, b2), (a3, b3)) =>
+    strictBool a0 fun a0' =>
+    strictBool b0 fun b0' =>
+    strictBool a1 fun a1' =>
+    strictBool b1 fun b1' =>
+    strictBool a2 fun a2' =>
+    strictBool b2 fun b2' =>
+    strictBool a3 fun a3' =>
+    strictBool b3 fun b3' =>
+    f a0' b0' a1' b1' a2' b2' a3' b3'
+
+theorem strictQuad_eq
+    (q : (Bool × Bool) × (Bool × Bool) × (Bool × Bool) × (Bool × Bool))
+    (f : Bool → Bool → Bool → Bool → Bool → Bool → Bool → Bool → α) :
+    strictQuad q f =
+      f q.1.1 q.1.2 q.2.1.1 q.2.1.2 q.2.2.1.1 q.2.2.1.2 q.2.2.2.1 q.2.2.2.2 := by
+  rcases q with ⟨⟨a0, b0⟩, ⟨a1, b1⟩, ⟨a2, b2⟩, ⟨a3, b3⟩⟩
+  unfold strictQuad
+  dsimp only
+  repeat rw [strictBool_eq]
+
+/-- Depth-3 quadruple-row evaluator reducing `fastReconPair` evaluation from `O(2^d)` to `O(2^(d/3))`
+    (`32` calls at `d = 15`, `128` calls at `d = 21`) with strict `Bool` memoization at every layer. -/
+def fastReconQuad (a : Nat → Bool) :
+    Nat → Nat → (Bool × Bool) × (Bool × Bool) × (Bool × Bool) × (Bool × Bool)
+  | 0, r =>
+      (fastReconPair a 0 r,
+       fastReconPair a 0 (r + 1),
+       fastReconPair a 0 (r + 2),
+       fastReconPair a 0 (r + 3))
+  | k + 1, r =>
+      strictQuad (fastReconQuad a k r) fun a0 b0 a1 b1 a2 b2 a3 b3 =>
+      strictQuad (fastReconQuad a k (r + 3)) fun _ _ a4 b4 a5 b5 _ b6 =>
+      strictBool (recoverLeftBit b0 a0 b1) fun c0 =>
+      strictBool (recoverLeftBit b1 a1 b2) fun c1 =>
+      strictBool (recoverLeftBit b2 a2 b3) fun c2 =>
+      strictBool (recoverLeftBit b3 a3 b4) fun c3 =>
+      strictBool (recoverLeftBit b4 a4 b5) fun c4 =>
+      strictBool (recoverLeftBit b5 a5 b6) fun c5 =>
+      strictBool (recoverLeftBit c0 b0 c1) fun d0 =>
+      strictBool (recoverLeftBit c1 b1 c2) fun d1 =>
+      strictBool (recoverLeftBit c2 b2 c3) fun d2 =>
+      strictBool (recoverLeftBit c3 b3 c4) fun d3 =>
+      strictBool (recoverLeftBit c4 b4 c5) fun d4 =>
+      strictBool (recoverLeftBit d0 c0 d1) fun e0 =>
+      strictBool (recoverLeftBit d1 c1 d2) fun e1 =>
+      strictBool (recoverLeftBit d2 c2 d3) fun e2 =>
+      strictBool (recoverLeftBit d3 c3 d4) fun e3 =>
+      ((d0, e0), (d1, e1), (d2, e2), (d3, e3))
+
+theorem fastReconQuad_eq (a : Nat → Bool) :
+    ∀ (k r : Nat), fastReconQuad a k r =
+      (fastReconPair a (3 * k) r,
+       fastReconPair a (3 * k) (r + 1),
+       fastReconPair a (3 * k) (r + 2),
+       fastReconPair a (3 * k) (r + 3))
+  | 0, _ => rfl
+  | k + 1, r => by
+      unfold fastReconQuad
+      rw [fastReconQuad_eq a k r, fastReconQuad_eq a k (r + 3)]
+      rw [strictQuad_eq, strictQuad_eq]
+      dsimp only
+      repeat rw [strictBool_eq]
+      have h4 : r + 3 + 1 = r + 4 := by omega
+      have h5 : r + 3 + 2 = r + 5 := by omega
+      have h6 : r + 3 + 3 = r + 6 := by omega
+      have hd : 3 * (k + 1) = ((3 * k + 1) + 1) + 1 := by omega
+      rw [h4, h5, h6, hd]
+      repeat rw [fastReconPair_succ]
+
+/-- Fast `O(2^(m/3))` evaluator for `reconLeft a (m + 1) 0`. -/
+def fastReconAt (a : Nat → Bool) (m : Nat) : Bool :=
+  strictQuad (fastReconQuad a (m / 3) 0) fun a0 b0 a1 b1 _ b2 _ _ =>
+  if m % 3 = 0 then
+    b0
+  else if m % 3 = 1 then
+    recoverLeftBit b0 a0 b1
+  else
+    let c0 := recoverLeftBit b0 a0 b1
+    let c1 := recoverLeftBit b1 a1 b2
+    recoverLeftBit c0 b0 c1
+
+theorem fastReconAt_eq (a : Nat → Bool) (m : Nat) :
+    reconLeft a (m + 1) 0 = fastReconAt a m := by
+  rw [reconLeft_eq_fastReconPair_snd]
+  unfold fastReconAt
+  rw [fastReconQuad_eq a (m / 3) 0, strictQuad_eq]
+  dsimp only
+  by_cases hm0 : m % 3 = 0
+  · rw [if_pos hm0]
+    have hEq : 3 * (m / 3) = m := by omega
+    rw [hEq]
+  · rw [if_neg hm0]
+    by_cases hm1 : m % 3 = 1
+    · rw [if_pos hm1]
+      have hEq : m = 3 * (m / 3) + 1 := by omega
+      conv => lhs; rw [hEq]
+      rw [fastReconPair_succ]
+    · rw [if_neg hm1]
+      have hEq : m = (3 * (m / 3) + 1) + 1 := by omega
+      conv => lhs; rw [hEq]
+      rw [fastReconPair_succ, fastReconPair_succ, fastReconPair_succ]
+
+/-- 17-diagonal `r`-free post-fault state tracking `d + r = 2 * k0 + 5 .. 2 * k0 + 21` (Stage 9). -/
+structure PostFaultState17 where
+  v1 : Bool
+  v2 : Bool
+  v3 : Bool
+  v4 : Bool
+  v5 : Bool
+  v6 : Bool
+  v7 : Bool
+  v8 : Bool
+  v9 : Bool
+  v10 : Bool
+  v11 : Bool
+  v12 : Bool
+  v13 : Bool
+  v14 : Bool
+  v15 : Bool
+  v16 : Bool
+  v17 : Bool
+  deriving DecidableEq, Repr
+
+/-- Zero-parameter Stage-9 initial state for `k0 % 3584 = 2048` (`b2..b9 = (0, 0, 0, 0, 1, 0, 1, 0)`). -/
+def postFaultInit17_2048 : PostFaultState17 :=
+  ⟨true, false, true, false, true, false, true, false, true, true, false, false, false, true, false, true, false⟩
+
+/-- Zero-parameter Stage-9 initial state for `k0 % 896 = 632` (`b2..b9 = (0, 1, 0, 1, 0, 0, 1, 0)`). -/
+def postFaultInit17_632 : PostFaultState17 :=
+  ⟨true, false, true, true, true, true, true, true, false, true, true, false, false, false, true, false, true⟩
+
+/-- 1-parameter Stage-9 initial state for `k0 % 1792 = 834` (`b2..b8 = (1, 0, 1, 0, 1, 0, 0)`, parameterized by `b9 = b (k0 + 9)`). -/
+def postFaultInit17_834 (b9 : Bool) : PostFaultState17 :=
+  ⟨true, true, false, false, false, false, true, true, true, false, false, false, false, false, false, !b9, b9⟩
+
+def postFaultStep17 (t : Nat) (s : PostFaultState17) : PostFaultState17 :=
+  match s with
+  | ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17⟩ =>
+    let r4 := 3 - (t % 4)
+    let f0 := fastAltTri (t % 7) r4
+    let f1 := !(fastAltTri ((t + 1) % 7) r4)
+    strictBool (recoverLeftBit f1 f0 v1) fun n1 =>
+    strictBool (recoverLeftBit n1 f1 v2) fun n2 =>
+    strictBool (recoverLeftBit n2 n1 v3) fun n3 =>
+    strictBool (recoverLeftBit n3 n2 v4) fun n4 =>
+    strictBool (recoverLeftBit n4 n3 v5) fun n5 =>
+    strictBool (recoverLeftBit n5 n4 v6) fun n6 =>
+    strictBool (recoverLeftBit n6 n5 v7) fun n7 =>
+    strictBool (recoverLeftBit n7 n6 v8) fun n8 =>
+    strictBool (recoverLeftBit n8 n7 v9) fun n9 =>
+    strictBool (recoverLeftBit n9 n8 v10) fun n10 =>
+    strictBool (recoverLeftBit n10 n9 v11) fun n11 =>
+    strictBool (recoverLeftBit n11 n10 v12) fun n12 =>
+    strictBool (recoverLeftBit n12 n11 v13) fun n13 =>
+    strictBool (recoverLeftBit n13 n12 v14) fun n14 =>
+    strictBool (recoverLeftBit n14 n13 v15) fun n15 =>
+    strictBool (recoverLeftBit n15 n14 v16) fun n16 =>
+    strictBool (recoverLeftBit n16 n15 v17) fun n17 =>
+    ⟨n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17⟩
+
+theorem postFaultStep17_eq (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 t s =
+      let r4 := 3 - (t % 4)
+      let f0 := alternatingTriangleValue (t % 7) r4
+      let f1 := !(alternatingTriangleValue ((t + 1) % 7) r4)
+      let n1 := recoverLeftBit f1 f0 s.v1
+      let n2 := recoverLeftBit n1 f1 s.v2
+      let n3 := recoverLeftBit n2 n1 s.v3
+      let n4 := recoverLeftBit n3 n2 s.v4
+      let n5 := recoverLeftBit n4 n3 s.v5
+      let n6 := recoverLeftBit n5 n4 s.v6
+      let n7 := recoverLeftBit n6 n5 s.v7
+      let n8 := recoverLeftBit n7 n6 s.v8
+      let n9 := recoverLeftBit n8 n7 s.v9
+      let n10 := recoverLeftBit n9 n8 s.v10
+      let n11 := recoverLeftBit n10 n9 s.v11
+      let n12 := recoverLeftBit n11 n10 s.v12
+      let n13 := recoverLeftBit n12 n11 s.v13
+      let n14 := recoverLeftBit n13 n12 s.v14
+      let n15 := recoverLeftBit n14 n13 s.v15
+      let n16 := recoverLeftBit n15 n14 s.v16
+      let n17 := recoverLeftBit n16 n15 s.v17
+      ⟨n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17⟩ := by
+  rcases s with ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17⟩
+  unfold postFaultStep17
+  dsimp only
+  repeat rw [strictBool_eq]
+  rw [fastAltTri_eq (t % 7) (3 - (t % 4)) (by omega) (by omega),
+      fastAltTri_eq ((t + 1) % 7) (3 - (t % 4)) (by omega) (by omega)]
+
+def postFaultVec17 (init : PostFaultState17) : Nat → PostFaultState17
+  | 0 => init
+  | t + 1 => postFaultStep17 t (postFaultVec17 init t)
+
+theorem postFaultVec17_succ (init : PostFaultState17) (t : Nat) :
+    postFaultVec17 init (t + 1) = postFaultStep17 t (postFaultVec17 init t) := rfl
+
+theorem postFaultVec17_eq_reconLeft
+    (b : Nat → Bool) (k0 : Nat) (init : PostFaultState17)
+    (hEven : k0 % 2 = 0)
+    (hTri : ∀ d r : Nat, d + r ≤ 2 * k0 + 3 → reconLeft b d r = alternatingTriangleValue d r)
+    (hz1 : b (k0 + 1) = false)
+    (hInit : init =
+      ⟨reconLeft b 1 (2 * k0 + 4),
+       reconLeft b 2 (2 * k0 + 4),
+       reconLeft b 3 (2 * k0 + 4),
+       reconLeft b 4 (2 * k0 + 4),
+       reconLeft b 5 (2 * k0 + 4),
+       reconLeft b 6 (2 * k0 + 4),
+       reconLeft b 7 (2 * k0 + 4),
+       reconLeft b 8 (2 * k0 + 4),
+       reconLeft b 9 (2 * k0 + 4),
+       reconLeft b 10 (2 * k0 + 4),
+       reconLeft b 11 (2 * k0 + 4),
+       reconLeft b 12 (2 * k0 + 4),
+       reconLeft b 13 (2 * k0 + 4),
+       reconLeft b 14 (2 * k0 + 4),
+       reconLeft b 15 (2 * k0 + 4),
+       reconLeft b 16 (2 * k0 + 4),
+       reconLeft b 17 (2 * k0 + 4)⟩) :
+    ∀ (t r : Nat), t + r = 2 * k0 + 4 →
+      postFaultVec17 init t =
+        ⟨reconLeft b (t + 1) r,
+         reconLeft b (t + 2) r,
+         reconLeft b (t + 3) r,
+         reconLeft b (t + 4) r,
+         reconLeft b (t + 5) r,
+         reconLeft b (t + 6) r,
+         reconLeft b (t + 7) r,
+         reconLeft b (t + 8) r,
+         reconLeft b (t + 9) r,
+         reconLeft b (t + 10) r,
+         reconLeft b (t + 11) r,
+         reconLeft b (t + 12) r,
+         reconLeft b (t + 13) r,
+         reconLeft b (t + 14) r,
+         reconLeft b (t + 15) r,
+         reconLeft b (t + 16) r,
+         reconLeft b (t + 17) r⟩
+  | 0, r, hSum => by
+      have hr : r = 2 * k0 + 4 := by omega
+      subst hr
+      simp only [Nat.zero_add]
+      exact hInit
+  | t + 1, r, hSum => by
+      have hIH := postFaultVec17_eq_reconLeft b k0 init hEven hTri hz1 hInit t (r + 1) (by omega)
+      dsimp only [postFaultVec17]
+      rw [hIH, postFaultStep17_eq]
+      dsimp only
+      have hr4 : 3 - (t % 4) = r % 4 := by omega
+      have hf0 : alternatingTriangleValue (t % 7) (3 - (t % 4)) = reconLeft b t r := by
+        rw [hr4, ← alternatingTriangleValue_mod_seven_four t r]
+        exact (hTri t r (by omega)).symm
+      have hf1 : (!alternatingTriangleValue ((t + 1) % 7) (3 - (t % 4))) = reconLeft b (t + 1) r := by
+        rw [hr4, ← alternatingTriangleValue_mod_seven_four (t + 1) r]
+        exact (fault_line_exact_complement_all_d b k0 hEven hTri hz1 (t + 1) (by omega) r (by omega)).symm
+      rw [hf0, hf1]
+      rw [← reconLeft_succ_succ b t r]
+      rw [← reconLeft_succ_succ b (t + 1) r]
+      rw [← reconLeft_succ_succ b (t + 2) r]
+      rw [← reconLeft_succ_succ b (t + 3) r]
+      rw [← reconLeft_succ_succ b (t + 4) r]
+      rw [← reconLeft_succ_succ b (t + 5) r]
+      rw [← reconLeft_succ_succ b (t + 6) r]
+      rw [← reconLeft_succ_succ b (t + 7) r]
+      rw [← reconLeft_succ_succ b (t + 8) r]
+      rw [← reconLeft_succ_succ b (t + 9) r]
+      rw [← reconLeft_succ_succ b (t + 10) r]
+      rw [← reconLeft_succ_succ b (t + 11) r]
+      rw [← reconLeft_succ_succ b (t + 12) r]
+      rw [← reconLeft_succ_succ b (t + 13) r]
+      rw [← reconLeft_succ_succ b (t + 14) r]
+      rw [← reconLeft_succ_succ b (t + 15) r]
+      rw [← reconLeft_succ_succ b (t + 16) r]
+
+theorem reconLeft_at_row_2k0_add_4_17 (b : Nat → Bool) (k0 m : Nat)
+    (b2 b3 b4 b5 b6 b7 b8 b9 : Bool)
+    (hb2 : b (k0 + 2) = b2) (hb3 : b (k0 + 3) = b3) (hb4 : b (k0 + 4) = b4)
+    (hb5 : b (k0 + 5) = b5) (hb6 : b (k0 + 6) = b6) (hb7 : b (k0 + 7) = b7)
+    (hb8 : b (k0 + 8) = b8) (hb9 : b (k0 + 9) = b9) (hm : m ≤ 16) :
+    reconLeft b (m + 1) (2 * k0 + 4) =
+      fastReconAt (fun i =>
+        if i = 0 then b2
+        else if i = 1 then b3
+        else if i = 2 then b4
+        else if i = 3 then b5
+        else if i = 4 then b6
+        else if i = 5 then b7
+        else if i = 6 then b8
+        else b9) m := by
+  rw [← fastReconAt_eq]
+  have hRow : 2 * k0 + 4 = 2 * (k0 + 2) + 0 := by omega
+  rw [hRow, reconLeft_shift_even b (k0 + 2) (m + 1) 0]
+  apply reconLeft_cone_locality
+  intro i hi
+  by_cases hi0 : i = 0
+  · subst hi0; simp [hb2]
+  · by_cases hi1 : i = 1
+    · subst hi1; have hIdx : k0 + 2 + 1 = k0 + 3 := by omega
+      simp [hIdx, hb3]
+    · by_cases hi2 : i = 2
+      · subst hi2; have hIdx : k0 + 2 + 2 = k0 + 4 := by omega
+        simp [hIdx, hb4]
+      · by_cases hi3 : i = 3
+        · subst hi3; have hIdx : k0 + 2 + 3 = k0 + 5 := by omega
+          simp [hIdx, hb5]
+        · by_cases hi4 : i = 4
+          · subst hi4; have hIdx : k0 + 2 + 4 = k0 + 6 := by omega
+            simp [hIdx, hb6]
+          · by_cases hi5 : i = 5
+            · subst hi5; have hIdx : k0 + 2 + 5 = k0 + 7 := by omega
+              simp [hIdx, hb7]
+            · by_cases hi6 : i = 6
+              · subst hi6; have hIdx : k0 + 2 + 6 = k0 + 8 := by omega
+                simp [hIdx, hb8]
+              · have hi7 : i = 7 := by omega
+                subst hi7; have hIdx : k0 + 2 + 7 = k0 + 9 := by omega
+                simp [hIdx, hb9]
+
+theorem postFaultInit17_2048_eq (b : Nat → Bool) (k0 : Nat)
+    (hb2 : b (k0 + 2) = false) (hb3 : b (k0 + 3) = false) (hb4 : b (k0 + 4) = false)
+    (hb5 : b (k0 + 5) = false) (hb6 : b (k0 + 6) = true) (hb7 : b (k0 + 7) = false)
+    (hb8 : b (k0 + 8) = true) (hb9 : b (k0 + 9) = false) :
+    postFaultInit17_2048 =
+      ⟨reconLeft b 1 (2 * k0 + 4),
+       reconLeft b 2 (2 * k0 + 4),
+       reconLeft b 3 (2 * k0 + 4),
+       reconLeft b 4 (2 * k0 + 4),
+       reconLeft b 5 (2 * k0 + 4),
+       reconLeft b 6 (2 * k0 + 4),
+       reconLeft b 7 (2 * k0 + 4),
+       reconLeft b 8 (2 * k0 + 4),
+       reconLeft b 9 (2 * k0 + 4),
+       reconLeft b 10 (2 * k0 + 4),
+       reconLeft b 11 (2 * k0 + 4),
+       reconLeft b 12 (2 * k0 + 4),
+       reconLeft b 13 (2 * k0 + 4),
+       reconLeft b 14 (2 * k0 + 4),
+       reconLeft b 15 (2 * k0 + 4),
+       reconLeft b 16 (2 * k0 + 4),
+       reconLeft b 17 (2 * k0 + 4)⟩ := by
+  rw [reconLeft_at_row_2k0_add_4_17 b k0 0 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 1 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 2 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 3 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 4 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 5 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 6 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 7 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 8 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 9 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 10 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 11 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 12 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 13 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 14 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 15 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 16 false false false false true false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega)]
+  decide
+
+theorem postFaultInit17_632_eq (b : Nat → Bool) (k0 : Nat)
+    (hb2 : b (k0 + 2) = false) (hb3 : b (k0 + 3) = true) (hb4 : b (k0 + 4) = false)
+    (hb5 : b (k0 + 5) = true) (hb6 : b (k0 + 6) = false) (hb7 : b (k0 + 7) = false)
+    (hb8 : b (k0 + 8) = true) (hb9 : b (k0 + 9) = false) :
+    postFaultInit17_632 =
+      ⟨reconLeft b 1 (2 * k0 + 4),
+       reconLeft b 2 (2 * k0 + 4),
+       reconLeft b 3 (2 * k0 + 4),
+       reconLeft b 4 (2 * k0 + 4),
+       reconLeft b 5 (2 * k0 + 4),
+       reconLeft b 6 (2 * k0 + 4),
+       reconLeft b 7 (2 * k0 + 4),
+       reconLeft b 8 (2 * k0 + 4),
+       reconLeft b 9 (2 * k0 + 4),
+       reconLeft b 10 (2 * k0 + 4),
+       reconLeft b 11 (2 * k0 + 4),
+       reconLeft b 12 (2 * k0 + 4),
+       reconLeft b 13 (2 * k0 + 4),
+       reconLeft b 14 (2 * k0 + 4),
+       reconLeft b 15 (2 * k0 + 4),
+       reconLeft b 16 (2 * k0 + 4),
+       reconLeft b 17 (2 * k0 + 4)⟩ := by
+  rw [reconLeft_at_row_2k0_add_4_17 b k0 0 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 1 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 2 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 3 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 4 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 5 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 6 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 7 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 8 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 9 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 10 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 11 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 12 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 13 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 14 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 15 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 16 false true false true false false true false hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9 (by omega)]
+  decide
+
+theorem postFaultInit17_834_eq (b : Nat → Bool) (k0 : Nat)
+    (hb2 : b (k0 + 2) = true) (hb3 : b (k0 + 3) = false) (hb4 : b (k0 + 4) = true)
+    (hb5 : b (k0 + 5) = false) (hb6 : b (k0 + 6) = true) (hb7 : b (k0 + 7) = false)
+    (hb8 : b (k0 + 8) = false) :
+    postFaultInit17_834 (b (k0 + 9)) =
+      ⟨reconLeft b 1 (2 * k0 + 4),
+       reconLeft b 2 (2 * k0 + 4),
+       reconLeft b 3 (2 * k0 + 4),
+       reconLeft b 4 (2 * k0 + 4),
+       reconLeft b 5 (2 * k0 + 4),
+       reconLeft b 6 (2 * k0 + 4),
+       reconLeft b 7 (2 * k0 + 4),
+       reconLeft b 8 (2 * k0 + 4),
+       reconLeft b 9 (2 * k0 + 4),
+       reconLeft b 10 (2 * k0 + 4),
+       reconLeft b 11 (2 * k0 + 4),
+       reconLeft b 12 (2 * k0 + 4),
+       reconLeft b 13 (2 * k0 + 4),
+       reconLeft b 14 (2 * k0 + 4),
+       reconLeft b 15 (2 * k0 + 4),
+       reconLeft b 16 (2 * k0 + 4),
+       reconLeft b 17 (2 * k0 + 4)⟩ := by
+  rw [reconLeft_at_row_2k0_add_4_17 b k0 0 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 1 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 2 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 3 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 4 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 5 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 6 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 7 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 8 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 9 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 10 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 11 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 12 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 13 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 14 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 15 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega),
+      reconLeft_at_row_2k0_add_4_17 b k0 16 true false true false true false false (b (k0 + 9)) hb2 hb3 hb4 hb5 hb6 hb7 hb8 rfl (by omega)]
+  unfold postFaultInit17_834
+  cases (b (k0 + 9)) <;> decide
+
+theorem postFaultStep17_add_28 (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 (t + 28) s = postFaultStep17 t s := by
+  rw [postFaultStep17_eq, postFaultStep17_eq]
+  have h0 : (t + 28) % 7 = t % 7 := by omega
+  have h1 : (t + 28 + 1) % 7 = (t + 1) % 7 := by omega
+  have h4 : (t + 28) % 4 = t % 4 := by omega
+  rw [h0, h1, h4]
+
+theorem postFaultStep17_add_224 (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 (t + 224) s = postFaultStep17 t s := by
+  have h224 : t + 224 = (((((((t + 28) + 28) + 28) + 28) + 28) + 28) + 28) + 28 := by omega
+  rw [h224]
+  repeat rw [postFaultStep17_add_28]
+
+theorem postFaultStep17_add_896 (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 (t + 896) s = postFaultStep17 t s := by
+  have h896 : t + 896 = (((t + 224) + 224) + 224) + 224 := by omega
+  rw [h896]
+  repeat rw [postFaultStep17_add_224]
+
+theorem postFaultStep17_add_1792 (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 (t + 1792) s = postFaultStep17 t s := by
+  have h1792 : t + 1792 = (t + 896) + 896 := by omega
+  rw [h1792]
+  repeat rw [postFaultStep17_add_896]
+
+theorem postFaultStep17_add_3584 (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 (t + 3584) s = postFaultStep17 t s := by
+  have h3584 : t + 3584 = (t + 1792) + 1792 := by omega
+  rw [h3584]
+  repeat rw [postFaultStep17_add_1792]
+
+theorem postFaultStep17_add_7168 (t : Nat) (s : PostFaultState17) :
+    postFaultStep17 (t + 7168) s = postFaultStep17 t s := by
+  have h7168 : t + 7168 = (t + 3584) + 3584 := by omega
+  rw [h7168]
+  repeat rw [postFaultStep17_add_3584]
+
+theorem postFaultVec17_add_period (init : PostFaultState17) (P : Nat)
+    (hStep : ∀ (t : Nat) (s : PostFaultState17), postFaultStep17 (t + P) s = postFaultStep17 t s)
+    (hBase : postFaultVec17 init P = postFaultVec17 init 0) :
+    ∀ (t : Nat), postFaultVec17 init (t + P) = postFaultVec17 init t
+  | 0 => by
+      rw [Nat.zero_add]
+      exact hBase
+  | t + 1 => by
+      have hL : (t + 1) + P = (t + P) + 1 := by omega
+      rw [hL, postFaultVec17_succ init (t + P), postFaultVec17_succ init t]
+      rw [postFaultVec17_add_period init P hStep hBase t, hStep t]
+
+theorem postFaultVec17_add_period_mul (init : PostFaultState17) (P : Nat)
+    (hStep : ∀ (t : Nat) (s : PostFaultState17), postFaultStep17 (t + P) s = postFaultStep17 t s)
+    (hBase : postFaultVec17 init P = postFaultVec17 init 0) (t0 : Nat) :
+    ∀ (q : Nat), postFaultVec17 init (t0 + P * q) = postFaultVec17 init t0
+  | 0 => rfl
+  | q + 1 => by
+      have hAdd : t0 + P * (q + 1) = (t0 + P * q) + P := by
+        rw [Nat.mul_succ, Nat.add_assoc]
+      rw [hAdd, postFaultVec17_add_period init P hStep hBase (t0 + P * q),
+          postFaultVec17_add_period_mul init P hStep hBase t0 q]
+
+theorem postFaultVec17_mod_period (init : PostFaultState17) (P : Nat)
+    (hStep : ∀ (t : Nat) (s : PostFaultState17), postFaultStep17 (t + P) s = postFaultStep17 t s)
+    (hBase : postFaultVec17 init P = postFaultVec17 init 0) (t : Nat) :
+    postFaultVec17 init t = postFaultVec17 init (t % P) := by
+  have hDecomp : t = t % P + P * (t / P) := (Nat.mod_add_div t P).symm
+  conv => lhs; rw [hDecomp]
+  exact postFaultVec17_add_period_mul init P hStep hBase (t % P) (t / P)
+
+set_option maxRecDepth 500000 in
+set_option maxHeartbeats 4800000 in
+theorem postFaultVec17_2048_base :
+    postFaultVec17 postFaultInit17_2048 7168 = postFaultVec17 postFaultInit17_2048 0 := by
+  decide
+
+theorem postFaultVec17_2048_mod_7168 (t : Nat) :
+    postFaultVec17 postFaultInit17_2048 t =
+      postFaultVec17 postFaultInit17_2048 (t % 7168) :=
+  postFaultVec17_mod_period postFaultInit17_2048 7168 postFaultStep17_add_7168
+    postFaultVec17_2048_base t
+
+set_option maxRecDepth 500000 in
+set_option maxHeartbeats 4800000 in
+theorem postFaultVec17_632_base :
+    postFaultVec17 postFaultInit17_632 7168 = postFaultVec17 postFaultInit17_632 0 := by
+  decide
+
+theorem postFaultVec17_632_mod_7168 (t : Nat) :
+    postFaultVec17 postFaultInit17_632 t =
+      postFaultVec17 postFaultInit17_632 (t % 7168) :=
+  postFaultVec17_mod_period postFaultInit17_632 7168 postFaultStep17_add_7168
+    postFaultVec17_632_base t
+
+set_option maxRecDepth 500000 in
+set_option maxHeartbeats 4800000 in
+theorem postFaultVec17_834_base (b9 : Bool) :
+    postFaultVec17 (postFaultInit17_834 b9) 7168 = postFaultVec17 (postFaultInit17_834 b9) 0 := by
+  cases b9 <;> decide
+
+theorem postFaultVec17_834_mod_7168 (b9 : Bool) (t : Nat) :
+    postFaultVec17 (postFaultInit17_834 b9) t =
+      postFaultVec17 (postFaultInit17_834 b9) (t % 7168) :=
+  postFaultVec17_mod_period (postFaultInit17_834 b9) 7168 postFaultStep17_add_7168
+    (postFaultVec17_834_base b9) t
+
+set_option maxRecDepth 250000 in
+set_option maxHeartbeats 2400000 in
+/-- **Section 2 Proof-Mined Theorem 73 (`0 sorry`) — Stage-9 Exclusion of `k0 % 3584 = 2048` at `M = 2 * k0 + 3` (`Δ_C = 3`)**: -/
+theorem branch_c_delta3_mod3584_2048_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod3584 : k0 % 3584 = 2048) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  rcases branch_c_delta3_mod3584_2048_forces_b2_to_b9 b k0 hMod3584 hSurv with
+    ⟨hb2, hb3, hb4, hb5, hb6, hb7, hb8, hb9⟩
+  have hInit := postFaultInit17_2048_eq b k0 hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9
+  have hVec := postFaultVec17_eq_reconLeft b k0 postFaultInit17_2048 hEven hTri hz1 hInit (2 * k0 - 5) 9 (by omega)
+  rw [postFaultVec17_2048_mod_7168 (2 * k0 - 5)] at hVec
+  have hs9_0 : (postFaultVec17 postFaultInit17_2048 ((2 * k0 - 5) % 7168)).v17 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 9).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 9 = (2 * k0 - 5) + 17 := by omega
+    have hR : 9 + 0 = 9 := rfl
+    rw [hD, hR] at h
+    have hProj := congrArg PostFaultState17.v17 hVec
+    dsimp only at hProj
+    rw [hProj]; exact h
+  have htm5 : (2 * k0 - 5) % 7168 = 4091 := by omega
+  rw [htm5] at hs9_0; revert hs9_0
+  decide
+
+/-- **Section 2 Proof-Mined Theorem 74 (`0 sorry`) — Complete Unconditional Exclusion of `k0 % 112 = 32` at `Δ_C = 3` (`M = 2 * k0 + 3`)**: -/
+theorem branch_c_delta3_mod112_32_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod112 : k0 % 112 = 32) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  by_cases h2048 : k0 % 3584 = 2048
+  · exact branch_c_delta3_mod3584_2048_exclusion b k0 h2048 hSurv
+  · exact branch_c_delta3_mod3584_1785_of_1792_exclusion b k0 (by omega) (by omega) h2048 hSurv
+
+/-- **Section 2 Proof-Mined Theorem 75 (`0 sorry`) — 54/56 Mod-112 Exclusion at `Δ_C = 3` (`M = 2 * k0 + 3`)**:
+    Every `k0 : Nat` with `k0 % 112 ≠ 50` and `k0 % 112 ≠ 72` (54 out of 56 even residue classes mod 112,
+    or 110 out of 112 = 98.21% of all `k0 : Nat`) is unconditionally excluded within stage `s ≤ 9`! -/
+theorem branch_c_delta3_mod112_54_of_56_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (h50 : k0 % 112 ≠ 50) (h72 : k0 % 112 ≠ 72) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  by_cases h32 : k0 % 112 = 32
+  · exact branch_c_delta3_mod112_32_exclusion b k0 h32 hSurv
+  · exact branch_c_delta3_mod112_53_of_56_exclusion b k0 h32 h50 h72 hSurv
+
+/-- **Section 2 Proof-Mined Theorem 76 (`0 sorry`) — 222/224 Mod-448 Exclusion at `Δ_C = 3` (`M = 2 * k0 + 3`)**:
+    Every `k0 : Nat` with `k0 % 448 ≠ 184` and `k0 % 448 ≠ 386` (222 out of 224 even residue classes mod 448,
+    or 446 out of 448 = 99.55% of all `k0 : Nat`) is unconditionally excluded within stage `s ≤ 9`! -/
+theorem branch_c_delta3_mod448_222_of_224_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (h184 : k0 % 448 ≠ 184) (h386 : k0 % 448 ≠ 386) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  by_cases h256 : k0 % 448 = 256
+  · exact branch_c_delta3_mod112_32_exclusion b k0 (by omega) hSurv
+  · exact branch_c_delta3_mod448_221_of_224_exclusion b k0 h184 h256 h386 hSurv
+
+set_option maxRecDepth 250000 in
+set_option maxHeartbeats 2400000 in
+/-- **Section 2 Proof-Mined Theorem 77 (`0 sorry`) — Stage-8/9 Exclusion of `k0 % 3584 = 632` and `k0 % 1792 = 1528` at `M = 2 * k0 + 3` (`Δ_C = 3`)**: -/
+theorem branch_c_delta3_mod3584_632_mod1792_1528_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod : k0 % 3584 = 632 ∨ k0 % 1792 = 1528) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  rcases branch_c_delta3_mod896_632_forces_b2_to_b9 b k0 (by omega) hSurv with
+    ⟨hb2, hb3, hb4, hb5, hb6, hb7, hb8, hb9⟩
+  have hInit := postFaultInit17_632_eq b k0 hb2 hb3 hb4 hb5 hb6 hb7 hb8 hb9
+  have hVec := postFaultVec17_eq_reconLeft b k0 postFaultInit17_632 hEven hTri hz1 hInit (2 * k0 - 5) 9 (by omega)
+  rw [postFaultVec17_632_mod_7168 (2 * k0 - 5)] at hVec
+  have hs8_1 : (postFaultVec17 postFaultInit17_632 ((2 * k0 - 5) % 7168)).v16 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 8).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 8 = (2 * k0 - 5) + 16 := by omega
+    have hR : 8 + 1 = 9 := rfl
+    rw [hD, hR] at h
+    have hProj := congrArg PostFaultState17.v16 hVec
+    dsimp only at hProj
+    rw [hProj]; exact h
+  have hs9_0 : (postFaultVec17 postFaultInit17_632 ((2 * k0 - 5) % 7168)).v17 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 9).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 9 = (2 * k0 - 5) + 17 := by omega
+    have hR : 9 + 0 = 9 := rfl
+    rw [hD, hR] at h
+    have hProj := congrArg PostFaultState17.v17 hVec
+    dsimp only at hProj
+    rw [hProj]; exact h
+  have hCases : (2 * k0 - 5) % 7168 = 1259 ∨ (2 * k0 - 5) % 7168 = 3051 ∨ (2 * k0 - 5) % 7168 = 6635 := by omega
+  rcases hCases with h1259 | h3051 | h6635
+  · rw [h1259] at hs9_0; revert hs9_0; decide
+  · rw [h3051] at hs8_1; revert hs8_1; decide
+  · rw [h6635] at hs8_1; revert hs8_1; decide
+
+set_option maxRecDepth 250000 in
+set_option maxHeartbeats 2400000 in
+/-- **Section 2 Proof-Mined Theorem 78 (`0 sorry`) — Stage-9 Exclusion of `k0 % 3584 = 834` at `M = 2 * k0 + 3` (`Δ_C = 3`)**: -/
+theorem branch_c_delta3_mod3584_834_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (hMod3584 : k0 % 3584 = 834) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  have hTri := branch_c_alternating_triangle_rigidity b (2 * k0 + 3) k0 hSurv
+  have hEven : k0 % 2 = 0 := hSurv.2.1
+  have hz1 : b (k0 + 1) = false := hSurv.2.2.2.2.2.1
+  rcases branch_c_delta3_mod1792_834_forces_b2_to_b8 b k0 (by omega) hSurv with
+    ⟨hb2, hb3, hb4, hb5, hb6, hb7, hb8⟩
+  have hInit := postFaultInit17_834_eq b k0 hb2 hb3 hb4 hb5 hb6 hb7 hb8
+  have hVec := postFaultVec17_eq_reconLeft b k0 (postFaultInit17_834 (b (k0 + 9))) hEven hTri hz1 hInit (2 * k0 - 5) 9 (by omega)
+  rw [postFaultVec17_834_mod_7168 (b (k0 + 9)) (2 * k0 - 5)] at hVec
+  have hs8_1 : (postFaultVec17 (postFaultInit17_834 (b (k0 + 9))) ((2 * k0 - 5) % 7168)).v16 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 8).2
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 8 = (2 * k0 - 5) + 16 := by omega
+    have hR : 8 + 1 = 9 := rfl
+    rw [hD, hR] at h
+    have hProj := congrArg PostFaultState17.v16 hVec
+    dsimp only at hProj
+    rw [hProj]; exact h
+  have hs9_0 : (postFaultVec17 (postFaultInit17_834 (b (k0 + 9))) ((2 * k0 - 5) % 7168)).v17 = true := by
+    have h := (hSurv.2.2.2.2.2.2.2.2 9).1
+    unfold subDiag at h
+    have hD : 2 * k0 + 3 + 9 = (2 * k0 - 5) + 17 := by omega
+    have hR : 9 + 0 = 9 := rfl
+    rw [hD, hR] at h
+    have hProj := congrArg PostFaultState17.v17 hVec
+    dsimp only at hProj
+    rw [hProj]; exact h
+  have htm5 : (2 * k0 - 5) % 7168 = 1663 := by omega
+  rw [htm5] at hs8_1 hs9_0; revert hs8_1 hs9_0
+  generalize b (k0 + 9) = b9; cases b9 <;> decide
+
+/-- **Section 2 Proof-Mined Theorem 79 (`0 sorry`) — 1790/1792 Exclusion of Even `k0` (3582/3584 = 99.944% of All `k0`) at `Δ_C = 3` (`M = 2 * k0 + 3`)**:
+    Every `k0 : Nat` with `k0 % 3584 ≠ 2424` and `k0 % 3584 ≠ 2626`
+    (1,790 out of 1,792 even residue classes mod 3584, or 3,582 out of 3,584 = 99.944% of all `k0 : Nat`)
+    is unconditionally excluded within stage `s ≤ 9` at `M = 2 * k0 + 3`! -/
+theorem branch_c_delta3_mod3584_1790_of_1792_exclusion
+    (b : Nat → Bool) (k0 : Nat)
+    (h2424 : k0 % 3584 ≠ 2424) (h2626 : k0 % 3584 ≠ 2626) :
+    ¬ BranchCSurvives b (2 * k0 + 3) k0 := by
+  intro hSurv
+  by_cases h632 : k0 % 896 = 632
+  · have hCases : k0 % 3584 = 632 ∨ k0 % 1792 = 1528 := by omega
+    exact branch_c_delta3_mod3584_632_mod1792_1528_exclusion b k0 hCases hSurv
+  · by_cases h834 : k0 % 1792 = 834
+    · have h834_3584 : k0 % 3584 = 834 := by omega
+      exact branch_c_delta3_mod3584_834_exclusion b k0 h834_3584 hSurv
+    · by_cases h2048 : k0 % 3584 = 2048
+      · exact branch_c_delta3_mod3584_2048_exclusion b k0 h2048 hSurv
+      · exact branch_c_delta3_mod3584_1785_of_1792_exclusion b k0 h632 h834 h2048 hSurv
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 2 Modular Error Connector Manifest (`section2ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -4458,6 +5196,18 @@ theorem section2ErrorConnectorManifest_counts :
 #print axioms branch_c_delta3_mod3584_256_exclusion
 #print axioms branch_c_delta3_mod3584_2048_forces_b2_to_b9
 #print axioms branch_c_delta3_mod3584_1785_of_1792_exclusion
+#print axioms fastReconAt_eq
+#print axioms postFaultVec17_eq_reconLeft
+#print axioms postFaultVec17_2048_mod_7168
+#print axioms postFaultVec17_632_mod_7168
+#print axioms postFaultVec17_834_mod_7168
+#print axioms branch_c_delta3_mod3584_2048_exclusion
+#print axioms branch_c_delta3_mod112_32_exclusion
+#print axioms branch_c_delta3_mod112_54_of_56_exclusion
+#print axioms branch_c_delta3_mod448_222_of_224_exclusion
+#print axioms branch_c_delta3_mod3584_632_mod1792_1528_exclusion
+#print axioms branch_c_delta3_mod3584_834_exclusion
+#print axioms branch_c_delta3_mod3584_1790_of_1792_exclusion
 #print axioms section2ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
