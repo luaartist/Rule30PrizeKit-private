@@ -5765,6 +5765,289 @@ theorem universal_sharpened_subcone_bandCollision_sub_twenty_five_of_ge_fifty_fo
   exact ⟨d, hWd, by omega, ⟨ht, hu, hphase, hband_d, hne_d⟩⟩
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1g. Explicit `u ≤ W + 25` Contradiction Endpoint, Exponential Pigeonhole Obstruction,
+--      & Parameterized Wall-Production Geometry (`0 sorryAx`, `0 Classical.choice`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Section 3 Proof-Mined Theorem 35ae (`0 sorry`, Constructive, `0 Classical.choice`) — Quantitative Width-to-Horizon Bound from Universal `(u - 25)` Non-Agreement (`54 ≤ u`)**:
+    Directly from `universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four` and `bandAgree_mono`:
+    for any `t < u` with `54 ≤ u`, any spatial band agreement `BandAgree W t u` forces `W + 25 < u`
+    (equivalently `W < u - 25`). -/
+theorem bandAgree_imp_add_twenty_five_lt {W t u : Nat}
+    (htu : t < u) (hu54 : 54 ≤ u) (hband : BandAgree W t u) :
+    W + 25 < u := by
+  apply Nat.lt_of_not_ge
+  intro hle
+  have hnot25 : ¬ BandAgree (u - 25) t u :=
+    universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four htu hu54
+  exact hnot25 (fun d hd => hband d (by omega))
+
+/-- **Section 3 Proof-Mined Theorem 35af (`0 sorry`, Constructive, `0 Classical.choice`) — Explicit `u ≤ W + 25` Subcone Non-Agreement Contradiction Endpoint (`54 ≤ u`)**:
+    For any `t < u` with `54 ≤ u` and `u ≤ W + 25`, `¬ BandAgree W t u` holds unconditionally. -/
+theorem not_bandAgree_of_le_add_twenty_five {W t u : Nat}
+    (htu : t < u) (hu54 : 54 ≤ u) (hle : u ≤ W + 25) :
+    ¬ BandAgree W t u := by
+  intro hband
+  have hlt : W + 25 < u := bandAgree_imp_add_twenty_five_lt htu hu54 hband
+  omega
+
+/-- Explicit linear-horizon `(u ≤ W + 25)` band-agreement witness predicate for a hypothetical
+    `P`-periodic center starting at onset `T`:
+    - **Proved by existing lemmas**: `universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four`
+      and `not_bandAgree_of_le_add_twenty_five` refute any such tuple `(W, t, u)` unconditionally.
+    - **Open mathematical step**: producing a tuple `(W, t, u)` satisfying `u ≤ W + 25` from
+      `CenterPeriodicFrom T P` (cannot be obtained from naive exponential pigeonhole alone; see
+      `pigeonhole_upper_bound_insufficient_for_le_add_twenty_five`). -/
+def PeriodicCenterSub25Witness (T P : Nat) : Prop :=
+  ∃ W t u : Nat,
+    T ≤ t ∧ t < u ∧ 54 ≤ u ∧ t % P = u % P ∧ BandAgree W t u ∧ u ≤ W + 25
+
+/-- Equivalent column-`-1` temporal window formulation of `PeriodicCenterSub25Witness T P`:
+    asserts the existence of phase-aligned times `T ≤ t < u` (`54 ≤ u`, `t % P = u % P`) and window
+    length `W` with `SameWindow (fun s => cell s (-1)) W t u` and `u ≤ W + 25`. -/
+def PeriodicCenterSub25WindowWitness (T P : Nat) : Prop :=
+  ∃ W t u : Nat,
+    T ≤ t ∧ t < u ∧ 54 ≤ u ∧ t % P = u % P ∧
+      SameWindow (fun s => cell s (-1)) W t u ∧ u ≤ W + 25
+
+/-- **Section 3 Proof-Mined Theorem 35ag (`0 sorry`, Constructive, `0 Classical.choice`) — Direct Periodic-Center Contradiction from `BandAgree W t u` and `u ≤ W + 25`**:
+    If a hypothetical `P`-periodic center produces a phase-aligned agreeing pair `(t, u)` and width `W`
+    satisfying `T ≤ t ∧ t < u ∧ 54 ≤ u ∧ t % P = u % P ∧ BandAgree W t u ∧ u ≤ W + 25`, then `False`
+    follows immediately from `not_bandAgree_of_le_add_twenty_five` without needing to pass through
+    `u ≤ W` (`SubconeContinuationOrDiscrepancyWitness T P`). -/
+theorem false_of_periodic_center_bandAgree_le_add_twenty_five {T P W t u : Nat}
+    (_ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (_hphase : t % P = u % P)
+    (hband : BandAgree W t u) (hle : u ≤ W + 25) :
+    False :=
+  not_bandAgree_of_le_add_twenty_five htu hu54 hle hband
+
+/-- **Section 3 Proof-Mined Corollary 35ah (`0 sorry`, Constructive, `0 Classical.choice`) — Unconditional Refutation of `PeriodicCenterSub25Witness` and Conditional Center-Period Exclusion**:
+    1. `¬ PeriodicCenterSub25Witness T P` holds unconditionally for all `T, P : Nat`.
+    2. Consequently, if any hypothetical `P`-periodic center (`P ≥ 3`, onset `T`) implies
+       `PeriodicCenterSub25Witness T P`, then no `P`-periodic center (`P ≥ 3`) can exist. -/
+theorem not_periodicCenterSub25Witness (T P : Nat) :
+    ¬ PeriodicCenterSub25Witness T P := by
+  rintro ⟨W, t, u, ht, htu, hu54, hphase, hband, hle⟩
+  exact false_of_periodic_center_bandAgree_le_add_twenty_five ht htu hu54 hphase hband hle
+
+theorem center_not_eventually_period_ge_three_of_sub25_witness
+    (hWitness : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      PeriodicCenterSub25Witness T P) :
+    ∀ T P : Nat, 3 ≤ P → ¬ (∀ step : Nat, T ≤ step → center (step + P) = center step) := by
+  intro T P hP hcenter
+  exact not_periodicCenterSub25Witness T P (hWitness T P hP hcenter)
+
+/-- **Section 3 Proof-Mined Theorem 35ai (`0 sorry`, Constructive, `0 Classical.choice`) — Direct Periodic-Center Contradiction from `SameWindow (col -1) W t u` and `u ≤ W + 25`**:
+    Under a `P`-periodic center (`∀ step, T ≤ step → cell (step + P) 0 = cell step 0`), if
+    `T ≤ t ∧ t < u ∧ 54 ≤ u ∧ t % P = u % P ∧ SameWindow (fun s => cell s (-1)) W t u ∧ u ≤ W + 25`,
+    then `bandAgree_iff_col_minus_one_sameWindow` yields `BandAgree W t u` and
+    `not_bandAgree_of_le_add_twenty_five` immediately yields `False` (sharpening Theorem 15's `u ≤ L`
+    requirement by 25 steps to `u ≤ W + 25`). -/
+theorem false_of_periodic_center_sameWindow_le_add_twenty_five {T P W t u : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht : T ≤ t) (htu : t < u) (hu54 : 54 ≤ u) (hphase : t % P = u % P)
+    (hwin : SameWindow (fun s => cell s (-1)) W t u) (hle : u ≤ W + 25) :
+    False := by
+  have hu : T ≤ u := by omega
+  have hband : BandAgree W t u :=
+    (bandAgree_iff_col_minus_one_sameWindow hcenter ht hu hphase W).mpr hwin
+  exact not_bandAgree_of_le_add_twenty_five htu hu54 hle hband
+
+theorem center_not_eventually_period_ge_three_of_sub25_window_witness
+    (hWitness : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      PeriodicCenterSub25WindowWitness T P) :
+    ∀ T P : Nat, 3 ≤ P → ¬ (∀ step : Nat, T ≤ step → center (step + P) = center step) := by
+  intro T P hP hcenter
+  rcases hWitness T P hP hcenter with ⟨W, t, u, ht, htu, hu54, hphase, hwin, hle⟩
+  exact false_of_periodic_center_sameWindow_le_add_twenty_five hcenter ht htu hu54 hphase hwin hle
+
+/-- **Section 3 Proof-Mined Theorem 35aj (`0 sorry`, Constructive, `0 Classical.choice`) — Exact Constant Sharpness (`C ≤ 25` vs `C ≥ 26`) for `W + 25 < u`**:
+    Demonstrates why a lower bound `u ≤ W + C` (`W ≥ u - C`) clashes with `W + 25 < u` if and only if
+    `C ≤ 25`:
+    1. If `C ≤ 25`, then `u ≤ W + C` and `W + 25 < u` are contradictory for all `W, u : Nat`.
+    2. If `26 ≤ C`, then for every `u ≥ 54`, the explicit width `W := u - 26` satisfies **both**
+       `W + 25 < u` and `u ≤ W + C`, so an unspecified constant `C` (or any `C ≥ 26`) cannot contradict
+       `W + 25 < u` alone. -/
+theorem sub25_constant_threshold_sharpness :
+    (∀ W u C : Nat, C ≤ 25 → u ≤ W + C → W + 25 < u → False) ∧
+    (∀ u C : Nat, 54 ≤ u → 26 ≤ C → ∃ W : Nat, W + 25 < u ∧ u ≤ W + C) := by
+  refine ⟨?_, ?_⟩
+  · intro W u C hC hle hlt
+    omega
+  · intro u C hu54 hC26
+    exact ⟨u - 26, by omega, by omega⟩
+
+/-- **Section 3 Proof-Mined Lemma 35ak (`0 sorry`, Constructive, `0 Classical.choice`) — Elementary Exponential Lower Bound `W + 1 ≤ 2 ^ W`**:
+    For every `W : Nat`, `W + 1 ≤ 2 ^ W`. -/
+theorem two_pow_ge_add_one : ∀ (W : Nat), W + 1 ≤ 2 ^ W
+  | 0 => by decide
+  | W + 1 => by
+      have ih := two_pow_ge_add_one W
+      have hpow : 2 ^ (W + 1) = 2 ^ W * 2 := Nat.pow_succ 2 W
+      omega
+
+/-- **Section 3 Proof-Mined Theorem 35al (`0 sorry`, Constructive, `0 Classical.choice`) — Formal Obstruction: Naive Exponential Pigeonhole Horizon `N + 2^W * P` Strictly Exceeds `W + 25`**:
+    Proves that the generic pigeonhole horizon `N + 2 ^ W * P` from
+    `pigeonhole_phase_aligned_band_agreement` grows exponentially in `W` and strictly exceeds the
+    linear threshold `W + 25`:
+    1. Whenever `25 ≤ N` and `1 ≤ P`, `W + 25 < N + 2 ^ W * P` for **all** `W : Nat`.
+    2. Even when `N = 0`, for any period `3 ≤ P` and any width `4 ≤ W`, `W + 25 < N + 2 ^ W * P`. -/
+theorem exponential_pigeonhole_horizon_gt_add_twenty_five :
+    (∀ N W P : Nat, 25 ≤ N → 1 ≤ P → W + 25 < N + 2 ^ W * P) ∧
+    (∀ N W P : Nat, 4 ≤ W → 3 ≤ P → W + 25 < N + 2 ^ W * P) := by
+  refine ⟨?_, ?_⟩
+  · intro N W P hN hP
+    have hpow : W + 1 ≤ 2 ^ W := two_pow_ge_add_one W
+    have hmul : 2 ^ W * 1 ≤ 2 ^ W * P := Nat.mul_le_mul_left (2 ^ W) hP
+    omega
+  · intro N W P hW4 hP3
+    have hpow_diff : ∀ k : Nat, k + 12 ≤ 2 ^ (k + 4) := by
+      intro k
+      induction k with
+      | zero => decide
+      | succ k ih =>
+          have hid : k + 1 + 4 = (k + 4) + 1 := by omega
+          have hstep : 2 ^ ((k + 4) + 1) = 2 ^ (k + 4) * 2 := Nat.pow_succ 2 (k + 4)
+          rw [hid, hstep]
+          omega
+    have hk := hpow_diff (W - 4)
+    have hidW : W - 4 + 4 = W := by omega
+    rw [hidW] at hk
+    have hmul : 2 ^ W * 3 ≤ 2 ^ W * P := Nat.mul_le_mul_left (2 ^ W) hP3
+    omega
+
+/-- **Section 3 Proof-Mined Corollary 35am (`0 sorry`, Constructive, `0 Classical.choice`) — Insufficiency of Generic Exponential Pigeonhole Upper Bound for `u ≤ W + 25`**:
+    Whenever `(25 ≤ N ∧ 1 ≤ P) ∨ (4 ≤ W ∧ 3 ≤ P)`, the upper bound `u ≤ N + 2 ^ W * P` supplied by
+    `pigeonhole_phase_aligned_band_agreement` admits `u := N + 2 ^ W * P` satisfying `u ≤ N + 2 ^ W * P`
+    while strictly violating `u ≤ W + 25` (`¬ (u ≤ W + 25)`). -/
+theorem pigeonhole_upper_bound_insufficient_for_le_add_twenty_five {N W P : Nat}
+    (hcond : (25 ≤ N ∧ 1 ≤ P) ∨ (4 ≤ W ∧ 3 ≤ P)) :
+    ∃ u : Nat, u ≤ N + 2 ^ W * P ∧ ¬ (u ≤ W + 25) := by
+  refine ⟨N + 2 ^ W * P, Nat.le_refl _, ?_⟩
+  rcases hcond with ⟨hN, hP⟩ | ⟨hW4, hP3⟩
+  · have hlt := exponential_pigeonhole_horizon_gt_add_twenty_five.1 N W P hN hP
+    omega
+  · have hlt := exponential_pigeonhole_horizon_gt_add_twenty_five.2 N W P hW4 hP3
+    omega
+
+/-- Parameterized all-`true` left sub-diagonal shielding wall predicate at sub-diagonal offset `K`
+    and explicit spatial onset `T_wall`:
+    asserts that `cell (s + K) (-s) = true` for all `s ≥ T_wall`. -/
+def AllTrueSubdiagWall (K T_wall : Nat) : Prop :=
+  ∀ s : Nat, T_wall ≤ s → cell (s + K) (-(s : Int)) = true
+
+/-- **Statement 1 (Conditional Wall Transfer Hypothesis)** at sub-diagonal `k`, period `M`, and onset `t0`:
+    1. Sub-diagonal `k` is `M`-periodic from `t0` (`SubdiagPeriodic k M t0`),
+    2. Sub-diagonal `k + 1` is an all-`false` zero wall from `t0 + 1`, and
+    3. Sub-diagonal `k + 2` strictly period-doubles (`xor` discrepancy `true` at `t0`). -/
+def ConditionalWallTransferHypothesis (k M t0 : Nat) : Prop :=
+  SubdiagPeriodic k M t0 ∧
+  (∀ s : Nat, t0 ≤ s → cell ((s + 1) + (k + 1)) (-((s + 1 : Nat) : Int)) = false) ∧
+  xor (cell ((t0 + M) + (k + 2)) (-((t0 + M : Nat) : Int)))
+      (cell (t0 + (k + 2)) (-(t0 : Int))) = true
+
+/-- **Statement 2 (Existence of Recurring Shielding Walls)**:
+    Asserts that for every minimum offset `K_min`, there exist a sub-diagonal offset `K ≥ K_min`
+    and an onset `T_wall` such that `AllTrueSubdiagWall K T_wall` holds. -/
+def RecurringAllTrueWallFamily : Prop :=
+  ∀ K_min : Nat, ∃ K T_wall : Nat, K_min ≤ K ∧ AllTrueSubdiagWall K T_wall
+
+/-- **Statement 3 (Onset-Controlled Wall Witness for a Hypothetical Periodic Center)**:
+    Separates mere wall existence (Statement 2) from the onset-to-horizon geometry required to
+    refute a center-periodicity witness pair `(t, u)`:
+    - `AllTrueSubdiagWall K T_wall` holds at sub-diagonal `K` with onset `T_wall`,
+    - `T_wall + K ≤ u` (onset-to-horizon control: the wall has settled by time `u`),
+    - `t + K < u` (light-cone separation: `-(u - K)` is outside `t`'s causal cone), and
+    - `u ≤ W + K - 1` (`u - K < W`, so `-(u - K)` lies within the agreement width `W`). -/
+def OnsetControlledWallWitness (T P : Nat) : Prop :=
+  ∃ K T_wall W t u : Nat,
+    AllTrueSubdiagWall K T_wall ∧
+    T ≤ t ∧ t + K < u ∧ T_wall + K ≤ u ∧ u - K < W ∧
+    t % P = u % P ∧ BandAgree W t u
+
+/-- **Section 3 Proof-Mined Theorem 35an (`0 sorry`, Constructive, `0 Classical.choice`) — Conditional Wall Transfer Produces an Explicit-Onset All-`true` Shielding Wall (`K = k + 3`, `T_wall = t0 + M + 3`)**:
+    1. For any `(k, M, t0)`, `ConditionalWallTransferHypothesis k M t0` implies
+       `AllTrueSubdiagWall (k + 3) (t0 + M + 3)` via `strict_period_doubling_forces_all_true_and_neg_shift`.
+    2. Concrete verified instances hold at `K = 4` (`T_wall = 0`), `K = 9` (`T_wall = 0`), and
+       `K = 30` (`T_wall = 20`, together with `ConditionalWallTransferHypothesis 27 4 15`). -/
+theorem allTrueSubdiagWall_of_conditionalWallTransfer {k M t0 : Nat}
+    (hHyp : ConditionalWallTransferHypothesis k M t0) :
+    AllTrueSubdiagWall (k + 3) (t0 + M + 3) := by
+  rcases hHyp with ⟨hk, hzero, hstrict⟩
+  have hall := (strict_period_doubling_forces_all_true_and_neg_shift hk hzero hstrict).1
+  intro s hs
+  exact hall s (by omega)
+
+theorem verified_allTrueSubdiagWalls_four_nine_thirty :
+    AllTrueSubdiagWall 4 0 ∧
+    AllTrueSubdiagWall 9 0 ∧
+    AllTrueSubdiagWall 30 20 ∧
+    ConditionalWallTransferHypothesis 27 4 15 := by
+  refine ⟨fun s _hs => cell_fourth_left_subdiag_true s,
+          fun s _hs => cell_ninth_left_subdiag_true s,
+          fun s hs => cell_thirtieth_left_subdiag_true_of_ge_twenty s hs,
+          ?_⟩
+  refine ⟨?_, ?_, ?_⟩
+  · intro s hs
+    rw [cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen (s + 4) (by omega),
+        cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen s hs]
+    have hmod : (s + 4) % 4 = s % 4 := by omega
+    rw [hmod]
+  · intro s hs
+    exact cell_twenty_eighth_left_subdiag_false_of_ge_fifteen (s + 1) (by omega)
+  · rw [cell_twenty_ninth_left_subdiag_step_four_neg_of_ge_fifteen 15 (Nat.le_refl 15)]
+    cases cell (15 + 29) (-(15 : Int)) <;> rfl
+
+/-- **Section 3 Proof-Mined Theorem 35ao (`0 sorry`, Constructive, `0 Classical.choice`) — Parameterized Onset-to-Horizon Wall Non-Agreement Theorem**:
+    Given `AllTrueSubdiagWall K T_wall`, for any `W, t, u : Nat` satisfying:
+    1. `T_wall + K ≤ u` (onset-to-horizon condition),
+    2. `t + K < u` (light-cone separation), and
+    3. `u - K < W` (band-width inclusion),
+    spatial band agreement `BandAgree W t u` is impossible (`¬ BandAgree W t u`). -/
+theorem not_bandAgree_of_allTrueSubdiagWall {K T_wall W t u : Nat}
+    (hwall : AllTrueSubdiagWall K T_wall)
+    (honset : T_wall + K ≤ u)
+    (hcone : t + K < u)
+    (hwidth : u - K < W) :
+    ¬ BandAgree W t u := by
+  intro hband
+  have hd : u - K - 1 < W := by omega
+  have heq := hband (u - K - 1) hd
+  have hidx : -((u - K - 1 + 1 : Nat) : Int) = -((u - K : Nat) : Int) := by omega
+  rw [hidx] at heq
+  have hf : cell t (-((u - K : Nat) : Int)) = false :=
+    cell_eq_false_of_lt t (-((u - K : Nat) : Int)) (by omega)
+  have ht : cell u (-((u - K : Nat) : Int)) = true := by
+    have hu_eq : u = (u - K) + K := by omega
+    have hsub := hwall (u - K) (by omega)
+    rw [← hu_eq] at hsub
+    exact hsub
+  rw [hf, ht] at heq
+  exact Bool.noConfusion heq
+
+/-- **Section 3 Proof-Mined Corollary 35ap (`0 sorry`, Constructive, `0 Classical.choice`) — End-to-End Conditional Wall Transfer to Subcone Non-Agreement & Refutation of `OnsetControlledWallWitness`**:
+    1. Combining Statement 1 (`ConditionalWallTransferHypothesis k M t0`) with Statement 3
+       (`not_bandAgree_of_allTrueSubdiagWall` at `K = k + 3`, `T_wall = t0 + M + 3`) refutes
+       `BandAgree W t u` whenever `(t0 + M + 3) + (k + 3) ≤ u`, `t + (k + 3) < u`, and `u - (k + 3) < W`.
+    2. Consequently, `¬ OnsetControlledWallWitness T P` holds unconditionally for all `T, P : Nat`. -/
+theorem conditional_wall_transfer_not_bandAgree {k M t0 W t u : Nat}
+    (hHyp : ConditionalWallTransferHypothesis k M t0)
+    (honset : (t0 + M + 3) + (k + 3) ≤ u)
+    (hcone : t + (k + 3) < u)
+    (hwidth : u - (k + 3) < W) :
+    ¬ BandAgree W t u :=
+  not_bandAgree_of_allTrueSubdiagWall
+    (allTrueSubdiagWall_of_conditionalWallTransfer hHyp) honset hcone hwidth
+
+theorem not_onsetControlledWallWitness (T P : Nat) :
+    ¬ OnsetControlledWallWitness T P := by
+  rintro ⟨K, T_wall, W, t, u, hwall, _ht, hcone, honset, hwidth, _hphase, hband⟩
+  exact not_bandAgree_of_allTrueSubdiagWall hwall honset hcone hwidth hband
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -5994,6 +6277,22 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms not_bandAgree_sub_twenty_five_of_eq_twenty_six
 #print axioms universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four
 #print axioms universal_sharpened_subcone_bandCollision_sub_twenty_five_of_ge_fifty_four
+#print axioms bandAgree_imp_add_twenty_five_lt
+#print axioms not_bandAgree_of_le_add_twenty_five
+#print axioms false_of_periodic_center_bandAgree_le_add_twenty_five
+#print axioms not_periodicCenterSub25Witness
+#print axioms center_not_eventually_period_ge_three_of_sub25_witness
+#print axioms false_of_periodic_center_sameWindow_le_add_twenty_five
+#print axioms center_not_eventually_period_ge_three_of_sub25_window_witness
+#print axioms sub25_constant_threshold_sharpness
+#print axioms two_pow_ge_add_one
+#print axioms exponential_pigeonhole_horizon_gt_add_twenty_five
+#print axioms pigeonhole_upper_bound_insufficient_for_le_add_twenty_five
+#print axioms allTrueSubdiagWall_of_conditionalWallTransfer
+#print axioms verified_allTrueSubdiagWalls_four_nine_thirty
+#print axioms not_bandAgree_of_allTrueSubdiagWall
+#print axioms conditional_wall_transfer_not_bandAgree
+#print axioms not_onsetControlledWallWitness
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
