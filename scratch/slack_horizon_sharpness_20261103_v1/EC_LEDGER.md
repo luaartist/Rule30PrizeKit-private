@@ -24,3 +24,24 @@ Append-only. Existing entries are cross-referenced, not restated. New entries ar
 - **`EC-RECENCY`**: no bench entry may assume survival favours recent candidates. A survivor law must key on the seam bits `cell(·, −1), cell(·, −2), …`, not on pool position.
 - **`EC-VOCABULARY-GAP`**: before proposing another survivor theorem, define the three missing quantities. A theorem about an undefined object is a wish.
 - **`EC-SIM-CASE`**: any simulation claim must first reproduce a value the module **proves** (`cell(14,−3)=True` is the current calibration), with distinct variable names and array bounds checked.
+
+---
+
+## Added after the notation test (2026-11-03) — `AUDIT.md` §A8
+
+The three observables (`collapseWidth`, `survivor`, `deficit`) were tested against the 14 traces before any correlation hunting. Result: 14/14 exact on every recorded quantity. The test then produced one new connector and upgraded two existing ones.
+
+| ID | Assumption probed | Where it breaks | Status |
+|---|---|---|---|
+| **`EC-DEFICIT-AMBIGUITY`** | "the deficit" is one observable | there are two: `DeficitU := U − (max of the last pair)` and `DeficitS := U − survivor`. They coincide in only **4/14** rows and differ in **10/14**, by up to 2× (row 12: 36 vs 72). Cause: the true-preferred tie-break means the survivor is usually the *smaller* time of the final pair | **NEW** — logged. Any statement must name which element it is about |
+| `EC-RECENCY` — **upgraded** | survival favours recent candidates | not merely absent but **reversed**: survivor = larger of last pair in **4/14**; survivor = smaller in **10/14**; survivor = pool top `U` in **1/14** | logged, heuristic **inverted** |
+| `EC-SIM-CASE` — **upgraded to pattern** | a disagreement with recorded data indicates a defect in that data | **three** case-collision bugs in one session (`$T`/`$t`, `$W`/`$w`, `$U`/`$u`). The last one produced a false 14/14 FAIL against a correct table. PowerShell treats names differing only by case as one variable | logged as **pattern**, not incident |
+
+### Kill criteria for the new entry
+
+- **`EC-DEFICIT-AMBIGUITY`**: no statement may say "the deficit" without naming the element. `DeficitU` and `DeficitS` must be separate definitions, and any lemma must be stated for the one it actually needs.
+- **`EC-RECENCY` (inverted form)**: a survivor law that keys on `U`, or on pool position, is contradicted by 13/14 rows. The survivor must be described by the seam bits at the candidate times.
+
+### Notation verdict for Lean
+
+None of the three can be a total `Nat` function. `collapseWidth` needs `∃ W, |refinePoolSteps 0 W L0| = 1`, which is **observed, not proved**; `survivor` needs the singleton; `deficit` needs the named element. The honest forms are the relational predicates in `AUDIT.md` §A8, with existence carried as an explicit hypothesis. A `Nat.find` definition without it would be a `sorry` wearing a disguise.

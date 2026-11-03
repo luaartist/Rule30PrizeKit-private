@@ -115,6 +115,64 @@ The open target is unchanged and is the review's point 4: the exact `P`-step upd
 
 ---
 
+## A8. Notation test — the three observables, verified against the 14 traces
+
+**Definitions tested (relational form; see the Lean note below).**
+
+```
+CollapseWidth t0 P K W  := |refinePoolSteps 0 W L0| = 1  ∧  ∀ W' < W, 1 < |refinePoolSteps 0 W' L0|
+Survivor      t0 P K s  := {s} = refinePoolSteps 0 W L0   at  CollapseWidth t0 P K W
+DeficitU      t0 P K d  := d = U − u         where [t,u] is the last 2-element pool, u = max
+DeficitS      t0 P K d  := d = U − survivor
+```
+
+**Result: 14/14 PASS** on every recorded quantity. `collapseWidth` coincides with the recorded `first_1_W` in all 14; the last pair matches in all 14; `u − j*` with `j* := collapseWidth − 1` matches in all 14.
+
+| cfg | cw / exp | last pair / exp | u | survivor | u−j* / exp | U−u | U−surv |
+|---|---|---|---|---|---|---|---|
+| 54,3,4 | 2/2 | [57,60] | 60 | 60 | 59/59 | 3 | 3 |
+| 54,3,8 | 3/3 | [60,75] | 75 | 60 | 73/73 | 0 | 15 |
+| 54,3,16 | 8/8 | [63,90] | 90 | 90 | 83/83 | 9 | 9 |
+| 54,4,4 | 3/3 | [54,66] | 66 | 66 | 64/64 | 0 | 0 |
+| 54,4,8 | 5/5 | [66,74] | 74 | 66 | 70/70 | 8 | 16 |
+| 54,5,4 | 7/7 | [59,69] | 69 | 59 | 63/63 | 0 | 10 |
+| 54,5,8 | 7/7 | [59,69] | 69 | 59 | 63/63 | 20 | 30 |
+| 54,6,8 | 5/5 | [66,96] | 96 | 66 | 92/92 | 0 | 30 |
+| 54,7,8 | 8/8 | [75,89] | 89 | 75 | 82/82 | 14 | 28 |
+| 54,8,8 | 6/6 | [86,110] | 110 | 86 | 105/105 | 0 | 24 |
+| 54,10,8 | 5/5 | [74,104] | 104 | 104 | 100/100 | 20 | 20 |
+| 54,12,8 | 4/4 | [66,102] | 102 | 66 | 99/99 | 36 | 72 |
+| 60,3,8 | 3/3 | [60,75] | 75 | 60 | 73/73 | 6 | 21 |
+| 75,5,8 | 5/5 | [85,95] | 95 | 85 | 91/91 | 15 | 25 |
+
+### N1. The notation hazard: `deficit` is ambiguous, and the two readings disagree 10/14
+
+`DeficitU` (via the larger of the last pair — the quantity the README recorded) and `DeficitS` (via the survivor) coincide in only **4 of 14** rows (1, 3, 4, 11) and differ in **10 of 14**, by as much as a factor of two (row 12: 36 vs 72).
+
+Cause: the tie-break keeps the **true** class, and in the final pair the true element is usually the *smaller* time. So the recorded column `u − j*` tracks the pair's maximum, while the object that actually survives is often the other one. **Any theorem must name which element it is about.** `DeficitU` and `DeficitS` are different observables.
+
+### N2. The correlation this exposes, and it is anti-recency
+
+Counted across the 14:
+
+- survivor = the **larger** of the last pair: **4/14** (rows 1, 3, 4, 11)
+- survivor = the **smaller** of the last pair: **10/14**
+- survivor = the pool's top element `U`: **1/14** (row 4 only)
+
+So the refinement does not merely lack a recency bias — it has the opposite of one. H4's "single free phase" framing assumed the survivor is the recent candidate; the data says the survivor is the *earlier* of the final two about 71% of the time, and the pool's latest candidate in exactly one configuration out of fourteen.
+
+### N3. Lean note: none of these can be a total `Nat` function
+
+`collapseWidth` as `Nat` would need `∃ W, |refinePoolSteps 0 W L0| = 1`, which is **observed, not proved** — nothing in the module guarantees the pool ever collapses for arbitrary `(t0,P,K)`. `survivor` then needs the singleton, and `deficit` needs the explicit choice of element. So the honest Lean forms are the relational predicates above, with existence carried as a hypothesis. A `Nat.find`-style definition without that hypothesis would be `sorry` in disguise.
+
+### N4. My own bug, third instance — logged as a pattern, not an incident
+
+The first run of this test reported **14/14 FAIL**. Cause: I used `$U` for the pool top and `$u` for the pair maximum. PowerShell is case-insensitive, so they are the *same variable*: `$U - $u` evaluated to `0` in every row and the comparison failed. This is the **third** case-collision bug in this session (after `$T`/`$t` and `$W`/`$w`). The values themselves were right throughout; only the check was wrong.
+
+That upgrades `EC-SIM-CASE` from an incident to a **pattern**: in PowerShell, any two variable names differing only by case are one variable. Distinct names before every run, no exceptions.
+
+---
+
 ## A6. Independent replication — the README's 14 rows reproduce exactly
 
 **Method.** PowerShell Rule 30 simulator, cone half-width `C = 160`, 142 rows, single seed `cell 0 p = (p = 0)`, flat `bool[]` indexed `t * (2C+1) + (c + C)`. Calibrated first against a value the module *proves*: `cell(14, −3) = True` (`cell_thirteenth_left_subdiag_closed_form_of_ge_three` at `t = 3`). Then `phaseAlignedPool t0 P K` and `refinePoolStep` replicated verbatim, including the `decide (#false ≤ #true)` tie-break.
