@@ -10341,4 +10341,167 @@ theorem seam_band_cannot_trigger_synchronization {T P t0 W k : Nat}
 #print axioms seam_band_cannot_trigger_synchronization
 
 
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1u. LEFT-PERMUTIVITY LEVER — The Exact T-Uniform Closure Hypothesis
+--      (`Theorems 35db–35dd`)
+--
+-- LEFT-INVERSION of the local rule at column 0 (`cell_left_permute`, 0 AXIOMS):
+--     cell t (-1) = cell (t+1) 0  XOR  (cell t 0  OR  cell t 1)
+-- Under `hcenter` both `cell (t+1) 0` and `cell t 0` are `P`-periodic, so XOR-ing against a
+-- periodic sequence is a bijection on tail behaviour:
+--   35dc (exact reduction, T-UNIFORM): hcenter ⊢ [ e.p.(n ↦ cell n 0 || cell n 1) ↔ e.p.(col -1) ]
+--   35dd (closure): hcenter + e.p.(n ↦ cell n 0 || cell n 1) ⊢ False, since col -1 becomes
+--        eventually periodic while col 0 already is, and Jen's `not_adjacent (-1)` forbids two
+--        adjacent eventually periodic columns.
+--
+-- EXACT HYPOTHESIS NEEDED TO CLOSE PROBLEM 1 IN THIS FRAMING:
+--     EventuallyPeriodic (fun n => cell n 0 || cell n 1)
+-- It is T-uniform (no transient bound), unlike §1t's small-`T` finite case.
+--
+-- STRICTLY WEAKER SUFFICIENT FORM (not proved; the sharpest live target).
+--   Take a phase `phi < P` with `cell phi 0 = false` (exists by
+--   `periodic_center_cannot_be_all_true_on_period`). If the SUBSET-sequence
+--   `n ↦ cell (phi + n * P) 1` is eventually periodic with period `q`, then
+--   `n ↦ cell n 0 || cell n 1` has period `q * P`: on true-centre phases the OR is constantly
+--   true, and on the `phi` class it equals the periodic subset-sequence. Hence `False` by 35dd.
+--   This is strictly weaker than `e.p. (fun n => cell n 1)` — a sequence can be aperiodic while a
+--   subsequence is periodic — so it is NOT excluded by the module's `not_adjacent` consequences
+--   for column `+1`. Recorded corollary: `e.p. (fun n => cell n 1)` also gives `False` via
+--   `eventuallyPeriodic_or`, but that is already Jen-redundant against column 0.
+--
+-- OBSTRUCTION (precise; this is the whole remaining gap).
+--   With `r n = cell n 1`, `s n = cell n 2`, `c n = cell n 0`, the rule at column 1 gives
+--       r (n+1) = (r n || s n) XOR c n .
+--   So `r` is driven by column `+2`, which is driven by `+3`, and so on: NO finite closure on the
+--   right. Symmetrically column `-1` is driven by `-2` onward. The centre is the only
+--   bounded-memory datum and it cannot determine either neighbour. This is exactly the
+--   finite-state criterion: a finite-state response to a periodic driver WOULD be eventually
+--   periodic (transducer state × phase mod `P`), but Rule 30's seam is not finite-state on either
+--   side. No hypothesis weaker than 35dd's is known to be available.
+--
+-- FAILURE LOG (every compile failure while proving §1u, with exact goal state):
+--   1. `omega could not prove` goal `0 < P * Q` from `hP : 0 < P`, `hQ : 0 < Q`
+--      ("counterexample may satisfy b ≥ 1, a ≥ 1" — omega treats the product as nonlinear).
+--      FIX: `Nat.mul_pos hP hQ`.
+--   2. `error(lean.unknownIdentifier): Unknown identifier 'le_trans'` on `le_trans (le_max_left _ _)`.
+--      Type: library gap — bare `le_trans`/`le_max_left` are Mathlib, not core.
+--      FIX: `Nat.le_trans (Nat.le_max_left T1 T2) ht`.
+--   3. `'show' tactic failed, pattern (f (t + P*Q) || decide (g (t + P*Q) = f t) || g t) = true is
+--      not definitionally equal to target (fun n => f n || g n) (t + P*Q) = ...`.
+--      Type: SYNTAX/precedence — after a beta-redex, `=` bound inside the disjunction.
+--      FIX: drop `show`; use `simp only [hfm, hgm]`.
+--   No mathematical obstruction was encountered inside §1u; all three failures were tooling.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+/-- **Theorem 35db — left-permutivity (`0 axioms`).** The rule solved for column `-1`:
+    `cell t (-1) = cell (t+1) 0 XOR (cell t 0 OR cell t 1)`. -/
+theorem cell_left_permute (t : Nat) :
+    cell t (-1) = xor (cell (t + 1) 0) (cell t 0 || cell t 1) := by
+  have h : cell (t + 1) 0 = rule (cell t (-1)) (cell t 0) (cell t 1) := rfl
+  rw [h]
+  cases cell t (-1) <;> cases cell t 0 <;> cases cell t 1 <;> rfl
+
+/-- A `P`-periodic tail from `T` has every multiple of `P` as a period. -/
+theorem periodic_add_mul {f : Nat → Bool} {T P : Nat}
+    (h : ∀ t, T ≤ t → f (t + P) = f t) :
+    ∀ k t, T ≤ t → f (t + P * k) = f t
+  | 0, t, _ => by simp
+  | k + 1, t, ht => by
+      have hih : f (t + P * k) = f t := periodic_add_mul h k t ht
+      have hstep : f ((t + P * k) + P) = f (t + P * k) := h (t + P * k) (by omega)
+      have hidx : t + P * (k + 1) = (t + P * k) + P := by rw [Nat.mul_succ]; omega
+      rw [hidx, hstep, hih]
+
+/-- `xor` of two eventually periodic sequences is eventually periodic. -/
+theorem eventuallyPeriodic_xor {f g : Nat → Bool}
+    (hf : EventuallyPeriodic f) (hg : EventuallyPeriodic g) :
+    EventuallyPeriodic (fun n => xor (f n) (g n)) := by
+  obtain ⟨T1, P, hP, hf'⟩ := hf
+  obtain ⟨T2, Q, hQ, hg'⟩ := hg
+  refine ⟨max T1 T2, P * Q, Nat.mul_pos hP hQ, ?_⟩
+  intro t ht
+  have ht1 : T1 ≤ t := Nat.le_trans (Nat.le_max_left T1 T2) ht
+  have ht2 : T2 ≤ t := Nat.le_trans (Nat.le_max_right T1 T2) ht
+  have hfm : f (t + P * Q) = f t := periodic_add_mul hf' Q t ht1
+  have hgm : g (t + P * Q) = g t := by
+    have h := periodic_add_mul hg' P t ht2
+    rwa [Nat.mul_comm Q P] at h
+  simp only [hfm, hgm]
+
+/-- `or` of two eventually periodic sequences is eventually periodic. -/
+theorem eventuallyPeriodic_or {f g : Nat → Bool}
+    (hf : EventuallyPeriodic f) (hg : EventuallyPeriodic g) :
+    EventuallyPeriodic (fun n => f n || g n) := by
+  obtain ⟨T1, P, hP, hf'⟩ := hf
+  obtain ⟨T2, Q, hQ, hg'⟩ := hg
+  refine ⟨max T1 T2, P * Q, Nat.mul_pos hP hQ, ?_⟩
+  intro t ht
+  have ht1 : T1 ≤ t := Nat.le_trans (Nat.le_max_left T1 T2) ht
+  have ht2 : T2 ≤ t := Nat.le_trans (Nat.le_max_right T1 T2) ht
+  have hfm : f (t + P * Q) = f t := periodic_add_mul hf' Q t ht1
+  have hgm : g (t + P * Q) = g t := by
+    have h := periodic_add_mul hg' P t ht2
+    rwa [Nat.mul_comm Q P] at h
+  simp only [hfm, hgm]
+
+
+/-- The centre column is eventually periodic under `hcenter`. -/
+theorem center_eventuallyPeriodic_of_hcenter {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    EventuallyPeriodic (fun n => cell n 0) :=
+  ⟨T, P, hP, hcenter⟩
+
+/-- The shifted centre column `n ↦ cell (n+1) 0` is eventually periodic under `hcenter`. -/
+theorem center_succ_eventuallyPeriodic_of_hcenter {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    EventuallyPeriodic (fun n => cell (n + 1) 0) := by
+  refine ⟨T, P, hP, ?_⟩
+  intro t ht
+  show cell (t + P + 1) 0 = cell (t + 1) 0
+  rw [show t + P + 1 = t + 1 + P by omega]
+  exact hcenter (t + 1) (by omega)
+
+/-- **Theorem 35dc — the exact T-uniform reduction.** Under `hcenter`, column `-1` is eventually
+    periodic IF AND ONLY IF the `or` of the centre with its right neighbour is. -/
+theorem or_center_neighbour_iff_col_minus_one {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
+    EventuallyPeriodic (fun n => cell n 0 || cell n 1) ↔
+      EventuallyPeriodic (fun n => cell n (-1)) := by
+  constructor
+  · intro hM
+    have hc := center_succ_eventuallyPeriodic_of_hcenter hP hcenter
+    have hx := eventuallyPeriodic_xor hc hM
+    have heq : (fun n => xor (cell (n + 1) 0) (cell n 0 || cell n 1))
+        = (fun n => cell n (-1)) := by
+      funext n
+      exact (cell_left_permute n).symm
+    rwa [heq] at hx
+  · intro hL
+    have hc := center_succ_eventuallyPeriodic_of_hcenter hP hcenter
+    have hx := eventuallyPeriodic_xor hc hL
+    have heq : (fun n => xor (cell (n + 1) 0) (cell n (-1)))
+        = (fun n => cell n 0 || cell n 1) := by
+      funext n
+      have hp := cell_left_permute n
+      rw [hp]
+      cases cell (n + 1) 0 <;> cases cell n 0 <;> cases cell n 1 <;> rfl
+    rwa [heq] at hx
+
+/-- **Theorem 35dd — the closure.** `hcenter` plus eventual periodicity of
+    `n ↦ cell n 0 || cell n 1` refutes `hcenter`, via column `-1` and Jen's `not_adjacent`. -/
+theorem false_of_or_center_neighbour_eventuallyPeriodic {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hM : EventuallyPeriodic (fun n => cell n 0 || cell n 1)) : False := by
+  have hL : EventuallyPeriodic (fun n => cell n (-1)) :=
+    (or_center_neighbour_iff_col_minus_one hP hcenter).mp hM
+  have h0 : EventuallyPeriodic (fun t => cell t (0 : Int)) :=
+    center_eventuallyPeriodic_of_hcenter hP hcenter
+  exact not_adjacent (-1) hL (by simpa using h0)
+
+#print axioms cell_left_permute
+#print axioms or_center_neighbour_iff_col_minus_one
+#print axioms false_of_or_center_neighbour_eventuallyPeriodic
+
+
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
