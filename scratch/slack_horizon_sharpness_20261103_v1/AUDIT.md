@@ -161,6 +161,8 @@ Counted across the 14:
 
 So the refinement does not merely lack a recency bias — it has the opposite of one. H4's "single free phase" framing assumed the survivor is the recent candidate; the data says the survivor is the *earlier* of the final two about 71% of the time, and the pool's latest candidate in exactly one configuration out of fourteen.
 
+> **SUPERSEDED 2026-11-03 by `CORRELATION_SCAN.md` §F4.** At n = 324 the claim above evaporates: survivor = larger of last pair **152/324 (46.9%)**, survivor = pool top `U` **62/324 (19.1%)** against a uniform prediction of **20.2%**. Both are indistinguishable from no bias. The 10/14 reading was small-sample noise (expected count 7/14 under 50/50; observed 4). Corrected statement: **the survivor's pool position carries no information at all** — neither recency nor anti-recency — so no positional statistic can serve as a proxy, and a survivor law must be stated on the seam bits.
+
 ### N3. Lean note: none of these can be a total `Nat` function
 
 `collapseWidth` as `Nat` would need `∃ W, |refinePoolSteps 0 W L0| = 1`, which is **observed, not proved** — nothing in the module guarantees the pool ever collapses for arbitrary `(t0,P,K)`. `survivor` then needs the singleton, and `deficit` needs the explicit choice of element. So the honest Lean forms are the relational predicates above, with existence carried as a hypothesis. A `Nat.find`-style definition without that hypothesis would be `sorry` in disguise.
