@@ -10358,6 +10358,12 @@ theorem seam_band_cannot_trigger_synchronization {T P t0 W k : Nat}
 --     EventuallyPeriodic (fun n => cell n 0 || cell n 1)
 -- It is T-uniform (no transient bound), unlike §1t's small-`T` finite case.
 --
+-- RETRACTED 2026-11-03 — see §1v. Both the single-phase quantifier and "strictly weaker" are wrong:
+--   (i)  a period block has SEVERAL false phases, and the OR equals column `+1` on all of them;
+--   (ii) once every false phase is quantified the condition is EQUIVALENT to `e.p.(c || r)` by the
+--        decimation lemma (`all_residues_iff_eventuallyPeriodic`, 35dl), not weaker than it.
+-- The text below is kept verbatim for provenance. The empirical test proposed alongside it is also
+-- dropped: phases are undefined without `hcenter`, so the test's antecedent is false.
 -- STRICTLY WEAKER SUFFICIENT FORM (not proved; the sharpest live target).
 --   Take a phase `phi < P` with `cell phi 0 = false` (exists by
 --   `periodic_center_cannot_be_all_true_on_period`). If the SUBSET-sequence
@@ -10502,6 +10508,185 @@ theorem false_of_or_center_neighbour_eventuallyPeriodic {T P : Nat} (hP : 0 < P)
 #print axioms cell_left_permute
 #print axioms or_center_neighbour_iff_col_minus_one
 #print axioms false_of_or_center_neighbour_eventuallyPeriodic
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1v. DECIMATION — `§1u` CORRECTION AND THE EXACT RESTATEMENT (`Theorems 35de–35dl`)
+--
+-- RETRACTS two claims made in the `§1u` header (see the `RETRACTED 2026-11-03` markers there):
+--   (i)  the "single phase `phi`" subset form — a period block generally has SEVERAL false
+--        phases and the `or` equals column `+1` on ALL of them;
+--   (ii) "strictly weaker" — once the quantifier runs over every false phase, the condition is
+--        EQUIVALENT to `e.p.(c || r)`, by the decimation lemma below.
+-- The `§1u` proofs 35db–35dd are untouched and correct; only the header prose was wrong.
+--
+-- DEPENDENCY GRAPH (all proved here unless marked OPEN):
+--   35de `determinedByWindow_center`      ← `cell_succ_zero_eq_rule`            [0 axioms]
+--   35df `determinedByWindow_neighbour`   ← same                                [0 axioms]
+--   35dg `period_mul_right`               ← nothing                             [propext, Quot.sound]
+--   35dh `residue_class_eventuallyPeriodic` ← Rule30Jen.periodic_mul
+--   35di `shift_eventuallyPeriodic_iff`   ← nothing
+--   35dj `exists_covering_period`         ← 35dg          (bounded `Prop`-valued induction,
+--                                                          `Exists.elim` only, NO choice function)
+--   35dk `eventuallyPeriodic_of_all_residues` ← 35dj, `Nat.div_add_mod`
+--   35dl `all_residues_iff_eventuallyPeriodic` ← 35dh, 35dk
+--
+-- STILL OPEN (obligations, recorded with exact statements in the probe file):
+--   `center_or_neighbour_iff_false_phases`  ← 35dl, 35di, `center_succ_eventuallyPeriodic_...`
+--   `false_of_false_phases_decimated`       ← the above, and 35dd
+--   `eventuallyPeriodic_of_residues_uniform` (FALLBACK, sorried in the probe, never here)
+--
+-- WHAT 35de MEANS. `determinedByWindow c k` says coordinate `c` at `t+1` is fixed by the window of
+-- radius `k` around `c` at `t`. It holds at `c = 0` with `k = 1` and at `c = 1` with `k = 2`, i.e.
+-- the locality radius of column `c` is `|c| + 1`. That is the obstruction in quantitative form: the
+-- radius is bounded only at `c = 0` and grows without bound as `|c| → ∞`. It is a statement about
+-- `cell`, not a label, and it is the only content this section borrows from outside the module.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Theorem 35de — centre locality radius `1`.** -/
+def DeterminedByWindow (c : Int) (k : Nat) : Prop :=
+  ∀ t t' : Nat, (∀ i : Int, Int.natAbs (i - c) ≤ k → cell t i = cell t' i) →
+    cell (t + 1) c = cell (t' + 1) c
+
+theorem determinedByWindow_center : DeterminedByWindow 0 1 := by
+  intro t t' h
+  rw [cell_succ_zero_eq_rule t, cell_succ_zero_eq_rule t']
+  have h1 : cell t (-1) = cell t' (-1) := h (-1) (by decide)
+  have h0 : cell t 0 = cell t' 0 := h 0 (by decide)
+  have h2 : cell t 1 = cell t' 1 := h 1 (by decide)
+  rw [h1, h0, h2]
+
+/-- **Theorem 35df — neighbour locality radius `2`.** -/
+theorem determinedByWindow_neighbour : DeterminedByWindow 1 2 := by
+  intro t t' h
+  have step : ∀ s : Nat, cell (s + 1) 1 = rule (cell s 0) (cell s 1) (cell s 2) := fun s => rfl
+  rw [step t, step t']
+  have h0 : cell t 0 = cell t' 0 := h 0 (by decide)
+  have h1 : cell t 1 = cell t' 1 := h 1 (by decide)
+  have h2 : cell t 2 = cell t' 2 := h 2 (by decide)
+  rw [h0, h1, h2]
+
+/-- **Theorem 35dg — period multiple on one residue.** Extends a covering period `Q` to every
+    multiple `Q*m`. This replaces a choice function: two covering periods are merged by
+    multiplication inside `Prop`. -/
+theorem period_mul_right {f : Nat → Bool} {P r Q N : Nat}
+    (h : ∀ n, N ≤ n → f (r + (n + Q) * P) = f (r + n * P)) :
+    ∀ m n, N ≤ n → f (r + (n + Q * m) * P) = f (r + n * P)
+  | 0, n, _ => by simp
+  | m + 1, n, hn => by
+      have ih := period_mul_right h m n hn
+      have hstep := h (n + Q * m) (by omega)
+      have hidx : n + Q * (m + 1) = (n + Q * m) + Q := by rw [Nat.mul_succ]; omega
+      rw [hidx, hstep, ih]
+
+/-- **Theorem 35dh — forward decimation.** Every residue-class subsequence of an eventually
+    periodic sequence is eventually periodic (in fact eventually constant). -/
+theorem residue_class_eventuallyPeriodic {f : Nat → Bool} (hf : EventuallyPeriodic f)
+    (P r : Nat) : EventuallyPeriodic (fun n => f (r + n * P)) := by
+  obtain ⟨T, P₀, hP₀, h⟩ := hf
+  rcases Nat.eq_zero_or_pos P with hP0 | hP
+  · subst hP0
+    exact ⟨0, P₀, hP₀, fun n _ => by simp⟩
+  · refine ⟨T, P₀, hP₀, ?_⟩
+    intro n hn
+    have hx : T ≤ r + n * P := by
+      have hle : n ≤ n * P := by
+        have := Nat.mul_le_mul_left n hP
+        simpa using this
+      omega
+    have e1 : r + (n + P₀) * P = (r + n * P) + P * P₀ := by
+      rw [Nat.add_mul, Nat.mul_comm P₀ P]; omega
+    change f (r + (n + P₀) * P) = f (r + n * P)
+    rw [e1]
+    exact periodic_mul h P (r + n * P) hx
+
+/-- **Theorem 35di — onset re-basing.** -/
+theorem shift_eventuallyPeriodic_iff (f : Nat → Bool) (N : Nat) :
+    EventuallyPeriodic f ↔ EventuallyPeriodic (fun n => f (N + n)) := by
+  constructor
+  · rintro ⟨T, P, hP, h⟩
+    refine ⟨T, P, hP, ?_⟩
+    intro n hn
+    show f (N + (n + P)) = f (N + n)
+    rw [show N + (n + P) = (N + n) + P by omega]
+    exact h (N + n) (by omega)
+  · rintro ⟨T, P, hP, h⟩
+    refine ⟨N + T, P, hP, ?_⟩
+    intro t ht
+    have hn : T ≤ t - N := by omega
+    rw [show t + P = N + ((t - N) + P) by omega,
+        show t = N + (t - N) by omega]
+    simpa using h (t - N) hn
+
+/-- **Theorem 35dj — the bounded `Prop`-valued merge.** A single `(Q, N)` covers every residue
+    `< k`. Witnesses are combined with `Exists.elim` and multiplied; no choice function is built,
+    hence no `Classical.choice`. -/
+theorem exists_covering_period {f : Nat → Bool} {P : Nat} :
+    ∀ k, k ≤ P → (∀ r, r < k → EventuallyPeriodic (fun n => f (r + n * P))) →
+      ∃ Q N, 0 < Q ∧ ∀ r, r < k → ∀ n, N ≤ n →
+        f (r + (n + Q) * P) = f (r + n * P)
+  | 0, _, _ => ⟨1, 0, by decide, fun r hr => by omega⟩
+  | k + 1, hk, h => by
+      have hk' : k ≤ P := by omega
+      obtain ⟨Q₀, N₀, hQ₀, hcov⟩ :=
+        exists_covering_period (P := P) k hk' (fun r hr => h r (by omega))
+      obtain ⟨S, q, hq, hres⟩ := h k (by omega)
+      refine ⟨Q₀ * q, max N₀ S, Nat.mul_pos hQ₀ hq, ?_⟩
+      intro r hr n hn
+      have hN₀ : N₀ ≤ n := by omega
+      have hS : S ≤ n := by omega
+      rcases Nat.lt_or_ge r k with hrk | hrk
+      · exact period_mul_right (r := r) (Q := Q₀) (N := N₀) (hcov r hrk) q n hN₀
+      · have hrk' : r = k := by omega
+        have hres' : ∀ m, S ≤ m → f (r + (m + q) * P) = f (r + m * P) := by
+          intro m hm
+          rw [hrk']
+          exact hres m hm
+        have h2 := period_mul_right (r := r) (Q := q) (N := S) hres' Q₀ n hS
+        rwa [Nat.mul_comm q Q₀] at h2
+
+/-- **Theorem 35dk — converse of decimation.** -/
+theorem eventuallyPeriodic_of_all_residues {f : Nat → Bool} {P : Nat} (hP : 0 < P)
+    (h : ∀ r, r < P → EventuallyPeriodic (fun n => f (r + n * P))) :
+    EventuallyPeriodic f := by
+  obtain ⟨Q, N, hQ, hcov⟩ := exists_covering_period (P := P) P (Nat.le_refl P) h
+  refine ⟨(N + 1) * P, P * Q, Nat.mul_pos hP hQ, ?_⟩
+  intro t ht
+  have hdiv : P * (t / P) + t % P = t := Nat.div_add_mod t P
+  have hmod : t % P < P := Nat.mod_lt t hP
+  have hm : N ≤ t / P := by
+    have h1 : N * P ≤ (N + 1) * P := Nat.mul_le_mul_right P (Nat.le_succ N)
+    have h2 : N * P ≤ t := Nat.le_trans h1 ht
+    exact (Nat.le_div_iff_mul_le hP).mpr h2
+  have ht_eq : t = t % P + (t / P) * P :=
+    hdiv.symm.trans (by rw [Nat.mul_comm P (t / P)]; exact Nat.add_comm _ _)
+  have hsub : (t / P) * P + P * Q = ((t / P) + Q) * P := by
+    rw [Nat.add_mul, Nat.mul_comm Q P]
+  have key : t % P + (t / P) * P + P * Q = t % P + ((t / P) + Q) * P := by
+    rw [show t % P + (t / P) * P + P * Q = t % P + ((t / P) * P + P * Q) by ac_rfl, hsub]
+  rw [ht_eq, key]
+  exact hcov (t % P) hmod (t / P) hm
+
+/-- **Theorem 35dl — decimation biconditional (the corrected restatement of 35dc).** A sequence is
+    eventually periodic iff every residue-class subsequence mod `P` is. Recorded as a RESTATEMENT:
+    the `§1u` "strictly weaker" claim is retracted here. -/
+theorem all_residues_iff_eventuallyPeriodic {f : Nat → Bool} {P : Nat} (hP : 0 < P) :
+    EventuallyPeriodic f ↔ ∀ r, r < P → EventuallyPeriodic (fun n => f (r + n * P)) := by
+  constructor
+  · intro hf r _
+    exact residue_class_eventuallyPeriodic hf P r
+  · intro h
+    exact eventuallyPeriodic_of_all_residues hP h
+
+#print axioms determinedByWindow_center
+#print axioms determinedByWindow_neighbour
+#print axioms period_mul_right
+#print axioms residue_class_eventuallyPeriodic
+#print axioms shift_eventuallyPeriodic_iff
+#print axioms exists_covering_period
+#print axioms eventuallyPeriodic_of_all_residues
+#print axioms all_residues_iff_eventuallyPeriodic
+
 
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
