@@ -8415,6 +8415,749 @@ theorem center_not_eventually_period_ge_three_of_concrete_actualSplitCount_bound
 
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1n. Exact Candidate-Loss Accounting (`stepDiscardCount`, `cumulativeDiscardCount`),
+--      Strict Separation from Split-Count Accounting (`64 → ... → 7`),
+--      Fixed-Lag Periodic-Discrepancy Lemma, & Jen Two-Column Non-Periodicity
+--      of Fixed-Pair Discrepancies (`Theorems 35cb–35cg`)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- Exact number of candidates discarded in one majority-vote refinement step at spatial width `W`:
+    `stepDiscardCount W L = |L| - |refinePoolStep W L|` (the size of the discarded minority class). -/
+def stepDiscardCount (W : Nat) (L : List Nat) : Nat :=
+  L.length - (refinePoolStep W L).length
+
+/-- Cumulative discarded candidates `D = ∑_j (|L_j| - |L_{j+1}|)` across `m` refinement steps
+    starting at spatial width `W` on pool `L`. -/
+def cumulativeDiscardCount : Nat → Nat → List Nat → Nat
+  | _W, 0, _L => 0
+  | W, m + 1, L =>
+      stepDiscardCount W L + cumulativeDiscardCount (W + 1) m (refinePoolStep W L)
+
+/-- Adaptive single-step candidate discard count: zero at `true` center steps (`cell (t0 + W) 0 = true`),
+    and `stepDiscardCount W L` at `false` center steps (`cell (t0 + W) 0 = false`). -/
+def adaptiveStepDiscardCount (t0 W : Nat) (L : List Nat) : Nat :=
+  L.length - (adaptiveRefinePoolStep t0 W L).length
+
+/-- Adaptive cumulative discarded candidates across `m` steps of `adaptiveRefinePoolSteps t0 W m L`. -/
+def adaptiveCumulativeDiscardCount : Nat → Nat → Nat → List Nat → Nat
+  | _t0, _W, 0, _L => 0
+  | t0, W, m + 1, L =>
+      adaptiveStepDiscardCount t0 W L +
+        adaptiveCumulativeDiscardCount t0 (W + 1) m (adaptiveRefinePoolStep t0 W L)
+
+/-- **Section 3 Proof-Mined Theorem 35cb (`0 sorry`, Constructive, `0 Classical.choice`) — Exact Candidate-Loss Telescoping `|L_final| + D = |L_0|`, Minority-Discard Bound, & Strict Separation from Split-Count Accounting**:
+    1. (`refinePoolStep_length_add_stepDiscardCount`): At each step `W`,
+       `(refinePoolStep W L).length + stepDiscardCount W L = L.length` and
+       `2 * stepDiscardCount W L ≤ L.length` (at most `⌊|L| / 2⌋` candidates can be lost in a step).
+    2. (`pos_stepDiscardCount_of_isActualPoolSplit` / `stepDiscardCount_eq_zero_of_not_isActualPoolSplit`):
+       `stepDiscardCount W L = 0` when `isActualPoolSplit W L = false`, and `1 ≤ stepDiscardCount W L`
+       when `isActualPoolSplit W L = true`.
+    3. (`cumulativeDiscardCount_telescoping`): Across `m` refinement steps,
+       - `(refinePoolSteps W m L).length + cumulativeDiscardCount W m L = L.length` (`|L_final| = |L_0| - D`),
+       - `actualSplitCount W m L ≤ cumulativeDiscardCount W m L`, and
+       - `2 ≤ (refinePoolSteps W m L).length ↔ cumulativeDiscardCount W m L + 2 ≤ L.length`.
+    4. (`two_le_refinePoolSteps_length_iff_cumulativeDiscardCount_le`): The split-count condition
+       `2 ^ (actualSplitCount W m L) < L.length` implies `cumulativeDiscardCount W m L + 2 ≤ L.length`,
+       whereas (`skewed_retention_survival_witness_64_to_7`) the 8-split 3/4-retention trajectory
+       `[64, 48, 36, 27, 21, 16, 12, 9, 7]` satisfies valid majority retention at all 8 splits with
+       `D = 57 ≤ 64 - 2` (`|L_final| = 7 ≥ 2`) even though `¬ (2 ^ 8 < 64)`!
+    5. (`cumulativeDiscardCount_le_mul_actualSplitCount_of_step_bound`): Whenever each actual split
+       discards at most `c` candidates, `D ≤ c * B` (linear in `B` rather than exponential `2 ^ B`). -/
+theorem refinePoolStep_length_le (W : Nat) (L : List Nat) :
+    (refinePoolStep W L).length ≤ L.length := by
+  have hsum := filter_bool_length_sum (poolBit W) L
+  unfold refinePoolStep
+  cases decide ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length) <;>
+    dsimp <;> omega
+
+theorem refinePoolStep_length_add_stepDiscardCount (W : Nat) (L : List Nat) :
+    (refinePoolStep W L).length + stepDiscardCount W L = L.length ∧
+    2 * stepDiscardCount W L ≤ L.length := by
+  have hle := refinePoolStep_length_le W L
+  have h1 : (refinePoolStep W L).length + stepDiscardCount W L = L.length :=
+    Nat.add_sub_of_le hle
+  have h2 := (refinePoolStep_invariants W L).1
+  refine ⟨h1, by omega⟩
+
+theorem stepDiscardCount_eq_zero_of_not_isActualPoolSplit (W : Nat) (L : List Nat)
+    (hno : isActualPoolSplit W L = false) :
+    stepDiscardCount W L = 0 := by
+  have heq := refinePoolStep_eq_self_of_not_isActualPoolSplit W L hno
+  unfold stepDiscardCount
+  rw [heq, Nat.sub_self]
+
+theorem pos_stepDiscardCount_of_isActualPoolSplit (W : Nat) (L : List Nat)
+    (hsplit : isActualPoolSplit W L = true) :
+    1 ≤ stepDiscardCount W L := by
+  have hsum := filter_bool_length_sum (poolBit W) L
+  unfold isActualPoolSplit at hsplit
+  unfold stepDiscardCount refinePoolStep
+  cases hd1 : decide (0 < (L.filter (poolBit W)).length)
+  · rw [hd1] at hsplit
+    contradiction
+  · rw [hd1, Bool.true_and] at hsplit
+    have hpos1 : 0 < (L.filter (poolBit W)).length := of_decide_eq_true hd1
+    have hpos2 : 0 < (L.filter (fun t => !(poolBit W t))).length := of_decide_eq_true hsplit
+    cases decide ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length) <;>
+      dsimp <;> omega
+
+theorem cumulativeDiscardCount_telescoping :
+    ∀ (m W : Nat) (L : List Nat),
+      (refinePoolSteps W m L).length + cumulativeDiscardCount W m L = L.length ∧
+      (refinePoolSteps W m L).length = L.length - cumulativeDiscardCount W m L ∧
+      actualSplitCount W m L ≤ cumulativeDiscardCount W m L
+  | 0, _W, L => by
+      simp [refinePoolSteps, cumulativeDiscardCount, actualSplitCount]
+  | m + 1, W, L => by
+      have hstep := refinePoolStep_length_add_stepDiscardCount W L
+      have ih := cumulativeDiscardCount_telescoping m (W + 1) (refinePoolStep W L)
+      unfold refinePoolSteps cumulativeDiscardCount actualSplitCount
+      cases hsp : isActualPoolSplit W L
+      · dsimp
+        have ih1 := ih.1
+        have ih3 := ih.2.2
+        have hstep1 := hstep.1
+        refine ⟨by omega, by omega, by omega⟩
+      · dsimp
+        have hpos := pos_stepDiscardCount_of_isActualPoolSplit W L hsp
+        have ih1 := ih.1
+        have ih3 := ih.2.2
+        have hstep1 := hstep.1
+        refine ⟨by omega, by omega, by omega⟩
+
+theorem two_le_refinePoolSteps_length_iff_cumulativeDiscardCount_le
+    (m W : Nat) (L : List Nat) :
+    (2 ≤ (refinePoolSteps W m L).length ↔
+      cumulativeDiscardCount W m L + 2 ≤ L.length) ∧
+    (2 ^ (actualSplitCount W m L) < L.length →
+      cumulativeDiscardCount W m L + 2 ≤ L.length) := by
+  have htel := cumulativeDiscardCount_telescoping m W L
+  have htel1 := htel.1
+  refine ⟨⟨fun _ => by omega, fun _ => by omega⟩, ?_⟩
+  intro hpow
+  have hact := (refinePoolSteps_length_bound_actualSplitCount m W L).2.1
+  have hpos : 0 < 2 ^ (actualSplitCount W m L) := by
+    have hge1 := two_pow_ge_add_one (actualSplitCount W m L)
+    omega
+  cases hlen' : (refinePoolSteps W m L).length with
+  | zero =>
+      rw [hlen', Nat.mul_zero] at hact
+      omega
+  | succ k =>
+      cases k with
+      | zero =>
+          rw [hlen', Nat.mul_one] at hact
+          omega
+      | succ k' =>
+          rw [hlen'] at htel1
+          omega
+
+theorem cumulativeDiscardCount_le_mul_actualSplitCount_of_step_bound (c : Nat) :
+    ∀ (m W : Nat) (L : List Nat),
+      (∀ j : Nat, j < m → stepDiscardCount (W + j) (refinePoolSteps W j L) ≤ c) →
+      cumulativeDiscardCount W m L ≤ c * actualSplitCount W m L
+  | 0, _W, _L, _hbound => by simp [cumulativeDiscardCount, actualSplitCount]
+  | m + 1, W, L, hbound => by
+      have h0 : stepDiscardCount W L ≤ c := by
+        have h := hbound 0 (Nat.zero_lt_succ m)
+        simpa [refinePoolSteps] using h
+      have hbound' : ∀ j : Nat, j < m →
+          stepDiscardCount (W + 1 + j) (refinePoolSteps (W + 1) j (refinePoolStep W L)) ≤ c := by
+        intro j hj
+        have h := hbound (j + 1) (Nat.succ_lt_succ hj)
+        have hid : W + (j + 1) = W + 1 + j := by omega
+        rw [hid] at h
+        exact h
+      have ih := cumulativeDiscardCount_le_mul_actualSplitCount_of_step_bound
+        c m (W + 1) (refinePoolStep W L) hbound'
+      unfold cumulativeDiscardCount actualSplitCount
+      cases hsp : isActualPoolSplit W L
+      · dsimp
+        have hz := stepDiscardCount_eq_zero_of_not_isActualPoolSplit W L hsp
+        rw [hz, Nat.zero_add]
+        exact ih
+      · dsimp
+        rw [Nat.mul_succ]
+        omega
+
+theorem skewed_retention_survival_witness_64_to_7 :
+    let sizes : List Nat := [64, 48, 36, 27, 21, 16, 12, 9, 7]
+    let losses : List Nat := [16, 12, 9, 6, 5, 4, 3, 2]
+    losses.length = 8 ∧
+    losses.foldr (· + ·) 0 = 57 ∧
+    64 - losses.foldr (· + ·) 0 = 7 ∧
+    2 ≤ 64 - losses.foldr (· + ·) 0 ∧
+    losses.foldr (· + ·) 0 + 2 ≤ 64 ∧
+    ¬ (2 ^ 8 < 64) ∧
+    sizes.getLast? = some 7 := by
+  decide
+
+/-- **Section 3 Proof-Mined Theorem 35cc (`0 sorry`, Constructive, `0 Classical.choice`) — Concrete Pool Survival & Refutation Under Exact Candidate-Loss Bound `D(K) + 2 ≤ K` and Endpoint Attrition Lower Bound**:
+    1. (`adaptiveCumulativeDiscardCount_eq_cumulativeDiscardCount_under_hcenter`): Under `hcenter`
+       (`T ≤ t0`), `adaptiveCumulativeDiscardCount t0 W m L = cumulativeDiscardCount W m L` on any
+       phase-aligned pool `L` satisfying pairwise `BandAgree W`.
+    2. (`concrete_pool_cumulativeDiscardCount_bound_implies_sub25Witness` /
+        `concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center`):
+       For the concrete initial pool `L0 := phaseAlignedPool (max T 54) P K` (`t0 = max T 54`,
+       `U = t0 + (K - 1) * P`), the exact candidate-loss inequality
+       `cumulativeDiscardCount 0 (U - 25) L0 + 2 ≤ K`
+       is both necessary and sufficient for `2 ≤ (refinePoolSteps 0 (U - 25) L0).length`, directly
+       constructing `PeriodicCenterSub25Witness T P` and refuting `hcenter` (`False`).
+    3. (`periodic_center_forces_concrete_pool_almost_total_attrition`): Conversely, under `hcenter`
+       (`0 < P`), the Sub-25 endpoint forces every concrete pool of size `K` to lose at least `K - 1`
+       candidates (`K ≤ cumulativeDiscardCount 0 (U - 25) L0 + 1`) and experience at least `⌈log_2 K⌉`
+       actual splits (`K ≤ 2 ^ (actualBranchCount t0 0 (U - 25) L0)`). -/
+theorem adaptiveCumulativeDiscardCount_eq_cumulativeDiscardCount_under_hcenter {T P t0 : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) (ht0 : T ≤ t0) :
+    ∀ (m W : Nat) (L : List Nat),
+      (∀ t : Nat, t ∈ L → T ≤ t ∧ t % P = t0 % P) →
+      (∀ t u : Nat, t ∈ L → u ∈ L → BandAgree W t u) →
+      adaptiveCumulativeDiscardCount t0 W m L = cumulativeDiscardCount W m L
+  | 0, _W, _L, _halign, _hbandW => rfl
+  | m + 1, W, L, halign, hbandW => by
+      have hstep := refinePoolStep_invariants W L
+      have halign' : ∀ t : Nat, t ∈ refinePoolStep W L → T ≤ t ∧ t % P = t0 % P :=
+        fun t ht => halign t (hstep.2.1 t ht)
+      have hbandW' : ∀ t u : Nat, t ∈ refinePoolStep W L → u ∈ refinePoolStep W L → BandAgree (W + 1) t u :=
+        hstep.2.2 hbandW
+      have ih := adaptiveCumulativeDiscardCount_eq_cumulativeDiscardCount_under_hcenter
+        hcenter ht0 m (W + 1) (refinePoolStep W L) halign' hbandW'
+      unfold adaptiveCumulativeDiscardCount cumulativeDiscardCount adaptiveStepDiscardCount
+      cases hc : cell (t0 + W) 0
+      · have hadapt : adaptiveRefinePoolStep t0 W L = refinePoolStep W L := by
+          unfold adaptiveRefinePoolStep
+          rw [hc]
+        rw [hadapt, ih]
+        rfl
+      · have hno := isActualPoolSplit_eq_false_of_center_true_or_col_plus_one_const
+          hcenter ht0 halign hbandW (Or.inl hc)
+        have hadapt : adaptiveRefinePoolStep t0 W L = L := by
+          unfold adaptiveRefinePoolStep
+          rw [hc]
+        have hadapt_eq_ref : adaptiveRefinePoolStep t0 W L = refinePoolStep W L :=
+          hadapt.trans hno.2.symm
+        have hz : stepDiscardCount W L = 0 :=
+          stepDiscardCount_eq_zero_of_not_isActualPoolSplit W L hno.1
+        rw [hadapt_eq_ref, ih, hno.2, Nat.sub_self, hz]
+
+theorem concrete_pool_cumulativeDiscardCount_bound_implies_sub25Witness
+    {T P K : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hDiscardBound :
+      cumulativeDiscardCount 0 (((max T 54) + (K - 1) * P) - 25)
+        (phaseAlignedPool (max T 54) P K) + 2 ≤ K) :
+    PeriodicCenterSub25Witness T P := by
+  let t0 := max T 54
+  let U := t0 + (K - 1) * P
+  let L0 := phaseAlignedPool t0 P K
+  have ht0_T : T ≤ t0 := Nat.le_max_left T 54
+  have ht0_54 : 54 ≤ t0 := Nat.le_max_right T 54
+  have hlen0 : L0.length = K := phaseAlignedPool_length t0 P K
+  have hsort0 : SortedLt L0 := phaseAlignedPool_sortedLt K t0 P hP
+  have halign_full : ∀ t : Nat, t ∈ L0 → T ≤ t ∧ t ≤ U ∧ t % P = t0 % P := by
+    intro t ht
+    have hb := phaseAlignedPool_mem_bounds_and_mod K t0 P t ht
+    exact ⟨Nat.le_trans ht0_T hb.1, hb.2.1, hb.2.2⟩
+  have halign_weak : ∀ t : Nat, t ∈ L0 → T ≤ t ∧ t % P = t0 % P :=
+    fun t ht => ⟨(halign_full t ht).1, (halign_full t ht).2.2⟩
+  have hband0 : ∀ a b : Nat, a ∈ L0 → b ∈ L0 → BandAgree 0 a b :=
+    fun a b _ha _hb => bandAgree_zero a b
+  have hDiscardBound' : cumulativeDiscardCount 0 (U - 25) L0 + 2 ≤ L0.length := by
+    rw [hlen0]
+    exact hDiscardBound
+  have htwo : 2 ≤ (refinePoolSteps 0 (U - 25) L0).length :=
+    (two_le_refinePoolSteps_length_iff_cumulativeDiscardCount_le (U - 25) 0 L0).1.mpr hDiscardBound'
+  have hadapt_eq := (actualSplitCount_le_falseCenterCount_and_adaptive_eq
+    hcenter ht0_T (U - 25) 0 L0 halign_weak hband0).1
+  have hprog := adaptiveRefinePoolSteps_global_progress_under_hcenter
+    hcenter ht0_T (U - 25) 0 L0 halign_weak
+  have hsort' : SortedLt (refinePoolSteps 0 (U - 25) L0) := by
+    rw [← hadapt_eq]
+    exact hprog.2.2.2.1 hsort0
+  obtain ⟨t, u, ht_in, hu_in, htu⟩ :=
+    exists_lt_pair_of_sortedLt_of_two_le_length
+      (refinePoolSteps 0 (U - 25) L0) hsort' htwo
+  have hinv_pool := refinePoolSteps_global_horizon_gap_descent (U - 25) 0 L0
+  have ht_L := hinv_pool.2.1 t ht_in
+  have hu_L := hinv_pool.2.1 u hu_in
+  have ht_props := halign_full t ht_L
+  have hu_props := halign_full u hu_L
+  have hband_final := hinv_pool.2.2.1 hband0 t u ht_in hu_in
+  have hid : 0 + (U - 25) = U - 25 := Nat.zero_add (U - 25)
+  rw [hid] at hband_final
+  have hu54 : 54 ≤ u := by
+    have ht0_le_t : t0 ≤ t := (phaseAlignedPool_mem_bounds_and_mod K t0 P t ht_L).1
+    omega
+  have hu_le : u ≤ (U - 25) + 25 := by
+    have hu_U : u ≤ U := hu_props.2.1
+    omega
+  exact ⟨U - 25, t, u, ht_props.1, htu, hu54,
+         ht_props.2.2.trans hu_props.2.2.symm, hband_final, hu_le⟩
+
+theorem concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center
+    {T P K : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hDiscardBound :
+      cumulativeDiscardCount 0 (((max T 54) + (K - 1) * P) - 25)
+        (phaseAlignedPool (max T 54) P K) + 2 ≤ K) :
+    False :=
+  not_periodicCenterSub25Witness T P
+    (concrete_pool_cumulativeDiscardCount_bound_implies_sub25Witness hP hcenter hDiscardBound)
+
+theorem center_not_eventually_period_ge_three_of_concrete_cumulativeDiscardCount_bound
+    (hBound : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      ∃ K : Nat,
+        cumulativeDiscardCount 0 (((max T 54) + (K - 1) * P) - 25)
+          (phaseAlignedPool (max T 54) P K) + 2 ≤ K) :
+    ∀ T P : Nat, 3 ≤ P → ¬ (∀ step : Nat, T ≤ step → center (step + P) = center step) := by
+  intro T P hP3 hcenter
+  have hP_pos : 0 < P := by omega
+  obtain ⟨K, hdisc⟩ := hBound T P hP3 hcenter
+  exact concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center hP_pos hcenter hdisc
+
+theorem periodic_center_forces_concrete_pool_almost_total_attrition
+    {T P : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (K : Nat) :
+    K ≤ cumulativeDiscardCount 0 (((max T 54) + (K - 1) * P) - 25)
+          (phaseAlignedPool (max T 54) P K) + 1 ∧
+    K ≤ 2 ^ (actualBranchCount (max T 54) 0 (((max T 54) + (K - 1) * P) - 25)
+              (phaseAlignedPool (max T 54) P K)) := by
+  refine ⟨?_, ?_⟩
+  · rcases Nat.lt_or_ge K
+      (cumulativeDiscardCount 0 (((max T 54) + (K - 1) * P) - 25)
+        (phaseAlignedPool (max T 54) P K) + 2) with hlt | hge
+    · exact Nat.le_of_lt_succ hlt
+    · exact False.elim
+        (concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center (K := K) hP hcenter hge)
+  · rcases Nat.lt_or_ge
+      (2 ^ (actualBranchCount (max T 54) 0 (((max T 54) + (K - 1) * P) - 25)
+        (phaseAlignedPool (max T 54) P K))) K with hlt | hge
+    · exact False.elim
+        (concrete_pool_actualBranchCount_bound_refutes_periodic_center (K := K) hP hcenter hlt)
+    · exact hge
+
+/-- Fixed-lag discrepancy sequence `δ(n) = a(n) ⊕ a(n + d)` for a Boolean sequence `a` and lag `d`. -/
+def fixedLagDiscrepancy (a : Nat → Bool) (d n : Nat) : Bool :=
+  xor (a n) (a (n + d))
+
+/-- `k`-step block XOR of `fixedLagDiscrepancy a d` along `d`-steps:
+    `fixedLagXorSum a d n k = ⨁_{j=0}^{k-1} δ(n + j * d)`. -/
+def fixedLagXorSum (a : Nat → Bool) (d : Nat) : Nat → Nat → Bool
+  | _n, 0 => false
+  | n, k + 1 => xor (fixedLagXorSum a d n k) (fixedLagDiscrepancy a d (n + k * d))
+
+/-- **Section 3 Proof-Mined Lemma 35cd (`0 sorry`, Constructive, `0 Classical.choice`) — Fixed-Lag Telescoping XOR Identity & Two-Block Cancellation Under Periodic Discrepancy**:
+    1. (`fixedLagXorSum_telescopes`): `⨁_{j=0}^{k-1} (a(n + j d) ⊕ a(n + (j + 1) d)) = a(n) ⊕ a(n + k d)`.
+    2. (`fixedLagXorSum_shift_eq_of_common_multiple`): If `δ(n) = a(n) ⊕ a(n + d)` is periodic with
+       period `q` from `T_d`, and `M = m * q`, then shifting by `M` leaves every block XOR invariant:
+       `fixedLagXorSum a d (n + M) k = fixedLagXorSum a d n k` for all `n ≥ T_d`.
+    3. (`fixed_lag_periodic_discrepancy_implies_period_two_mul`): Whenever `M = k * d = m * q` is any
+       common multiple of `d` and `q` (including `M = Nat.lcm d q` and `M = q * d`), the two adjacent
+       blocks of length `M` cancel, yielding `a (n + 2 * M) = a n` for all `n ≥ T_d`! -/
+theorem fixedLagXorSum_telescopes (a : Nat → Bool) (d : Nat) :
+    ∀ (k n : Nat), fixedLagXorSum a d n k = xor (a n) (a (n + k * d))
+  | 0, n => by
+      unfold fixedLagXorSum
+      have hid : n + 0 * d = n := by omega
+      rw [hid]
+      cases a n <;> rfl
+  | k + 1, n => by
+      unfold fixedLagXorSum fixedLagDiscrepancy
+      rw [fixedLagXorSum_telescopes a d k n]
+      have hid : n + (k + 1) * d = (n + k * d) + d := by
+        rw [Nat.succ_mul]
+        omega
+      rw [hid]
+      cases a n <;> cases a (n + k * d) <;> cases a ((n + k * d) + d) <;> rfl
+
+theorem fixedLagXorSum_shift_eq_of_common_multiple {a : Nat → Bool} {d T_d q M m : Nat}
+    (hper : ∀ n, T_d ≤ n → fixedLagDiscrepancy a d (n + q) = fixedLagDiscrepancy a d n)
+    (hM_q : M = m * q) :
+    ∀ (j n : Nat), T_d ≤ n →
+      fixedLagXorSum a d (n + M) j = fixedLagXorSum a d n j
+  | 0, _n, _hn => rfl
+  | j + 1, n, hn => by
+      unfold fixedLagXorSum
+      rw [fixedLagXorSum_shift_eq_of_common_multiple hper hM_q j n hn]
+      have hidx : (n + M) + j * d = (n + j * d) + m * q := by omega
+      rw [hidx]
+      have hmul := periodic_mul (f := fixedLagDiscrepancy a d) hper m (n + j * d) (by omega)
+      rw [hmul]
+
+theorem fixed_lag_periodic_discrepancy_implies_period_two_mul
+    {a : Nat → Bool} {d T_d q M k m : Nat}
+    (hper : ∀ n, T_d ≤ n → fixedLagDiscrepancy a d (n + q) = fixedLagDiscrepancy a d n)
+    (hM_d : M = k * d) (hM_q : M = m * q) :
+    ∀ n : Nat, T_d ≤ n → a (n + 2 * M) = a n := by
+  intro n hn
+  have hshift := fixedLagXorSum_shift_eq_of_common_multiple hper hM_q k n hn
+  rw [fixedLagXorSum_telescopes a d k (n + M), fixedLagXorSum_telescopes a d k n, ← hM_d] at hshift
+  have h2M : n + M + M = n + 2 * M := by omega
+  rw [h2M] at hshift
+  revert hshift
+  cases a n <;> cases a (n + M) <;> cases a (n + 2 * M) <;> decide
+
+/-- **Section 3 Proof-Mined Theorem 35ce (`0 sorry`, Constructive, `0 Classical.choice`) — Eventual Periodicity of Fixed-Lag Discrepancy Implies Eventual Periodicity of the Underlying Sequence**:
+    Repairs the methodological discussion of Jen's theorem:
+    If `δ(n) = a(n) ⊕ a(n + d)` at a fixed positive lag `d > 0` is eventually periodic with positive
+    period `q > 0` from onset `T_d`, then `a` itself is eventually periodic from `T_d` with period
+    `2 * (q * d)` (and with period `2 * M` for any positive common multiple `M` of `d` and `q`). -/
+theorem fixed_lag_periodic_discrepancy_implies_period_two_mul_prod
+    {a : Nat → Bool} {d T_d q : Nat}
+    (hper : ∀ n, T_d ≤ n → fixedLagDiscrepancy a d (n + q) = fixedLagDiscrepancy a d n) :
+    ∀ n : Nat, T_d ≤ n → a (n + 2 * (q * d)) = a n :=
+  fixed_lag_periodic_discrepancy_implies_period_two_mul hper rfl (Nat.mul_comm q d)
+
+theorem fixed_lag_periodic_discrepancy_implies_eventuallyPeriodic
+    {a : Nat → Bool} {d : Nat} (hd : 0 < d)
+    (hdisc : EventuallyPeriodic (fixedLagDiscrepancy a d)) :
+    EventuallyPeriodic a := by
+  rcases hdisc with ⟨T_d, q, hq, hper⟩
+  have hpos : 0 < 2 * (q * d) := by
+    have hqd : 0 < q * d := Nat.mul_pos hq hd
+    omega
+  exact ⟨T_d, 2 * (q * d), hpos,
+         fixed_lag_periodic_discrepancy_implies_period_two_mul_prod hper⟩
+
+/-- Fixed-pair temporal discrepancy sequence along spatial column `c`:
+    `pairColDiscrepancy c t u s = cell (t + s) c ⊕ cell (u + s) c`. -/
+def pairColDiscrepancy (c : Int) (t u s : Nat) : Bool :=
+  xor (cell (t + s) c) (cell (u + s) c)
+
+/-- **Section 3 Proof-Mined Theorem 35cf (`0 sorry`, Constructive, `0 Classical.choice`) — Jen Two-Column Exclusion of Eventually Periodic Fixed-Pair Discrepancies in Columns `+1` and `-1` Under `hcenter`**:
+    Combines Theorem 35ce (`fixed_lag_periodic_discrepancy_implies_eventuallyPeriodic`) with Jen's
+    adjacent-column theorem (`Rule30Jen.not_adjacent`):
+    1. (`eventuallyPeriodic_col_of_pairColDiscrepancy_eventuallyPeriodic`): For any column `c : Int`
+       and any fixed pair of times `t < u`, if `pairColDiscrepancy c t u` is `EventuallyPeriodic`,
+       then the actual column `fun n => cell n c` is `EventuallyPeriodic`.
+    2. (`no_fixed_pair_col_plus_one_discrepancy_eventuallyPeriodic_under_hcenter`): Under a `P`-periodic
+       center (`0 < P`), for **every** fixed pair `t < u`, the right-neighbor discrepancy sequence
+       `pairColDiscrepancy 1 t u` is **never eventually periodic** (`¬ EventuallyPeriodic (pairColDiscrepancy 1 t u)`).
+    3. (`no_fixed_pair_col_minus_one_discrepancy_eventuallyPeriodic_under_hcenter`): Under a `P`-periodic
+       center (`0 < P`), for **every** fixed pair `t < u`, the left-neighbor discrepancy sequence
+       `pairColDiscrepancy (-1) t u` is **never eventually periodic** (`¬ EventuallyPeriodic (pairColDiscrepancy (-1) t u)`). -/
+theorem eventuallyPeriodic_col_of_pairColDiscrepancy_eventuallyPeriodic
+    (c : Int) {t u : Nat} (htu : t < u)
+    (hdisc : EventuallyPeriodic (pairColDiscrepancy c t u)) :
+    EventuallyPeriodic (fun n => cell n c) := by
+  rcases hdisc with ⟨S0, q, hq, hper⟩
+  apply fixed_lag_periodic_discrepancy_implies_eventuallyPeriodic (d := u - t) (by omega)
+  refine ⟨t + S0, q, hq, ?_⟩
+  intro n hn
+  have hstep := hper (n - t) (by omega)
+  unfold pairColDiscrepancy at hstep
+  unfold fixedLagDiscrepancy
+  have h1 : t + (n - t + q) = n + q := by omega
+  have h2 : u + (n - t + q) = n + q + (u - t) := by omega
+  have h3 : t + (n - t) = n := by omega
+  have h4 : u + (n - t) = n + (u - t) := by omega
+  rw [h1, h2, h3, h4] at hstep
+  exact hstep
+
+theorem no_fixed_pair_col_plus_one_discrepancy_eventuallyPeriodic_under_hcenter
+    {T P t u : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (htu : t < u) :
+    ¬ EventuallyPeriodic (pairColDiscrepancy 1 t u) := by
+  intro hdisc
+  have hcol1 : EventuallyPeriodic (fun n => cell n ((0 : Int) + 1)) :=
+    eventuallyPeriodic_col_of_pairColDiscrepancy_eventuallyPeriodic 1 htu hdisc
+  have hcol0 : EventuallyPeriodic (fun n => cell n 0) := ⟨T, P, hP, hcenter⟩
+  exact not_adjacent 0 hcol0 hcol1
+
+theorem no_fixed_pair_col_minus_one_discrepancy_eventuallyPeriodic_under_hcenter
+    {T P t u : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (htu : t < u) :
+    ¬ EventuallyPeriodic (pairColDiscrepancy (-1) t u) := by
+  intro hdisc
+  have hcolm1 : EventuallyPeriodic (fun n => cell n (-1)) :=
+    eventuallyPeriodic_col_of_pairColDiscrepancy_eventuallyPeriodic (-1) htu hdisc
+  have hcol0 : EventuallyPeriodic (fun n => cell n ((-1 : Int) + 1)) := ⟨T, P, hP, hcenter⟩
+  exact not_adjacent (-1) hcolm1 hcol0
+
+/-- **Section 3 Proof-Mined Theorem 35cg (`0 sorry`, Constructive, `0 Classical.choice`) — Single-Seed Periodicity Constraint on Center-True Shielding Steps and Zero-Loss Steps per Period**:
+    Uses Jen's theorem on `(column -1, column 0)` (`not_adjacent (-1)`) to prove that under any
+    hypothetical periodic center (`0 < P`, `T ≤ t0`), **no period block `[t0, t0 + P)` can be all-`true`**:
+    1. (`periodic_center_cannot_be_all_true_on_period`): `¬ (∀ r, r < P → cell (t0 + r) 0 = true)`.
+    2. (`cumulativeDiscardCount_add`): Exact additivity of `cumulativeDiscardCount` across concatenated
+       refinement windows `m1 + m2`. -/
+theorem periodic_center_cannot_be_all_true_on_period
+    {T P t0 : Nat} (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht0 : T ≤ t0) :
+    ¬ (∀ r : Nat, r < P → cell (t0 + r) 0 = true) := by
+  intro hall
+  have hconst_true : ∀ t : Nat, t0 ≤ t → cell t 0 = true := by
+    intro t ht
+    have hdiv := Nat.div_add_mod (t - t0) P
+    have hmul := periodic_mul (f := fun s => cell s 0) hcenter
+      ((t - t0) / P) (t0 + (t - t0) % P) (by omega)
+    have hidx : t0 + (t - t0) % P + (t - t0) / P * P = t := by
+      have hcomm := Nat.mul_comm P ((t - t0) / P)
+      omega
+    rw [hidx] at hmul
+    have hmod_lt : (t - t0) % P < P := Nat.mod_lt (t - t0) hP
+    exact hmul.trans (hall ((t - t0) % P) hmod_lt)
+  have hleft_false : ∀ t : Nat, t0 ≤ t → cell t (-1) = false := by
+    intro t ht
+    have hstep := cell_left t 0
+    have h0_next : cell (t + 1) 0 = true := hconst_true (t + 1) (by omega)
+    have h0_curr : cell t 0 = true := hconst_true t ht
+    rw [h0_next, h0_curr] at hstep
+    exact hstep
+  have hper_m1 : EventuallyPeriodic (fun t => cell t (-1)) :=
+    ⟨t0, 1, Nat.one_pos, fun t ht => (hleft_false (t + 1) (by omega)).trans (hleft_false t ht).symm⟩
+  have hper_0 : EventuallyPeriodic (fun t => cell t ((-1 : Int) + 1)) :=
+    ⟨T, P, hP, hcenter⟩
+  exact not_adjacent (-1) hper_m1 hper_0
+
+theorem cumulativeDiscardCount_succ (W m : Nat) (L : List Nat) :
+    cumulativeDiscardCount W (m + 1) L =
+      stepDiscardCount W L + cumulativeDiscardCount (W + 1) m (refinePoolStep W L) := rfl
+
+theorem cumulativeDiscardCount_add :
+    ∀ (m1 m2 W : Nat) (L : List Nat),
+      cumulativeDiscardCount W (m1 + m2) L =
+        cumulativeDiscardCount W m1 L +
+          cumulativeDiscardCount (W + m1) m2 (refinePoolSteps W m1 L)
+  | 0, m2, W, L => by simp [cumulativeDiscardCount, refinePoolSteps]
+  | m1 + 1, m2, W, L => by
+      have ih := cumulativeDiscardCount_add m1 m2 (W + 1) (refinePoolStep W L)
+      have hid1 : (m1 + 1) + m2 = (m1 + m2) + 1 := by omega
+      have hid2 : W + (m1 + 1) = (W + 1) + m1 := by omega
+      rw [hid1, hid2, cumulativeDiscardCount_succ W (m1 + m2) L, cumulativeDiscardCount_succ W m1 L]
+      dsimp [refinePoolSteps]
+      rw [ih, ← Nat.add_assoc]
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §1o. Single-Seed Support Bounds on Step Loss & Explicit Right-Refinement Cost (Theorems 35ch–35ci)
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- **Single-seed light-cone zero law on `poolBit`**:
+    In the single-seed configuration, every candidate time `t ≤ W` lies strictly outside
+    the causal light cone at column `-(W + 1)`, so `poolBit W t = false`. -/
+theorem poolBit_eq_false_of_le_width (W t : Nat) (ht : t ≤ W) :
+    poolBit W t = false := by
+  unfold poolBit
+  exact cell_eq_false_of_lt t (-((W + 1 : Nat) : Int)) (by omega)
+
+/-- **Light-cone bound on the `true`-branch size**:
+    Because every candidate `t ≤ W` has `poolBit W t = false`, every candidate in the
+    `true` filter branch `L.filter (poolBit W)` must lie strictly inside the active
+    light cone `W < t`. Hence the `true`-branch size never exceeds the number of
+    active-cone candidates `(L.filter (fun t => decide (W < t))).length`. -/
+theorem filter_poolBit_true_length_le_activeConeCount (W : Nat) :
+    ∀ (L : List Nat),
+      (L.filter (poolBit W)).length ≤ (L.filter (fun t => decide (W < t))).length
+  | [] => by simp
+  | a :: tl => by
+      have ih := filter_poolBit_true_length_le_activeConeCount W tl
+      by_cases hlt : W < a
+      · have hdec : decide (W < a) = true := decide_eq_true hlt
+        simp only [List.filter, hdec]
+        cases hbit : poolBit W a <;> simp only [List.length] <;> omega
+      · have hle : a ≤ W := by omega
+        have hbit : poolBit W a = false := poolBit_eq_false_of_le_width W a hle
+        have hdec : decide (W < a) = false := decide_eq_false hlt
+        simp only [List.filter, hbit, hdec]
+        exact ih
+
+/-- **Section 3 Proof-Mined Theorem 35ch (`0 sorry`, Constructive, `0 Classical.choice`) — Single-Seed Light-Cone Constraint on Step Discard & Exact Singleton Retention**:
+    Genuine single-seed dynamical constraint on `stepDiscardCount`:
+    1. (`stepDiscardCount_le_activeConeCount`): At any width `W`, the single-step candidate loss
+       `stepDiscardCount W L` is bounded above by the number of surviving candidates whose causal
+       light cone reaches column `-(W + 1)`:
+       `stepDiscardCount W L ≤ (L.filter (fun t => decide (W < t))).length`.
+       In particular, all candidates `t ≤ W` automatically fall into the `false` branch and cannot
+       contribute to the `true` branch.
+    2. (`no_split_and_zero_discard_of_all_le_width`): Whenever all candidates in `L` satisfy `t ≤ W`
+       (i.e. width `W` has passed the pool's causal support), no split can occur
+       (`isActualPoolSplit W L = false`, `poolActuallySplits W L = false`), zero candidates are
+       discarded (`stepDiscardCount W L = 0`), and `refinePoolStep W L = L`.
+    3. (`nonempty_pool_retains_at_least_one` /
+        `concrete_pool_exact_singleton_survival_and_discard_eq_sub_one_under_hcenter`):
+       Every nonempty pool `1 ≤ L.length` retains at least `1` candidate after any number of steps
+       (`1 ≤ (refinePoolSteps W m L).length`, `cumulativeDiscardCount W m L + 1 ≤ L.length`), so
+       under `hcenter` (`0 < P`), the concrete initial pool `L0 := phaseAlignedPool (max T 54) P K`
+       with `1 ≤ K` ends at horizon `U - 25` with **exact singleton survival**:
+       `(refinePoolSteps 0 (U - 25) L0).length = 1` and
+       `cumulativeDiscardCount 0 (U - 25) L0 = K - 1`. -/
+theorem stepDiscardCount_le_filter_true_and_false (W : Nat) (L : List Nat) :
+    stepDiscardCount W L ≤ (L.filter (poolBit W)).length ∧
+    stepDiscardCount W L ≤ (L.filter (fun t => !(poolBit W t))).length := by
+  have hsum := filter_bool_length_sum (poolBit W) L
+  have h1 := (refinePoolStep_length_add_stepDiscardCount W L).1
+  revert h1
+  unfold refinePoolStep
+  cases hcmp : decide ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length)
+  · have hgt : ¬ ((L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length) :=
+      of_decide_eq_false hcmp
+    dsimp
+    intro h1
+    refine ⟨by omega, by omega⟩
+  · have hle : (L.filter (fun t => !(poolBit W t))).length ≤ (L.filter (poolBit W)).length :=
+      of_decide_eq_true hcmp
+    dsimp
+    intro h1
+    refine ⟨by omega, by omega⟩
+
+theorem stepDiscardCount_le_activeConeCount (W : Nat) (L : List Nat) :
+    stepDiscardCount W L ≤ (L.filter (fun t => decide (W < t))).length :=
+  Nat.le_trans (stepDiscardCount_le_filter_true_and_false W L).1
+    (filter_poolBit_true_length_le_activeConeCount W L)
+
+theorem no_split_and_zero_discard_of_all_le_width (W : Nat) (L : List Nat)
+    (hall : ∀ t : Nat, t ∈ L → t ≤ W) :
+    isActualPoolSplit W L = false ∧
+    poolActuallySplits W L = false ∧
+    stepDiscardCount W L = 0 ∧
+    refinePoolStep W L = L := by
+  have hpair : ∀ t u : Nat, t ∈ L → u ∈ L → poolBit W t = poolBit W u := by
+    intro t u ht hu
+    rw [poolBit_eq_false_of_le_width W t (hall t ht),
+        poolBit_eq_false_of_le_width W u (hall u hu)]
+  have hno_act : poolActuallySplits W L = false :=
+    poolActuallySplits_eq_false_of_pairwise_poolBit_eq W L hpair
+  have hno_is : isActualPoolSplit W L = false := hno_act
+  have hdisc : stepDiscardCount W L = 0 :=
+    stepDiscardCount_eq_zero_of_not_isActualPoolSplit W L hno_is
+  have href : refinePoolStep W L = L :=
+    refinePoolStep_eq_self_of_not_isActualPoolSplit W L hno_is
+  exact ⟨hno_is, hno_act, hdisc, href⟩
+
+theorem nonempty_pool_retains_at_least_one :
+    ∀ (m W : Nat) (L : List Nat),
+      1 ≤ L.length →
+      1 ≤ (refinePoolSteps W m L).length ∧
+      cumulativeDiscardCount W m L + 1 ≤ L.length
+  | 0, _W, L, hlen => by
+      simp only [refinePoolSteps, cumulativeDiscardCount, Nat.zero_add]
+      exact ⟨hlen, hlen⟩
+  | m + 1, W, L, hlen => by
+      have hstep := (refinePoolStep_invariants W L).1
+      have h1 : 1 ≤ (refinePoolStep W L).length := by omega
+      have ih := nonempty_pool_retains_at_least_one m (W + 1) (refinePoolStep W L) h1
+      have htele := (cumulativeDiscardCount_telescoping (m + 1) W L).1
+      have hge1 : 1 ≤ (refinePoolSteps W (m + 1) L).length := ih.1
+      refine ⟨hge1, by omega⟩
+
+theorem concrete_pool_exact_singleton_survival_and_discard_eq_sub_one_under_hcenter {T P K : Nat}
+    (hP : 0 < P)
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (hK : 1 ≤ K) :
+    let t0 := max T 54
+    let U := t0 + (K - 1) * P
+    let L0 := phaseAlignedPool t0 P K
+    (refinePoolSteps 0 (U - 25) L0).length = 1 ∧
+    cumulativeDiscardCount 0 (U - 25) L0 + 1 = K ∧
+    cumulativeDiscardCount 0 (U - 25) L0 = K - 1 := by
+  dsimp only
+  have hlen0 : (phaseAlignedPool (max T 54) P K).length = K :=
+    phaseAlignedPool_length (max T 54) P K
+  have hge1 := (nonempty_pool_retains_at_least_one (((max T 54) + (K - 1) * P) - 25) 0
+    (phaseAlignedPool (max T 54) P K) (by omega)).1
+  have hattr := (periodic_center_forces_concrete_pool_almost_total_attrition
+    (T := T) (P := P) hP hcenter K).1
+  have htele := (cumulativeDiscardCount_telescoping
+    (((max T 54) + (K - 1) * P) - 25) 0 (phaseAlignedPool (max T 54) P K)).1
+  have heq1 : (refinePoolSteps 0 (max T 54 + (K - 1) * P - 25) (phaseAlignedPool (max T 54) P K)).length = 1 := by
+    omega
+  have heq2 : cumulativeDiscardCount 0 (max T 54 + (K - 1) * P - 25) (phaseAlignedPool (max T 54) P K) + 1 = K := by
+    omega
+  exact ⟨heq1, heq2, Nat.eq_sub_of_add_eq heq2⟩
+
+/-- Single-step candidate discard count during right-band majority refinement `refineRightPoolStep`:
+    `rightStepDiscardCount W L = |L| - |refineRightPoolStep W L|`. -/
+def rightStepDiscardCount (W : Nat) (L : List Nat) : Nat :=
+  L.length - (refineRightPoolStep W L).length
+
+/-- Cumulative discarded candidates across `m` right-band refinement steps:
+    `D_right = ∑_{j=0}^{m-1} (|R_j| - |R_{j+1}|)`. -/
+def rightCumulativeDiscardCount : Nat → Nat → List Nat → Nat
+  | _W, 0, _L => 0
+  | W, m + 1, L =>
+      rightStepDiscardCount W L + rightCumulativeDiscardCount (W + 1) m (refineRightPoolStep W L)
+
+theorem refineRightPoolStep_length_le (W : Nat) (L : List Nat) :
+    (refineRightPoolStep W L).length ≤ L.length := by
+  have hsum := filter_bool_length_sum (rightPoolBit W) L
+  unfold refineRightPoolStep
+  cases decide ((L.filter (fun t => !(rightPoolBit W t))).length ≤ (L.filter (rightPoolBit W)).length) <;>
+    dsimp <;> omega
+
+theorem rightCumulativeDiscardCount_telescoping :
+    ∀ (m W : Nat) (L : List Nat),
+      (refineRightPoolSteps W m L).length + rightCumulativeDiscardCount W m L = L.length
+  | 0, _W, L => by
+      simp [refineRightPoolSteps, rightCumulativeDiscardCount]
+  | m + 1, W, L => by
+      have hle := refineRightPoolStep_length_le W L
+      have ih := rightCumulativeDiscardCount_telescoping m (W + 1) (refineRightPoolStep W L)
+      unfold refineRightPoolSteps rightCumulativeDiscardCount rightStepDiscardCount
+      omega
+
+/-- **Section 3 Proof-Mined Theorem 35ci (`0 sorry`, Constructive, `0 Classical.choice`) — Explicit Candidate-Loss Accounting for Constructing `RightBandAgree`**:
+    Instead of assuming `RightBandAgree` for free, this theorem constructs a right-band-unanimous
+    subpool `L_right := refineRightPoolSteps W m L` and accounts for the exact candidate loss
+    in both stages:
+    1. **Stage 1 (Constructing `RightBandAgree (W + m)` via `refineRightPoolSteps W m L`)**:
+       Costs `rightCumulativeDiscardCount W m L = L.length - L_right.length` discarded candidates,
+       with majority retention guaranteeing `L.length ≤ 2 ^ m * L_right.length`.
+    2. **Stage 2 (Left-Band Refinement `refinePoolSteps W m L_right` under `hcenter`)**:
+       Once `L_right` is constructed, running `m` steps of left-band refinement `refinePoolSteps W m L_right`
+       incurs **zero** additional splits (`actualSplitCount W m L_right = 0`, `actualBranchCount t0 W m L_right = 0`),
+       **zero** additional candidate discards (`cumulativeDiscardCount W m L_right = 0`), leaves the pool
+       completely unchanged (`refinePoolSteps W m L_right = L_right`), and establishes full two-sided band
+       agreement `RightBandAgree (W + m) t u` for every pair in `L_right`.
+    3. **Combined Two-Stage Survival Criterion**:
+       The total candidate loss across both stages equals the Stage-1 construction cost alone
+       (`rightCumulativeDiscardCount W m L`), so `2 ≤ (refinePoolSteps W m L_right).length` holds
+       if and only if `rightCumulativeDiscardCount W m L + 2 ≤ L.length`. -/
+theorem constructed_rightBandAgree_candidate_loss_accounting {T P t0 : Nat}
+    (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
+    (ht0 : T ≤ t0)
+    (m W : Nat) (L : List Nat)
+    (halign : ∀ t : Nat, t ∈ L → T ≤ t ∧ t % P = t0 % P)
+    (hbandW : ∀ t u : Nat, t ∈ L → u ∈ L → BandAgree W t u)
+    (hrbandW : ∀ t u : Nat, t ∈ L → u ∈ L → RightBandAgree W t u) :
+    let L_right := refineRightPoolSteps W m L
+    L_right.length + rightCumulativeDiscardCount W m L = L.length ∧
+    L.length ≤ 2 ^ m * L_right.length ∧
+    actualSplitCount W m L_right = 0 ∧
+    actualBranchCount t0 W m L_right = 0 ∧
+    cumulativeDiscardCount W m L_right = 0 ∧
+    refinePoolSteps W m L_right = L_right ∧
+    (∀ t u : Nat, t ∈ L_right → u ∈ L_right → RightBandAgree (W + m) t u) ∧
+    (2 ≤ (refinePoolSteps W m L_right).length ↔
+      rightCumulativeDiscardCount W m L + 2 ≤ L.length) := by
+  dsimp only
+  have htele_right := rightCumulativeDiscardCount_telescoping m W L
+  have hinv_right := refineRightPoolSteps_invariants m W L
+  have halign_right : ∀ t : Nat, t ∈ refineRightPoolSteps W m L → T ≤ t ∧ t % P = t0 % P :=
+    fun t ht => halign t (hinv_right.2.1 t ht)
+  have hband_right : ∀ t u : Nat, t ∈ refineRightPoolSteps W m L → u ∈ refineRightPoolSteps W m L →
+      BandAgree W t u :=
+    fun t u ht hu => hbandW t u (hinv_right.2.1 t ht) (hinv_right.2.1 u hu)
+  have hrband_right : ∀ t u : Nat, t ∈ refineRightPoolSteps W m L → u ∈ refineRightPoolSteps W m L →
+      RightBandAgree (W + m) t u :=
+    hinv_right.2.2.2.1 hrbandW
+  have hzero_left :=
+    actualSplitCount_eq_zero_and_pool_unchanged_of_rightBandAgree
+      hcenter ht0 m W (refineRightPoolSteps W m L) halign_right hband_right hrband_right
+  have htele_left := (cumulativeDiscardCount_telescoping m W (refineRightPoolSteps W m L)).1
+  have hdisc_zero : cumulativeDiscardCount W m (refineRightPoolSteps W m L) = 0 := by
+    rw [hzero_left.2.2] at htele_left
+    omega
+  refine ⟨htele_right, hinv_right.1, hzero_left.1, hzero_left.2.1,
+          hdisc_zero, hzero_left.2.2, hrband_right, ?_⟩
+  rw [hzero_left.2.2]
+  exact ⟨fun _ => by omega, fun _ => by omega⟩
+
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- §2. Section 3 Modular Error Connector Manifest (`section3ErrorConnectorManifest`)
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -8737,6 +9480,38 @@ theorem section3ErrorConnectorManifest_counts :
 #print axioms actualSplitCount_eq_zero_and_pool_unchanged_of_rightBandAgree
 #print axioms center_not_eventually_period_ge_three_of_concrete_actualBranchCount_bound
 #print axioms center_not_eventually_period_ge_three_of_concrete_actualSplitCount_bound
+#print axioms refinePoolStep_length_le
+#print axioms refinePoolStep_length_add_stepDiscardCount
+#print axioms stepDiscardCount_eq_zero_of_not_isActualPoolSplit
+#print axioms pos_stepDiscardCount_of_isActualPoolSplit
+#print axioms cumulativeDiscardCount_telescoping
+#print axioms two_le_refinePoolSteps_length_iff_cumulativeDiscardCount_le
+#print axioms cumulativeDiscardCount_le_mul_actualSplitCount_of_step_bound
+#print axioms skewed_retention_survival_witness_64_to_7
+#print axioms adaptiveCumulativeDiscardCount_eq_cumulativeDiscardCount_under_hcenter
+#print axioms concrete_pool_cumulativeDiscardCount_bound_implies_sub25Witness
+#print axioms concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center
+#print axioms center_not_eventually_period_ge_three_of_concrete_cumulativeDiscardCount_bound
+#print axioms periodic_center_forces_concrete_pool_almost_total_attrition
+#print axioms fixedLagXorSum_telescopes
+#print axioms fixedLagXorSum_shift_eq_of_common_multiple
+#print axioms fixed_lag_periodic_discrepancy_implies_period_two_mul
+#print axioms fixed_lag_periodic_discrepancy_implies_period_two_mul_prod
+#print axioms fixed_lag_periodic_discrepancy_implies_eventuallyPeriodic
+#print axioms eventuallyPeriodic_col_of_pairColDiscrepancy_eventuallyPeriodic
+#print axioms no_fixed_pair_col_plus_one_discrepancy_eventuallyPeriodic_under_hcenter
+#print axioms no_fixed_pair_col_minus_one_discrepancy_eventuallyPeriodic_under_hcenter
+#print axioms periodic_center_cannot_be_all_true_on_period
+#print axioms cumulativeDiscardCount_add
+#print axioms poolBit_eq_false_of_le_width
+#print axioms filter_poolBit_true_length_le_activeConeCount
+#print axioms stepDiscardCount_le_activeConeCount
+#print axioms no_split_and_zero_discard_of_all_le_width
+#print axioms nonempty_pool_retains_at_least_one
+#print axioms concrete_pool_exact_singleton_survival_and_discard_eq_sub_one_under_hcenter
+#print axioms refineRightPoolStep_length_le
+#print axioms rightCumulativeDiscardCount_telescoping
+#print axioms constructed_rightBandAgree_candidate_loss_accounting
 #print axioms section3ErrorConnectorManifest_counts
 
 end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches
