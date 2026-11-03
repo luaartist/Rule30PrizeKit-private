@@ -36,8 +36,8 @@ OPEN = not proved.
 | 4 | `exists_covering_period` | **PROVED** | module 10686 / probe | `[propext, Quot.sound]` | 3 |
 | 5 | `eventuallyPeriodic_of_all_residues` | **PROVED** | module 10687 / probe | `[propext, Quot.sound]` | 4, `Nat.div_add_mod`, `Nat.le_div_iff_mul_le`, `Nat.mod_lt` |
 | 6 | `all_residues_iff_eventuallyPeriodic` | **PROVED** | module 10688 / probe | `[propext, Quot.sound]` | 1, 5 |
-| 7 | `center_or_neighbour_iff_false_phases` | **OPEN** | — | — | 6, 2, 35dc, `cell` periodicity |
-| 8 | `false_of_false_phases_decimated` | **OPEN** | — | — | 7, 35dd |
+| 7 | `center_or_neighbour_iff_false_phases` | **PROVED** | module 10764 (35do) | `[propext, Quot.sound]` | 6, 2, 35dc, `center_shifted_false/true` (35dm/35dn) |
+| 8 | `false_of_false_phases_decimated` | **PROVED** | module 10765 (35dp) | `[propext, Quot.sound]` | 7, 35dd |
 | 11 | `determinedByWindow_center` / `_neighbour` | **PROVED** | module 10681–10682 / probe | **0 axioms** | `cell_succ_zero_eq_rule` |
 | 10 | `eventuallyPeriodic_of_residues_uniform` | FALLBACK `sorry` | probe only | `sorryAx` | — |
 | 12 | `windowWeight` invariant target | NOT STATED | — | — | — |
@@ -82,12 +82,13 @@ through 35dd.
 ## Contents
 
 - `README.md` — this ledger.
-- `corrections.md` — the retraction record in full.
-- `extracted_structure.md` — the three pure-mathematics relations taken from an external note (E1
-  fibres, E2 locality radius, E3 additive invariant) and nothing else; only E2 changes content.
-- `failure_log.md` — every compile failure with its exact goal state.
-- `lean_archive/` — archival, not built: standalone copies of the earlier probes whose theorems now
-  live in §1r/§1s/§1t/§1u.
+- `provenance_notes.md` — corrections in full, the three extracted relations (E1–E3), and the
+  complete failure log with each failure's type and fix.
+- `lean_archive/` — archival, not built: standalone copies of earlier probes whose theorems now live
+  in §1r/§1s/§1t/§1u, plus `left_permute_decimation_probe_superseded.lean` — the working probe for
+  items 1–11, retired once its content was transplanted into §1v. It no longer compiles standalone
+  because it re-declares what the module now defines; that is expected, and it is kept for the
+  process record rather than for building.
 - `tools/rule30_subdiag_sim.ps1` — Rule-30 simulator used only to calibrate against already-proved
   closed forms. Cone half-width must satisfy `C ≥ 2·T` or values are silently wrong.
 - `logs/` — moved build logs (`w.out.log`, `w.err.log`) and the §1v build log.
