@@ -51,3 +51,84 @@ diagonal rigidity into a contradiction.
 3. Only then attempt a proof. If it stalls, record the exact goal state here and keep the `sorry`.
 
 Nothing in this folder is imported by the module or the lakefile. It is a window, not a wing.
+
+## Review response (2026-11-03) — three items accepted, one fixed in-flight
+
+An external review raised six points. Status of each.
+
+### 1. "GitHub returned no commit / 404 on the branch" — correct, and it was my gap
+
+Verified locally: `git ls-remote --heads origin` listed only `main`, `chair-ladder-2026-10-23`,
+`delta5-status-note-2026-10-27`, `repair-theorems-171-173`. `git branch -r --contains 992df50` returned
+**empty**. The commits were local only and the branch had never been pushed, so remote inspection was
+impossible. This was a process gap, not a falsification — the plan said "push if remote review is
+intended" and the push was skipped. **Fixed: `seam-exploration` is now pushed.**
+
+### 2. The Sub-25 exclusion — my wording was wrong, the reviewer is right
+
+The paragraph above headed "The structural fact that constrains every candidate" overstated its case
+when it said such a hypothesis "cannot work as a lever". Superseded by:
+
+> A hypothesis `H` implying an object provably non-existent unconditionally is a **valid**
+> architecture: `H ∧ (⊢ ¬∃W)` yields `¬H`. But because the consequent is false with no hypotheses,
+> `H → ∃W` is equivalent to `¬H`, so the implication is **vacuous** and supplies no mechanism.
+> Reintroduce only with a specific new structural argument that constructs the witness, or with a
+> different obstruction that does not route through the Sub-25 tuple.
+
+Proof-theoretic status: not illegitimate, uninformative — "vacuous truth", not "bad reduction". This
+is the **second** time this project made the same error (first: `hObstruct` in `§1p`, conceded the same
+way). The lesson is now recorded twice: *a sufficient condition is not disqualified by having a false
+consequent; it is disqualified only by having no mechanism.*
+
+### 3. H2 is refuted as stated — accepted
+
+The reviewer's counterexample stands and Perplexity confirms it: `b(n) = 1` iff `n` is a perfect square
+is not eventually periodic, yet its `1`-runs have length 1, so `HasArbitraryLongRuns b` is false.
+Hence `e.p.(f) ∨ HasArbitraryLongRuns(f)` is **not** a dichotomy for Boolean sequences; my proxy was
+wrong. The arithmetic is elementary: consecutive square gaps are `2k + 1`, so gaps are unbounded while
+runs stay at length 1.
+
+The correct dichotomy is Morse–Hedlund's contrapositive (confirmed): for a one-sided word over a finite
+alphabet, `e.p.(f) ∨ ∀ n, p(n) > n` with `p` the factor complexity. That is a genuine theorem and the
+right bench entry; the open work then becomes *which branch*, not *whether the dichotomy holds*.
+
+### 4. H4's induced recurrence — derived, and it kills the naive finite-state hope
+
+With a single false phase `r0`, sample `u n = cell (T + r0 + n*P) 1`. Over one period the update of `u`
+is **not** closed on `u`:
+
+- Rule 30 has locality radius `1` per step, so iterating `P` steps gives dependence radius `P`
+  (finite propagation speed / light cone; confirmed).
+- Hence `u (n+1)` depends on the window `{i : |i − 1| ≤ P}` at time `T + r0 + n*P` — columns
+  `1 − P … 1 + P`.
+- Over `n` periods the required window is radius `1 + n*P`.
+
+So the free information is **not** concentrated in one phase: it leaks outward at one column per step,
+exactly as `windowRadius c = |c| + 1` (35de/35df) states. There is no finite memory in this sampling,
+and the naive finite-state argument for the one-free-bit case is dead.
+
+Sharpened question, replacing "make H4 the next deliverable": *does the single-seed evolution impose
+any relation among columns `2 … 1 + P` over one period that closes the recurrence without them?* If
+yes, H4 lives. If no, H4 is a restatement of the original gap.
+
+### 5. Reusable techniques — extraction record required
+
+Accepted without reservation. Repository names are not evidence. Every borrowed technique now needs:
+source (repo, commit, path) · complete statement · which hypotheses the Rule 30 objects satisfy ·
+explicit bridge · residual obligation. Applied to `Lean4-Automata` (root looked like proof-processing
+infrastructure, not a CA theorem library), to `openai-math` (404 at the stated path — needs re-checking
+before any claim), and to the earlier flavour-mathematics note (E1–E3), where only relations stateable
+and checkable as mathematics were kept.
+
+### 6. `sorry`-bearing declarations stay out of the trusted chain
+
+Already true, now explicit: `Hypotheses.lean` is not imported by the module and not in
+`defaultTargets`. Its two `sorry`s verify **elaboration** of the statements, nothing more. The module
+remains `0 sorryAx`, `0 Classical.choice`.
+
+### H2 status after this review
+
+**DEMOTED.** It is not a dichotomy; it is a substantial unproved conjecture whose missing ingredient is
+a Rule-30-specific lemma excluding "nonperiodic with bounded runs". Replacement entry: the
+Morse–Hedlund form `e.p.(f) ∨ ∀ n, p(n) > n`, which is true abstractly, with the open obligation being
+that under `hcenter` the second branch cannot hold.

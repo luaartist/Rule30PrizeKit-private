@@ -52,11 +52,22 @@ theorem one_free_bit_conjecture {T P : Nat} (hP : 1 < P)
     EventuallyPeriodic (fun n => cell n (-1)) := by
   sorry
 
-/-! ### H2 — complexity on a false phase (OPEN, definition first)
+/-! ### H2 — DEMOTED (2026-11-03). Not a dichotomy; a substantial conjecture.
 
-The decimated form of 35do says: column `-1` is e.p. iff `n ↦ cell (T+r+nP) 1` is e.p. on every
-false phase. Morse–Hedlund would close it if one could bound or lower-bound factor complexity there.
-No complexity notion is defined in this project yet, so the definition is the first obligation. -/
+The statement below, `e.p.(f) ∨ HasArbitraryLongRuns(f)`, is **false as a general claim** about Boolean
+sequences. Counterexample (raised in external review, confirmed): `b(n) = 1` iff `n` is a perfect
+square. Then `b` is not eventually periodic, gaps between `1`s are `2k + 1` so unbounded, and yet every
+`1`-run has length 1 — so `HasArbitraryLongRuns b` is false. Consecutive square gaps make the
+nonperiodicity elementary: an eventually periodic sequence with infinitely many `1`s has bounded gaps.
+
+The correct dichotomy is Morse–Hedlund's contrapositive: for a one-sided word over a finite alphabet,
+`EventuallyPeriodic f ∨ ∀ n, 0 < factorCount f n ∧ n < factorCount f n` (i.e. `p(n) > n` throughout).
+That is a theorem, not a conjecture; the open question becomes *which branch*, and under `hcenter` the
+first branch closes the problem, so the obligation is to exclude the second.
+
+Kept below, with `sorry`, only so the wrong form is on record and cannot be re-proposed. `factorCount`
+is not defined in this project yet — that definition is itself the first obligation for the MH form.
+-/
 
 /-- `f` has arbitrarily long runs of `true`. -/
 def HasArbitraryLongRuns (f : Nat → Bool) : Prop :=
