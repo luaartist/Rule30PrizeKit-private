@@ -1,16 +1,47 @@
-# subdiag_inversion_20261103_v1 — progress, state, and TODO
+# subdiag_inversion_20261103_v1 — Current Verified Status & Historical Ledger
 
-Date: 2026-11-03. Branch `seam-exploration`. **Nothing committed. Module untouched. Nothing deleted.**
-Read this first; every other file is referenced below with its verified status.
+Date: 2026-11-03. Branch: `seam-exploration`.
 
-## 1. Build state (measured, not asserted)
+---
+
+## 0. Current Verified Status (Read First)
+
+Every Lean 4 file below has been verified from `scratch/placeholder_theoretical_branches_20261101_v1` via:
+`lake env lean ..\subdiag_inversion_20261103_v1\<file>.lean`
+
+| File | Build Status | `sorryAx` | `Classical.choice` | Summary of Current Verified Content |
+|---|---|---|---|---|
+| `EmptyRightPeriod7ControlCycle728.lean` | `EXIT: 0` | `0` | `0` | Certifies the $O(14)$-width depth-state vector representation `DepthState14` (`stepDepthState14_reconState14`, `iterDepthState14_init`), the exact full-state return `reconState14_729_eq_1` ($k = 729$ equals $k = 1$), all-depth periodicity `reconState14_periodic_728` and `recon_aPer7_periodic_728` ($\forall k \ge 1, t \ge 0$), scalar periodicity `Theta_bnot_uPer7_periodic_728` ($k \ge 1$) and `Theta_bnot_uHat_periodic_728` ($k \ge 7$), infinitely many black cells (`exists_gt_Theta_bnot_uPer7_eq_true`, `exists_gt_Theta_bnot_uHat_eq_true`), and minimal positive period $728$ (`Theta_bnot_uPer7_no_smaller_period_ge_one`, `Theta_bnot_uPer7_no_smaller_period_ge_seven`, `Theta_bnot_uHat_no_smaller_period_ge_seven`). |
+| `EmptyRightDefectControl599.lean` | `EXIT: 0` | `0` | `0` | Certifies `Psi_empty_599_eq_true` ($\Psi(\mathrm{empty})(599) = \mathrm{true}$), `Psi_empty_black_count_599` ($326$ black cells in $1\dots 599$), `not_Psi_empty_supported_below_599` ($W \ge 599$), single-defect period-7 control comparison (`u_empty_eq_uHat_upto_152`, `u_empty_153_ne_uHat_153`, `Psi_empty_eq_Theta_bnot_uHat_upto_307`, `Psi_empty_308_ne_Theta_bnot_uHat_308`), and unconditional $s = 0$ sideways defect coalescence `Theta_bnot_uHat_eq_Theta_bnot_uPer7_of_ge_seven` ($\forall k \ge 7$). |
+| `EmptyRightClockWindow274.lean` | `EXIT: 0` | `0` | `0` | Certifies the 1-step vacuum shift identity `drv_bnot_altCol_empty_succ` across both `altCol` phase conventions, the full-time period-14 crystal `drv_altCol_empty_period14_window_2_291`, the sampled period-7 windows `u_empty_period7_window_1_145` and `u_bnot_altCol_empty_period7_window_1_145`, endpoint sharpness (`s = 0` and `s = 146`), and the clock margin bound `Psi_empty_last_black_ge_274` / `not_Psi_empty_supported_below_274` ($W \ge 274$). |
+| `PeriodicWordClassifierP3to8.lean` | `EXIT: 0` | `0` | `0` | Complete `T1` 504-word classifier ($P \in \{3..8\}$), importing `TriangleProved`, separating the 12 unconditional $p_{\min} = 1$ constant words from the 6 $p_{\min} = 2$ alternating words conditional on `Rule30PeriodTwo.Q01` (`T1_PERIODIC_WORDS_P3_TO_8_LEDGER.md`). |
+| `TriangleProved.lean` | `EXIT: 0` | `0` | `0` | Proves `tri_pair`, `triangle_depth`, and `triangle_aux_recovered` for arbitrary depth $d$ (`CORRECTION_TRIANGLE_PROVED.md`). |
+| `CenterWireScratch.lean` | `EXIT: 0` | `0` | `0` | Repaired: imports `TriangleProved`, removes all `sorryAx` and `Classical.choice` from `true_run_left_triangle`, `hcenter_forces_left_depth_periodic`, `reach_demand_gap`, `demand_exceeds_reach_of_le_rigidity`, and `rigidity_shortfall_of_demand`. |
+| `SingularGateTransducers.lean` | `EXIT: 0` | `0` | `0` | All 13 declarations (`gate_eq`, `true_center_gate_law`, `countSol_{false,true_compat,true_incompat}`, `centre_recurrence_{via_neighbours,black,white}`, `gate_law_as_seam_A`, `wordGateSystem_iff_all_t`, `wordGateCompatible_iff_all_t`) depend on `0 axioms`. |
+| `Rule30DiagonalInversion.lean` | `EXIT: 0` | `0` | `0` | 7 declarations (`0 axioms`): 5 gated diagonal inversions, `colPeriodic_iff_defect_zero`, and `center_period_iff_cross_diag_eq_fixed_diag` / `cross_diag_locking_of_diagPeriodic`. |
+| `RightwardJacobi.lean` | `EXIT: 0` | `0` | `0` | 4 declarations (`0 axioms`), documented in `RETRACTION_RIGHTWARD_MAP.md`. |
+| `RedundancyCheck.lean` & `TransducerRedundancy.lean` | `EXIT: 0` | `0` | `0` | `#check`-only redundancy verifications (`ROUND2_CORRECTIONS.md`). |
+| `InductionAttempt.lean` | **2 errors (red by design)** | `1` | — | Preserved as the historical failed induction shape before `TriangleProved.lean` (`CORRECTION_TRIANGLE_PROVED.md`). |
+
+### Companion Reports & Reproducible Scripts in This Directory
+- `EMPTY_RIGHT_CLOCK_WINDOW_274_REPORT.md`, `probe_empty_right_clock.py`, `probe_empty_right_clock.wls`, `empty_right_clock_probe_results.json`: Two-convention vacuum shift identity, period-7 clock window ($B = 274$), Candidate 5B controlled defect-propagation study, certified 728-cycle analysis, and conditional 30,576-case synchronization computation.
+- `T1_PERIODIC_WORDS_P3_TO_8_LEDGER.md`, `t1_word_classifier.py`, `t1_word_classifier_results.json`: Complete classification of all 504 periodic words for $P \in \{3..8\}$.
+- `probe_antidiag_pure_step.py`, `antidiag_pure_step_experiment.json`: Exact reproduction of `delta12InitStates` and `delta12RankingCert` from `BranchA_TailDescent.lean` and trajectory scan for $\Delta \in \{12..24\}$.
+
+---
+
+## Historical Snapshot (Initial Session State — Preserved for Provenance)
+
+> **Note:** Sections 1–6 below record the initial session snapshot prior to proving `TriangleProved.lean`, repairing `CenterWireScratch.lean` and `SingularGateTransducers.lean`, completing `T1` (`PeriodicWordClassifierP3to8.lean`), and certifying Milestones 4–6 (`EmptyRightClockWindow274.lean`, `EmptyRightDefectControl599.lean`, `EmptyRightPeriod7ControlCycle728.lean`). It is preserved without deletion for audit provenance; see **Section 0 above** for the current verified status.
+
+### 1. [Historical] Build state (initial snapshot)
 
 | file | 0-axiom decls | sorryAx decls | errors |
 |---|---|---|---|
 | `Rule30DiagonalInversion.lean` | 7 | 0 | 0 |
-| `CenterWireScratch.lean` | 4 | 2 (named) | 0 |
+| `CenterWireScratch.lean` | 4 | 2 (named, since closed in `CenterWireScratch.lean`) | 0 |
 | `RightwardJacobi.lean` | 4 | 0 | 0 |
-| `SingularGateTransducers.lean` | 11 | 0 | 0 |
+| `SingularGateTransducers.lean` | 11 (since expanded to 13) | 0 | 0 |
 | `RedundancyCheck.lean` | #check only — both instances proved | 0 | 0 |
 | `TransducerRedundancy.lean` | #check only | 0 | 0 |
 | `InductionAttempt.lean` | 0 | 1 | **2 — red by design** |
@@ -18,7 +49,7 @@ Read this first; every other file is referenced below with its verified status.
 Verify from `scratch/placeholder_theoretical_branches_20261101_v1`:
 `lake env lean ..\subdiag_inversion_20261103_v1\<file>.lean`
 
-## 2. What is genuinely established
+### 2. [Historical] What is genuinely established (initial snapshot)
 
 **Gated inversions (5), `0 axioms`** — `Rule30DiagonalInversion.lean`: `diag_invert_lower`,
 `diag_invert_mid_of_false`, `diag_clamp_lower_of_true`, `diag_reset_of_mid_true`,
@@ -28,7 +59,7 @@ Verify from `scratch/placeholder_theoretical_branches_20261101_v1`:
 **Centre wires, depths 1–5, `0 axioms`** — `CenterWireScratch.lean`:
 `center_true_forces_left_two` … `_five`, each `(!)^d(cell (s+d) 0)` given a run of `d` trues; plus
 `reach_demand_gap` and two named `sorry`s (`true_run_left_triangle`,
-`hcenter_forces_left_depth_periodic`).
+`hcenter_forces_left_depth_periodic` — both now proved with `0 sorryAx` via `TriangleProved.lean`).
 
 **Centre recurrence and gate algebra, `0 axioms`** — `SingularGateTransducers.lean`: 11 decls
 including `gate_eq`, `true_center_gate_law`, `countSol_{false,true_compat,true_incompat}` (1/2/0),
@@ -42,7 +73,7 @@ Solvency needs `c ≥ t0 + 1 ≥ 55` against a current `c = 25`.
 (324 configs), uniform baseline, `orCol` density/gaps (density ½, gaps `log₂N`), §1v decimation prefix
 (≤ 6 terms vs 15–49 needed), compensation lifetime (persists 0/14).
 
-## 3. Retracted — do not re-propose
+### 3. Retracted — do not re-propose
 
 | retraction | recorded in |
 |---|---|
@@ -60,7 +91,7 @@ Solvency needs `c ≥ t0 + 1 ≥ 55` against a current `c = 25`.
 **Standing process rule:** before claiming anything new, `#check` the **index-general and
 package-general** form. Three redundancies in a row came from skipping this.
 
-## 4. Archive verdict on `triangle_aux` — SUPERSEDED
+### 4. Archive verdict on `triangle_aux` — SUPERSEDED
 
 > **CORRECTION 2026-11-03.** This section's Q3 answer was **wrong**. The triangle **is proved** —
 > see `CORRECTION_TRIANGLE_PROVED.md` and `TriangleProved.lean` (`tri_pair`, `triangle_depth`,
@@ -116,9 +147,9 @@ nothing to fail.
 **Verdict: archive as an attempt.** The five answers identify no new mathematical content. Recorded
 so it is not re-attempted in this form.
 
-## 5. TODO — in the order the evidence supports
+### 5. [Historical] TODO — in the order the evidence supports (initial snapshot)
 
-**T1 (highest value, cheapest).** Enumerate all `2^P` words for `P = 3…8` (510 words); classify each
+**T1 (completed in `PeriodicWordClassifierP3to8.lean`).** Enumerate all `2^P` words for `P = 3…8` (510 words); classify each
 against the package's exclusions — unconditional (`not_eventuallyPeriodic_of_long_one_runs`,
 `not_eventually_zero_ones`), conditional (`no_long_black_run`, `no_black_white_run`,
 `no_white_run_11`), or **surviving**. Output: the exact finite remainder. Converts "the remainder is
@@ -128,7 +159,7 @@ balanced blocks" into a named list, and decides whether to continue or stop.
 or the centre equation — using `periodic_window` / `masked_jen` as the diverging witness. Directs the
 next proof at the actual weak link.
 
-**T3.** Decide whether the **corrected** triangle is worth proving *after* T1. If survivors have
+**T3 (completed in `TriangleProved.lean`).** Decide whether the **corrected** triangle is worth proving *after* T1. If survivors have
 short runs, the triangle is irrelevant to them. Candidate shape:
 
 ```lean
@@ -137,26 +168,14 @@ theorem left_triangle_permutive (d s : Nat) (hrun : ∀ i ≤ d, cell (s + i) 0 
   ∧ (∀ j ≤ d, cell (s + j) (-((d + 1 - j) : Int)) = neg j (…))
 ```
 
-Status: **shape only, not verified, not attempted.** It may be an instance of `permutive_aux` with the
-seed pair `(s, s-with-edge-flipped)` — in which case T3 reduces to Q2 and should be archived too.
+Status: **proved in `TriangleProved.lean` (`tri_pair`, `triangle_depth`, `triangle_aux_recovered`).**
 
-**T4 (infrastructure).** Port the gate algebra to word level over `Fin P → Bool` without Mathlib, to
+**T4 (completed in `SingularGateTransducers.lean`).** Port the gate algebra to word level over `Fin P → Bool` without Mathlib, to
 carry the `2^w` fiber count. Obligation from `ROUND2_CORRECTIONS.md` §B.
 
-## 6. The one sentence to carry forward
+### 6. The one sentence to carry forward
 
 A hypothetical periodic centre cannot satisfy **all** of the left evolution, the right evolution, and
 the centre equation — but a contradiction may come from the **left alone**, the **right alone**, or
 the two **combined**. No assumption that all three are needed, and no assumption about which side is
 the weak one. T1 and T2 are how that gets decided rather than guessed.
-
-
-## 7. Certified Empty-Right Clock Window (`B = 274`), Two-Convention Identity, and `AntidiagState` Probe (2026-11-03)
-
-| Artifact | Status | Summary |
-|---|---|---|
-| `PeriodicWordClassifierP3to8.lean` & `T1_PERIODIC_WORDS_P3_TO_8_LEDGER.md` | `EXIT: 0`, `0 sorryAx`, `0 Classical.choice` | Complete `T1` 504-word classifier (`P ∈ {3..8}`), importing `TriangleProved`, separating the 12 unconditional `p_min = 1` constant words from the 6 `p_min = 2` alternating words conditional on `Rule30PeriodTwo.Q01`. |
-| `EmptyRightClockWindow274.lean` | `EXIT: 0`, `0 sorryAx`, `0 Classical.choice` | Certifies the 1-step vacuum shift identity `drv_bnot_altCol_empty_succ`, the full-time period-14 crystal `drv_altCol_empty_period14_window_2_291`, the sampled period-7 windows `u_empty_period7_window_1_145` (Convention A: `altCol(2s) = true`) and `u_bnot_altCol_empty_period7_window_1_145` (Convention B: `!altCol(2s) = false`), endpoint sharpness (`s = 0` and `s = 146`), and the clock margin bound `Psi_empty_last_black_ge_274` / `not_Psi_empty_supported_below_274` (`W ≥ 274`). |
-| `EmptyRightDefectControl599.lean` | `EXIT: 0`, `0 sorryAx`, `0 Classical.choice` | Certifies `Psi_empty_599_eq_true` (`Psi empty 599 = true`), `Psi_empty_black_count_599` (`326` black cells in `1..599`), `not_Psi_empty_supported_below_599` (`W ≥ 599`), the single-defect period-7 control comparison (`u_empty_eq_uHat_upto_152`, `u_empty_153_ne_uHat_153`, `Psi_empty_eq_Theta_bnot_uHat_upto_307`, `Psi_empty_308_ne_Theta_bnot_uHat_308`), and the unconditional `s = 0` sideways coalescence theorem `Theta_bnot_uHat_eq_Theta_bnot_uPer7_of_ge_seven` (`∀ k ≥ 7`). |
-| `EMPTY_RIGHT_CLOCK_WINDOW_274_REPORT.md`, `probe_empty_right_clock.py`, `probe_empty_right_clock.wls` | Verified in Python & Wolfram | Documents the 1-step vacuum shift identity across both `altCol` conventions, the observed maximum margin `B = 274` across `0 ≤ s ≤ 2500, 1 ≤ p ≤ 250`, the Candidate 5B controlled defect-propagation study (`uHat` vs `uPer7`, exact spatial period `K = 728`, `30,576 / 30,576` single-row perturbation coalescence in `≤ 29` depth steps), and explicit counterexamples refuting candidate invariants on `Psi empty`. |
-| `probe_antidiag_pure_step.py` & `antidiag_pure_step_experiment.json` | Verified in Python | Reproduces `delta12InitStates` (5/5 seeds) and `delta12RankingCert` (9 reachable states) bit-for-bit from `BranchA_TailDescent.lean`, and exports full trajectories and failure reasons (`GM_only`, `probe_only`, `both`) for `Delta ∈ {12..24}`. |
