@@ -7,10 +7,14 @@ This workstream formalizes the rigorous algebraic, number-theoretic, and finite-
 1. **Dyadic Discrepancy & Scale-to-Scale Residual Algebra ([`CenterFrequencyAnd729Ledger.lean`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/center_frequency_and_729_orbit_20261104_v1/CenterFrequencyAnd729Ledger.lean))**:
    - Proves `scaleResidual_eq_two_mul_ones_excess` and `dyadic_density_increment_identity`: for $T_{n+1} = 4 T_n$, $D_n = 2 A_n - T_n$, and $E_n = D_{n+1} - 4 D_n$, $2(A_{n+1} - 4 A_n) = E_n$ (so $P_{n+1} - P_n = \frac{E_n}{8 T_n}$).
    - Certifies `certified_dyadic_checkpoint_ledger` for $N \in \{16, 64, 256, 1024, 4096, 16384, 65536\}$ with $D_n = [2, 6, 14, -44, -40, 170, 218]$ and $E_n = [-2, -10, -100, 136, 330, -462]$.
+   - *Explicit Scope Distinction*: `certified_dyadic_checkpoint_ledger` certifies the **arithmetic consistency** of the supplied checkpoint table `dyadicCheckpoints` (whose counts were obtained and cross-checked in the computational center-column run); it does not evaluate `Rule30.cell` up to $t = 65536$ inside the Lean kernel.
 2. **Coprimality Period-Minimality (`coprime_389_728`, `no_proper_divisor_of_728_divides_389`)**:
    - Certifies $\gcd(389, 728) = 1$ and proves that no proper divisor $p \mid 728$ ($1 \le p < 728$) satisfies $(728 / p) \mid 389$.
-3. **The Two Distinct `729 = 1 + 728` Structures (`stepDepthState14_zeroState14`, `visited_729_orbit_and_zero_fixed_point_disjoint`)**:
-   - Certifies that `zeroState14 = (0^14, 0^14)` is an exact fixed point of `stepDepthState14`, while the visited orbit from `initState14 = (0^14, aPer7Vec14)` has `1` transient state (`k = 0`) + `728` cycle states (`k = 1..728`) = `729` visited states, and `zeroState14` is **disjoint** from all `729` visited states.
+3. **The Two Distinct `729 = 1 + 728` Structures (`stepDepthState14_zeroState14`, `iterDepthState14_add`, `visited_729_orbit_and_zero_fixed_point_disjoint`)**:
+   - Certifies that `zeroState14 = (0^14, 0^14)` is an exact fixed point of `stepDepthState14`, while from `initState14 = (0^14, aPer7Vec14)`:
+     1. `iterDepthState14 729 = iterDepthState14 1` (return at step $729 = 1 + 728$ to step $1$),
+     2. `initState14 ≠ zeroState14`,
+     3. Every cycle state on $k = 1 \dots 728$ is distinct from `initState14` and `zeroState14`, and for $k = 2 \dots 728$ never returns early to `iterDepthState14 1` (certifying minimal period $728$ from $k = 1$).
 
 ### Files in This Scratch Directory
 - [`CenterFrequencyAnd729Ledger.lean`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/center_frequency_and_729_orbit_20261104_v1/CenterFrequencyAnd729Ledger.lean)

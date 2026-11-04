@@ -207,6 +207,242 @@ theorem recon_two_row_force_black_of_010101 (a : Nat → Bool) (K t : Nat)
     recon_force_black_of_010 a (K + 4) t hk5 hk6 hk7
   exact ⟨⟨hk5, hk6, hk7⟩, hk8⟩
 
+/-! ## Section 4: All-Height Alternating Reset Cascade Induction (`3h -> 4h`) -/
+
+/-- The alternating zero-first bit at 0-based offset `j`:
+    `false` (`0`) for even `j`, `true` (`1`) for odd `j`. -/
+def altBit : Nat → Bool
+  | 0 => false
+  | j + 1 => !(altBit j)
+
+theorem altBit_zero : altBit 0 = false := rfl
+theorem altBit_one : altBit 1 = true := rfl
+theorem altBit_two : altBit 2 = false := rfl
+theorem altBit_three : altBit 3 = true := rfl
+
+theorem altBit_succ (j : Nat) : altBit (j + 1) = !(altBit j) := rfl
+
+theorem altBit_add_two (j : Nat) : altBit (j + 2) = altBit j :=
+  Bool.not_not (altBit j)
+
+theorem altBit_add_four (j : Nat) : altBit (j + 4) = altBit j := by
+  calc
+    altBit (j + 4) = altBit ((j + 2) + 2) := rfl
+    _ = altBit (j + 2) := altBit_add_two (j + 2)
+    _ = altBit j := altBit_add_two j
+
+/-- `HasAltZeroFirst a r K L` holds when row `r` of `recon a` contains the alternating
+    zero-first word `0, 1, 0, 1, ...` of length `L` starting at depth `K + 1`:
+    `∀ j < L, recon a (K + 1 + j) r = altBit j`. -/
+def HasAltZeroFirst (a : Nat → Bool) (r K L : Nat) : Prop :=
+  ∀ j : Nat, j < L → recon a (K + 1 + j) r = altBit j
+
+/-- Base 1-row (`h = 1`, `L = 3`) equivalence: `HasAltZeroFirst a (t + 1) K 3` forces
+    `recon a (K + 4) t = true`. -/
+theorem recon_force_black_of_hasAltZeroFirst_len3 (a : Nat → Bool) (K t : Nat)
+    (h : HasAltZeroFirst a (t + 1) K 3) :
+    recon a (K + 4) t = true := by
+  have h1 : recon a (K + 1) (t + 1) = false := by simpa [altBit] using h 0 (by omega)
+  have h2 : recon a (K + 2) (t + 1) = true := by simpa [altBit] using h 1 (by omega)
+  have h3 : recon a (K + 3) (t + 1) = false := by simpa [altBit] using h 2 (by omega)
+  exact recon_force_black_of_010 a K t h1 h2 h3
+
+/-- **Alternating Continuation Lemma**:
+    For an alternating upper driver of length `L >= 4` on row `t + 1` starting at `K + 1`:
+    - The prefix `0101` at `K + 1 .. K + 4` resets the lower pair at `(K + 4, K + 5)` to `(true, false)`.
+    - Continuing the alternating upper driver keeps the lower adjacent pair alternating:
+      `(recon a (K + 4 + j) t, recon a (K + 5 + j) t) = (!(altBit j), altBit j)` for all `j + 3 < L`. -/
+theorem recon_alt_pair_of_hasAltZeroFirst (a : Nat → Bool) (K t L : Nat)
+    (hL : 4 ≤ L) (hup : HasAltZeroFirst a (t + 1) K L) :
+    ∀ j : Nat, j + 3 < L →
+      recon a (K + 4 + j) t = !(altBit j) ∧
+      recon a (K + 5 + j) t = altBit j
+  | 0, _ => by
+      have h1 : recon a (K + 1) (t + 1) = false := by simpa [altBit] using hup 0 (by omega)
+      have h2 : recon a (K + 2) (t + 1) = true := by simpa [altBit] using hup 1 (by omega)
+      have h3 : recon a (K + 3) (t + 1) = false := by simpa [altBit] using hup 2 (by omega)
+      have h4 : recon a (K + 4) (t + 1) = true := by simpa [altBit] using hup 3 (by omega)
+      simpa [altBit] using recon_reset_of_0101 a K t h1 h2 h3 h4
+  | j + 1, hj => by
+      have ih := recon_alt_pair_of_hasAltZeroFirst a K t L hL hup j (by omega)
+      rcases ih with ⟨ih4, ih5⟩
+      have hfirst : recon a (K + 4 + (j + 1)) t = !(altBit (j + 1)) := by
+        have hk : K + 4 + (j + 1) = K + 5 + j := by omega
+        rw [hk, ih5, altBit_succ, Bool.not_not]
+      refine ⟨hfirst, ?_⟩
+      have hstep := recon_two a (K + 4 + j) t
+      have hk2 : K + 4 + j + 2 = K + 5 + (j + 1) := by omega
+      have hk1 : K + 4 + j + 1 = K + 5 + j := by omega
+      have hup_idx : K + 5 + j = K + 1 + (j + 4) := by omega
+      have hup_val : recon a (K + 5 + j) (t + 1) = altBit j := by
+        rw [hup_idx, hup (j + 4) (by omega), altBit_add_four]
+      rw [hk2, hk1, hup_val, ih5, ih4] at hstep
+      rw [hstep, altBit_succ]
+      cases altBit j <;> rfl
+
+/-- **Single-Row Alternating Reduction Step (`L ↦ L - 3`, `K ↦ K + 4`)**:
+    An alternating zero-first word of length `L >= 4` on row `t + 1` starting at `K + 1`
+    forces an alternating zero-first word of length `L - 3` on row `t` starting at `(K + 4) + 1 = K + 5`. -/
+theorem hasAltZeroFirst_step (a : Nat → Bool) (K t L : Nat)
+    (hL : 4 ≤ L) (hup : HasAltZeroFirst a (t + 1) K L) :
+    HasAltZeroFirst a t (K + 4) (L - 3) := by
+  intro j hj
+  have hpair := recon_alt_pair_of_hasAltZeroFirst a K t L hL hup j (by omega)
+  have hk : (K + 4) + 1 + j = K + 5 + j := by omega
+  rw [hk]
+  exact hpair.2
+
+/-- **All-Height Induction (`m = h - 1`, so height is `m + 1`)**:
+    For every `m : Nat`, an alternating zero-first word of length `3 * (m + 1)` on row
+    `t + (m + 1)` starting at depth `K + 1` forces `recon a (K + 4 * (m + 1)) t = true`. -/
+theorem recon_force_black_of_hasAltZeroFirst_succ (a : Nat → Bool) (t : Nat) :
+    ∀ (m K : Nat),
+      HasAltZeroFirst a (t + (m + 1)) K (3 * (m + 1)) →
+      recon a (K + 4 * (m + 1)) t = true
+  | 0, K, h => by
+      simpa using recon_force_black_of_hasAltZeroFirst_len3 a K t h
+  | m + 1, K, h => by
+      have ht : t + (m + 1 + 1) = (t + (m + 1)) + 1 := by omega
+      have hup : HasAltZeroFirst a ((t + (m + 1)) + 1) K (3 * (m + 2)) := by
+        simpa [ht] using h
+      have hstep := hasAltZeroFirst_step a K (t + (m + 1)) (3 * (m + 2)) (by omega) hup
+      have hlen : 3 * (m + 2) - 3 = 3 * (m + 1) := by omega
+      rw [hlen] at hstep
+      have ih := recon_force_black_of_hasAltZeroFirst_succ a t m (K + 4) hstep
+      have hk : (K + 4) + 4 * (m + 1) = K + 4 * (m + 2) := by omega
+      rw [← hk]
+      exact ih
+
+/-- **All-Height Alternating Reset Cascade Theorem (`3h -> 4h` for all `h >= 1`)**:
+    For every height `h >= 1`, an alternating zero-first driver of length `3 * h` on row `t + h`
+    at depths `K + 1 .. K + 3 * h` forces `recon a (K + 4 * h) t = true`, regardless of the
+    initial two-bit states of all `h` lower rows. -/
+theorem recon_force_black_of_hasAltZeroFirst (a : Nat → Bool) (K t h : Nat)
+    (hh : 1 ≤ h) (halt : HasAltZeroFirst a (t + h) K (3 * h)) :
+    recon a (K + 4 * h) t = true := by
+  have hm : (h - 1) + 1 = h := by omega
+  have halt' : HasAltZeroFirst a (t + ((h - 1) + 1)) K (3 * ((h - 1) + 1)) := by
+    simpa [hm] using halt
+  have hres := recon_force_black_of_hasAltZeroFirst_succ a t (h - 1) K halt'
+  simpa [hm] using hres
+
+/-- Specializing `recon_force_black_of_hasAltZeroFirst` to `t = 0` (`Theta`):
+    an alternating word of length `3 * h` on row `h` forces `Theta f (K + 4 * h) = true`. -/
+theorem Theta_eq_true_of_hasAltZeroFirst (f : Nat → Bool) (K h : Nat)
+    (hh : 1 ≤ h) (halt : HasAltZeroFirst (alt f) h K (3 * h)) :
+    Theta f (K + 4 * h) = true := by
+  show recon (alt f) (K + 4 * h) 0 = true
+  have halt0 : HasAltZeroFirst (alt f) (0 + h) K (3 * h) := by simpa using halt
+  exact recon_force_black_of_hasAltZeroFirst (alt f) K 0 h hh halt0
+
+/-- Specializing to `Psi R = Theta (fun s => !u R s)`:
+    an alternating word of length `3 * h` on row `h` forces `Psi R (K + 4 * h) = true`. -/
+theorem Psi_eq_true_of_hasAltZeroFirst (R : Nat → Bool) (K h : Nat)
+    (hh : 1 ≤ h) (halt : HasAltZeroFirst (alt (fun s => !u R s)) h K (3 * h)) :
+    Psi R (K + 4 * h) = true :=
+  Theta_eq_true_of_hasAltZeroFirst (fun s => !u R s) K h hh halt
+
+/-- **Multi-Row Unbounded Alternating Cascade Criterion for `¬ FinSupp (Psi R)`**:
+    If for every `W : Nat` there exist a height `h >= 1` and depth `K` with `W <= K + 4 * h`
+    such that row `h` has an alternating zero-first word of length `3 * h` at `K + 1 .. K + 3 * h`,
+    then `Psi R` is not finitely supported (`¬ FinSupp (Psi R)`). -/
+theorem not_finSupp_Psi_of_unbounded_multirow_alt_cascade (R : Nat → Bool)
+    (hunb : ∀ W : Nat, ∃ h K : Nat,
+      1 ≤ h ∧ W ≤ K + 4 * h ∧ HasAltZeroFirst (alt (fun s => !u R s)) h K (3 * h)) :
+    ¬ FinSupp (Psi R) := by
+  rintro ⟨W, hW⟩
+  obtain ⟨h, K, hh, hWK, halt⟩ := hunb (W + 1)
+  have htrue : Psi R (K + 4 * h) = true := Psi_eq_true_of_hasAltZeroFirst R K h hh halt
+  have hfalse : Psi R (K + 4 * h) = false := hW (K + 4 * h) (by omega)
+  rw [htrue] at hfalse
+  exact Bool.noConfusion hfalse
+
+/-! ## Section 5: The Second Infinite Reset Family (`0 1^{3m + 1} 0`) -/
+
+/-- After upper driver prefix `0, 1` (`false, true`) at `(K + 1, K + 2)` on row `t + 1`,
+    the lower pair `(recon a (K + 2) t, recon a (K + 3) t)` always consists of two opposite
+    bits (`xor (recon a (K + 2) t) (recon a (K + 3) t) = true`). -/
+theorem recon_opp_after_01 (a : Nat → Bool) (K t : Nat)
+    (h1 : recon a (K + 1) (t + 1) = false)
+    (h2 : recon a (K + 2) (t + 1) = true) :
+    xor (recon a (K + 2) t) (recon a (K + 3) t) = true := by
+  have hstep1 := recon_two a K t
+  have hstep2 := recon_two a (K + 1) t
+  rw [h1] at hstep1
+  rw [h2, hstep1] at hstep2
+  rw [hstep1, hstep2]
+  cases recon a K t <;> cases recon a (K + 1) t <;> rfl
+
+/-- Three consecutive `1`s (`true, true, true`) on row `t + 1` at `(k + 1, k + 2, k + 3)`
+    preserve opposite-bit parity `xor (recon a k t) (recon a (k + 1) t) = true` at `(k + 3, k + 4)`
+    (because `111` acts as the exact 3-cycle `(1,0) -> (0,0) -> (0,1) -> (1,0)`). -/
+theorem recon_step_111_preserves_opp (a : Nat → Bool) (k t : Nat)
+    (hopp : xor (recon a k t) (recon a (k + 1) t) = true)
+    (hu1 : recon a (k + 1) (t + 1) = true)
+    (hu2 : recon a (k + 2) (t + 1) = true)
+    (hu3 : recon a (k + 3) (t + 1) = true) :
+    xor (recon a (k + 3) t) (recon a (k + 4) t) = true := by
+  have hs1 := recon_two a k t
+  have hs2 := recon_two a (k + 1) t
+  have hs3 := recon_two a (k + 2) t
+  rw [hu1] at hs1
+  rw [hu2, hs1] at hs2
+  rw [hu3, hs2, hs1] at hs3
+  rw [hs2, hs3]
+  cases h0 : recon a k t <;> cases h1 : recon a (k + 1) t <;> simp_all
+
+/-- Predicate for the reset word `0 1^{3m + 1} 0` on row `t + 1` starting at `K + 1`:
+    - `recon a (K + 1) (t + 1) = false`,
+    - `recon a (K + 2 + j) (t + 1) = true` for all `j < 3 * m + 1`,
+    - `recon a (K + 3 * m + 3) (t + 1) = false`. -/
+def HasZeroOnes3m1Zero (a : Nat → Bool) (r K m : Nat) : Prop :=
+  recon a (K + 1) r = false ∧
+  (∀ j : Nat, j < 3 * m + 1 → recon a (K + 2 + j) r = true) ∧
+  recon a (K + 3 * m + 3) r = false
+
+theorem recon_opp_after_01_and_3m_ones (a : Nat → Bool) (K t : Nat)
+    (h0 : recon a (K + 1) (t + 1) = false) :
+    ∀ m : Nat,
+      (∀ j : Nat, j < 3 * m + 1 → recon a (K + 2 + j) (t + 1) = true) →
+      xor (recon a (K + 3 * m + 2) t) (recon a (K + 3 * m + 3) t) = true
+  | 0, hones => by
+      have h1 : recon a (K + 2) (t + 1) = true := hones 0 (by omega)
+      simpa using recon_opp_after_01 a K t h0 h1
+  | m + 1, hones => by
+      have ih := recon_opp_after_01_and_3m_ones a K t h0 m (fun j hj => hones j (by omega))
+      have hu1 : recon a ((K + 3 * m + 2) + 1) (t + 1) = true := by
+        have hk : (K + 3 * m + 2) + 1 = K + 2 + (3 * m + 1) := by omega
+        rw [hk]
+        exact hones (3 * m + 1) (by omega)
+      have hu2 : recon a ((K + 3 * m + 2) + 2) (t + 1) = true := by
+        have hk : (K + 3 * m + 2) + 2 = K + 2 + (3 * m + 2) := by omega
+        rw [hk]
+        exact hones (3 * m + 2) (by omega)
+      have hu3 : recon a ((K + 3 * m + 2) + 3) (t + 1) = true := by
+        have hk : (K + 3 * m + 2) + 3 = K + 2 + (3 * m + 3) := by omega
+        rw [hk]
+        exact hones (3 * m + 3) (by omega)
+      have hstep := recon_step_111_preserves_opp a (K + 3 * m + 2) t ih hu1 hu2 hu3
+      have hk3 : (K + 3 * m + 2) + 3 = K + 3 * (m + 1) + 2 := by omega
+      have hk4 : (K + 3 * m + 2) + 4 = K + 3 * (m + 1) + 3 := by omega
+      rw [hk3, hk4] at hstep
+      exact hstep
+
+/-- **Universal `0 1^{3m + 1} 0` Black-Forcing Theorem (`m = 0` is `010`, `m = 1` is `011110`, etc.)**:
+    For every `m : Nat`, if row `t + 1` has `0 1^{3m + 1} 0` starting at `K + 1`, then
+    `recon a (K + 3 * m + 4) t = true` unconditionally. -/
+theorem recon_force_black_of_0_ones3m1_0 (a : Nat → Bool) (K t m : Nat)
+    (hw : HasZeroOnes3m1Zero a (t + 1) K m) :
+    recon a (K + 3 * m + 4) t = true := by
+  rcases hw with ⟨h0, hones, hlast⟩
+  have hopp := recon_opp_after_01_and_3m_ones a K t h0 m hones
+  have hstep := recon_two a (K + 3 * m + 2) t
+  have hk2 : (K + 3 * m + 2) + 2 = K + 3 * m + 4 := by omega
+  have hk1 : (K + 3 * m + 2) + 1 = K + 3 * m + 3 := by omega
+  rw [hk2, hk1, hlast] at hstep
+  rw [hstep]
+  cases hA : recon a (K + 3 * m + 2) t <;> cases hB : recon a (K + 3 * m + 3) t <;> simp_all
+
 #print axioms force_black_010
 #print axioms reset_0100
 #print axioms reset_0101
@@ -219,5 +455,12 @@ theorem recon_two_row_force_black_of_010101 (a : Nat → Bool) (K t : Nat)
 #print axioms Psi_eq_true_of_hasRow1Reset010
 #print axioms not_finSupp_Psi_of_unbounded_row1_010
 #print axioms recon_two_row_force_black_of_010101
+#print axioms recon_alt_pair_of_hasAltZeroFirst
+#print axioms hasAltZeroFirst_step
+#print axioms recon_force_black_of_hasAltZeroFirst
+#print axioms Theta_eq_true_of_hasAltZeroFirst
+#print axioms Psi_eq_true_of_hasAltZeroFirst
+#print axioms not_finSupp_Psi_of_unbounded_multirow_alt_cascade
+#print axioms recon_force_black_of_0_ones3m1_0
 
 end Ruliology.SidewaysResetWords

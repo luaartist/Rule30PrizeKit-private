@@ -10,17 +10,22 @@ Certifies in Lean 4 (`0 sorryAx`, `0 Classical.choice`):
    $E_n = D_{n+1} - 4 D_n$, proves the exact integer identity
    $$2 (A_{n+1} - 4 A_n) = E_n$$
    (which is the exact clearing-denominators form of $P_{n+1} - P_n = \frac{E_n}{8 T_n}$), and
-   certifies the checkpoint ledger from `actual_rule30_center_frequency_check.csv` ($N = 16 \dots 65536$).
+   certifies the **arithmetic consistency** of the checkpoint ledger from
+   `actual_rule30_center_frequency_check.csv` ($N = 16 \dots 65536$).
+   *(Scope note: `certified_dyadic_checkpoint_ledger` verifies the discrepancy and residual identities
+   on the literal checkpoint table `(N, A_N, D_N)` whose counts were obtained and cross-checked in the
+   computational center-column run; it does not evaluate `Rule30.cell` up to $t = 65536$ inside the
+   Lean kernel.)*
 2. **Coprimality Route to Minimal Period $728$ (`coprime_389_728`, `no_proper_divisor_of_728_divides_389`)**:
    Since the 728-periodic control $\Theta(\neg u_{\mathrm{per7}})$ has $389$ ones per $728$-block and
    $\gcd(389, 728) = 1$, no proper divisor $p \mid 728$ ($1 \le p < 728$) can have $(728 / p) \mid 389$.
 3. **The Two `729 = 1 + 728` Structures (`729_728_exploratory_research_note.md`)**:
    - Under the zero upper driver $0^{14}$, `zeroState14 = (0^14, 0^14)` is an exact fixed point
-     (`stepZeroDriver14 zeroState14 = zeroState14`).
-   - Under the periodic reference driver `aPer7Vec14`, the visited orbit for $k = 0 \dots 728$ consists of
-     `1` transient state (`k = 0`) + `728` cycle states (`k = 1 .. 728`) = `729` distinct states,
-     and `zeroState14` is **never visited** on `k = 0 .. 728` (`zeroState14_not_in_visited_729`).
--/
+     (`stepDepthState14 zeroState14 = zeroState14`).
+   - Under the periodic reference driver `aPer7Vec14`, the trajectory starting at `initState14` (`k = 0`)
+     enters `iterDepthState14 1` (`k = 1`), returns to `iterDepthState14 1` at `k = 729` (`729 = 1 + 728`),
+     has no early return to `iterDepthState14 1` on `k = 2 .. 728` (minimal period `728`), and never visits
+     `initState14` on `k = 1 .. 728` or `zeroState14` on `k = 0 .. 728`. -/
 
 namespace Ruliology.CenterFrequencyAnd729Ledger
 
@@ -64,9 +69,11 @@ def dyadicCheckpoints : List (Int × Int × Int) :=
 def expectedScaleResiduals : List Int :=
   [-2, -10, -100, 136, 330, -462]
 
-/-- **Certified Dyadic Checkpoint & Residual Ledger (`0 sorryAx`, `0 Classical.choice`)**:
-    Verifies `D_n = 2 * A_n - T_n` at all 7 dyadic checkpoints `N = 16 .. 65536` and
-    `E_n = D_{n+1} - 4 * D_n = [-2, -10, -100, 136, 330, -462]`. -/
+/-- **Certified Dyadic Checkpoint & Residual Arithmetic Ledger (`0 sorryAx`, `0 Classical.choice`)**:
+    Verifies the arithmetic identities `D_n = 2 * A_n - T_n` at all 7 supplied checkpoints
+    `N = 16 .. 65536` and `E_n = D_{n+1} - 4 * D_n = [-2, -10, -100, 136, 330, -462]`.
+    (Scope note: certifies arithmetic consistency of the checkpoint table `dyadicCheckpoints`,
+    not an in-kernel evaluation of `Rule30.cell` up to `65536`.) -/
 theorem certified_dyadic_checkpoint_ledger :
     (dyadicCheckpoints.all (fun (T, A, D) => decide (discrepancy T A = D))) = true ∧
     [ scaleResidual 16 9 35,
@@ -122,14 +129,32 @@ def iterDepthState14 : Nat → DepthState14
   | 0 => initState14
   | k + 1 => stepDepthState14 (iterDepthState14 k)
 
-/-- Single-pass `O(n)` orbit scan checking that every visited state stays distinct from
-    both `initState14` and `zeroState14`. -/
-def checkCycleDisjointAux : Nat → DepthState14 → Bool
-  | 0, _ => true
-  | n + 1, st =>
+/-- Iterate `stepDepthState14` `d` times from an arbitrary state `st`. -/
+def iterStep14 : Nat → DepthState14 → DepthState14
+  | 0, st => st
+  | d + 1, st => stepDepthState14 (iterStep14 d st)
+
+/-- Deterministic shift law: `iterDepthState14 (k + d) = iterStep14 d (iterDepthState14 k)`. -/
+theorem iterDepthState14_add (k : Nat) :
+    ∀ d : Nat, iterDepthState14 (k + d) = iterStep14 d (iterDepthState14 k)
+  | 0 => rfl
+  | d + 1 => by
+      have hk : k + (d + 1) = (k + d) + 1 := by omega
+      rw [hk, iterDepthState14, iterDepthState14_add k d, iterStep14]
+
+/-- Single-pass `O(n)` orbit scan checking that:
+    1. Every visited state along the `728`-step cycle (`k = 1 .. 728`) is distinct from both
+       `initState14` (`k = 0`) and `zeroState14`, and
+    2. Every intermediate cycle state after `k = 1` (`k = 2 .. 728`, where `isFirst = false`) is
+       distinct from `st1 = iterDepthState14 1` (certifying no early return to `iterDepthState14 1`
+       before `k = 729`). -/
+def checkCycleDisjointAux (st1 : DepthState14) : Nat → Bool → DepthState14 → Bool
+  | 0, _, _ => true
+  | n + 1, isFirst, st =>
       decide (st ≠ initState14) &&
       decide (st ≠ zeroState14) &&
-      checkCycleDisjointAux n (stepDepthState14 st)
+      (isFirst || decide (st ≠ st1)) &&
+      checkCycleDisjointAux st1 n false (stepDepthState14 st)
 
 /-- **Fixed-Point Theorem (`0 sorryAx`, `0 Classical.choice`)**:
     `zeroState14 = (0^14, 0^14)` is an exact fixed point of `stepDepthState14`. -/
@@ -137,15 +162,16 @@ theorem stepDepthState14_zeroState14 :
     stepDepthState14 zeroState14 = zeroState14 := by
   decide
 
-/-- **Orbit Structure Theorem (`729 = 1 transient + 728 cycle`, `zeroState14` not visited)**:
-    1. `iterDepthState14 729 = iterDepthState14 1` (the `728`-cycle closes at `k = 729`),
+/-- **Orbit Return, No-Early-Return (Minimal Period 728), and Fixed-Point Disjointness Theorem**:
+    1. `iterDepthState14 729 = iterDepthState14 1` (the `728`-step cycle closes at `k = 729`),
     2. `initState14 ≠ zeroState14`,
-    3. Every state along the `728`-cycle (`k = 1 .. 728`) is distinct from both `initState14`
-       and `zeroState14`. -/
+    3. Across all 728 cycle steps (`k = 1 .. 728`), every visited state is distinct from
+       `initState14` and `zeroState14`, and for `k = 2 .. 728` never returns early to
+       `iterDepthState14 1`. -/
 theorem visited_729_orbit_and_zero_fixed_point_disjoint :
     iterDepthState14 729 = iterDepthState14 1 ∧
     initState14 ≠ zeroState14 ∧
-    checkCycleDisjointAux 728 (iterDepthState14 1) = true := by
+    checkCycleDisjointAux (iterDepthState14 1) 728 true (iterDepthState14 1) = true := by
   decide
 
 #print axioms scaleResidual_eq_two_mul_ones_excess
@@ -153,6 +179,7 @@ theorem visited_729_orbit_and_zero_fixed_point_disjoint :
 #print axioms certified_dyadic_checkpoint_ledger
 #print axioms coprime_389_728
 #print axioms no_proper_divisor_of_728_divides_389
+#print axioms iterDepthState14_add
 #print axioms stepDepthState14_zeroState14
 #print axioms visited_729_orbit_and_zero_fixed_point_disjoint
 

@@ -204,13 +204,14 @@ def main(
     target_list = [t.strip() for t in targets.split(",") if t.strip()] if targets else [target]
     if len(target_list) == 1:
         t = target_list[0]
-        print(f"Launching Modal Lean 4 job (64 GB RAM = {memory_mb} MB, {threads} vCPUs) for {t}...")
+        print(f"Launching Modal Lean 4 job (64 GB RAM = {memory_mb} MB, {threads} vCPUs) for {t}...", flush=True)
         results = [run_lean_on_modal.remote(target=t, memory_mb=memory_mb, threads=threads)]
     else:
         print(
             f"Launching {len(target_list)} parallel Modal Lean 4 jobs "
             f"({len(target_list)}x 64 GB RAM = {len(target_list) * 64} GB total, "
-            f"{len(target_list) * threads} total vCPUs)..."
+            f"{len(target_list) * threads} total vCPUs)...",
+            flush=True,
         )
         results = list(
             run_lean_on_modal.map(
@@ -223,7 +224,8 @@ def main(
     for res in results:
         print(
             f"=== TARGET: {res['target']} | EXIT:{res['exit_code']} | LEAN_SEC:{res['lean_sec']} "
-            f"| RAM:{res['memory_mb']}MB | CPU:{res['cpu_cores']} ==="
+            f"| RAM:{res['memory_mb']}MB | CPU:{res['cpu_cores']} ===",
+            flush=True,
         )
         if res["stdout"]:
             sys.stdout.buffer.write(res["stdout"].encode("utf-8", errors="replace") + b"\n")
