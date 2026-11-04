@@ -52,61 +52,30 @@ theorem one_free_bit_conjecture {T P : Nat} (hP : 1 < P)
     EventuallyPeriodic (fun n => cell n (-1)) := by
   sorry
 
-/-! ### H2 — Right-special factor port (`WordsAutomata.lean:434–488`) & demoted run-length form
-
-#### Constructive (`[propext]`, `0 Classical.choice`) port from `equivalents/Rule30Equivalents/WordsAutomata.lean`
-
-- **Source**: `equivalents/Rule30Equivalents/WordsAutomata.lean`, lines 434–468 (`65f9faf`).
-- **Why this replaces `factorCount` / `Set.ncard`**: `WordsAutomata.lean` already states the
-  Morse–Hedlund right-extension criterion purely in `List Bool` and `Prop` (`OccursThen`,
-  `RightSpecial`). The only source of `Classical.choice` in `determined_of_not_rightSpecial`
-  (line 451) was `by_contra hne` placed before the `Bool` case-split `cases b (i + n) <;> cases b (i' + n)`.
-  Case-splitting the two `Bool` values first eliminates `by_contra` and yields a choice-free
-  determinism lemma (`occursThen_ofFn`, `determined_of_not_rightSpecial`, and
-  `predictiveWindow_of_not_rightSpecial` all land at `[propext]` only — `0 sorryAx`,
-  `0 Classical.choice`, `0 Quot.sound`), now promoted byte-identically from bench commit `861c4e0`
-  into `§1w` (`Theorems 35dq–35du`) of `ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean`. -/
-
-/-- Forward closure lemma (`WordsAutomata.lean:474–477` + `Rule30PredictiveWindow.lean:43`):
-    if no word of length `n` is right-special in `b`, then `b` is eventually periodic.
-    (Kept on the bench because `eventuallyPeriodic_of_predictive_window` uses `Rule30Jen.pigeonhole`,
-    which touches `Classical.byContradiction`.) -/
-theorem eventuallyPeriodic_of_not_rightSpecial {b : Nat → Bool} {n : Nat}
-    (h : ¬ ∃ w : List Bool, w.length = n ∧ RightSpecial b w) :
-    EventuallyPeriodic b :=
-  eventuallyPeriodic_of_predictive_window (predictiveWindow_of_not_rightSpecial h)
-
-/-- Classical biconditional on display (`sorry` here; proved with Mathlib/`Set.ncard` at
-    `equivalents/Rule30Equivalents/WordsAutomata.lean:471`):
-    `b` is not eventually periodic iff it has a right-special factor of every length. -/
-theorem not_eventuallyPeriodic_iff_rightSpecial_bench (b : Nat → Bool) :
-    ¬ EventuallyPeriodic b ↔ ∀ n, ∃ w : List Bool, w.length = n ∧ RightSpecial b w := by
-  sorry
-
-/-- H2 (restated in true Morse–Hedlund / `RightSpecial` form): on any false phase `r < P`,
-    if the decimated column `+1` has a word length `n` with no right-special factor, it is
-    eventually periodic (proved above). Conversely, if it is not eventually periodic, it has a
-    right-special factor of every length `n` (classical `WordsAutomata.lean:471`). -/
-theorem false_phase_rightSpecial_dichotomy {T P r : Nat} (hP : 0 < P) (hr : r < P)
-    (hcenter : ∀ s, T ≤ s → cell (s + P) 0 = cell s 0)
-    (hc : cell (T + r) 0 = false) :
-    EventuallyPeriodic (fun n => cell (T + r + n * P) 1) ∨
-      ∀ n, ∃ w : List Bool, w.length = n ∧
-        RightSpecial (fun m => cell (T + r + m * P) 1) w := by
-  sorry
-
-/-! #### Demoted H2 run-length proxy (kept on record so it is not re-proposed)
+/-! ### H2 — DEMOTED (2026-11-03). Not a dichotomy; a substantial conjecture.
 
 The statement below, `e.p.(f) ∨ HasArbitraryLongRuns(f)`, is **false as a general claim** about Boolean
 sequences. Counterexample (raised in external review, confirmed): `b(n) = 1` iff `n` is a perfect
 square. Then `b` is not eventually periodic, gaps between `1`s are `2k + 1` so unbounded, and yet every
-`1`-run has length 1 — so `HasArbitraryLongRuns b` is false. -/
+`1`-run has length 1 — so `HasArbitraryLongRuns b` is false. Consecutive square gaps make the
+nonperiodicity elementary: an eventually periodic sequence with infinitely many `1`s has bounded gaps.
+
+The correct dichotomy is Morse–Hedlund's contrapositive: for a one-sided word over a finite alphabet,
+`EventuallyPeriodic f ∨ ∀ n, 0 < factorCount f n ∧ n < factorCount f n` (i.e. `p(n) > n` throughout).
+That is a theorem, not a conjecture; the open question becomes *which branch*, and under `hcenter` the
+first branch closes the problem, so the obligation is to exclude the second.
+
+Kept below, with `sorry`, only so the wrong form is on record and cannot be re-proposed. `factorCount`
+is not defined in this project yet — that definition is itself the first obligation for the MH form.
+-/
 
 /-- `f` has arbitrarily long runs of `true`. -/
 def HasArbitraryLongRuns (f : Nat → Bool) : Prop :=
   ∀ k : Nat, ∃ n : Nat, ∀ i : Nat, i < k → f (n + i) = true
 
-/-- DEMOTED (refuted for general `f : Nat → Bool` by the indicator of squares). -/
+/-- H2, stated as an implication rather than a conjecture: on a false phase, the decimated column `+1`
+    either is eventually periodic, or it has arbitrarily long true runs. The first branch closes the
+    problem through 35do; the second is where a complexity argument would have to live. -/
 theorem false_phase_dichotomy {T P r : Nat} (hP : 0 < P) (hr : r < P)
     (hcenter : ∀ s, T ≤ s → cell (s + P) 0 = cell s 0)
     (hc : cell (T + r) 0 = false) :
@@ -133,5 +102,3 @@ theorem rank_route_would_close (h : RankObstruction) :
 
 "The locality radius of some column is bounded" is false: 35de/35df give radius `|c| + 1`, and the
 radius is unbounded away from the centre. Kept as a comment, not as a live hypothesis. -/
-
-end Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches

@@ -144,31 +144,3 @@ in the Extraction Record table above.
 Already true, now explicit: `Hypotheses.lean` is not imported by the module and not in
 `defaultTargets`. Its `sorry`s verify **elaboration** of the bench statements, nothing more. The module
 remains `0 sorryAx`, `0 Classical.choice`.
-
----
-
-## Bench additions (2026-11-03) — from the survivor-evolution trace
-
-Fourteen configurations of `refinePoolSteps 0 W (phaseAlignedPool t0 P K)` were traced step by step and independently replicated 14/14 (see `../slack_horizon_sharpness_20261103_v1/AUDIT.md` §A6). Three bench items follow, two of them refutations.
-
-| id | hypothesis / framing | status | kill criterion |
-|---|---|---|---|
-| **H6** | the pool theorems' horizon `U − 25` is the scale at which the behaviour lives | **REFUTED as framing** (observational) | collapse at `first_1_W ∈ [2,8]` vs horizon `[38,113]`; pool is a singleton 30–105 columns early. Any pool theorem must state its width relative to the **collapse width**, not to `U − 25` |
-| **H7** | survival favours the most recent candidate, so a survivor law could key on `U` | **REFUTED** | `u = U` in only **5/14**; deficit `0…36`; row 1's survivor is `60`, third of four. `slack_horizon_at_k_eq_P_forces_u_eq_U` is vacuous here (only one survivor). A survivor law must key on the seam bits, not on pool position |
-| **H8** | a survivor theorem can be stated today | **BLOCKED: vocabulary, not mathematics** | the module defines none of: *collapse width* (`least W, \|refinePoolSteps 0 W L0\| = 1`), *the survivor* as a function of `(t0,P,K)`, *the deficit* `U − u`. Define these three first; a theorem about an undefined object is a wish |
-
-### Consequence for H4 — the framing must be re-based
-
-H4's "single free phase" picture implicitly assumed the surviving candidate is the recent one, so that the free phase and the surviving time coincide. H7 shows they generally do not: the survivor is decided by `cell(·, −1), cell(·, −2), …` at the candidate times, at width 2–8, and it is the **third of four** in the cleanest case.
-
-So the H4 question — *does the single-seed evolution impose a relation on columns `2 … 1+P` over one period that closes the recurrence on `u_n = cell(T+r+nP, 1)`?* — survives, but it can no longer be motivated by "the free information sits in one phase". It has to be asked on its own terms: `u_n` is one of the two boundary inputs to the seam, and the question is whether its `P`-step update closes.
-
-### What the trace does **not** license
-
-- It does not show the pool route is closed under `hcenter` — these are observations of the real orbit at chosen times, not an infinite-tail periodic centre.
-- It does not show "chaos". The excess over `⌈log₂ K⌉` is 0–5, which is counting plus a little; no entropy claim is supported.
-- It does not show every compression is impossible — only that the *naive* finite-state argument needs a causal window of `1 + nP`.
-
-### New connectors recorded
-
-`EC-HORIZON-DECORATION`, `EC-RECENCY`, `EC-VOCABULARY-GAP`, `EC-SIM-CASE` — consolidated in `../slack_horizon_sharpness_20261103_v1/EC_LEDGER.md`, alongside the pre-existing `EC-DF-1..3`, `EC-POOL-DIRECTION` and `EC-INWARD-BRIDGE`. That ledger is append-only; these entries were added, nothing was rewritten.

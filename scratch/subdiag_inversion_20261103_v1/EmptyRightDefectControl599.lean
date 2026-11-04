@@ -379,7 +379,7 @@ theorem u_empty_153_eq_false : u empty 153 = false := by
   rcases Bool.and_eq_true_iff.mp h2 with ⟨h3, _⟩
   rcases Bool.and_eq_true_iff.mp h3 with ⟨_, h307⟩
   have hEq : emptyCol1Trace600.getD 307 false = false := beq_iff_eq.mp h307
-  rw [emptyCol1Trace600_eq_buildRow, buildRow_getD (fun t => drv altCol empty t 1) 0 600 307 (by omega), Nat.zero_add] at hEq
+  rw [emptyCol1Trace600_eq_buildRow, buildRow_getD _ 0 600 307 (by omega), Nat.zero_add] at hEq
   exact hEq
 
 theorem uHat_153_eq_true : uHat 153 = true := rfl

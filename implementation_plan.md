@@ -1,223 +1,223 @@
 # Implementation Plan
 
 [Overview]
-Correct §1u's two overclaims by proving a residue-class decimation lemma and a corrected iff quantified over **all** false-centre phases, plus the `Prop`-valued bounded merge that makes the iff exact — all while preserving the module's `0 sorryAx` / `0 Classical.choice` hygiene and accumulating every artifact, probe, log and failure into a permanent provenance folder with no deletions.
+Formalise the diagonal-coordinate inversion document — the `D_k(t) = cell(t, k−t)` recurrence, its five gated inversions, the column-`−1` defect recurrence, the cross-diagonal locking identity, and an independent derivation of two-column aperiodicity — as a **standalone, Mathlib-free probe**, and then attempt the speculative Phase 5 (`D_t(t) = 1` clamping-gate exploitation) with `sorry`, accepting an open-ended result.
 
-Scope: one Lean module (`ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean`, currently 10,507 lines, `end` at line 10507), one new scrutinee probe file, one new provenance folder, and an addendum to `SECTION3_STATUS_NOTE_da79745.md`. Context: §1u (lines 10344–10506, committed `7fd880d`) proved `35db`–`35dd` — left-permutivity, the `T`-uniform iff `e.p.(c ∨ r) ↔ e.p.(col −1)`, and its Jen closure. Its header additionally claims a *single-phase* subset form is "strictly weaker", and proposes an empirical test. Both are wrong. High-level approach: prove that a sequence is eventually periodic iff every residue-class subsequence mod `P` is (decimation), then rewrite the subset form over all false phases, which turns it into an exact restatement rather than new ground. The merge across residues is done by `Prop`-valued induction on `k < P` carrying `∃ Q N`, combining witnesses with `Exists.elim` and multiplying periods — never building a choice function.
+Scope and context. The module `scratch/placeholder_theoretical_branches_20261101_v1/ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean` (branch `seam-exploration`, head class `3a58ad5`) is the trusted artefact: `0 sorryAx`, `0 Classical.choice`, `[propext, Quot.sound]`, Mathlib-free. Three investigation facts fix the shape of this work:
 
-Branch: `seam-exploration`. Base commit: `7fd880d`.
+1. **`import Mathlib` in the proposed file cannot work.** `scratch/placeholder_theoretical_branches_20261101_v1/lake-manifest.json` requires only `rule30prize` (path `../../lean`). Mathlib is pulled only by the separate `equivalents/` package (`equivalents/lakefile.toml`, `[[require]] mathlib` at rev `56a0058`). The proposed file uses only `omega`, `decide` and `cases`, all of which the module already uses with no Mathlib — so the import is dropped, not replaced.
+2. **Section 1 is already formalised.** `subdiag_step_eq_rule (k s : Nat)` at line **2373** is exactly the claimed recurrence. The repo's sub-diagonal point is `subdiag s k = cell (s+k) (−s)`, so with `t = s+k` it reads `D_{k+2}(t+1) = rule (D_k(t), D_{k+1}(t), D_{k+2}(t))` — the same equation, shifted index. The new file therefore **bridges to** it rather than restating it.
+3. **The "fixed-subdiagonal period law" already exists.** `SubdiagPeriodic (k M t0)` at line **2364**, with its algebra: `subdiagPeriodic_mono_and_double` (2397), `subdiagPeriodic_shift_mul` (2745), `subdiagPeriodic_two_pow_mul` (3075), `subdiagPeriodic_common_period_of_le` (3087), `subdiagPeriodic_explicit_onset_two_pow` (2787).
+
+New content: the **five gated inversions**, the **`defect` definition**, **`defect_col_neg2_step`**, the **cross-diagonal locking identity**. Not new: the finite-step contradiction — it establishes that `hcenter` and eventual periodicity of column `−1` cannot coexist, which is **Jen's adjacent-column theorem**, already in the import closure as `Rule30Jen.not_adjacent`. Phase 3 is therefore filed as an *independent elementary re-derivation*, not progress on Problem 1.
+
+Approach: two files. An **abstract** file with no imports and no reference to `cell`, stating every result for an arbitrary `D : Int → Nat → Bool` satisfying the recurrence, with left-edge / outside-cone facts carried as explicit hypotheses. A **bridge** file that imports the module, instantiates `D` with the real diagram, and discharges those hypotheses from module lemmas. Phase 5 sits behind a `sorry` banner so its status cannot be mistaken.
 
 [Types]
-No changes to `cell`, `rule`, `BandAgree`, `EventuallyPeriodic`, or any existing definition. Two new `Prop` abbreviations only (no data, no structures):
+No change to any existing type. Three new definitions in `Rule30DiagonalInversion.lean`:
 
 ```lean
-/-- `f` is eventually periodic on the residue class `r` mod `P`. -/
-def ResidueTail (f : Nat → Bool) (P r : Nat) : Prop :=
-  EventuallyPeriodic (fun n => f (r + n * P))
+/-- An abstract diagram equipped with the exact Rule 30 diagonal recurrence. -/
+structure DiagonalRule30 (D : Int → Nat → Bool) : Prop where
+  step_eq : ∀ (k : Int) (t : Nat),
+    D k (t + 1) = xor (D (k - 2) t) (D (k - 1) t || D k t)
 
-/-- A hypothetical `P`-periodic centre is decimated on its false phases: on every phase of the
-    period block whose centre is false, column `+1` is eventually periodic along that class. -/
-def FalsePhaseDecimated (T P : Nat) : Prop :=
-  ∀ r, r < P → cell (T + r) 0 = false →
-    ResidueTail (fun n => cell n 1) P (T + r)
+/-- Vertical periodicity defect of the column at offset `x` from the centre. -/
+def defect (D : Int → Nat → Bool) (P : Nat) (x : Int) (t : Nat) : Bool :=
+  xor (D ((t : Int) + (P : Int) + x) (t + P)) (D ((t : Int) + x) t)
+
+/-- Abstract fixed-sub-diagonal periodicity, mirroring the module's `SubdiagPeriodic`. -/
+def DiagPeriodic (D : Int → Nat → Bool) (k : Int) (M t0 : Nat) : Prop :=
+  ∀ t : Nat, t0 ≤ t → D k (t + M) = D k t
 ```
 
-These are `def`s returning `Prop` so they are transparent to `simp`/`exact` and add no axioms. They exist purely for legibility of §1v's statements and are `#print axioms`-transparent.
-
-[Extracted Structure]
-Source: `C:\Users\walla\source\repos\vessel-production\Prologue\4_vector_center_analysis.md` (389 lines). Used as a chop shop: only relations that can be stated and checked as pure mathematics are taken. Nothing else is carried over. Adopted identifiers are ordinary mathematical ones (`fibre`, `fibreProjection`, `windowRadius`, `windowWeight`, `determinedBy`); the record of which document passage motivated which relation is kept in `extracted_structure.md`.
-
-Adopted (three relations, no more):
-- **E1. Retraction onto fibres.** A map `π : X → Y` with `π ∘ π = π`, the total space being the disjoint union of the fibres `π⁻¹ y`. Concrete instance on `ℕ`: `π_P n = n % P` retracts `ℕ` onto `P` fibres. This is the shape of the decimation lemma — "e.p.(f) iff e.p.(f) on every fibre of `π_P`" — so it supplies vocabulary and confirms §1v's shape. **It adds no mathematics to the plan.**
-- **E2. Bounded-defect compatibility.** The exact condition `π ∘ F = F̂ ∘ π`, and its approximate form `d (π (F x)) (F̂ (π x)) ≤ ε`. With no metric available the usable discrete form is a **locality radius**: the value of coordinate `c` at time `t+1` is determined by the window `{i : |i − c| ≤ k}` at time `t`. For Rule 30, `windowRadius c = |c| + 1` (`k = 1` at `c = 0`, `k = 2` at `c = ±1`). This makes the existing obstruction quantitative: the radius is bounded in `c` only at `c = 0`, and grows without bound as `|c| → ∞`. **Adopted into §1v's obstruction comment**, and machine-checked at `c = 0, 1` by item 11. This is the one idea that changes the plan's content.
-- **E3. Additively decomposed invariant.** An invariant `I` with `I (F x) = I x` that splits as `I = Σ_{i ∈ partition} I_i`. Discrete instance: `windowWeight`, the Hamming weight of a window, additive over a partition of that window. Adopted as a **probe target only** (item 12), never as a module theorem. Target shape: an `I` whose value `hcenter` forces to be two different things.
-
-Not adopted: nothing else in the source states a relation that is checkable without presupposing an algebraic or metric structure the automaton does not carry. Asserting such a structure would be an unproved hypothesis, which is the exact failure mode `§1q`/`§1t` exist to prevent.
-
-Net effect on the plan: E1 is vocabulary, E3 is a probe target, **E2 is the only one that changes content** — it converts the §1v obstruction paragraph from prose into a radius statement, and item 11 makes it a checked lemma.
+`DiagonalRule30` is `Prop`-valued with one field: no data, transparent to `simp`/`exact`, no axioms of its own.
 
 [Files]
-Modify:
-- `scratch/placeholder_theoretical_branches_20261101_v1/ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean`
-  - Append a `§1u-CORRECTION` comment block immediately after line 10394 (end of the §1u header) *without removing* the original §1u text (provenance: the retracted claim stays visible, marked `RETRACTED 2026-11-03`).
-  - Append a new `§1v. DECIMATION` section immediately before line 10507 (`end Ruliology...`), containing the declarations listed in [Functions] plus `#print axioms` gates.
-- `SECTION3_STATUS_NOTE_da79745.md` — append an "Addendum 2" recording: the two retracted claims, the corrected iff recorded as a **restatement** (not progress), and the dropped empirical test with its reason.
-
 Create:
-- `scratch/placeholder_theoretical_branches_20261101_v1/left_permute_decimation_probe.lean` — scratch probe. **`sorry` is permitted here and nowhere else.** Holds the fallback uniform-period statement and any in-flight attempts. Verified with `lake env lean`, never added to `defaultTargets`.
-- `scratch/section3_lever_provenance_20261103_v1/` — provenance root (follows the existing `scratch/<name>_<date>_v1/` convention), containing:
-  - `README.md` — manifest: what each artifact is, its commit, its verification status, and a probe→module line-range index.
-  - `corrections.md` — verbatim record of both overclaims, the reviewer's refutation, and the replacement statements.
-  - `extracted_structure.md` — pure-mathematics record of the three adopted relations (E1–E3), each written as a standalone statement (`π ∘ π = π` and fibre decomposition; `π ∘ F = F̂ ∘ π` and its locality-radius form `windowRadius c = |c| + 1`; additive invariant `I = Σ I_i`), plus a one-line note of which passage motivated it. Mathematical statements only; no narrative carried over.
-  - `failure_log.md` — the §1u failure log plus every §1v failure with exact goal state (append-only).
-  - `lean_archive/SeamProbe.lean`, `lean_archive/SeamBandProbe.lean`, `lean_archive/DynCapProbe.lean`, `lean_archive/LeftPermuteProbe.lean` — reconstructed content-equivalent copies of the four probes that were deleted before commit (their theorems now live in §1r/§1s/§1t/§1u). Each prefixed `-- ARCHIVAL COPY — not part of any lake target; content lives in <section> at lines <a>–<b>`.
-  - `tools/rule30_subdiag_sim.ps1` — the PowerShell Rule-30 simulator used for the closed-form calibration (single seed `cell 0 p = decide (p = 0)`, flat `bool[]` with cone half-width `C ≥ 2·T`, prints sub-diagonals). Kept as a **calibration tool only**; it no longer backs any claim.
-  - `logs/w.out.log`, `logs/w.err.log` — **moved**, not deleted, from `scratch/placeholder_theoretical_branches_20261101_v1/`.
-  - `logs/build_1v.log` — captured stdout/stderr of the final §1v build.
+- `scratch/subdiag_inversion_20261103_v1/Rule30DiagonalInversion.lean` — abstract file, **no imports**. Phase 1–4 theorems, then the Phase 5 block under `/-! ### PHASE 5 — SPECULATIVE, CONTAINS sorry -/`.
+- `scratch/subdiag_inversion_20261103_v1/Rule30DiagonalBridge.lean` — imports the module; defines `cellDiag`; proves `diagonalRule30_cell`; discharges the left-edge / outside-cone hypotheses; states the two-column result for the real `cell`; cross-checks the abstract recurrence against `subdiag_step_eq_rule`.
+- `scratch/subdiag_inversion_20261103_v1/README.md` — provenance, exact statements, gates, claim boundary.
+- `scratch/subdiag_inversion_20261103_v1/run.log`, `bridge.log` — captured streams.
 
-Do not touch: `scratch/branch_c_delta3_and_parameter_audit.json`, `scripts/analyze_branch_c_delta3_and_lyapunov_bounds.py`, `scratch/placeholder_theoretical_branches_20261101_v1/portfolio_multi_asset_ledger.db` (pre-existing, not ours).
-
-Delete: **nothing.** The only filesystem removals allowed are moves into the provenance tree.
+Modify: nothing.
+Do not touch: `scratch/slack_horizon_sharpness_20261103_v1/README.md` (author's record) and the module itself during Phases 0–5. Promotion into the module is a separate later decision.
+Delete or move: nothing. (The superseded §1v plan was already *moved*, not deleted, to `scratch/section3_lever_provenance_20261103_v1/implementation_plan_1v_completed_20261103.md`.)
 
 [Functions]
-All new declarations live in `namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches`, appended in §1v unless noted. Signatures are final; proof strategies are notes, not code.
+All declarations below live in `Rule30DiagonalInversion.lean` (namespace `Rule30DiagonalInversion`) unless marked **bridge**.
 
-Reuse (do not re-prove):
-- `Ruliology.CellularAutomata.Rule30Jen.periodic_mul` — `{f : Nat → Bool} {T P : Nat} (h : ∀ t, T ≤ t → f (t + P) = f t) : ∀ n t, T ≤ t → f (t + n * P) = f t`. This is exactly "period `P` ⟹ period `n·P`", already proved (Rule30Jen.lean:114). The instruction "prove periodic_mul first" is therefore **already satisfied**; §1v must call it, not duplicate it.
-- `Ruliology.CellularAutomata.Rule30Jen.not_adjacent`, `.EventuallyPeriodic`, and 35dd's existing proof.
+**Phase 1 — five gated inversions (new; Bool algebra, provable by `cases` + `decide`; expected `0 axioms`).** All five were checked by hand against the recurrence during investigation.
+```lean
+theorem diag_invert_lower (h : DiagonalRule30 D) (k : Int) (t : Nat) :
+    D (k - 2) t = xor (D k (t + 1)) (D (k - 1) t || D k t)
 
-New:
-1. `residue_class_eventuallyPeriodic` — D1 (forward decimation), §1v.
-   ```lean
-   theorem residue_class_eventuallyPeriodic {f : Nat → Bool} (hf : EventuallyPeriodic f) (P r : Nat) :
-       EventuallyPeriodic (fun n => f (r + n * P))
-   ```
-   Strategy: destruct `hf` into `(T, P₀, hP₀, h)`; use `periodic_mul h` to get `f (r + n*P₀) = f r` for `n` large enough, so the residue tail is eventually **constant** (period `1`). Choice-free.
+theorem diag_invert_mid_of_false (h : DiagonalRule30 D) (k : Int) (t : Nat)
+    (hk : D k t = false) :
+    D (k - 1) t = xor (D k (t + 1)) (D (k - 2) t)
 
-2. `shift_eventuallyPeriodic_iff` — onset re-basing, §1v.
-   ```lean
-   theorem shift_eventuallyPeriodic_iff (f : Nat → Bool) (N : Nat) :
-       EventuallyPeriodic f ↔ EventuallyPeriodic (fun n => f (N + n))
-   ```
-   Purpose: fixes the phase/onset conflation in the retracted draft — phases must be `T + r`, since `hcenter` only governs `step ≥ T`. Strategy: both directions shift the onset by `N`; `omega` for index alignment.
+theorem diag_clamp_lower_of_true (h : DiagonalRule30 D) (k : Int) (t : Nat)
+    (hk : D k t = true) :
+    D (k - 2) t = !(D k (t + 1))
 
-3. `period_mul_right` — **the merge workhorse**, §1v.
-   ```lean
-   theorem period_mul_right {f : Nat → Bool} {P r Q N : Nat}
-       (h : ∀ n, N ≤ n → f (r + (n + Q) * P) = f (r + n * P)) :
-       ∀ m n, N ≤ n → f (r + (n + Q * m) * P) = f (r + n * P)
-   ```
-   Purpose: extends a covering period `Q` on one residue to every multiple `Q*m`, so two covering periods can be multiplied. This is the lemma that replaces a choice function. Strategy: induction on `m`; step rewrites `n + Q*(m+1) = (n + Q*m) + Q` via `Nat.mul_succ` + `omega`, then applies `h` at `n + Q*m`.
+theorem diag_reset_of_mid_true (h : DiagonalRule30 D) (k : Int) (t : Nat)
+    (hmid : D (k - 1) t = true) :
+    D k (t + 1) = !(D (k - 2) t)
 
-4. `exists_covering_period` — **the bounded `Prop`-valued merge** (Option 4), §1v.
-   ```lean
-   theorem exists_covering_period {f : Nat → Bool} {P : Nat} :
-       ∀ k, k ≤ P → (∀ r, r < k → EventuallyPeriodic (fun n => f (r + n * P))) →
-         ∃ Q N, 0 < Q ∧ ∀ r, r < k → ∀ n, N ≤ n →
-           f (r + (n + Q) * P) = f (r + n * P)
-   ```
-   Purpose: produce a *single* `(Q, N)` covering all residues `< k`, eliminating the per-residue choice that would force `Classical.choice`. Strategy: induction on `k`. Base: `⟨1, 0, by decide, vacuous⟩`. Step: IH at `k` gives `(Q₀, N₀)`; `obtain` the residue-`k` witness `(S, q, hq, hk)` — `Exists.elim` into a `Prop` goal, hence no choice; emit `Q := Q₀ * q`, `N := max N₀ S` with `Nat.mul_pos hQ0 hq`; for `r < k` use `period_mul_right` with `m := q`, for `r = k` use it with `Q := q, m := Q₀` then `Nat.mul_comm`. Expected 40–60 lines; the only hard part is `Nat` index alignment.
+theorem diag_toggle_of_mid_false (h : DiagonalRule30 D) (k : Int) (t : Nat)
+    (hmid : D (k - 1) t = false) :
+    D k (t + 1) = xor (D k t) (D (k - 2) t)
+```
 
-5. `eventuallyPeriodic_of_all_residues` — D2 (converse of decimation), §1v.
-   ```lean
-   theorem eventuallyPeriodic_of_all_residues {f : Nat → Bool} {P : Nat} (hP : 0 < P)
-       (h : ∀ r, r < P → EventuallyPeriodic (fun n => f (r + n * P))) :
-       EventuallyPeriodic f
-   ```
-   Strategy: `obtain ⟨Q, N, hQ, hcov⟩ := exists_covering_period P le_rfl h`; emit period `P * Q`, onset `(N + 1) * P`. For `n ≥ (N+1)*P`, decompose with `Nat.div_add_mod n P` (states `P * (n/P) + n % P = n`) and `Nat.mod_lt n hP`; set `r := n % P`, `m := n / P` (so `m ≥ N`); conclude `f (n + P*Q) = f (r + (m+Q)*P) = f (r + m*P) = f n` via `hcov r (by omega) m (by omega)`.
-   **Risk note:** most arithmetic-heavy declaration in the plan (division/remainder alignment). First place to expect a real stick; any failure's exact goal state goes to `failure_log.md`.
+**Phase 2 — the defect recurrence.**
+```lean
+/-- Column `c` eventually periodic with period `P` from `T`, restated as its defect vanishing. -/
+theorem colPeriodic_iff_defect_zero (D : Int → Nat → Bool) (c : Int) (P T : Nat) :
+    (∀ t : Nat, T ≤ t → D ((t : Int) + (P : Int) + c) (t + P) = D ((t : Int) + c) t) ↔
+      (∀ t : Nat, T ≤ t → defect D P c t = false)
 
-6. `all_residues_iff_eventuallyPeriodic` — the biconditional, §1v.
-   ```lean
-   theorem all_residues_iff_eventuallyPeriodic {f : Nat → Bool} {P : Nat} (hP : 0 < P) :
-       EventuallyPeriodic f ↔ ∀ r, r < P → EventuallyPeriodic (fun n => f (r + n * P))
-   ```
-   Packages 1 and 5. Expected axioms `[propext, Quot.sound]`.
+theorem defect_col_neg2_step (h : DiagonalRule30 D) (P t : Nat)
+    (hcenter : D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t) :
+    defect D P (-2) t =
+      xor (defect D P (-1) (t + 1)) (defect D P (-1) t && !(D (t : Int) t))
+```
+`hcenter` is **column-0 periodicity at a single `t`** — the derivation XORs the lower inversion at `(t, t)` with the same inversion at `(t+P, t+P)`, and the two `C`-terms coincide precisely because offset `−2` makes both of them centre-column values. Verified algebraically; correct as stated.
 
-7. `center_or_neighbour_iff_false_phases` — **the corrected §1u statement**, §1v.
-   ```lean
-   theorem center_or_neighbour_iff_false_phases {T P : Nat} (hP : 0 < P)
-       (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0) :
-       EventuallyPeriodic (fun n => cell n 0 || cell n 1) ↔
-         ∀ r, r < P → cell (T + r) 0 = false →
-           EventuallyPeriodic (fun n => cell (T + r + n * P) 1)
-   ```
-   Replaces the retracted single-phase form. Strategy: `shift_eventuallyPeriodic_iff` re-bases at `T` (legitimate — `hcenter` governs only `step ≥ T`); `all_residues_iff_eventuallyPeriodic` decimates; on a true phase the `or` is constantly `true` (trivially e.p., hypothesis auto-discharged), on a false phase it equals column `+1` by `hcenter`. The quantifier over **all** `r < P` with a false phase is the correction.
+**Phase 3 — defect propagation and the boundary contradiction. The document's general-`m` recurrence is missing a hypothesis.**
+```lean
+/-- CORRECTED. The document states
+    `δ_{-(m+1)}(t) = δ_{-m}(t+1) ⊕ (δ_{-m}(t) ∧ ¬D_{t-m+1}(t))`,
+    which is valid only when the INNER defect vanishes. Otherwise the two `C` terms
+    `D(t+P, -(m-1))` and `D(t, -(m-1))` differ, and the identity
+    `(A∨C₁) ⊕ (B∨C₂) = (A⊕B) ∧ ¬C` does not apply. The hypothesis is explicit here. -/
+theorem defect_step_general (h : DiagonalRule30 D) (P m t : Nat)
+    (hcenter : D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t)
+    (hinner : defect D P (-((m : Int) - 1)) t = false) :
+    defect D P (-((m : Int) + 1)) t =
+      xor (defect D P (-(m : Int)) (t + 1))
+          (defect D P (-(m : Int)) t && !(D ((t : Int) - (m : Int) + 1) t))
 
-8. `false_of_false_phases_decimated` — closure, §1v.
-   ```lean
-   theorem false_of_false_phases_decimated {T P : Nat} (hP : 0 < P)
-       (hcenter : ∀ step, T ≤ step → cell (step + P) 0 = cell step 0)
-       (h : ∀ r, r < P → cell (T + r) 0 = false →
-              EventuallyPeriodic (fun n => cell (T + r + n * P) 1)) : False
-   ```
-   The exact closure: one line via 7 and `false_of_or_center_neighbour_eventuallyPeriodic` (35dd).
+/-- Induction to the left boundary; the inner defect is supplied by the induction hypothesis. -/
+theorem defect_zero_induction (h : DiagonalRule30 D) (P T0 : Nat)
+    (hcenter : ∀ t : Nat, T0 ≤ t → D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t)
+    (hleft : ∀ t : Nat, T0 ≤ t → t ≤ 2 * T0 + P → defect D P (-1) t = false) :
+    ∀ m : Nat, m ≤ T0 + P → defect D P (-(m : Int)) T0 = false
 
-9. `periodic_add_mul` (existing, module line 10406) — **keep, do not remove.** Exact duplicate of `Rule30Jen.periodic_mul` (argument order `∀ k t` vs `∀ n t`). Prepend `-- DUPLICATE of Rule30Jen.periodic_mul; retained for provenance, do not use in new code.`; §1v calls `periodic_mul`.
+/-- The boundary collides: `D 0 (T0+P)` is the left cone edge (true), `D (-P) T0` is
+    outside the cone (false). Both are hypotheses here; the bridge discharges them. -/
+theorem defect_left_boundary_true (P T0 : Nat)
+    (hedge : D 0 (T0 + P) = true) (hout : D (-(P : Int)) T0 = false) :
+    defect D P (-((T0 + P : Nat) : Int)) T0 = true
 
-Probe-only (NOT in the module), `left_permute_decimation_probe.lean`:
-10. `eventuallyPeriodic_of_residues_uniform` — **the designated fallback**, with `sorry`.
-    ```lean
-    theorem eventuallyPeriodic_of_residues_uniform {f : Nat → Bool} {P Q S : Nat}
-        (hP : 0 < P) (hQ : 0 < Q)
-        (h : ∀ r, r < P → ∀ n, S ≤ n → f (r + (n + Q) * P) = f (r + n * P)) :
-        EventuallyPeriodic f
-    ```
-    Insurance only, marked `-- FALLBACK ONLY`. If item 4 succeeds this stays sorried in the probe and never reaches the module.
+/-- **Re-derivation of Jen's adjacent-column theorem.** Centre eventually periodic AND
+    column `-1` eventually periodic is impossible. This IS `Rule30Jen.not_adjacent`;
+    the value is an elementary proof needing no `Fintype` / `ncard`.
+    Proof: `L := P * Q`; both defects vanish for `L`; `defect_zero_induction` to `m = T0 + L`;
+    close with `defect_left_boundary_true`. -/
+theorem two_column_aperiodicity (h : DiagonalRule30 D) {P Q T0 : Nat}
+    (hP : 0 < P) (hQ : 0 < Q)
+    (hcentre : ∀ t : Nat, T0 ≤ t → defect D P 0 t = false)
+    (hleft : ∀ t : Nat, T0 ≤ t → defect D Q (-1) t = false)
+    (hedge : ∀ m : Nat, D 0 m = true)
+    (hout : ∀ (c : Int) (t : Nat), c < -(t : Int) → D c t = false) :
+    False
+```
 
-11. (Probe first, likely module-ready) `determinedByWindow` — machine-checks E2, the only adopted idea that changes content.
-    ```lean
-    def DeterminedByWindow (c : Int) (k : Nat) : Prop :=
-      ∀ t t' : Nat, (∀ i : Int, Int.natAbs (i - c) ≤ k → cell t i = cell t' i) →
-        cell (t + 1) c = cell (t' + 1) c
-    ```
-    Targets: `determinedByWindow_center : DeterminedByWindow 0 1` and `determinedByWindow_neighbour : DeterminedByWindow 1 2`. Expected `0 axioms` — pure `rule` case analysis on the three-cell neighbourhood. If both land cleanly this is promoted into §1v: it is a genuine locality statement about `cell`, not a label, and it is the quantitative form of the obstruction ("radius `|c| + 1`, hence unbounded in the limit"). Proof sketch for `c = 0`: `cell (t+1) 0 = rule (cell t (-1)) (cell t 0) (cell t 1)` by `rfl`, so the hypothesis at `i = -1, 0, 1` rewrites both sides; `Int.natAbs` bounds discharge with `omega`.
+**Phase 4 — cross-diagonal locking.**
+```lean
+/-- Bridge B. A Boolean tautology, `a ⊕ b = (a ⊕ c) ⊕ (c ⊕ b)`; content-free alone. -/
+theorem center_period_iff_cross_diag_eq_fixed_diag (D : Int → Nat → Bool) (P t : Nat) :
+    (D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t) ↔
+      (xor (D ((t : Int) + (P : Int)) (t + P)) (D (t : Int) (t + P)) =
+       xor (D (t : Int) (t + P)) (D (t : Int) t))
 
-12. (Probe only, expected `sorry`) `windowWeight` invariant target — Hamming weight of the window `[c-k, c+k]` at time `t`, with the aim of exhibiting an `hcenter`-forced contradiction between two computed values. This is a **target, not a result**: the plan does not claim such an invariant exists. If it stalls, the `sorry` stays in the probe and the exact goal state goes to `failure_log.md`; the module is unaffected.
+/-- The usable form: the fixed-diagonal shift is zero because `P` is a period of `D t ·`. -/
+theorem cross_diag_locking_of_diagPeriodic (D : Int → Nat → Bool) (P t Tt : Nat)
+    (hM : DiagPeriodic D (t : Int) P Tt) (ht : Tt ≤ t) :
+    (D ((t : Int) + (P : Int)) (t + P) = D (t : Int) (t + P)) ↔
+      D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t
+```
+
+**Phase 5 — clamping gate. (5a) provable, (5b) an experiment, (5c) conjecture only.**
+```lean
+/-- 5a. Corollary of Phase 2: at a time the centre is true, the column-`-1` defect is
+    annihilated outright, so the `-2` defect IS the next `-1` defect. -/
+theorem clamp_gate_annihilates (h : DiagonalRule30 D) (P t : Nat)
+    (hcenter : D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t)
+    (hct : D (t : Int) t = true) :
+    defect D P (-2) t = defect D P (-1) (t + 1)
+
+/-- 5c. PHASE 5 CONJECTURE — `sorry`. Its statement and kill criterion are written
+    AFTER 5b, not before; the shape below is a placeholder only. -/
+theorem clamp_gate_overdetermination (h : DiagonalRule30 D) (P T0 : Nat) :
+    (∀ t : Nat, T0 ≤ t → D ((t : Int) + (P : Int)) (t + P) = D (t : Int) t) →
+    True := by sorry
+```
+
+**Bridge file** (`Rule30DiagonalBridge.lean`, imports the module).
+```lean
+def cellDiag (k : Int) (t : Nat) : Bool := cell t (k - (t : Int))
+
+theorem diagonalRule30_cell : DiagonalRule30 cellDiag                        -- from cell_succ_zero_eq_rule
+theorem diagonalRule30_agrees_with_subdiag_step_eq_rule (k s : Nat) : ...    -- cross-check against line 2373
+theorem leftEdge_cellDiag : ∀ m : Nat, cellDiag 0 m = true                   -- left-edge lemma
+theorem outsideCone_cellDiag : ∀ (c : Int) (t : Nat), c < -(t : Int) → cellDiag c t = false
+theorem two_column_aperiodicity_cell {P Q T0 : Nat} ... : False              -- Phase 3 instantiated
+```
 
 [Classes]
-Not applicable — this is a Lean 4 codebase with no OO layer. The structural analogue, stated explicitly so the plan is complete: §1v lives inside the existing `namespace Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches` and before the closing `end` at line 10507; no new namespace, no new `structure`, no new `class`, no instance changes. The two new `def`s (`ResidueTail`, `FalsePhaseDecimated`) are `Prop` abbreviations.
+Not applicable — this is Lean 4, no OO layer. The structural analogue, stated so nothing is implicit:
+
+- one new `structure`, `DiagonalRule30`, which is `Prop`-valued with a single field and therefore adds **no data** and **no axioms** of its own; it must not be given `@[simp]` lemmas that could fire unexpectedly in the module;
+- no typeclass instances, no `Coe`, no notation, no `instance` declarations anywhere in either file;
+- namespace `Rule30DiagonalInversion` for the abstract file; the bridge opens `Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches` and adds only the `cellDiag` prefix;
+- **no `section`-local `variable` that shadows a module name.** `D` is introduced as `variable {D : Int → Nat → Bool}` in the abstract file only, which has no imports and therefore cannot shadow anything.
 
 [Dependencies]
-- No new packages, no `lakefile.toml` change, no `defaultTargets` change, **no `import Mathlib`** (Mathlib would break the core-only axiom profile and massively inflate build time; Rule30Jen is core-only by design).
-- Consumed from the existing `rule30prize` path dependency: `EventuallyPeriodic`, `periodic_mul`, `common_period`, `not_adjacent`.
-- `lean-toolchain` untouched.
-- The probe file is verified with `lake env lean` only, never registered as a `lean_lib`.
+- **No Mathlib.** Confirmed impossible for this package: `scratch/placeholder_theoretical_branches_20261101_v1/lake-manifest.json` lists only `rule30prize`. Mathlib exists only in `equivalents/` (`[[require]] mathlib`, rev `56a0058`). The abstract file needs no imports at all — `omega`, `decide`, `cases` are all in scope in this toolchain, as the module's own use of them with local-only imports demonstrates.
+- **No new packages, no `lakefile.toml` change, no `defaultTargets` change**, no toolchain change. Both files are typechecked with `lake env lean <path>` from `scratch/placeholder_theoretical_branches_20261101_v1`, exactly as `SlackHorizonSharpness.lean` and `left_permute_decimation_probe.lean` were; neither is registered as a `lean_lib`.
+- Consumed from the module (bridge file only): `cell`, `rule`, `cell_succ_zero_eq_rule`, `cell_eq_false_of_lt`, the left-edge lemma, `subdiag_step_eq_rule` (line 2373, for the cross-check), `SubdiagPeriodic` (2364) and, for the statement-equivalence check, `Rule30Jen.not_adjacent`.
 
 [Testing]
-Build gate (primary), run from `scratch\placeholder_theoretical_branches_20261101_v1`:
-```powershell
-lake build ErrorConnector_Section3_GeneralPeriodAndBlockTree
-```
-Expected: `Build completed successfully (20 jobs)`; **0** `warning:` lines naming the file; **0** `sorryAx` in the log. Capture stdout+stderr to `scratch/section3_lever_provenance_20261103_v1/logs/build_1v.log`.
+Gates, in the order they must pass. Quote the numbers; do not paraphrase.
 
-Axiom gate (per declaration) — append `#print axioms` for `residue_class_eventuallyPeriodic`, `shift_eventuallyPeriodic_iff`, `period_mul_right`, `exists_covering_period`, `eventuallyPeriodic_of_all_residues`, `all_residues_iff_eventuallyPeriodic`, `center_or_neighbour_iff_false_phases`, `false_of_false_phases_decimated`. Expected `[propext, Quot.sound]`, or no axioms for the purely structural ones; **`Classical.choice` must not appear** — that is the acceptance criterion for Option 4.
+1. **Abstract file compiles.** `lake env lean ..\subdiag_inversion_20261103_v1\Rule30DiagonalInversion.lean` → exit 0.
+2. **Bridge file compiles.** Same command on `Rule30DiagonalBridge.lean` → exit 0.
+3. **Axiom gate, per declaration.** `#print axioms` for all of Phase 1–4. Expected: Phase 1 and Phase 4 at **`0 axioms`** (`propext`/`Quot.sound` acceptable but not expected for pure Bool case-bashes); Phase 2–3 at `[propext, Quot.sound]` at worst. **`Classical.choice` must not appear anywhere.**
+4. **`sorry` gate, counted and located.** `Select-String -Pattern '^\s*sorry\s*$'` over the abstract file → **exactly 1**, in the Phase 5c block. `#print axioms clamp_gate_overdetermination` must show `sorryAx`; **every other declaration must not**. If a Phase 5c `sorry` leaks into a Phase 1–4 axiom list, the block boundaries are wrong and the run stops.
+5. **The recurrence cross-check is mandatory, not optional.** `diagonalRule30_agrees_with_subdiag_step_eq_rule` must prove that `cellDiag` satisfies the abstract `step_eq` *and* that the abstract recurrence reproduces `subdiag_step_eq_rule` at matching indices. If this fails, the abstract file is formalising a different recurrence and nothing downstream is meaningful — this is the analogue of the calibration gate that has caught every previous false start.
+6. **Statement equivalence with Jen.** Instantiate both `two_column_aperiodicity` (bridge) and `Rule30Jen.not_adjacent` at the same `P, Q`; both must state the same proposition. Recorded in `README.md` as "re-derivation, not new theorem".
+7. **Module untouched.** `git status --short` shows only new paths under `scratch/subdiag_inversion_20261103_v1/` plus the archived plan; **no `M` on the module**, no `D` entries.
+8. **Phase 5b baseline rule.** Any density or run-length statistic computed for the clamp gate must have its baseline computed by the *same discrete procedure that generated the data*, enumerated per configuration and weighted — the rule that `EC-BASELINE-MISMATCH` exists to enforce. No continuous-uniform shortcut.
 
-Hygiene grep gates:
-```powershell
-Select-String -Path ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean -Pattern '^\s*sorry\s*$'   # expect 0
-Select-String -Path left_permute_decimation_probe.lean -Pattern '^\s*sorry\s*$'                       # expect >=1, recorded not fixed
-```
-Probe gate: `lake env lean left_permute_decimation_probe.lean` — expected to report `sorryAx` for item 10; the exact output is copied into `failure_log.md` and `README.md`, never hidden.
-
-Regression gates:
-- `#print axioms` for `cell_left_permute` (0 axioms), `or_center_neighbour_iff_col_minus_one`, `false_of_or_center_neighbour_eventuallyPeriodic` unchanged from `7fd880d`.
-- §1t's three theorems unchanged.
-- `git diff --stat` shows one modified file plus the new provenance dir and probe. No deletions: `git status --short` must contain no `D ` entries.
-
-Calibration gate (provenance only): run `tools/rule30_subdiag_sim.ps1` with cone half-width `C ≥ 2·T` and confirm the 11th sub-diagonal prints `decide (s % 4 = 3)` for all `s ≥ 1`. Validates the tool, **not** any periodicity claim. The empirical phase test is dropped.
+Regression: re-run `lake build ErrorConnector_Section3_GeneralPeriodAndBlockTree` once at the end to confirm the module still reports `Build completed successfully (20 jobs)`, `0 sorryAx`, `0 Classical.choice`. Neither probe file is imported by the module, so this should be unaffected; verifying it anyway is the habit that has held.
 
 [Implementation Order]
-1. Create `scratch/section3_lever_provenance_20261103_v1/` with `README.md`, `corrections.md`, `failure_log.md`, and empty `lean_archive/`, `tools/`, `logs/`. Preserve before touching anything.
-2. Move (not delete) `w.out.log` and `w.err.log` from the v1 dir into `logs/`.
-3. Write `tools/rule30_subdiag_sim.ps1` — calibrated flat-array simulator, header noting cone half-width must satisfy `C ≥ 2·T` or values are silently wrong (this bug produced a bogus `s = 28` mismatch earlier), and that it is calibration-only.
-4. Reconstruct the four deleted probes into `lean_archive/` as archival copies with `-- ARCHIVAL COPY` headers and the probe→§-section line index; note in `README.md` that they are not built and their content lives in §1r/§1s/§1t/§1u.
-5. Append the `§1u-CORRECTION` block after module line 10394: mark the "STRICTLY WEAKER" and "single phase" paragraphs `RETRACTED 2026-11-03`, state both reasons (multi-phase requirement; the iff collapses once all phases are quantified), record that the empirical test is dropped because phases are undefined without `hcenter`.
-6. Write `left_permute_decimation_probe.lean` with items 1–5 plus `sorry` holes, item 10 as fallback, and items 11–12 as the E2/E3 probes. Iterate here; the module never sees a `sorry`.
-7. Prove `period_mul_right` (item 3) — smallest self-contained step and the key to the merge.
-8. Prove `exists_covering_period` (item 4) by induction on `k`. If it exceeds ~2 fix rounds, record the exact goal state, fall back to item 10 in the probe, continue with the uniform variant — do not silently weaken the module statement.
-9. Prove `residue_class_eventuallyPeriodic` (item 1) and `shift_eventuallyPeriodic_iff` (item 2).
-10. Prove `eventuallyPeriodic_of_all_residues` (item 5) and `all_residues_iff_eventuallyPeriodic` (item 6). Arithmetic hot spot.
-11. Transplant items 1–9 into §1v before line 10507; add the two `Prop` abbreviations and `#print axioms` gates; prepend the duplicate note to `periodic_add_mul`. **Also promote item 11 (`determinedByWindow`)** if it landed at `0 axioms`: it is a locality statement about `cell`, not a label, and it is the machine-checked form of the E2 radius statement, so it belongs in the module rather than the probe.
-12. Full build + all gates; capture log. Record each failure's exact goal state in `failure_log.md` as it happens.
-13. Append "Addendum 2" to `SECTION3_STATUS_NOTE_da79745.md`: both retractions, the corrected iff labelled a **restatement** (not progress), the choice-free construction method, the dropped experiment.
-14. Commit on `seam-exploration` (no push), message recording `§1u-CORRECTION` + `§1v`, theorem range `35de–35dl`.
+0. Create `scratch/subdiag_inversion_20261103_v1/`; record `git rev-parse HEAD` and `git status --short` into `README.md` as the pre-state.
+1. Write `Rule30DiagonalInversion.lean` containing only the three definitions and **Phase 1**. Compile (gate 1).
+2. Add **Phase 2** (`colPeriodic_iff_defect_zero`, `defect_col_neg2_step`). Compile; record `#print axioms` (gate 3).
+3. Add **Phase 4** (`center_period_iff_cross_diag_eq_fixed_diag`, `cross_diag_locking_of_diagPeriodic`) — before Phase 3, deliberately: it is independent, cheap, and gives an early exact result.
+4. Write `Rule30DiagonalBridge.lean` with `cellDiag`, `diagonalRule30_cell`, and **the cross-check against `subdiag_step_eq_rule` (line 2373)**. Compile. **Stop here if gate 5 fails** — everything downstream is meaningless otherwise.
+5. Add **Phase 3** in this order, compiling after each: `defect_step_general` (with `hinner`), `defect_zero_induction`, `defect_left_boundary_true`, `two_column_aperiodicity`. The induction is the hardest step; if it resists, reduce to `m ≤ 2` and record the exact goal state rather than weakening the statement.
+6. Extend the bridge: discharge `hedge` and `hout` from module lemmas, state `two_column_aperiodicity_cell`, and perform the statement-equivalence check against `Rule30Jen.not_adjacent` (gate 6).
+7. Add **Phase 5a** `clamp_gate_annihilates` — one rewrite from Phase 2.
+8. Run **Phase 5b**: the empirical clamp-gate probe with the calibrated simulator, discrete baseline as gate 8 requires. Record the measured centre-true density and run structure in `README.md`. **No theorem from this step.**
+9. Add **Phase 5c** only if 5b shows exploitable structure; otherwise record the negative and leave 5c absent. At most one `sorry` may exist in the whole probe, in this block.
+10. Run all eight gates, capture `run.log` / `bridge.log`, write `README.md`, commit on `seam-exploration`. No push unless requested.
 
-Explicitly out of scope / dropped:
-- The empirical phase test (`cell (φ + nP) 1` on the real automaton). Dropped: phases exist only under `hcenter`, and the real centre is not periodic, so the test is vacuous.
-- Any claim that the subset form is "new ground" or "strictly weaker". It is recorded as a **restatement** of 35dc.
-- Any change to the retracted §1u *proofs* — `35db`–`35dd` are correct and stay byte-identical; only the header prose is amended.
-- No `Classical.choice`, no Mathlib, no `sorry` in the module, no deletions.
+[Claim Boundary]
+Stated here so the plan cannot be mistaken for a route to Problem 1:
 
-Risks and stop conditions:
-- **R1 (arithmetic).** Item 5's `Nat.div_add_mod` alignment. Mitigation: `omega` plus explicit `Nat.mul_add` / `Nat.add_mul` rewrites; if it exceeds ~3 fix rounds, keep it sorried in the probe, land items 1–4 and 7–8 in the module, and log the exact goal state.
-- **R2 (merge normalisation).** Item 4's `r = k` case compares `Q₀ * q` against `q * Q₀`. Mitigation: define the covering period as `Q₀ * q` from the start; instantiate `period_mul_right` at `Q := q, m := Q₀` then apply one `Nat.mul_comm` rewrite.
-- **R3 (statement drift).** The temptation to weaken item 7 to a uniform-period form. Not permitted silently: if it happens, the module docstring must say `(uniform period)` and the status note must record that the general form was not achieved.
-- **Stop condition.** If items 3–6 all land with no `Classical.choice`, the correction is complete and the §1u retraction is fully discharged. If item 5 stalls, the plan lands items 1–4 plus the uniform fallback and records the residual — the retraction itself still stands on the combinatorial argument, which needs no Lean.
+| phase | status |
+|---|---|
+| 1 — five gated inversions | **new**, trivial, reusable. All five verified by hand. |
+| 2 — `defect_col_neg2_step` | **new**, correct, and the load-bearing lemma of the whole document. |
+| 3 — defect induction + boundary | **new proof of a known theorem.** It establishes `hcenter ∧ (col −1 eventually periodic) ⟹ False`, which is Jen's `not_adjacent`. The value is that the proof is elementary — no `Fintype`, no `ncard`, no `Classical.choice`. It is **not** progress on Problem 1. |
+| 4 — cross-diagonal locking | a Bool tautology plus its usable form. **Content-free unless an `M_t ∣ P` supply is provided**, which the document does not provide. |
+| 5a — `clamp_gate_annihilates` | provable, and **weak**: it is a restatement of the Phase-2 recurrence at the gate. |
+| 5b — clamp-gate measurement | an **experiment**. Can come back either way. |
+| 5c — conjecture | speculative. Most likely outcome is a documented negative. |
 
-Correction record (what this plan exists to fix):
-| # | Retracted claim in §1u (lines 10361–10370) | Why it is wrong | Replacement |
-|---|---|---|---|
-| 1 | "Take a phase `phi < P` … if `n ↦ cell (phi + n*P) 1` is eventually periodic … then the OR has period `q * P`" | A period block generally has **several** false phases; the OR equals column `+1` on **all** of them. Periodicity on one phase says nothing about the others. | Quantify over all `r < P` with `cell (T + r) 0 = false` (item 7). |
-| 2 | "This is strictly weaker than `e.p. (fun n => cell n 1)` … so it is NOT excluded by `not_adjacent`" | With claim 1 fixed, the condition is **equivalent** to the OR being eventually periodic (true phases are constantly true; false phases carry the subsequences; a sequence is e.p. iff each mod-`P` subsequence is). Weaker than column `+1` being periodic, but that was never the target. | Record as a restatement of 35dc; it is the same lever written a third time. |
-| 3 | "test the subset form empirically … compute `cell (phi + nP) 1`" | Phases only exist if the centre really is periodic; the real Rule 30 centre is not. The test evaluates an if-statement whose antecedent is false. | Dropped. Simulator retained as a calibration tool only. |
+**Nothing in this plan refutes `hcenter`.** Phases 1–4 remain true whether or not the centre is periodic, because they are either Boolean algebra or explicitly conditional. The document's "finite-step contradiction" contradicts `hcenter` **plus** eventual periodicity of column `−1`; dropping the second conjunct, nothing follows.
+
+The one honest opening, if any, is 5b/5c: the clamp gate annihilates the free defect at every true-centre step, so *if* a periodic centre is dense enough in `1`s, the defect sequence is over-determined by its own propagation. That is a question about density, it is measurable, and it is not yet measured.
