@@ -392,12 +392,94 @@ def classify_with_12_state_automaton(M: list[list[int]]) -> dict:
     }
 
 
+def analyze_zero_tail_obstructions(M: list[list[int]]) -> dict:
+    """
+    Tests the Section 8 zero-output rigidity hierarchy on the actual sideways table M[t][k] (k <= 2048):
+    1. 1-bit driver `1` at K+1 forces at least one black cell in {K, K+1, K+2} (`recon_three_window_black_of_upper_true`).
+    2. 2-bit driver `01` at (K+1, K+2) (`mask = 6 = {01, 10}`) forces at least one black cell in {K+2, K+3} (`recon_pair_nonzero_of_runMask`).
+    3. 3-bit driver in `{001, 010, 011, 101, 111}` at (K+1, K+2, K+3) forces at least one black cell in
+       the 3 generated outputs {K+2, K+3, K+4} (`recon_three_output_black_of_five_words`), whereas only
+       `{000, 100, 110}` can ever produce `(0, 0, 0)` (for initial states `00`, `10`, `{01,11}` respectively).
+    """
+    max_depth = len(M[0]) - 1
+    five_universal_3bit = {"001", "010", "011", "101", "111"}
+    three_zero_capable_3bit = {"000", "100", "110"}
+
+    counts_3bit: dict[str, int] = {
+        "".join(str(b) for b in bits): 0 for bits in product([0, 1], repeat=3)
+    }
+    five_word_positions: list[int] = []
+    zero_one_positions: list[int] = []
+    one_positions: list[int] = [k for k in range(1, max_depth + 1) if M[1][k] == 1]
+
+    for K in range(0, max_depth - 3):
+        w2 = f"{M[1][K+1]}{M[1][K+2]}"
+        if w2 == "01":
+            zero_one_positions.append(K + 1)
+        w3 = f"{M[1][K+1]}{M[1][K+2]}{M[1][K+3]}"
+        counts_3bit[w3] += 1
+        if w3 in five_universal_3bit:
+            five_word_positions.append(K + 1)
+            # Verify that at least one of M[0][K+2..K+4] is 1
+            assert M[0][K + 2] == 1 or M[0][K + 3] == 1 or M[0][K + 4] == 1
+
+    def max_gap(pos_list: list[int]) -> int:
+        if len(pos_list) < 2:
+            return 0
+        return max(pos_list[i + 1] - pos_list[i] for i in range(len(pos_list) - 1))
+
+    # Longest white run on row 0 and row 1 across 1 <= k <= max_depth
+    def longest_zero_run(row_bits: list[int]) -> dict:
+        best_len = 0
+        best_start = 1
+        cur_len = 0
+        cur_start = 1
+        for k in range(1, len(row_bits)):
+            if row_bits[k] == 0:
+                if cur_len == 0:
+                    cur_start = k
+                cur_len += 1
+                if cur_len > best_len:
+                    best_len = cur_len
+                    best_start = cur_start
+            else:
+                cur_len = 0
+        return {"max_zero_run_length": best_len, "start_depth": best_start}
+
+    return {
+        "row1_three_bit_driver_census_upto_2048": counts_3bit,
+        "universal_3output_blocking_words_five_of_eight": {
+            "words": sorted(five_universal_3bit),
+            "count_on_row1": sum(counts_3bit[w] for w in five_universal_3bit),
+            "fraction_of_3bit_windows_on_row1": round(
+                sum(counts_3bit[w] for w in five_universal_3bit) / (max_depth - 3), 4
+            ),
+            "max_gap_between_occurrences": max_gap(five_word_positions),
+        },
+        "state_conditional_zero_capable_words_three_of_eight": {
+            "words": sorted(three_zero_capable_3bit),
+            "count_on_row1": sum(counts_3bit[w] for w in three_zero_capable_3bit),
+        },
+        "two_bit_01_pair_nonzero_witnesses_on_row1": {
+            "count": len(zero_one_positions),
+            "max_gap": max_gap(zero_one_positions),
+        },
+        "one_bit_1_three_window_witnesses_on_row1": {
+            "count": len(one_positions),
+            "max_gap": max_gap(one_positions),
+        },
+        "longest_zero_run_row0_upto_2048": longest_zero_run(M[0]),
+        "longest_zero_run_row1_upto_2048": longest_zero_run(M[1]),
+    }
+
+
 def main() -> None:
     csv_summary = verify_csv_witnesses()
     multirow_test_table = verify_multirow_alternating_cascade(max_h=6)
     M = compute_actual_sideways_table(max_depth=2048, max_row=8)
     actual_table_scan = search_actual_table_multirow_witnesses(M, max_h=6)
     automaton_classification = classify_with_12_state_automaton(M)
+    zero_tail_obstructions = analyze_zero_tail_obstructions(M)
     cascade_summary = find_2row_universal_words(length=7)
 
     report = {
@@ -405,6 +487,7 @@ def main() -> None:
         "multirow_alternating_cascade_exhaustive_tests_h1_to_h6": multirow_test_table,
         "actual_table_multirow_witness_scan_upto_2048": actual_table_scan,
         "uncertainty_automaton_12_state_classification": automaton_classification,
+        "zero_tail_rigidity_and_window_forcing_analysis": zero_tail_obstructions,
         "two_row_universal_cascade_words_len7": {
             "count_forcing_010": len(cascade_summary["row2_words_forcing_row1_010"]),
             "count_forcing_0100": len(cascade_summary["row2_words_forcing_row1_0100"]),

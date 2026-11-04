@@ -703,6 +703,189 @@ theorem reconPair_eq_of_runMask (a : Nat → Bool) (K t L : Nat) (target : Bool 
   rw [run_reconPair_extractDriverWord a t L K] at hrun
   exact hrun
 
+/-! ## Section 7b: Short WS1-to-WS2 Synchronization Interface (`recon_sync_of_runMask_fullReset`) -/
+
+/-- If two reconstructions `a` and `b` agree on row `r` at depths `K + 1 .. K + L`,
+    then their extracted driver words of length `L` at `(r, K)` are identical. -/
+theorem extractDriverWord_congr (a b : Nat → Bool) (r : Nat) :
+    ∀ (L K : Nat),
+      (∀ j : Nat, j < L → recon a (K + 1 + j) r = recon b (K + 1 + j) r) →
+      extractDriverWord a r K L = extractDriverWord b r K L
+  | 0, _, _ => rfl
+  | L + 1, K, h => by
+      unfold extractDriverWord
+      have h0 : recon a (K + 1) r = recon b (K + 1) r := by
+        simpa using h 0 (by omega)
+      have htail := extractDriverWord_congr a b r L (K + 1) (fun j hj => by
+        have hj1 := h (j + 1) (by omega)
+        rwa [show K + 1 + (j + 1) = (K + 1) + 1 + j by omega] at hj1)
+      rw [h0, htail]
+
+/-- **Short Interface Theorem (`recon_sync_of_runMask_fullReset`)**:
+    If `recon a` and `recon b` read the same length-`L` upper driver word on row `t + 1`
+    at depths `K + 1 .. K + L` and that word reaches a singleton mask `target` in the
+    12-state uncertainty automaton (`maskForcesPair (runMask 15 ...) target = true`),
+    then both lower-row endpoint pairs at `(K + L, K + L + 1)` are equal to `target`
+    and therefore agree with each other.
+    (Note: this synchronizes the endpoint `(K + L, K + L + 1)`; continued agreement at
+    larger depths requires continued upper-row agreement.) -/
+theorem recon_sync_of_runMask_fullReset (a b : Nat → Bool) (K t L : Nat) (target : Bool × Bool)
+    (hagree : ∀ j : Nat, j < L → recon a (K + 1 + j) (t + 1) = recon b (K + 1 + j) (t + 1))
+    (hmask : maskForcesPair (runMask 15 (extractDriverWord b (t + 1) K L)) target = true) :
+    recon a (K + L) t = recon b (K + L) t ∧
+    recon a (K + L + 1) t = recon b (K + L + 1) t := by
+  have hword : extractDriverWord a (t + 1) K L = extractDriverWord b (t + 1) K L :=
+    extractDriverWord_congr a b (t + 1) L K hagree
+  have ha : reconPair a (K + L) t = target := by
+    apply reconPair_eq_of_runMask a K t L target
+    rwa [hword]
+  have hb : reconPair b (K + L) t = target :=
+    reconPair_eq_of_runMask b K t L target hmask
+  have hab : reconPair a (K + L) t = reconPair b (K + L) t := ha.trans hb.symm
+  exact ⟨congrArg Prod.fst hab, congrArg Prod.snd hab⟩
+
+/-! ## Section 8: Zero-Output Rigidity & Window Black-Forcing on `Rule30ZeroBoundary.recon`
+
+What property of the upper driver `recon a · (t + 1)` prevents all sufficiently late
+lower outputs `recon a · t` from being zero?
+We formalize the exact hierarchy of local zero-blocking conditions and the complete
+characterization of zero-output continuations:
+
+1. **1-Bit Driver `1` vs 3-Cell Lower Window (`recon_upper_false_of_three_false`, `recon_three_window_black_of_upper_true`)**:
+   Three consecutive white cells on row `t` at `(K, K + 1, K + 2)` force the upper driver bit
+   `recon a (K + 1) (t + 1) = false`. Contrapositively, every single `true` at
+   `recon a (K + 1) (t + 1)` forces at least one black cell in `{K, K + 1, K + 2}` on row `t`,
+   so `¬ FinSupp (fun k => recon a k (t + 1)) → ¬ FinSupp (fun k => recon a k t)`.
+2. **Even Masks `{6, 10, 8, 4, 2}` (`inMask m (false, false) = false`) vs 2-Cell Endpoint Window (`recon_pair_nonzero_of_runMask`)**:
+   Whenever `inMask (runMask 15 w) (false, false) = false` (starting at length 2 with `w = 01`,
+   `mask = 6 = {01, 10}`), `(recon a (K + L) t || recon a (K + L + 1) t) = true` for all 4
+   initial states at `(K, K + 1)`.
+3. **Exact 3-Output Zero Rigidity (`recon_zero_output_three_iff` & `recon_three_output_black_of_five_words`)**:
+   For the three generated outputs at `(K + 2, K + 3, K + 4)` on row `t` to be `(false, false, false)`,
+   the 3-bit upper driver word `(u₁, u₂, u₃)` at `(K + 1, K + 2, K + 3)` is uniquely pinned by the
+   initial pair `(x, y) = (recon a K t, recon a (K + 1) t)` to `(x || y, y, false) ∈ {000, 100, 110}`
+   (and the lower state at `(K + 3, K + 4)` is then pinned to `(false, false)`).
+   Consequently, the 5 remaining 3-bit driver words `{001, 010, 011, 101, 111}` (characterized by
+   `u₃ = true || (!u₁ && u₂) = true`) universally force at least one black cell among the three
+   generated outputs `{K + 2, K + 3, K + 4}` across all 4 initial states `(x, y)`! -/
+
+/-- Three consecutive `false` cells on row `t` at `(K, K + 1, K + 2)` force the upper driver bit
+    `recon a (K + 1) (t + 1)` to be `false`. -/
+theorem recon_upper_false_of_three_false (a : Nat → Bool) (K t : Nat)
+    (h0 : recon a K t = false)
+    (h1 : recon a (K + 1) t = false)
+    (h2 : recon a (K + 2) t = false) :
+    recon a (K + 1) (t + 1) = false := by
+  have hstep := recon_two a K t
+  rw [h0, h1, h2] at hstep
+  revert hstep
+  cases recon a (K + 1) (t + 1) <;> decide
+
+/-- Contrapositive of `recon_upper_false_of_three_false`: every `true` bit on row `t + 1` at
+    `K + 1` forces at least one of the three cells `(K, K + 1, K + 2)` on row `t` to be `true`. -/
+theorem recon_three_window_black_of_upper_true (a : Nat → Bool) (K t : Nat)
+    (hup : recon a (K + 1) (t + 1) = true) :
+    (recon a K t || recon a (K + 1) t || recon a (K + 2) t) = true := by
+  have hstep := recon_two a K t
+  rw [hup] at hstep
+  revert hstep
+  cases recon a K t <;> cases recon a (K + 1) t <;> cases recon a (K + 2) t <;> decide
+
+/-- Upward non-finite-support transfer: if the upper driver row `t + 1` has infinitely many
+    black cells (`¬ FinSupp`), then the lower row `t` also has infinitely many black cells. -/
+theorem not_finSupp_lower_of_not_finSupp_upper (a : Nat → Bool) (t : Nat)
+    (hup : ¬ FinSupp (fun k => recon a k (t + 1))) :
+    ¬ FinSupp (fun k => recon a k t) := by
+  rintro ⟨W, hW⟩
+  apply hup
+  refine ⟨W + 1, fun k hk => ?_⟩
+  obtain ⟨K, rfl⟩ : ∃ K, k = K + 1 := ⟨k - 1, by omega⟩
+  exact recon_upper_false_of_three_false a K t
+    (hW K (by omega)) (hW (K + 1) (by omega)) (hW (K + 2) (by omega))
+
+/-- If `(false, false)` is excluded from mask `m` (`inMask m (false, false) = false`, which holds
+    for the 5 even masks `6, 10, 8, 4, 2`), then every pair `p` in `m` has `p.1 || p.2 = true`. -/
+theorem or_eq_true_of_not_inMask_false_false (m : Nat) (p : Bool × Bool)
+    (hnot00 : inMask m (false, false) = false) (hin : inMask m p = true) :
+    (p.1 || p.2) = true := by
+  rcases p with ⟨b0, b1⟩
+  cases b0 <;> cases b1
+  · rw [hnot00] at hin
+    contradiction
+  · rfl
+  · rfl
+  · rfl
+
+/-- Universal 2-cell endpoint nonzero theorem on `Rule30ZeroBoundary.recon`:
+    Whenever `inMask (runMask 15 (extractDriverWord a (t + 1) K L)) (false, false) = false`
+    (for example after the 2-bit driver word `01`, where `runMask 15 [false, true] = 6`),
+    at least one of `recon a (K + L) t` or `recon a (K + L + 1) t` is `true`. -/
+theorem recon_pair_nonzero_of_runMask (a : Nat → Bool) (K t L : Nat)
+    (hnot00 : inMask (runMask 15 (extractDriverWord a (t + 1) K L)) (false, false) = false) :
+    (recon a (K + L) t || recon a (K + L + 1) t) = true := by
+  have hin := inMask_runMask_15 (extractDriverWord a (t + 1) K L) (reconPair a K t)
+  rw [run_reconPair_extractDriverWord a t L K] at hin
+  exact or_eq_true_of_not_inMask_false_false
+    (runMask 15 (extractDriverWord a (t + 1) K L)) (reconPair a (K + L) t) hnot00 hin
+
+/-- **Exact 3-Output Zero Rigidity Theorem (`recon_zero_output_three_iff`)**:
+    For any initial state `(recon a K t, recon a (K + 1) t)` on row `t`, the next three
+    generated cells `(recon a (K + 2) t, recon a (K + 3) t, recon a (K + 4) t)` are all `false`
+    if and only if the 3-bit upper driver word at `(K + 1, K + 2, K + 3)` on row `t + 1` is
+    uniquely given by:
+    - `recon a (K + 1) (t + 1) = (recon a K t || recon a (K + 1) t)`
+    - `recon a (K + 2) (t + 1) = recon a (K + 1) t`
+    - `recon a (K + 3) (t + 1) = false`. -/
+theorem recon_zero_output_three_iff (a : Nat → Bool) (K t : Nat) :
+    (recon a (K + 2) t = false ∧ recon a (K + 3) t = false ∧ recon a (K + 4) t = false) ↔
+    (recon a (K + 1) (t + 1) = (recon a K t || recon a (K + 1) t) ∧
+     recon a (K + 2) (t + 1) = recon a (K + 1) t ∧
+     recon a (K + 3) (t + 1) = false) := by
+  have h2 : recon a (K + 2) t =
+      xor (recon a (K + 1) (t + 1)) (recon a (K + 1) t || recon a K t) :=
+    recon_two a K t
+  have h3 : recon a (K + 3) t =
+      xor (recon a (K + 2) (t + 1)) (recon a (K + 2) t || recon a (K + 1) t) := by
+    simpa [Nat.add_assoc] using recon_two a (K + 1) t
+  have h4 : recon a (K + 4) t =
+      xor (recon a (K + 3) (t + 1)) (recon a (K + 3) t || recon a (K + 2) t) := by
+    simpa [Nat.add_assoc] using recon_two a (K + 2) t
+  rw [h4, h3, h2]
+  generalize recon a K t = x0
+  generalize recon a (K + 1) t = x1
+  generalize recon a (K + 1) (t + 1) = u1
+  generalize recon a (K + 2) (t + 1) = u2
+  generalize recon a (K + 3) (t + 1) = u3
+  cases x0 <;> cases x1 <;> cases u1 <;> cases u2 <;> cases u3 <;> decide
+
+/-- **Universal 3-Output Window Black-Forcing Theorem (`recon_three_output_black_of_five_words`)**:
+    Among all 8 three-bit upper driver words `(u₁, u₂, u₃)` at `(K + 1, K + 2, K + 3)` on row `t + 1`,
+    only `{000, 100, 110}` can ever produce three white outputs `(false, false, false)` at
+    `(K + 2, K + 3, K + 4)`. The remaining 5 three-bit words `{001, 010, 011, 101, 111}`
+    (i.e. whenever `u₃ = true` or `(u₁ = false ∧ u₂ = true)`) universally force at least one
+    black cell among `{recon a (K + 2) t, recon a (K + 3) t, recon a (K + 4) t}` for all 4
+    initial states `(recon a K t, recon a (K + 1) t)`. -/
+theorem recon_three_output_black_of_five_words (a : Nat → Bool) (K t : Nat)
+    (hfive : (recon a (K + 3) (t + 1) || (!recon a (K + 1) (t + 1) && recon a (K + 2) (t + 1))) = true) :
+    (recon a (K + 2) t || recon a (K + 3) t || recon a (K + 4) t) = true := by
+  have h2 : recon a (K + 2) t =
+      xor (recon a (K + 1) (t + 1)) (recon a (K + 1) t || recon a K t) :=
+    recon_two a K t
+  have h3 : recon a (K + 3) t =
+      xor (recon a (K + 2) (t + 1)) (recon a (K + 2) t || recon a (K + 1) t) := by
+    simpa [Nat.add_assoc] using recon_two a (K + 1) t
+  have h4 : recon a (K + 4) t =
+      xor (recon a (K + 3) (t + 1)) (recon a (K + 3) t || recon a (K + 2) t) := by
+    simpa [Nat.add_assoc] using recon_two a (K + 2) t
+  rw [h4, h3, h2]
+  revert hfive
+  generalize recon a K t = x0
+  generalize recon a (K + 1) t = x1
+  generalize recon a (K + 1) (t + 1) = u1
+  generalize recon a (K + 2) (t + 1) = u2
+  generalize recon a (K + 3) (t + 1) = u3
+  cases x0 <;> cases x1 <;> cases u1 <;> cases u2 <;> cases u3 <;> decide
+
 #print axioms force_black_010
 #print axioms reset_0100
 #print axioms reset_0101
@@ -731,5 +914,12 @@ theorem reconPair_eq_of_runMask (a : Nat → Bool) (K t L : Nat) (target : Bool 
 #print axioms run_forces_black_of_runMask
 #print axioms recon_force_black_of_runMask
 #print axioms reconPair_eq_of_runMask
+#print axioms recon_sync_of_runMask_fullReset
+#print axioms recon_upper_false_of_three_false
+#print axioms recon_three_window_black_of_upper_true
+#print axioms not_finSupp_lower_of_not_finSupp_upper
+#print axioms recon_pair_nonzero_of_runMask
+#print axioms recon_zero_output_three_iff
+#print axioms recon_three_output_black_of_five_words
 
 end Ruliology.SidewaysResetWords

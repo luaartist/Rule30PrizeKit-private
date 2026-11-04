@@ -193,6 +193,27 @@ theorem recon_zero_eq_of_temporal_band {a b : Nat → Bool} (hsync : PairSync29 
   have h := recon_band_sync_downward hsync hT hband T_lo (Nat.le_refl T_lo) k hk_lo (by omega)
   simpa [Nat.sub_self] using h
 
+/-- **WS1-to-WS2 Interface (`recon_agree_window_after_singleton_reset`)**:
+    Suppose a shared reset word on row `t + 1` pins both endpoint pairs at `(K_sync, K_sync + 1)`
+    on row `t` to the same singleton state `target : Bool × Bool` (as produced by
+    `SidewaysResetWords.reconPair_eq_of_runMask` / `recon_sync_of_runMask_fullReset`).
+    Then `recon a` and `recon b` agree at `(K_sync, K_sync + 1)`, and if their upper drivers
+    `t + 1` continue to agree on `K_sync + 1 <= k <= K_sync + M`, their lower rows `t` agree
+    on `K_sync <= k <= K_sync + M + 1`.
+    (Scope note: the reset synchronizes the endpoint `(K_sync, K_sync + 1)` only; continued
+    lower-row agreement holds across the subsequent upper-row agreement window `[K_sync + 1, K_sync + M]`,
+    and breaks via `recon_xor_step_of_pair_agree` at the first subsequent upper-driver discrepancy.) -/
+theorem recon_agree_window_after_singleton_reset (a b : Nat → Bool) (t K_sync M : Nat)
+    (target : Bool × Bool)
+    (ha : (recon a K_sync t, recon a (K_sync + 1) t) = target)
+    (hb : (recon b K_sync t, recon b (K_sync + 1) t) = target)
+    (hup : ∀ k : Nat, K_sync + 1 ≤ k → k ≤ K_sync + M → recon a k (t + 1) = recon b k (t + 1)) :
+    ∀ k : Nat, K_sync ≤ k → k ≤ K_sync + M + 1 → recon a k t = recon b k t := by
+  have hab : (recon a K_sync t, recon a (K_sync + 1) t) = (recon b K_sync t, recon b (K_sync + 1) t) :=
+    ha.trans hb.symm
+  exact recon_agree_of_pair_agree_window a b t K_sync M
+    (congrArg Prod.fst hab) (congrArg Prod.snd hab) hup
+
 #print axioms recon_pair_agree_step
 #print axioms recon_agree_of_pair_agree_window
 #print axioms recon_xor_step_of_pair_agree
@@ -201,5 +222,6 @@ theorem recon_zero_eq_of_temporal_band {a b : Nat → Bool} (hsync : PairSync29 
 #print axioms recon_eq_at_band_base
 #print axioms recon_band_sync_downward
 #print axioms recon_zero_eq_of_temporal_band
+#print axioms recon_agree_window_after_singleton_reset
 
 end Ruliology.FiniteBandTrapezoidSync

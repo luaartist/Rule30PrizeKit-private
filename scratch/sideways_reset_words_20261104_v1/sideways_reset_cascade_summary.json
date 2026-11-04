@@ -612,6 +612,54 @@
       }
     }
   },
+  "zero_tail_rigidity_and_window_forcing_analysis": {
+    "row1_three_bit_driver_census_upto_2048": {
+      "000": 244,
+      "001": 271,
+      "010": 267,
+      "011": 253,
+      "100": 271,
+      "101": 248,
+      "110": 252,
+      "111": 239
+    },
+    "universal_3output_blocking_words_five_of_eight": {
+      "words": [
+        "001",
+        "010",
+        "011",
+        "101",
+        "111"
+      ],
+      "count_on_row1": 1278,
+      "fraction_of_3bit_windows_on_row1": 0.6249,
+      "max_gap_between_occurrences": 9
+    },
+    "state_conditional_zero_capable_words_three_of_eight": {
+      "words": [
+        "000",
+        "100",
+        "110"
+      ],
+      "count_on_row1": 767
+    },
+    "two_bit_01_pair_nonzero_witnesses_on_row1": {
+      "count": 520,
+      "max_gap": 12
+    },
+    "one_bit_1_three_window_witnesses_on_row1": {
+      "count": 1013,
+      "max_gap": 10
+    },
+    "longest_zero_run_row0_upto_2048": {
+      "max_zero_run_length": 8,
+      "start_depth": 559
+    },
+    "longest_zero_run_row1_upto_2048": {
+      "max_zero_run_length": 9,
+      "start_depth": 53
+    }
+  },
   "two_row_universal_cascade_words_len7": {
     "count_forcing_010": 2,
     "count_forcing_0100": 0,
