@@ -78,6 +78,31 @@ lean_image = (
         remote_path="/workspace/Rule30PrizeKit-private/scratch/window_shop_hypotheses_20261103_v1",
         ignore=[".lake", ".git", "__pycache__"],
     )
+    .add_local_dir(
+        str(REPO_ROOT / "scratch" / "sideways_reset_words_20261104_v1"),
+        remote_path="/workspace/Rule30PrizeKit-private/scratch/sideways_reset_words_20261104_v1",
+        ignore=[".lake", ".git", "__pycache__"],
+    )
+    .add_local_dir(
+        str(REPO_ROOT / "scratch" / "finite_band_trapezoid_sync_20261104_v1"),
+        remote_path="/workspace/Rule30PrizeKit-private/scratch/finite_band_trapezoid_sync_20261104_v1",
+        ignore=[".lake", ".git", "__pycache__"],
+    )
+    .add_local_dir(
+        str(REPO_ROOT / "scratch" / "center_wire_and_gate_closure_20261104_v1"),
+        remote_path="/workspace/Rule30PrizeKit-private/scratch/center_wire_and_gate_closure_20261104_v1",
+        ignore=[".lake", ".git", "__pycache__"],
+    )
+    .add_local_dir(
+        str(REPO_ROOT / "scratch" / "t2_survivor_diagnostics_20261104_v1"),
+        remote_path="/workspace/Rule30PrizeKit-private/scratch/t2_survivor_diagnostics_20261104_v1",
+        ignore=[".lake", ".git", "__pycache__"],
+    )
+    .add_local_dir(
+        str(REPO_ROOT / "scratch" / "center_frequency_and_729_orbit_20261104_v1"),
+        remote_path="/workspace/Rule30PrizeKit-private/scratch/center_frequency_and_729_orbit_20261104_v1",
+        ignore=[".lake", ".git", "__pycache__", "*.csv"],
+    )
 )
 
 
@@ -101,6 +126,19 @@ def run_lean_on_modal(
     header = target_path.read_text(encoding="utf-8", errors="ignore")[:1024] if target_path.exists() else ""
     if "ErrorConnector_" in header or "CorePredicates" in header or "GeneralPeriod_Routes" in header:
         work_dir = str(branches_dir)
+        if "import TriangleProved" in header:
+            import shutil
+
+            tri_olean = branches_dir / ".lake" / "build" / "lib" / "lean" / "TriangleProved.olean"
+            tri_src = Path("/workspace/Rule30PrizeKit-private/scratch/subdiag_inversion_20261103_v1/TriangleProved.lean")
+            tri_local = branches_dir / "TriangleProved.lean"
+            if not tri_olean.exists() and tri_src.exists():
+                shutil.copy2(tri_src, tri_local)
+                subprocess.run(
+                    ["lake", "env", "lean", "-o", str(tri_olean), "TriangleProved.lean"],
+                    cwd=work_dir,
+                    check=True,
+                )
     else:
         work_dir = str(lean_dir)
 

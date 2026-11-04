@@ -1,0 +1,21 @@
+{
+  "csv_verification": {
+    "csv_witness_count": 267,
+    "all_forced_depths_are_black": true,
+    "first_K": 4,
+    "last_K": 2035,
+    "max_K_gap": 44,
+    "mean_K_gap": 7.635
+  },
+  "two_row_universal_cascade_words_len7": {
+    "count_forcing_010": 2,
+    "count_forcing_0100": 0,
+    "count_forcing_0101": 0,
+    "examples_forcing_010": [
+      "0101010@+5",
+      "0101011@+5"
+    ],
+    "examples_forcing_0100": [],
+    "examples_forcing_0101": []
+  }
+}
