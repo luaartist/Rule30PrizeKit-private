@@ -220,11 +220,70 @@ theorem problem1_of_reachable_selected_strategy_obligations
       hBranchC)
     (center_not_eventually_period_ge_three_of_subcone_witness hWitnessG)
 
+/-- **Period-Multiplication Lemma (`0 sorryAx`, Zero Axioms)**:
+    If the center column has any eventual positive period `P > 0` starting at `T`, then `3 * P`
+    is also a valid eventual period starting at `T` with `3 ≤ 3 * P`. -/
+theorem center_periodic_three_mul {T P : Nat}
+    (hP_pos : 0 < P)
+    (hPer : ∀ t : Nat, T ≤ t → center (t + P) = center t) :
+    3 ≤ 3 * P ∧ (∀ t : Nat, T ≤ t → center (t + 3 * P) = center t) := by
+  refine ⟨by omega, fun t ht => ?_⟩
+  have h1 : center (t + P) = center t := hPer t ht
+  have h2 : center ((t + P) + P) = center (t + P) := hPer (t + P) (by omega)
+  have h3 : center (((t + P) + P) + P) = center ((t + P) + P) := hPer ((t + P) + P) (by omega)
+  have hid : t + 3 * P = ((t + P) + P) + P := by omega
+  rw [hid, h3, h2, h1]
+
+/-- **Direct Period-Multiplication Endpoint (`0 sorryAx`, Zero Axioms)**:
+    Because `hPeriodGe3` excludes EVERY valid period `P ≥ 3` (not merely least periods),
+    multiplying any positive period `p ≥ 1` by `3` (`3 * p ≥ 3`) immediately establishes `Problem1`
+    without requiring separate Period-1 or Period-2 (Branch A / Branch C) exclusions. -/
+theorem problem1_of_period_ge_three_exclusion
+    (hPeriodGe3 : ∀ T P : Nat, 3 ≤ P → ¬ (∀ t : Nat, T ≤ t → center (t + P) = center t)) :
+    Problem1 := by
+  rintro ⟨T, P, hP_pos, hPer⟩
+  obtain ⟨h3P, hPer3P⟩ := center_periodic_three_mul hP_pos hPer
+  exact hPeriodGe3 T (3 * P) h3P hPer3P
+
+/-- **Shortest-Route `Problem1` Assembly via `PeriodicCenterSub25Witness` (`u ≤ W + 25`)**:
+    Proves `Problem1` directly from the controlled-horizon agreeing-pair implication
+    (`3 ≤ P → IsPeriodicFrom center T P → PeriodicCenterSub25Witness T P`), bypassing Branch A/C. -/
+theorem problem1_of_sub25_witness
+    (hWitness : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      PeriodicCenterSub25Witness T P) :
+    Problem1 :=
+  problem1_of_period_ge_three_exclusion
+    (center_not_eventually_period_ge_three_of_sub25_witness hWitness)
+
+/-- **Shortest-Route `Problem1` Assembly via `PeriodicCenterSub25WindowWitness` (`u ≤ W + 25`)**: -/
+theorem problem1_of_sub25_window_witness
+    (hWitness : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      PeriodicCenterSub25WindowWitness T P) :
+    Problem1 :=
+  problem1_of_period_ge_three_exclusion
+    (center_not_eventually_period_ge_three_of_sub25_window_witness hWitness)
+
+/-- **Direct `Problem1` Assembly via `SubconeContinuationOrDiscrepancyWitness` (`u ≤ L`)**: -/
+theorem problem1_of_subcone_witness
+    (hWitnessG : ∀ (T P : Nat), 3 ≤ P →
+      (∀ step, T ≤ step → center (step + P) = center step) →
+      SubconeContinuationOrDiscrepancyWitness T P) :
+    Problem1 :=
+  problem1_of_period_ge_three_exclusion
+    (center_not_eventually_period_ge_three_of_subcone_witness hWitnessG)
+
 #print axioms period_two_exclusion_with_branches
 #print axioms problem1_with_pluggable_branches
 #print axioms problem1_of_selected_strategy_obligations
 #print axioms problem1_of_param_bound_selected_strategy
 #print axioms problem1_of_reachable_selected_strategy_obligations
+#print axioms center_periodic_three_mul
+#print axioms problem1_of_period_ge_three_exclusion
+#print axioms problem1_of_sub25_witness
+#print axioms problem1_of_sub25_window_witness
+#print axioms problem1_of_subcone_witness
 #print axioms problem1_primary_branch
 #print axioms allFourSections_global_vliw_gate_summary
 
