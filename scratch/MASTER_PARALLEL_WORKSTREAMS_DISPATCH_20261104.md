@@ -76,9 +76,12 @@ Every assistant run across all five scratch directories **must** obey four non-n
   - `recon_two_row_force_black_of_010101`: 2-row universal cascade (`010101` on row $t+2$ forces `010` on row $t+1$ and black on row $t$).
   - **All-Height Alternating Reset Cascade Induction ($3h \to 4h$)** (`recon_alt_pair_of_hasAltZeroFirst`, `hasAltZeroFirst_step`, `recon_force_black_of_hasAltZeroFirst`, `Theta_eq_true_of_hasAltZeroFirst`, `Psi_eq_true_of_hasAltZeroFirst`, `not_finSupp_Psi_of_unbounded_multirow_alt_cascade`): For all $h \ge 1$, an alternating zero-first word of length $3h$ on row $t + h$ at $K + 1 \dots K + 3h$ forces `recon a (K + 4 * h) t = true` regardless of the initial two-bit states of all $h$ lower rows!
   - **Second Infinite Reset Word Family ($0\,1^{3m+1}\,0$, $m \ge 0$)** (`recon_opp_after_01`, `recon_step_111_preserves_opp`, `recon_force_black_of_0_ones3m1_0`): Because `111` acts as the exact 3-cycle identity on opposite pairs, every word $0\,1^{3m+1}\,0$ on row $t + 1$ universally forces `recon a (K + 3 * m + 4) t = true`.
-- **Actual-Table Scan Findings ([`sideways_reset_cascade_summary.json`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/sideways_reset_words_20261104_v1/sideways_reset_cascade_summary.json))**:
+  - **Generic Full-State Reset Corollary ("Black Output Plus One Driver Bit")** (`recon_next_eq_not_driver_of_black`, `recon_reset_pair_of_0_ones3m1_0`, `recon_reset_pair_of_hasAltZeroFirst`): Once `recon a d t = true` is forced by any mechanism, the next sideways step satisfies `recon a (d + 1) t = !recon a d (t + 1)`, so appending `0` forces `(true, true)` and appending `1` forces `(true, false)`.
+  - **Complete 12-State / 24-Edge Sideways Uncertainty Automaton Recognizer** (`stepMask`, `runMask`, `maskForcesBlack`, `maskIsFullReset`, `maskForcesPair`, `certified_uncertainty_automaton_12_states_24_edges`, `inMask_stepMask_of_inMask`, `inMask_runMask_of_inMask`, `run_forces_black_of_runMask`, `recon_force_black_of_runMask`, `reconPair_eq_of_runMask`): Certifies the exact subset-image transition graph from full uncertainty `mask = 15 = {00, 01, 10, 11}` across all 12 reachable states (`[15, 11, 7, 9, 6, 10, 5, 8, 4, 3, 2, 1]`) and 24 transitions (`sideways_driver_image_automaton_states.csv`, `sideways_driver_image_automaton_edges.csv`).
+- **Actual-Table Scan & 12-State Automaton Classification ([`sideways_reset_cascade_summary.json`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/sideways_reset_words_20261104_v1/sideways_reset_cascade_summary.json))**:
   - Across $k \le 2048$, the actual `u(empty)` table exhibits `267` alternating $3h$ witnesses at $h = 1$, `24` at $h = 2$, `1` at $h = 3$ ($K = 1504 \to 1516$), and `1` at $h = 4$ ($K = 1500 \to 1516$). Because every height-$h$ alternating cascade descends through a height-1 `010` witness at $K + 4(h - 1)$, its forced row-0 black cells are nested inside the `267` row-1 `010` forced depths.
-  - By contrast, the second family $0\,1^{3m+1}\,0$ ($m \ge 1$) ends in `110`, so its forced black cells on row $t = 0$ are **100% disjoint** from `010`: on $k \le 2048$, `011110` ($m=1$) contributes `26` new forced black cells and `011111110` ($m=2$) contributes `4` new forced black cells, raising total row-1 reset-forced black cells from `267` to `297`.
+  - Every suffix-minimal driver word reaching state `10 = {01, 11}` belongs to $0\,1^{3m+1}\,0$ ($m \ge 0$), because every `0` in `{15, 7, 11, 9, 5, 3}` followed by `1` merges into state `6 = {01, 10}`. For $m \ge 1$, $0\,1^{3m+1}\,0$ ends in `110`, so its forced black cells on row $t = 0$ are **100% disjoint** from `010`: on $k \le 2048$, `011110` ($m=1$) contributes `26` new forced black cells and `011111110` ($m=2$) contributes `4` new forced black cells (`297` combined).
+  - Once any driver prefix enters state `10 = {01, 11}`, the next driver bit moves the automaton permanently into the closed full-reset sub-automaton `{8, 4, 2, 1}` (`8 = {11}`, `4 = {10}`, `2 = {01}`, `1 = {00}`). Allowing bounded-window continuations into masks `10`, `8`, and `2` on row $t = 1$ explains `416 / 1072` (`38.8%`) of all row-0 black cells on $7 \le k \le 2048$ at window length $L \le 4$, `578 / 1072` (`53.9%`) at $L \le 6$, `712 / 1072` (`66.4%`) at $L \le 8$, and `912 / 1072` (`85.1%`) at $L \le 12$.
 
 ### 4.2 Workstream 2 — [`scratch/finite_band_trapezoid_sync_20261104_v1/`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/finite_band_trapezoid_sync_20261104_v1)
 - **Ingested Physics Artifacts**:
@@ -121,9 +124,19 @@ Every assistant run across all five scratch directories **must** obey four non-n
 
 To verify all 6 Lean 4 modules across all 5 new workstream folders in parallel on Modal:
 ```powershell
-$env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"
+$env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"; $env:PYTHONUNBUFFERED="1"
 & "C:\Users\walla\AppData\Local\Programs\Python\Python312\Scripts\modal.exe" run `
   scratch/subdiag_inversion_20261103_v1/modal_lean_runner.py `
   --targets "../scratch/sideways_reset_words_20261104_v1/SidewaysResetToRecon.lean,../scratch/finite_band_trapezoid_sync_20261104_v1/FiniteBandTrapezoidSync.lean,../scratch/center_wire_and_gate_closure_20261104_v1/CenterWireClosed.lean,../scratch/center_wire_and_gate_closure_20261104_v1/SingularGateWordLevel.lean,../scratch/t2_survivor_diagnostics_20261104_v1/T2AntidiagonalAndSurvivorCerts.lean,../scratch/center_frequency_and_729_orbit_20261104_v1/CenterFrequencyAnd729Ledger.lean"
 ```
+
+---
+
+## 6. Isolated 64 GB Modal Laboratory for `AxiomMath/Stacks` (`leanprover/lean4:v4.34.0-rc2` + Mathlib)
+
+To keep the core-only `Rule30PrizeKit-private` build (`leanprover/lean4:v4.29.0-rc8`, zero external dependencies) completely isolated from the `62,986`-file [`AxiomMath/Stacks`](file:///c:/Users/walla/source/repos/Stacks) repository (`leanprover/lean4:v4.34.0-rc2` + `mathlib`), we provide a separate cloud laboratory in [`scratch/stacks_modal_lab_20261104_v1/`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/stacks_modal_lab_20261104_v1):
+- [`modal_stacks_runner.py`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/stacks_modal_lab_20261104_v1/modal_stacks_runner.py): Clones `AxiomMath/Stacks` and runs `lake exe cache get` inside the Modal image layer (avoiding any `62,986`-file upload from Windows) with persistent volume `axiommath-stacks-build-vol`.
+- [`Rule30StacksLabSmoke.lean`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/stacks_modal_lab_20261104_v1/Rule30StacksLabSmoke.lean): Mathlib-backed smoke module for linear algebra over `ZMod 2`, polynomial algebra, and number theory.
+- [`PLAN.md`](file:///c:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/stacks_modal_lab_20261104_v1/PLAN.md): Architecture and usage guide.
+
 

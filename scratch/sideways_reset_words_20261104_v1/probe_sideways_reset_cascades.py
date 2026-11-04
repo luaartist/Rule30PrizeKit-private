@@ -266,17 +266,145 @@ def verify_csv_witnesses() -> dict:
     }
 
 
+def step_mask(mask: int, u_bit: int) -> int:
+    """Bit-mask step for the 12-state sideways uncertainty automaton (bit 0=00, 1=01, 2=10, 3=11)."""
+    pairs = [(0, 0), (0, 1), (1, 0), (1, 1)]
+    out = 0
+    for idx, p in enumerate(pairs):
+        if (mask >> idx) & 1:
+            np = step_pair(p, u_bit)
+            nidx = np[0] * 2 + np[1]
+            out |= 1 << nidx
+    return out
+
+
+def classify_with_12_state_automaton(M: list[list[int]]) -> dict:
+    """
+    Verifies the 12-state / 24-edge sideways uncertainty automaton CSVs and uses
+    the certified automaton (`runMask 15 w`) to classify actual-row forcing witnesses
+    on row t = 1 across k <= 2048.
+    """
+    states_csv = HERE / "sideways_driver_image_automaton_states.csv"
+    edges_csv = HERE / "sideways_driver_image_automaton_edges.csv"
+
+    pair_map = {"00": 1, "01": 2, "10": 4, "11": 8}
+    state_masks: list[int] = []
+    mask_mismatches = 0
+    with states_csv.open("r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            m = int(row["mask"])
+            recomputed = sum(pair_map[tok] for tok in row["possible_pair_states"].split(";"))
+            if m != recomputed:
+                mask_mismatches += 1
+            state_masks.append(m)
+
+    edge_checks = 0
+    edge_mismatches = 0
+    with edges_csv.open("r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            src_m = int(row["mask"])
+            dst_m = int(row["next_mask"])
+            u_bit = int(row["driver"])
+            edge_checks += 1
+            if step_mask(src_m, u_bit) != dst_m:
+                edge_mismatches += 1
+
+    max_depth = len(M[0]) - 1
+    total_black_from_7 = sum(1 for k in range(7, max_depth + 1) if M[0][k] == 1)
+
+    # 1. First-hit entry into state_id=5 (mask=10={01,11}) from state_id=0 (mask=15):
+    #    Exact regex: 0 1 (1 {0,1} 1)^m 0
+    first_hit_mask10_depths: dict[int, dict] = {}
+    for K in range(0, max_depth):
+        m = 15
+        for L in range(1, max_depth - K):
+            u = M[1][K + L]
+            m = step_mask(m, u)
+            if m == 10:
+                fk = K + L + 1
+                w_str = "".join(str(M[1][K + 1 + j]) for j in range(L))
+                is_all_ones_interior = w_str == ("0" + "1" * (L - 2) + "0")
+                if fk not in first_hit_mask10_depths or L < first_hit_mask10_depths[fk]["length"]:
+                    first_hit_mask10_depths[fk] = {
+                        "K": K,
+                        "length": L,
+                        "word": w_str,
+                        "is_0_1_pow_3m1_0": is_all_ones_interior,
+                        "actual_row0": M[0][fk],
+                    }
+                break
+
+    named_family_depths = {
+        fk for fk, info in first_hit_mask10_depths.items() if info["is_0_1_pow_3m1_0"]
+    }
+    wildcard_loop_only_depths = {
+        fk for fk, info in first_hit_mask10_depths.items() if not info["is_0_1_pow_3m1_0"]
+    }
+
+    # 2. Bounded-window automaton recognition (`runMask 15 w` in {10, 8, 2}) for L_max in [3,4,5,6,7,8,10,12]
+    coverage_by_max_window = {}
+    for max_L in [3, 4, 5, 6, 7, 8, 10, 12]:
+        forced_by_mask = {10: set(), 8: set(), 2: set()}
+        forced_union = set()
+        all_valid = True
+        for K in range(0, max_depth):
+            m = 15
+            for L in range(1, min(max_L, max_depth - K - 1) + 1):
+                m = step_mask(m, M[1][K + L])
+                if m in (10, 8, 2):
+                    fk = K + L + 1
+                    if fk <= max_depth:
+                        forced_by_mask[m].add(fk)
+                        forced_union.add(fk)
+                        if M[0][fk] != 1:
+                            all_valid = False
+        coverage_by_max_window[f"max_L={max_L}"] = {
+            "max_window_length": max_L,
+            "forced_black_depths_total": len(forced_union),
+            "fraction_of_row0_black_depths_7_to_2048": round(
+                len([k for k in forced_union if k >= 7]) / total_black_from_7, 4
+            ),
+            "by_terminal_mask": {
+                "mask_10_state5_{01,11}": len(forced_by_mask[10]),
+                "mask_8_state7_{11}_full_reset": len(forced_by_mask[8]),
+                "mask_2_state10_{01}_full_reset": len(forced_by_mask[2]),
+            },
+            "all_forced_row0_equal_one": all_valid,
+        }
+
+    return {
+        "reachable_states_verified": len(state_masks),
+        "state_mask_mismatches": mask_mismatches,
+        "edges_verified": edge_checks,
+        "edge_mismatches": edge_mismatches,
+        "total_actual_row0_black_cells_k_7_to_2048": total_black_from_7,
+        "first_hit_state5_mask10_summary": {
+            "regex": "0 1 (1 {0,1} 1)^m 0",
+            "total_distinct_forced_depths": len(first_hit_mask10_depths),
+            "depths_from_0_1_pow_3m1_0_subfamily": len(named_family_depths),
+            "additional_depths_from_wildcard_middle_bit_101": len(wildcard_loop_only_depths),
+            "wildcard_middle_examples": [
+                {"forced_depth": fk, **first_hit_mask10_depths[fk]}
+                for fk in sorted(wildcard_loop_only_depths)[:10]
+            ],
+        },
+        "bounded_window_automaton_coverage_on_row1": coverage_by_max_window,
+    }
+
+
 def main() -> None:
     csv_summary = verify_csv_witnesses()
     multirow_test_table = verify_multirow_alternating_cascade(max_h=6)
     M = compute_actual_sideways_table(max_depth=2048, max_row=8)
     actual_table_scan = search_actual_table_multirow_witnesses(M, max_h=6)
+    automaton_classification = classify_with_12_state_automaton(M)
     cascade_summary = find_2row_universal_words(length=7)
 
     report = {
         "csv_verification": csv_summary,
         "multirow_alternating_cascade_exhaustive_tests_h1_to_h6": multirow_test_table,
         "actual_table_multirow_witness_scan_upto_2048": actual_table_scan,
+        "uncertainty_automaton_12_state_classification": automaton_classification,
         "two_row_universal_cascade_words_len7": {
             "count_forcing_010": len(cascade_summary["row2_words_forcing_row1_010"]),
             "count_forcing_0100": len(cascade_summary["row2_words_forcing_row1_0100"]),

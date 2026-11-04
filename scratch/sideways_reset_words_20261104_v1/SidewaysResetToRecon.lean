@@ -443,6 +443,266 @@ theorem recon_force_black_of_0_ones3m1_0 (a : Nat → Bool) (K t m : Nat)
   rw [hstep]
   cases hA : recon a (K + 3 * m + 2) t <;> cases hB : recon a (K + 3 * m + 3) t <;> simp_all
 
+/-! ## Section 6: Generic Full-State Reset Corollary from Any Black-Forcing Depth -/
+
+/-- **Generic One-Step Reset Identity (`x_next = u XOR 1 = !u` whenever `x_curr = 1`)**:
+    Whenever `recon a (k + 1) t = true`, the very next cell `recon a (k + 2) t` equals
+    `!(recon a (k + 1) (t + 1))` unconditionally (independently of `recon a k t`). -/
+theorem recon_next_eq_not_driver_of_black (a : Nat → Bool) (k t : Nat)
+    (hblack : recon a (k + 1) t = true) :
+    recon a (k + 2) t = !(recon a (k + 1) (t + 1)) := by
+  have hstep := recon_two a k t
+  rw [hblack] at hstep
+  rw [hstep]
+  cases recon a (k + 1) (t + 1) <;> cases recon a k t <;> rfl
+
+/-- Composing `recon_force_black_of_0_ones3m1_0` with `recon_next_eq_not_driver_of_black` yields
+    the all-`m` full-state reset theorem for `0 1^{3m + 1} 0 u`:
+    appending driver bit `u = recon a (K + 3 * m + 4) (t + 1)` forces the lower pair at
+    `(K + 3 * m + 4, K + 3 * m + 5)` to `(true, !u)`. -/
+theorem recon_reset_pair_of_0_ones3m1_0 (a : Nat → Bool) (K t m : Nat)
+    (hw : HasZeroOnes3m1Zero a (t + 1) K m) :
+    recon a (K + 3 * m + 4) t = true ∧
+    recon a (K + 3 * m + 5) t = !(recon a (K + 3 * m + 4) (t + 1)) := by
+  have hblack := recon_force_black_of_0_ones3m1_0 a K t m hw
+  have hblack' : recon a ((K + 3 * m + 3) + 1) t = true := by
+    have hk : (K + 3 * m + 3) + 1 = K + 3 * m + 4 := by omega
+    rw [hk]
+    exact hblack
+  have hnext := recon_next_eq_not_driver_of_black a (K + 3 * m + 3) t hblack'
+  have hk2 : (K + 3 * m + 3) + 2 = K + 3 * m + 5 := by omega
+  have hk1 : (K + 3 * m + 3) + 1 = K + 3 * m + 4 := by omega
+  rw [hk2, hk1] at hnext
+  exact ⟨hblack, hnext⟩
+
+/-- Composing `recon_force_black_of_hasAltZeroFirst` with `recon_next_eq_not_driver_of_black` yields
+    the all-height `h >= 1` full-state reset corollary at `(K + 4 * h, K + 4 * h + 1)`. -/
+theorem recon_reset_pair_of_hasAltZeroFirst (a : Nat → Bool) (K t h : Nat)
+    (hh : 1 ≤ h) (halt : HasAltZeroFirst a (t + h) K (3 * h)) :
+    recon a (K + 4 * h) t = true ∧
+    recon a (K + 4 * h + 1) t = !(recon a (K + 4 * h) (t + 1)) := by
+  have hblack := recon_force_black_of_hasAltZeroFirst a K t h hh halt
+  have hblack' : recon a ((K + 4 * h - 1) + 1) t = true := by
+    have hk : (K + 4 * h - 1) + 1 = K + 4 * h := by omega
+    rw [hk]
+    exact hblack
+  have hnext := recon_next_eq_not_driver_of_black a (K + 4 * h - 1) t hblack'
+  have hk2 : (K + 4 * h - 1) + 2 = K + 4 * h + 1 := by omega
+  have hk1 : (K + 4 * h - 1) + 1 = K + 4 * h := by omega
+  rw [hk2, hk1] at hnext
+  exact ⟨hblack, hnext⟩
+
+/-! ## Section 7: The Complete 12-State Sideways Uncertainty Automaton -/
+
+/-- Bit position (0..3) of a 2-bit pair `(x0, x1)` inside a 4-bit uncertainty mask `0..15`:
+    `(false, false) ↦ 0` (mask 1), `(false, true) ↦ 1` (mask 2),
+    `(true, false) ↦ 2` (mask 4), `(true, true) ↦ 3` (mask 8). -/
+def pairBitIndex : Bool × Bool → Nat
+  | (false, false) => 0
+  | (false, true)  => 1
+  | (true, false)  => 2
+  | (true, true)   => 3
+
+/-- Membership of a 2-bit pair `p` in a 4-bit uncertainty mask `m`. -/
+def inMask (m : Nat) (p : Bool × Bool) : Bool :=
+  ((m >>> pairBitIndex p) &&& 1) == 1
+
+/-- Exact set-image transition of a 4-bit uncertainty mask `m` under driver bit `u`. -/
+def stepMask (m : Nat) (u : Bool) : Nat :=
+  let b00 := if inMask m (false, false) then (1 <<< pairBitIndex (step (false, false) u)) else 0
+  let b01 := if inMask m (false, true)  then (1 <<< pairBitIndex (step (false, true) u))  else 0
+  let b10 := if inMask m (true, false)  then (1 <<< pairBitIndex (step (true, false) u))  else 0
+  let b11 := if inMask m (true, true)   then (1 <<< pairBitIndex (step (true, true) u))   else 0
+  b00 ||| b01 ||| b10 ||| b11
+
+/-- Multi-step uncertainty automaton transition over a driver word `us : List Bool`. -/
+def runMask : Nat → List Bool → Nat
+  | m, [] => m
+  | m, u :: us => runMask (stepMask m u) us
+
+/-- A non-empty mask forces the final bit `p.2 = true` iff it contains neither `(false, false)`
+    nor `(true, false)` (which on `reachableMasks12` holds iff `m ∈ {10, 8, 2}`). -/
+def maskForcesBlack (m : Nat) : Bool :=
+  !(inMask m (false, false)) && !(inMask m (true, false))
+
+/-- A mask represents a complete full-state reset iff it is a singleton (`1`, `2`, `4`, or `8`). -/
+def maskIsFullReset (m : Nat) : Bool :=
+  m == 1 || m == 2 || m == 4 || m == 8
+
+/-- The 12 reachable uncertainty masks from `sideways_driver_image_automaton_states.csv`,
+    paired with `(mask, shortest_driver_word, full_reset, forces_final_black)`. -/
+def reachableAutomatonStates12 : List (Nat × List Bool × Bool × Bool) :=
+  [ (15, [],                               false, false),
+    (11, [false],                          false, false),
+    (7,  [true],                           false, false),
+    (9,  [false, false],                   false, false),
+    (6,  [false, true],                    false, false),
+    (10, [false, true, false],             false, true),
+    (5,  [false, true, true],              false, false),
+    (8,  [false, true, false, false],      true,  true),
+    (4,  [false, true, false, true],       true,  false),
+    (3,  [false, true, true, false],       false, false),
+    (2,  [false, true, false, true, false], true, true),
+    (1,  [false, true, false, true, true],  true, false) ]
+
+/-- The 24 transitions `(mask, driver, next_mask)` from `sideways_driver_image_automaton_edges.csv`. -/
+def reachableAutomatonEdges24 : List (Nat × Bool × Nat) :=
+  [ (15, false, 11), (15, true, 7),
+    (11, false, 9),  (11, true, 6),
+    (7,  false, 11), (7,  true, 7),
+    (9,  false, 9),  (9,  true, 6),
+    (6,  false, 10), (6,  true, 5),
+    (10, false, 8),  (10, true, 4),
+    (5,  false, 3),  (5,  true, 3),
+    (8,  false, 8),  (8,  true, 4),
+    (4,  false, 2),  (4,  true, 1),
+    (3,  false, 9),  (3,  true, 6),
+    (2,  false, 8),  (2,  true, 4),
+    (1,  false, 1),  (1,  true, 2) ]
+
+def reachableMasks12 : List Nat :=
+  [15, 11, 7, 9, 6, 10, 5, 8, 4, 3, 2, 1]
+
+/-- **Certified 12-State & 24-Edge Uncertainty Automaton Table (`0 axioms`)**:
+    1. Every entry `(m, w, reset, black)` in `reachableAutomatonStates12` satisfies
+       `runMask 15 w = m`, `maskIsFullReset m = reset`, and `maskForcesBlack m = black`.
+    2. Every edge `(m, u, m')` in `reachableAutomatonEdges24` satisfies `stepMask m u = m'`.
+    3. `reachableMasks12` is closed under `stepMask · false` and `stepMask · true`. -/
+theorem certified_uncertainty_automaton_12_states_24_edges :
+    (reachableAutomatonStates12.all (fun (m, w, r, b) =>
+      runMask 15 w == m && maskIsFullReset m == r && maskForcesBlack m == b)) = true ∧
+    (reachableAutomatonEdges24.all (fun (m, u, m') =>
+      stepMask m u == m')) = true ∧
+    (reachableMasks12.all (fun m =>
+      reachableMasks12.contains (stepMask m false) &&
+      reachableMasks12.contains (stepMask m true))) = true := by
+  decide
+
+/-- Single-step image soundness of `stepMask` for all 4-bit masks `m`:
+    since `inMask m p` only depends on bits `0..3` of `m`, for any `m : Nat`, `p : Bool × Bool`,
+    and `u : Bool`, if `inMask m p = true` then `inMask (stepMask m u) (step p u) = true`. -/
+theorem inMask_stepMask_of_inMask (m : Nat) (p : Bool × Bool) (u : Bool)
+    (hp : inMask m p = true) :
+    inMask (stepMask m u) (step p u) = true := by
+  rcases p with ⟨b0, b1⟩
+  cases b0 <;> cases b1 <;> cases u <;>
+    revert hp <;>
+    generalize h00 : inMask m (false, false) = i00 <;>
+    generalize h01 : inMask m (false, true)  = i01 <;>
+    generalize h10 : inMask m (true, false)  = i10 <;>
+    generalize h11 : inMask m (true, true)   = i11 <;>
+    unfold stepMask <;>
+    rw [h00, h01, h10, h11] <;>
+    cases i00 <;> cases i01 <;> cases i10 <;> cases i11 <;>
+    decide
+
+/-- **All-Length Uncertainty Automaton Soundness (`0 sorryAx`, `0 Classical.choice`)**:
+    For every driver word `us : List Bool`, mask `m : Nat`, and initial pair `p : Bool × Bool`,
+    if `inMask m p = true`, then `inMask (runMask m us) (run p us) = true`. -/
+theorem inMask_runMask_of_inMask :
+    ∀ (us : List Bool) (m : Nat) (p : Bool × Bool),
+      inMask m p = true →
+      inMask (runMask m us) (run p us) = true
+  | [], _, _, hp => hp
+  | u :: us, m, p, hp =>
+      inMask_runMask_of_inMask us (stepMask m u) (step p u) (inMask_stepMask_of_inMask m p u hp)
+
+/-- Starting from full uncertainty `m = 15`, `run p us` is always in `runMask 15 us`. -/
+theorem inMask_runMask_15 (us : List Bool) (p : Bool × Bool) :
+    inMask (runMask 15 us) (run p us) = true := by
+  have hp15 : inMask 15 p = true := by
+    rcases p with ⟨b0, b1⟩
+    cases b0 <;> cases b1 <;> rfl
+  exact inMask_runMask_of_inMask us 15 p hp15
+
+/-- For any `m` and `p`, if `maskForcesBlack m = true` and `inMask m p = true`, then `p.2 = true`. -/
+theorem snd_eq_true_of_maskForcesBlack (m : Nat) (p : Bool × Bool)
+    (hblack : maskForcesBlack m = true) (hin : inMask m p = true) :
+    p.2 = true := by
+  rcases p with ⟨b0, b1⟩
+  cases b0 <;> cases b1
+  · unfold maskForcesBlack at hblack
+    rw [hin] at hblack
+    simp at hblack
+  · rfl
+  · unfold maskForcesBlack at hblack
+    rw [hin] at hblack
+    simp at hblack
+  · rfl
+
+/-- **Universal Recognizer Theorem on `run`**:
+    For any finite driver word `us : List Bool`, if `maskForcesBlack (runMask 15 us) = true`,
+    then `(run p us).2 = true` for all 4 initial pairs `p : Bool × Bool`. -/
+theorem run_forces_black_of_runMask (us : List Bool)
+    (hmask : maskForcesBlack (runMask 15 us) = true) (p : Bool × Bool) :
+    (run p us).2 = true :=
+  snd_eq_true_of_maskForcesBlack (runMask 15 us) (run p us) hmask (inMask_runMask_15 us p)
+
+/-- Extract the driver word `[recon a (K + 1) r, ..., recon a (K + L) r]` of length `L` from row `r`. -/
+def extractDriverWord (a : Nat → Bool) (r : Nat) : Nat → Nat → List Bool
+  | _, 0 => []
+  | K, L + 1 => recon a (K + 1) r :: extractDriverWord a r (K + 1) L
+
+/-- Running `run` from `reconPair a K t` along `extractDriverWord a (t + 1) K L` produces
+    `reconPair a (K + L) t`. -/
+theorem run_reconPair_extractDriverWord (a : Nat → Bool) (t : Nat) :
+    ∀ (L K : Nat),
+      run (reconPair a K t) (extractDriverWord a (t + 1) K L) = reconPair a (K + L) t
+  | 0, K => by simp [extractDriverWord, run]
+  | L + 1, K => by
+      unfold extractDriverWord run
+      rw [step_reconPair a K t, run_reconPair_extractDriverWord a t L (K + 1)]
+      have hk : K + 1 + L = K + (L + 1) := by omega
+      rw [hk]
+
+/-- **Universal 12-State Automaton Black-Forcing Theorem on `Rule30ZeroBoundary.recon`**:
+    For ANY depth `K`, row `t`, and word length `L`, if running the 12-state uncertainty automaton
+    `runMask 15` on `extractDriverWord a (t + 1) K L` reaches a black-forcing mask (`10`, `8`, or `2`),
+    then `recon a (K + L + 1) t = true` unconditionally! -/
+theorem recon_force_black_of_runMask (a : Nat → Bool) (K t L : Nat)
+    (hmask : maskForcesBlack (runMask 15 (extractDriverWord a (t + 1) K L)) = true) :
+    recon a (K + L + 1) t = true := by
+  have hrun := run_forces_black_of_runMask (extractDriverWord a (t + 1) K L) hmask (reconPair a K t)
+  rw [run_reconPair_extractDriverWord a t L K] at hrun
+  exact hrun
+
+/-- A mask `m` forces the exact 2-bit pair `target` iff none of the other 3 pairs is in `m`
+    (which holds on `reachableMasks12` for `(8, (true, true))`, `(4, (true, false))`,
+    `(2, (false, true))`, and `(1, (false, false))`). -/
+def maskForcesPair (m : Nat) (target : Bool × Bool) : Bool :=
+  ((target == (false, false)) || !(inMask m (false, false))) &&
+  ((target == (false, true))  || !(inMask m (false, true)))  &&
+  ((target == (true, false))  || !(inMask m (true, false)))  &&
+  ((target == (true, true))   || !(inMask m (true, true)))
+
+theorem eq_of_maskForcesPair (m : Nat) (p target : Bool × Bool)
+    (hforce : maskForcesPair m target = true) (hin : inMask m p = true) :
+    p = target := by
+  rcases p with ⟨b0, b1⟩
+  rcases target with ⟨t0, t1⟩
+  unfold maskForcesPair at hforce
+  cases b0 <;> cases b1 <;> cases t0 <;> cases t1 <;>
+    first
+    | rfl
+    | (rw [hin] at hforce; simp at hforce)
+
+theorem run_eq_of_runMask (us : List Bool) (target : Bool × Bool)
+    (hmask : maskForcesPair (runMask 15 us) target = true) (p : Bool × Bool) :
+    run p us = target :=
+  eq_of_maskForcesPair (runMask 15 us) (run p us) target hmask (inMask_runMask_15 us p)
+
+/-- **Universal 12-State Automaton Full-State Reset Theorem on `Rule30ZeroBoundary.recon`**:
+    For ANY depth `K`, row `t`, and word length `L`, if `runMask 15` on
+    `extractDriverWord a (t + 1) K L` reaches a singleton mask (`8 ↦ (true, true)`,
+    `4 ↦ (true, false)`, `2 ↦ (false, true)`, `1 ↦ (false, false)`), then
+    `reconPair a (K + L) t = target` unconditionally! -/
+theorem reconPair_eq_of_runMask (a : Nat → Bool) (K t L : Nat) (target : Bool × Bool)
+    (hmask : maskForcesPair (runMask 15 (extractDriverWord a (t + 1) K L)) target = true) :
+    reconPair a (K + L) t = target := by
+  have hrun := run_eq_of_runMask (extractDriverWord a (t + 1) K L) target hmask (reconPair a K t)
+  rw [run_reconPair_extractDriverWord a t L K] at hrun
+  exact hrun
+
 #print axioms force_black_010
 #print axioms reset_0100
 #print axioms reset_0101
@@ -462,5 +722,14 @@ theorem recon_force_black_of_0_ones3m1_0 (a : Nat → Bool) (K t m : Nat)
 #print axioms Psi_eq_true_of_hasAltZeroFirst
 #print axioms not_finSupp_Psi_of_unbounded_multirow_alt_cascade
 #print axioms recon_force_black_of_0_ones3m1_0
+#print axioms recon_next_eq_not_driver_of_black
+#print axioms recon_reset_pair_of_0_ones3m1_0
+#print axioms recon_reset_pair_of_hasAltZeroFirst
+#print axioms certified_uncertainty_automaton_12_states_24_edges
+#print axioms inMask_stepMask_of_inMask
+#print axioms inMask_runMask_of_inMask
+#print axioms run_forces_black_of_runMask
+#print axioms recon_force_black_of_runMask
+#print axioms reconPair_eq_of_runMask
 
 end Ruliology.SidewaysResetWords
