@@ -441,6 +441,21 @@ theorem rigidity_only_avoiding_boundary :
     ∃ x : Nat → Bool, ∀ K, ¬ Occurs010 (boundaryOfFree x) K :=
   ⟨limitFree (fun _ => false), fun K => limitFree_avoids (fun _ => false) K⟩
 
+/-- **The negative result, stated directly.** Not every even-black boundary has unbounded depthwise
+    `010` in its reconstruction column at time 1.
+
+    `Unbounded010` is spelled out inline (`∀ W, ∃ K, W ≤ K ∧ Occurs010 a K`) rather than mirrored
+    from `ConnectionLinks.lean:49`, so this file introduces no second definition of it.
+
+    This is the explicit negation of universal rigidity-only recurrence. It does NOT establish
+    finite support of the reconstructed initial row: absence of this sufficient black-cell-forcing
+    pattern is not absence of black cells. -/
+theorem not_universal_rigidity_recurrence :
+    ¬ ∀ x : Nat → Bool, ∀ W : Nat, ∃ K : Nat, W ≤ K ∧ Occurs010 (boundaryOfFree x) K := by
+  intro h
+  obtain ⟨K, _, hocc⟩ := h (limitFree (fun _ => false)) 0
+  exact limitFree_avoids (fun _ => false) K hocc
+
 end Rule30FrontierSelectability
 
 #check @Rule30FrontierSelectability.stages_safe
@@ -448,7 +463,9 @@ end Rule30FrontierSelectability
 #check @Rule30FrontierSelectability.limitFree_agrees
 #check @Rule30FrontierSelectability.limitFree_avoids
 #check @Rule30FrontierSelectability.rigidity_only_avoiding_boundary
+#check @Rule30FrontierSelectability.not_universal_rigidity_recurrence
 #print axioms Rule30FrontierSelectability.stages_safe
 #print axioms Rule30FrontierSelectability.stages_stable
 #print axioms Rule30FrontierSelectability.limitFree_avoids
 #print axioms Rule30FrontierSelectability.rigidity_only_avoiding_boundary
+#print axioms Rule30FrontierSelectability.not_universal_rigidity_recurrence
