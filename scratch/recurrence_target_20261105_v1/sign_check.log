@@ -1,0 +1,8 @@
+"100100... = {1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0}"
+"  black gaps = {3, 3, 3, 3, 3}"
+"011011... = {0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1}"
+"  black gaps = {1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1}"
+"complement preserves gaps? False"
+"eventually-all-zero v, black gaps = {1, 1, 1, 1}   (finite list -> GapOK \
+vacuous on the empty tail)"
+"==> G1 must include nonvacuity (unboundedly many black cells), as recorded"

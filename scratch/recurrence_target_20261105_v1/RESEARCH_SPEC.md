@@ -33,7 +33,10 @@ no finitely supported constrained left row has complemented free bits eventually
 ```
 Upstream form: `Rule30GateTrap.Q01Gap`, with `CQ01Empty_of_Q01Gap` proved and `Q01Gap` **open**.
 
-Each suffices for `CQ01Empty` independently. Neither implies the other.
+Each suffices for `CQ01Empty` independently. **Neither cross-implication has been established in this
+work.** Note that this is *not* a claim of logical independence: Target A is about one actual driver,
+while `Q01Gap` is quantified over all finitely supported constrained left rows, so their statements
+have different scope and no non-implication has been proved either.
 
 ## 3. Why they must not be conflated
 
@@ -54,9 +57,28 @@ may admit counterexamples absent from the actual sequence.
 
 | class | hypotheses | counterexamples possible that the actual sequence excludes |
 |---|---|---|
-| **G1 gap language** | `¬u_empty` eventually 3-or-5 gapped | yes — many sequences are gapped |
+| **G1 gap language** | **`v = u_empty`** (NOT `¬v`) eventually 3-or-5 gapped, **plus nonvacuity** — see below | yes — many sequences are gapped |
 | **G2 trap-path** | the trajectory passes through the specified trap states (`u_empty_146`, `u_empty_black_within`, `entry_empty`, …) | fewer |
 | **G3 actual trajectory** | everything known about `u_empty` specifically | none |
+
+**Sign, corrected.** The gap law constrains black-cell gaps in `v = u_empty`. The free-bit sequence is
+its complement: `x = ¬v`. The reconstructed boundary is therefore
+
+    d = boundaryOfFree (¬v)
+
+For the constructed witness the conversion is `v_avoid = ¬ limitFree seed`. **The gaps must be measured
+in `v_avoid`, not in `limitFree`.** The complement is not gap-preserving: `100100…` has black gaps `3`,
+while its complement `011011…` has black gaps alternating `1` and `2`. An earlier version of this table
+wrote `¬u_empty`, which was a sign error.
+
+**Nonvacuity, decided: G1 requires it.** `GapOK` alone is vacuous on an all-white tail — an eventually
+all-zero `v` satisfies it trivially, and `¬v` then eventually all-one would make any "G1 does not force
+Target A" counterexample vacuous. So G1 is
+
+    G1  =  GapOK  ∧  (unboundedly many black cells)
+
+The second conjunct is the actual driver's stronger black-within-window property
+(`u_empty_black_within`), not a convenience: it is what excludes the trivial tail.
 
 `limitFree`'s witness lives in the bare skeleton class, **below** G1 — it satisfies `d(even) = true` and
 nothing else. That is precisely why it is a legitimate counterexample to skeleton-only recurrence and
@@ -64,20 +86,34 @@ irrelevant to G1–G3.
 
 ## 5. The next probe, and what it can and cannot decide
 
-**Implication investigated:** *does the gap language alone (class G1) suffice to force Target A?*
+**Implication investigated:** does class G1 (gap law **plus nonvacuity**, on `v`) alone suffice to force
+Target A?
 
-**Probe:** take `v_avoid = ¬ limitFree seed`, the everywhere-avoiding witness, and test whether it
-satisfies the eventual 3-or-5 gap law.
+**Probe question, stated exactly:**
 
-**Information content, stated in advance — one direction only:**
+> For variable `v`, do the explicitly chosen eventual gap and nonvacuity hypotheses imply
+> unbounded depthwise `010` in `recon (boundaryOfFree (¬v)) (·, 1)`?
 
-| outcome | what it establishes | what it does NOT establish |
-|---|---|---|
-| `v_avoid` **satisfies** the gap law | the gap language is **not sufficient** to force Target A; route (a) of §6 is dead and efforts must move to G2/G3 | nothing about Target B; nothing about `u_empty` |
-| `v_avoid` **violates** the gap law | only that *this witness* leaves G1 | **nothing** about whether G1 forces Target A — one violating witness is silent on sufficiency |
+**Probe:** test `v_avoid = ¬ limitFree seed` against **exactly those hypotheses** — gaps measured in
+`v_avoid`, not in `limitFree`, and nonvacuity checked too.
 
-The asymmetry is the whole point. A violation is the null outcome and must not be written up as a
-barrier. This is the session's recurring failure mode stated in advance so it cannot recur here.
+**Finite probe outcomes are not certified outcomes.** These are different rows:
+
+| outcome | what it establishes |
+|---|---|
+| no violation in the tested prefix | **finite compatibility only** |
+| a violation at `s ≥ 146` | this witness fails the law starting at the fixed cutoff `146` |
+| violations at finitely many tested indices | does **not** exclude a later eventual regime |
+| **a proof** that this avoiding witness satisfies the full G1 hypothesis | refutes G1 sufficiency for Target A |
+| **a proof** of violations arbitrarily far out | refutes eventual satisfaction for this witness |
+
+The word **certified** matters. The compiled avoidance theorem supplies one half of the counterexample
+(avoidance at every `K`, proved). The infinite gap-law half still needs proof — a finite scan cannot
+certify an eventual law. Until that half is proved, no row below the third is available.
+
+And even a fully certified counterexample closes only **the proposed universal G1-to-recurrence
+implication**. It does not close every possible use of gap information together with actual-trajectory
+constraints. A violation scan is the null outcome and must not be written up as a barrier.
 
 **Not a probe of:** whether `u_empty` recurs (that is the target itself), nor infinite support (Target B),
 nor anything at class G2 or G3.
@@ -93,9 +129,22 @@ the honest next step is to state which G2 hypothesis to add — not to re-run th
 
 ## 7. What would change this plan
 
-- A G1 counterexample that is avoiding **and** gap-satisfying: kills route (a) conclusively, redirects to G2.
-- A proof that `¬Occurs010`-everywhere implies finite support in the constrained class: would make
-  Target A and Target B equivalent and collapse the distinction — worth checking early.
+- A **certified** G1 counterexample — this avoiding witness proved to satisfy `GapOK ∧ nonvacuity` —
+  kills route (a) and redirects to G2. Not a finite scan; see §5.
+- **The relevant converse is eventual avoidance, not everywhere avoidance.** `¬(unbounded occurrence)`
+  is
+  ```
+  ∃ W, ∀ K ≥ W, ¬ Occurs010 (d, K)          (eventual avoidance)
+  ```
+  Finite support already gives an eventually white time-1 row, hence eventual avoidance — that direction
+  is easy. The converse worth investigating is
+
+      eventual avoidance  ⟹  FinSupp (lam d)
+
+  **within an explicitly stated class.** If proved there, it connects infinite support with unbounded
+  occurrence in that class. An everywhere-only converse is weaker and does not accomplish this: the
+  everywhere statement is about a strictly smaller set of sequences, so it says nothing about the
+  eventual complement.
 - Obtaining `Rule30GateTrap` in the build: makes class G2 statable without a named hypothesis.
 
 ## 8. Scope discipline
