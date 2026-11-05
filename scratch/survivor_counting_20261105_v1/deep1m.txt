@@ -1,0 +1,29 @@
+depth 1000000
+  built in 137.5s
+  occurrences 125541   rate 0.125541
+  mean gap 7.9655   MAX GAP 93
+  iid E[max gap] ~ ln(N)/ln(8/7) = 103.5
+  record gaps:
+    depth        5  gap    2
+    depth       19  gap   14
+    depth       50  gap   17
+    depth      174  gap   25
+    depth      804  gap   30
+    depth     1936  gap   44
+    depth     2591  gap   52
+    depth     5617  gap   54
+    depth    10400  gap   64
+    depth   114420  gap   82
+    depth   972784  gap   83
+    depth   993829  gap   93
+  low-gap histogram:
+    gap=1: observed 0.00000  iid 0.12500  ratio 0.000
+    gap=2: observed 0.25128  iid 0.10938  ratio 2.297
+    gap=3: observed 0.12345  iid 0.09570  ratio 1.290
+    gap=4: observed 0.06337  iid 0.08374  ratio 0.757
+    gap=5: observed 0.06296  iid 0.07327  ratio 0.859
+    gap=6: observed 0.06205  iid 0.06411  ratio 0.968
+    gap=7: observed 0.05397  iid 0.05610  ratio 0.962
+    gap=8: observed 0.04755  iid 0.04909  ratio 0.969
+  forcing violations (must be 0): 0
+  total 137.6s
