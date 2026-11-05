@@ -1,0 +1,45 @@
+compose(connection audit): fix the corollary supplement, correct the D2 ledger
+
+INPUT: C:/Users/walla/Downloads/physics/CQ01EmptyCorollaries.append.lean (3590 bytes).
+Concatenated after ConnectionLinks.lean and compiled: IT DOES NOT COMPILE, and the
+failure is silent.
+
+  :141 error: Tactic `simp` failed: maximum recursion depth has been reached
+  :206 error: unknown tactic
+  :202 error: unsolved goals
+  recon_row1_010_forces_closed     depends on axioms: [sorryAx]
+  cq01Empty_of_unbounded010_closed depends on axioms: [propext, sorryAx, Quot.sound]
+  ... same sorryAx for V2, V3, V4, V5.
+
+`cases ... <;> simp_all` diverges, which puts the file in error recovery and every
+declaration gets sorryAx. The five corollaries would have LOOKED proved in a summary.
+
+TWO REPAIRS, both verified:
+  1. boolean_forcing_closed: explicit rewriting instead of simp_all. Also the Boolean
+     content is c = b || a (NOT the negation), then d = not c, e = d || c = true.
+     Checked, not assumed from the header comment.
+  2. cq01Empty_of_no_avoiding_tail: `by_contra` does not exist in core Lean 4
+     without Mathlib. Replaced by an explicit Classical.em case split.
+  The rfl unfoldings of recon at K+2, K+3, K+4 DO elaborate -- that part was correct.
+
+VERIFIED, EXIT=0, grep sorryAx = 0 hits:
+  lam_driver_eq_psi                [propext, Quot.sound]
+  finSupp_lam_iff                  (none)
+  cq01Empty_of_unbounded_driver    [propext, Quot.sound]
+  recon_row1_010_forces_closed     (none)
+  cq01Empty_of_unbounded010_closed [propext, Quot.sound]      V1, no hforces premise
+  cq01Empty_of_strict_occurrence   [propext, Quot.sound]      V2
+  cq01Empty_of_eventual_occurrence [propext, Quot.sound]      V3
+  cq01Empty_of_search_horizon      [propext, Quot.sound]      V4
+  cq01Empty_of_no_avoiding_tail    [propext, Classical.choice, Quot.sound]   V5
+
+LEDGER CORRECTION: D2 was listed as false citing the K=7 witness. Overreach. The
+witness refutes the POINTWISE identification (now D2a). It does not refute the
+UNBOUNDED-occurrence implication (now D2b), which this audit neither proves nor
+refutes. Refuting D2b needs a sequence whose AND driver has 010 at arbitrarily large
+indices AND whose time-1 reconstruction eventually avoids depthwise 010; one index
+establishes neither.
+
+STILL OPEN: Unbounded010 survivorDriver, i.e. unbounded row-1 010 in
+recon (fun t => zrow (Psi empty) t 1). Occurrence is the remaining discovery; the
+composition of the already-proved forcing lemma is now a compiled fact.

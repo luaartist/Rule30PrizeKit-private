@@ -1,0 +1,9 @@
+﻿'Rule30ConnectionAudit.lam_driver_eq_psi' depends on axioms: [propext, Quot.sound]
+'Rule30ConnectionAudit.finSupp_lam_iff' does not depend on any axioms
+'Rule30ConnectionAudit.cq01Empty_of_unbounded_driver' depends on axioms: [propext, Quot.sound]
+'Rule30ConnectionAudit.recon_row1_010_forces_closed' does not depend on any axioms
+'Rule30ConnectionAudit.cq01Empty_of_unbounded010_closed' depends on axioms: [propext, Quot.sound]
+'Rule30ConnectionAudit.cq01Empty_of_strict_occurrence' depends on axioms: [propext, Quot.sound]
+'Rule30ConnectionAudit.cq01Empty_of_eventual_occurrence' depends on axioms: [propext, Quot.sound]
+'Rule30ConnectionAudit.cq01Empty_of_search_horizon' depends on axioms: [propext, Quot.sound]
+'Rule30ConnectionAudit.cq01Empty_of_no_avoiding_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

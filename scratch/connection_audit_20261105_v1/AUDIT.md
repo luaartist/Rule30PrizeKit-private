@@ -116,13 +116,28 @@ hypothesis. **It is not an open obligation.**
 | C | `Unbounded010` of survivor driver ⟹ `CQ01Empty` | **proved theorem** (modulo import-scope hypothesis) | ✅ compiled |
 | **D** | `Unbounded0110 c → Unbounded010 (fun t => zrow (Psi empty) t 1)` | **open** | ❌ absent |
 | D1 | `Unbounded0110 c ↔ Unbounded (aAnd c)` | proved, other branch | ✅ `CandidateBridge.lean` |
-| D2 | `Unbounded (aAnd c) → Unbounded010 (aAnd c)` | **false as an identification** | ❌ `K = 7` counterexample |
+| D2a | **pointwise** identification `Occ (aAnd c) K ↔ Occurs010 (aAnd c) K` | **refuted** | ❌ `K = 7` witness |
+| D2b | **unbounded** implication `Unbounded (aAnd c) → Unbounded010 (aAnd c)` | **NOT established** — neither proved nor refuted by this audit | ⬜ open |
 | D3 | centre `c` = `fun t => zrow (Psi empty) t 1` | **false / unproven** | ❌ different objects |
 | E | `CQ01 → CQ01Empty` | proved in source | ✅ `CQ01Empty_of_CQ01` |
 
-**Link D is the only gap that matters.** It cannot be discharged by substituting `aAnd c` for the
-survivor driver, because D2 is refuted: on the actual centre column the two occurrence sets are
-`{7, 14, 40, 46, …}` vs `{1, 21, 29, 32, …}`, first separator `K = 7`.
+**Correction (this revision).** An earlier version of this table listed D2b as *false*, citing the
+`K = 7` witness. That was an overreach. The `K = 7` witness shows the two occurrence predicates are
+not pointwise interchangeable; it does **not** refute the implication between their *unbounded*
+occurrence properties. To refute D2b one would need a sequence `c` whose AND driver has temporal `010`
+at arbitrarily large indices **and** whose reconstructed time-1 row eventually avoids depthwise `010`.
+A single-index disagreement establishes neither condition. The correct entry is therefore:
+
+> **D2a** (pointwise identification): refuted by the supplied witness.
+> **D2b** (unbounded-occurrence implication): not established by this audit.
+
+This does not rescue the ordinary-centre route — it prevents declaring another implication false on
+insufficient evidence. (The commit message at `b8e53a8` already used the narrower wording "false as an
+identification"; the ledger row did not.)
+
+**Link D remains the only gap that matters** for the centre-column branch. It cannot be discharged by
+substituting `aAnd c` for the survivor driver: D2a shows the two predicates differ pointwise, and D3
+shows the two sequences are different objects.
 
 D3 is not merely unproven but evidently false as stated: `fun t => zrow (Psi empty) t 1` equals
 `alt (fun s => ! u empty s)` by `Psi_col`, whereas `c` in `CandidateBridge.lean` is the ordinary
@@ -182,3 +197,92 @@ lake env lean ../connection_audit_20261105_v1/ConnectionLinks.lean     # exit 0
 Axioms: `lam_driver_eq_psi` → `[propext, Quot.sound]`; `finSupp_lam_iff` → none;
 `cq01Empty_of_unbounded_driver` → `[propext, Quot.sound]`. No `sorryAx`. These are **newly executed**
 checks at commit `9fb6c63`, not older reported runs.
+
+---
+
+## 8. Composition with the supplied corollary supplement
+
+Supplied file: `C:\Users\walla\Downloads\physics\CQ01EmptyCorollaries.append.lean` (3,590 bytes).
+
+**As shipped it does not compile, and its failure mode is silent.** Concatenated after
+`ConnectionLinks.lean` and run with `lake env lean`:
+
+```
+:141 error: Tactic `simp` failed: maximum recursion depth has been reached
+:206 error: unknown tactic
+:202 error: unsolved goals
+   havoid : ¬∃ W, ∀ K, W ≤ K → ¬ Occurs010 survivorDriver K
+   W : Nat
+   ⊢ ∃ K, W ≤ K ∧ Occurs010 survivorDriver K
+
+recon_row1_010_forces_closed      depends on axioms: [sorryAx]
+cq01Empty_of_unbounded010_closed  depends on axioms: [propext, sorryAx, Quot.sound]
+cq01Empty_of_strict_occurrence    depends on axioms: [propext, sorryAx, Quot.sound]
+cq01Empty_of_eventual_occurrence  depends on axioms: [propext, sorryAx, Quot.sound]
+cq01Empty_of_search_horizon       depends on axioms: [propext, sorryAx, Quot.sound]
+cq01Empty_of_no_avoiding_tail     depends on axioms: [propext, sorryAx, Quot.sound]
+```
+
+So the five corollaries would appear in a summary as proved while depending on `sorryAx`. That is
+exactly the failure the project's hygiene rules exist to catch.
+
+### Two defects, both repaired
+
+| defect | cause | repair |
+|---|---|---|
+| `boolean_forcing_closed` diverges | `cases a <;> … <;> cases e <;> simp_all` exceeds max recursion depth | explicit rewriting: `rw [h0] at h1; rw [h1] at h2; rw [h0] at h2; rw [h2]; cases a <;> cases b <;> rfl` |
+| `cq01Empty_of_no_avoiding_tail` fails | `by_contra` is not available in core Lean 4 without Mathlib | explicit `cases Classical.em (∃ K, W ≤ K ∧ Occurs010 …)` |
+
+The `rfl` unfoldings of `recon` at `K+2`, `K+3`, `K+4` **do** elaborate — `K + 2` with a numeral
+reduces. That part of the supplement was correct.
+
+### Boolean content, checked rather than assumed
+
+The supplement's header calls the pattern `c ⊕ (b ∨ a)` etc. The actual content with
+`h0 : c = xor false (b || a)` is `c = b ∨ a` — **not** the negation. Then `d = ¬(c ∨ b) = ¬c`
+because `b ≤ c`, and `e = d ∨ c = ¬c ∨ c = true`. The repair states this explicitly.
+
+### Verified composition (`CQ01EmptyCorollaries_FIXED.append.lean`)
+
+```
+cd scratch/placeholder_theoretical_branches_20261101_v1
+lake env lean ../connection_audit_20261105_v1/ConnectionLinks_Composed.lean     # EXIT=0
+
+lam_driver_eq_psi                 [propext, Quot.sound]
+finSupp_lam_iff                   (none)
+cq01Empty_of_unbounded_driver     [propext, Quot.sound]
+recon_row1_010_forces_closed      (none)                      <-- no sorryAx
+cq01Empty_of_unbounded010_closed  [propext, Quot.sound]       <-- V1, no hforces premise
+cq01Empty_of_strict_occurrence    [propext, Quot.sound]       <-- V2
+cq01Empty_of_eventual_occurrence  [propext, Quot.sound]       <-- V3
+cq01Empty_of_search_horizon       [propext, Quot.sound]       <-- V4
+cq01Empty_of_no_avoiding_tail     [propext, Classical.choice, Quot.sound]   <-- V5
+```
+
+**The composition is green.** V1 no longer carries an `hforces` premise: the corollary is
+
+```lean
+theorem cq01Empty_of_unbounded010_closed
+    (hocc : Unbounded010 survivorDriver) : CQ01Empty
+```
+
+with `survivorDriver := fun t => zrow (Psi empty) t 1`.
+
+### What this does and does not settle
+
+- **Does settle:** the engineering task. The components are no longer merely "separately proved with
+  composition pending" — the composition is compiled, and `hforces` is discharged by a theorem rather
+  than carried as a premise.
+- **Does not settle:** occurrence. Every variant still has an explicit mathematical hypothesis, and no
+  variant establishes `Unbounded010 survivorDriver` for the actual survivor.
+- **Axiom-ledger note (the reviewer's point stands):** an explicit theorem argument is a premise, not
+  an axiom dependency, so `#print axioms` on the *old* Link C could never certify `hforces`. That is
+  now moot for V1 because `recon_row1_010_forces_closed` reports **no axioms** and is used directly.
+- V5 uses `Classical.choice` via `Classical.em`; V1–V4 do not.
+
+### Which variant to use next
+
+V3 (`cq01Empty_of_eventual_occurrence`) and V5 (`cq01Empty_of_no_avoiding_tail`) are the useful
+interfaces: V3 allows a finite initial exception, which any prefix computation will produce; V5
+matches the shape of a contradiction argument whose target is the negated tail. V4 is the most flexible
+for a search argument with an unbounded horizon function.
