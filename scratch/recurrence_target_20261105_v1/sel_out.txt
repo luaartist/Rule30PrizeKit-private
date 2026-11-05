@@ -6,15 +6,40 @@ scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:111:19: warning
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-Rule30FrontierSelectability.surv3_occurs : Rule30FrontierSelectability.Occurs010
-  (Rule30FrontierSelectability.boundaryOfFree Rule30FrontierSelectability.surv3) 3
-Rule30FrontierSelectability.survivor_prefix_forces_occurs : ∀ (x : Nat → Bool),
-  x 0 = false →
-    x 1 = true → x 2 = true → Rule30FrontierSelectability.Occurs010 (Rule30FrontierSelectability.boundaryOfFree x) 3
-Rule30FrontierSelectability.survivor_prefix_not_everywhere_avoiding : ∀ (x : Nat → Bool),
-  x 0 = false →
-    x 1 = true →
-      x 2 = true → ¬∀ (K : Nat), ¬Rule30FrontierSelectability.Occurs010 (Rule30FrontierSelectability.boundaryOfFree x) K
-'Rule30FrontierSelectability.surv3_occurs' does not depend on any axioms
-'Rule30FrontierSelectability.survivor_prefix_forces_occurs' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.survivor_prefix_not_everywhere_avoiding' depends on axioms: [propext, Quot.sound]
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:550:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:550:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:551:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:551:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:541:64: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Rule30FrontierSelectability.recon_tail_periodic : ∀ (a : Nat → Bool) (T P : Nat),
+  (∀ (t : Nat), T ≤ t → a (t + P) = a t) →
+    ∀ (k t : Nat),
+      T ≤ t →
+        Ruliology.CellularAutomata.Rule30ZeroBoundary.recon a k (t + P) =
+          Ruliology.CellularAutomata.Rule30ZeroBoundary.recon a k t
+Rule30FrontierSelectability.boundaryOfFree_eventually : ∀ (v : Nat → Bool) (S p : Nat),
+  0 < p →
+    (∀ (s : Nat), S ≤ s → v (s + p) = v s) →
+      ∀ (t : Nat),
+        2 * S ≤ t →
+          Rule30FrontierSelectability.boundaryOfFree (fun i => !v i) (t + 2 * p) =
+            Rule30FrontierSelectability.boundaryOfFree (fun i => !v i) t
+'Rule30FrontierSelectability.recon_tail_periodic' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.boundaryOfFree_eventually' depends on axioms: [propext, Quot.sound]

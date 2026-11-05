@@ -497,11 +497,65 @@ theorem survivor_prefix_not_everywhere_avoiding (x : Nat → Bool)
   intro h
   exact h 3 (survivor_prefix_forces_occurs x h0 h1 h2)
 
+/-- **Tail periodicity is inherited at every reconstruction depth, with the SAME cutoff `T` and
+    period `P`.** If the boundary satisfies `a (t+P) = a t` for all `t ≥ T`, then for every depth `k`
+    and every `t ≥ T`, `recon a k (t+P) = recon a k t`.
+
+    This is the enabling lemma for the finite-state representation: it says `R_k` is determined by its
+    `T+P` values at indices `0 … T+P-1`, so the depth state `(R_k, R_{k+1})` lives in a finite set.
+
+    Induction on depth. Depth 0 is constantly false; depth 1 is the boundary itself; the `k+2` step
+    reads only `R_{k+1}` at times `t+1` and `t`, and `R_k` at time `t`, all of which inherit the same
+    tail identity. The shift `(t+P)+1 = (t+1)+P` is the only arithmetic. -/
+theorem recon_tail_periodic (a : Nat → Bool) (T P : Nat)
+    (hper : ∀ t, T ≤ t → a (t + P) = a t) :
+    ∀ k t, T ≤ t → recon a k (t + P) = recon a k t := by
+  have key : ∀ k,
+      (∀ t, T ≤ t → recon a k (t + P) = recon a k t) ∧
+      (∀ t, T ≤ t → recon a (k + 1) (t + P) = recon a (k + 1) t) := by
+    intro k
+    induction k with
+    | zero =>
+      refine ⟨?_, ?_⟩
+      · intro t _; rfl
+      · intro t ht
+        show a (t + P) = a t
+        exact hper t ht
+    | succ k ih =>
+      refine ⟨ih.2, ?_⟩
+      intro t ht
+      show recon a (k + 2) (t + P) = recon a (k + 2) t
+      rw [recon_two, recon_two]
+      have h1 : recon a (k + 1) (t + P + 1) = recon a (k + 1) (t + 1) := by
+        rw [show t + P + 1 = (t + 1) + P by omega]
+        exact ih.2 (t + 1) (by omega)
+      have h2 : recon a (k + 1) (t + P) = recon a (k + 1) t := ih.2 t ht
+      have h3 : recon a k (t + P) = recon a k t := ih.1 t ht
+      rw [h1, h2, h3]
+  intro k
+  exact (key k).1
+
+/-- Boundary of an eventually periodic `v`: cutoff `2S`, period `2p`.
+    Even positions are white, odd positions carry `¬v`, so a period `p` in `v` from `S` becomes a
+    period `2p` in the boundary from `2S`. -/
+theorem boundaryOfFree_eventually (v : Nat → Bool) (S p : Nat) (hp : 0 < p)
+    (hv : ∀ s, S ≤ s → v (s + p) = v s) :
+    ∀ t, 2 * S ≤ t → boundaryOfFree (fun i => !v i) (t + 2 * p)
+      = boundaryOfFree (fun i => !v i) t := by
+  intro t ht
+  unfold boundaryOfFree
+  have hpar : (t + 2 * p) % 2 = t % 2 := by omega
+  rw [hpar]
+  by_cases he : t % 2 = 0
+  · rw [if_pos he, if_pos he]
+  · rw [if_neg he, if_neg he]
+    have hdiv : (t + 2 * p) / 2 = t / 2 + p := by omega
+    rw [hdiv]
+    exact congrArg (fun b => !b) (hv (t / 2) (by omega))
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.surv3_occurs
-#check @Rule30FrontierSelectability.survivor_prefix_forces_occurs
-#check @Rule30FrontierSelectability.survivor_prefix_not_everywhere_avoiding
-#print axioms Rule30FrontierSelectability.surv3_occurs
-#print axioms Rule30FrontierSelectability.survivor_prefix_forces_occurs
-#print axioms Rule30FrontierSelectability.survivor_prefix_not_everywhere_avoiding
+#check @Rule30FrontierSelectability.recon_tail_periodic
+#check @Rule30FrontierSelectability.boundaryOfFree_eventually
+#print axioms Rule30FrontierSelectability.recon_tail_periodic
+#print axioms Rule30FrontierSelectability.boundaryOfFree_eventually

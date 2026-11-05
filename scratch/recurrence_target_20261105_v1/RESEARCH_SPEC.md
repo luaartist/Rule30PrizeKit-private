@@ -272,12 +272,63 @@ Even a complete search of the eventually-periodic subclass would **not** decide 
 non-periodic sequences. Exhaustion of a subclass is not exhaustion of the class — this is the same
 bounded-versus-infinite distinction that §5 and §9 exist to enforce.
 
-### Prerequisite ordering
+### Prerequisite 1 — DISCHARGED (compiled)
 
-1. Verify or refute the eventual-periodicity-of-reconstruction lemma (small, and everything below leans on it).
-2. If verified: run the cyclic gap-word search, report hits and bounds.
-3. If refuted: the search must test periodicity empirically per candidate, and the decisive claim weakens to
-   "avoids `010` on the tested range" — the §9 standard again, not a certified infinite result.
+`FrontierSelectability.lean`, axioms `[propext, Quot.sound]`, no `sorryAx`:
+
+```lean
+theorem recon_tail_periodic (a : Nat → Bool) (T P : Nat)
+    (hper : ∀ t, T ≤ t → a (t + P) = a t) :
+    ∀ k t, T ≤ t → recon a k (t + P) = recon a k t
+
+theorem boundaryOfFree_eventually (v : Nat → Bool) (S p : Nat) (hp : 0 < p)
+    (hv : ∀ s, S ≤ s → v (s + p) = v s) :
+    ∀ t, 2 * S ≤ t → boundaryOfFree (fun i => !v i) (t + 2 * p) = boundaryOfFree (fun i => !v i) t
+```
+
+The first is the enabling lemma: **the temporal cutoff `T` and period `P` are common to all depths**, so
+`R_k` is determined by its `T+P` values at `0 … T+P-1` and the depth state `(R_k, R_{k+1})` lives in a
+finite set. The second supplies the boundary parameters for the class: `v` eventually periodic from `S`
+with period `p` gives boundary cutoff `2S` and period `2p`.
+
+So the assumption flagged in §11 is **no longer an assumption**. Depth-periodicity now follows from a
+finite-state pigeonhole argument on the state `(R_k, R_{k+1})`, with the successor map wrapping the last
+index `T+P-1` to `T` — **not** to time `0`. That wrap is the part that is easy to get wrong; the prefix
+`0 … T-1` is transient and must be stored, not skipped.
+
+Still **not** formalized: the pigeonhole step itself (finite state ⟹ eventual repetition in depth), and
+the exact-update correspondence for the state transition.
+
+## 12. Three logical corrections to §11
+
+**Occurrence is three-way, not two-way.** §11 said an eventually periodic sequence "either never contains
+`010` or contains it infinitely often". Correct:
+
+> it may contain **no** occurrences, **finitely many transient** occurrences, or **infinitely many
+> recurring** occurrences.
+
+After extracting the exact state transient and cycle: `010` in the repeating output cycle (including
+wraparound windows) means unbounded occurrence; no `010` in that cycle means **eventual avoidance**, even
+if the transient contains occurrences. Everywhere-avoidance additionally needs the transient and its
+boundary with the cycle.
+
+**Eventual avoidance suffices for the Target-A refutation.** Requiring everywhere-avoidance would
+needlessly exclude valid candidates. The counterexample to route (a) needs
+`∃ W, ∀ K ≥ W, ¬ Occurs010`, not `∀ K, ¬ Occurs010`.
+
+**Class inclusion cuts one way only.** `(a) ⊂ (b)`, so: a theorem over all of (b) covers (a); a
+counterexample in (b) refutes the universal claim over (b); but it refutes the **fixed-`146`** claim only
+if that witness also satisfies the fixed-`146` hypotheses. The broader class gives more room to *find* a
+counterexample; it does not make each counterexample apply to every narrower class. §11's phrasing
+"refutes route (a) for every cutoff at once" was too strong in this respect and is corrected here.
+
+**Enumeration scope.** The cyclic gap-word search covers **purely** periodic candidates. Eventually
+periodic candidates may carry a finite prefix; the prefix-plus-period representation above handles them,
+but the enumeration must include prefixes explicitly if it claims to cover them.
+
+**Resource caps return "undecided".** The finite-state theorem guarantees eventual repetition in depth;
+it guarantees nothing about a particular search budget reaching it. A cap is not a negative result.
+
 
 `CQ01Empty` is a milestone, not the center-column problem. The million-bit dataset is a finite resource;
 its existence supports experiments, not infinite theorems. No statement here should be phrased as
