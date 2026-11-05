@@ -26,11 +26,42 @@ recurrence/support obligation is still a hypothesis. This is the most important 
 
 Current certificate work strengthens L1's foundations and supplies **nothing** toward L2's quantifier.
 
-**Chain of strict weakenings:** `CQ01Empty ⊂ CQ01 ⊂ period-2 exclusion ⊂ … ⊂ Problem1`.
+**Superseded — implications corrected.** Earlier versions of this file wrote
+`CQ01Empty ⊂ CQ01 ⊂ period-2 exclusion ⊂ … ⊂ Problem1` as a chain of strict logical implications.
+**That is withdrawn: no such chain is established.** It is at best a *task-scope* ordering, and the
+symbol `⊂` must not be read as `⟹`. Strictness would need separation arguments, and the
+finite-configuration and single-seed quantifiers do not form a linear chain.
 
-`CQ01Empty` fixes `R = empty`; `CQ01` quantifies over every finitely supported right half. Excluding
-period 2 excludes no other period. Powers-of-two exclusion still leaves periods with odd factors.
-Period 1 is **already proved** — a template, not progress.
+The arrows actually supplied by the inspected public source are separate:
+
+```
+Q01 ⟹ CQ01 ⟹ CQ01Empty
+Q01 ⟹ Q01Gap ⟹ CQ01Empty
+CQ01 ⟹ E₂                    (E₂ = exclusion of an eventually 2-periodic CENTER column, single seed)
+Problem1 ⟹ E₂
+```
+
+**Not** established: `CQ01Empty → CQ01`, `E₂ → CQ01`, `Problem1 → CQ01`. In particular `CQ01Empty`
+gives no route back up to `CQ01`.
+
+Also note the stronger identification available: `CQ01` is equivalent to period-2 exclusion for
+**every nonzero finite configuration** with arbitrary transient — a *broader* quantifier than
+seed-only `E₂`, which is why it must not be silently substituted for it.
+
+### The named bridge obligation
+
+The finite-state correspondence work is conditional on the boundary being eventually periodic, with a
+common cutoff and period at every depth. So there is a bridge that must be named and eventually proved:
+
+> **Which theorem, with which premises, allows the actual driver `d(t) = zrow (Ψ empty) (t,1)` to enter
+> this finite-state model?**
+
+Until that theorem exists, the whole correspondence branch is a **conditional reconstruction result**,
+not progress on `CQ01Empty`. Corollary: no percentage-complete estimate is justified by counting
+supporting lemmas. And two substitutions are forbidden — replacing the genuine driver by a periodic
+completion of an observed prefix (the completion is periodic by construction, not equal to the driver),
+and treating a finite observer driven by an infinite external input as an autonomous finite-state system.
+
 
 ## 2. Frozen — do not reopen
 
