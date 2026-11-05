@@ -1,0 +1,8 @@
+{
+  "ws5Head_periodic_728_from_1": true,
+  "ws5Head_block_ones_k1_to_728": 389,
+  "gcd_389_728": 1,
+  "brute_force_smaller_periods_from_1": [],
+  "random_gcd_periodicity_failures": 0,
+  "random_block_divisibility_failures": 0
+}

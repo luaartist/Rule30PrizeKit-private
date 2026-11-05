@@ -886,6 +886,57 @@ theorem recon_three_output_black_of_five_words (a : Nat → Bool) (K t : Nat)
   generalize recon a (K + 3) (t + 1) = u3
   cases x0 <;> cases x1 <;> cases u1 <;> cases u2 <;> cases u3 <;> decide
 
+/-! ## Section 9: Zero-Tail Interface Lemmas (short corollaries, not new mechanisms)
+
+These restate forward finite-support propagation (`Rule30ZeroBoundary.zrow_fin`, `zrow_edge`)
+in the row-indexed `recon` coordinates, starting from an arbitrary row `t` and onset `K0`.
+
+* `recon_zero_tail_iff`: row `t` is white on `[K0, ∞)` **iff** the lower pair at `(K0, K0 + 1)` is
+  `(false, false)` **and** the upper driver row `t + 1` is white on `[K0 + 1, ∞)`.
+  So an upper zero tail is necessary but not sufficient for a lower zero tail: the lower pair must
+  also have reached `00` (an upper zero driver keeps `11 ↦ 11`, i.e. a permanently black lower row).
+* `recon_upper_zero_cone_of_lower_zero_tail`: iterating the `→` direction, a zero tail of row `t`
+  from `K0` gives a zero tail of row `t + h` from `K0 + h`. -/
+
+/-- Exact two-sided characterization of a zero tail on row `t` from depth `K0`. -/
+theorem recon_zero_tail_iff (a : Nat → Bool) (t K0 : Nat) :
+    (∀ k, K0 ≤ k → recon a k t = false) ↔
+    (recon a K0 t = false ∧ recon a (K0 + 1) t = false ∧
+      ∀ k, K0 + 1 ≤ k → recon a k (t + 1) = false) := by
+  constructor
+  · intro h
+    refine ⟨h K0 (Nat.le_refl _), h (K0 + 1) (by omega), fun k hk => ?_⟩
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    exact recon_upper_false_of_three_false a j t
+      (h j (by omega)) (h (j + 1) (by omega)) (h (j + 2) (by omega))
+  · rintro ⟨h0, h1, hup⟩
+    have key : ∀ n, recon a (K0 + n) t = false ∧ recon a (K0 + n + 1) t = false := by
+      intro n
+      induction n with
+      | zero => exact ⟨by simpa using h0, by simpa using h1⟩
+      | succ n ih =>
+        refine ⟨by rw [show K0 + (n + 1) = K0 + n + 1 by omega]; exact ih.2, ?_⟩
+        have hs := recon_two a (K0 + n) t
+        rw [show K0 + n + 2 = K0 + (n + 1) + 1 by omega] at hs
+        rw [hs, hup (K0 + n + 1) (by omega), ih.1, ih.2]
+        all_goals rfl
+    intro k hk
+    have := (key (k - K0)).1
+    rwa [show K0 + (k - K0) = k by omega] at this
+
+/-- **Iterated upward zero-transfer (zero cone)**: if row `t` is white on `[K0, ∞)`, then for every
+    `h`, row `t + h` is white on `[K0 + h, ∞)`. The bound is attained whenever the last black cell of
+    row `t` is at depth `K0 - 1 ≥ 1` (`Rule30ZeroBoundary.zrow_edge`). -/
+theorem recon_upper_zero_cone_of_lower_zero_tail (a : Nat → Bool) (t K0 : Nat)
+    (h0 : ∀ k, K0 ≤ k → recon a k t = false) :
+    ∀ h k, K0 + h ≤ k → recon a k (t + h) = false
+  | 0, k, hk => by simpa using h0 k (by omega)
+  | h + 1, k, hk => by
+      have ih := recon_upper_zero_cone_of_lower_zero_tail a t K0 h0 h
+      have hup := ((recon_zero_tail_iff a (t + h) (K0 + h)).1 ih).2.2
+      rw [show t + (h + 1) = t + h + 1 by omega]
+      exact hup k (by omega)
+
 #print axioms force_black_010
 #print axioms reset_0100
 #print axioms reset_0101
@@ -921,5 +972,7 @@ theorem recon_three_output_black_of_five_words (a : Nat → Bool) (K t : Nat)
 #print axioms recon_pair_nonzero_of_runMask
 #print axioms recon_zero_output_three_iff
 #print axioms recon_three_output_black_of_five_words
+#print axioms recon_zero_tail_iff
+#print axioms recon_upper_zero_cone_of_lower_zero_tail
 
 end Ruliology.SidewaysResetWords
