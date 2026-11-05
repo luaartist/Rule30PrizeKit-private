@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "model_path": "C:\\Users\\walla\\source\\repos\\springboard\\models\\grok_400_trees.py",
+    "model_sha256_raw_bytes": "1cded468a66e2f358dd1b9378e68932ebd11f6f5ffc1bea8bd1c6e41f1a97791",
+    "initial_condition": "single seed: cell(0,c) = 1 iff c == 0",
+    "boundary": "outside the light cone read as 0 (explicit `if t<0 or |c|>t: return 0`)",
+    "row_index_t": "[0, HORIZON)",
+    "window_coords": "c = -49 .. +50  (100 cells centred on the centre column)",
+    "feature_order": "features[k] = cell(t, -49 + k), k = 0..99  (increasing c)",
+    "encoding_raw": "raw 0/1, then centred by subtracting 0.5  ->  {-0.5, +0.5}",
+    "shuffle_seed_root": 20261105,
+    "n_shuffles": 100,
+    "horizon": 1200
+  },
+  "pilot": {
+    "rows": 25,
+    "shuffles": 10,
+    "evaluations": 275,
+    "seconds": 0.09191727638244629,
+    "ms_per_evaluation": 0.3342446413907138
+  },
+  "full_run_estimate_seconds": 40.510450536554515
+}

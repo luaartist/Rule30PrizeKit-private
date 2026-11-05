@@ -1,0 +1,80 @@
+{
+  "provenance": {
+    "model_path": "C:\\Users\\walla\\source\\repos\\springboard\\models\\grok_400_trees.py",
+    "model_sha256_raw": "1cded468a66e2f358dd1b9378e68932ebd11f6f5ffc1bea8bd1c6e41f1a97791",
+    "real_stream": "Rule 30 single seed, centre column, boundary 0 outside cone",
+    "extraction": "positions K with bits[K:K+3]==[0,1,0]; gaps = differences of positions",
+    "control": "iid fair coin bits, same length, SAME extractor",
+    "n_windows_per_stream": 1200,
+    "window": "last 100 gaps",
+    "encodings": [
+      "raw_gap",
+      "zscored_gap"
+    ],
+    "seed": 20261105,
+    "n_coin_streams": 5
+  },
+  "real_gaps": 25039,
+  "real_mean_gap": 7.986700746834938,
+  "coin_means": [
+    7.972293095200127,
+    7.987658265766665,
+    7.956713745772826,
+    8.063341665994677,
+    7.969713875826891
+  ],
+  "gap1_absent_real": true,
+  "gap1_absent_coin": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "results": {
+    "raw_gap": {
+      "real": {
+        "n": 1200,
+        "mean": 1.5709504481,
+        "sd": 0.0146668116,
+        "min": 1.5255880475,
+        "max": 1.5979222775,
+        "distinct": 803
+      },
+      "coin": {
+        "n": 1200,
+        "mean": 1.5705871458,
+        "sd": 0.0148439151,
+        "min": 1.5255880475,
+        "max": 1.5973456425,
+        "distinct": 783
+      },
+      "tvd_output": 0.08000000000000002,
+      "leaf_frac_diff_cross": 0.0818255625,
+      "leaf_frac_diff_within_real": 0.0839908256880734,
+      "leaf_frac_diff_within_coin": 0.08420141784820684
+    },
+    "zscored_gap": {
+      "real": {
+        "n": 1200,
+        "mean": 1.4298254031,
+        "sd": 0.0980591747,
+        "min": 1.0334845775,
+        "max": 1.71852755,
+        "distinct": 1200
+      },
+      "coin": {
+        "n": 1200,
+        "mean": 1.4274020439,
+        "sd": 0.0970346771,
+        "min": 1.038679815,
+        "max": 1.7416754575,
+        "distinct": 1200
+      },
+      "tvd_output": 0.048333333333333325,
+      "leaf_frac_diff_cross": 0.9374958124999999,
+      "leaf_frac_diff_within_real": 0.9419391159299416,
+      "leaf_frac_diff_within_coin": 0.9383798999165972
+    }
+  }
+}
