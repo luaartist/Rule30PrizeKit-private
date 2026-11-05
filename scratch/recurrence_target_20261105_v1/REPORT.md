@@ -479,7 +479,81 @@ so the only remaining degree of freedom is `u empty`, i.e. `drv altCol empty (2s
 steps of the alternating-driven evolution from the empty right half. **No unconditional fact about
 `u empty` exists in this repository.** That object, not the pool combinatorics, is the next bleed.
 
-## 15. Correction: the inlet is NOT empty, and the depth 1-4 table is now compiled
+## 16. The target reformulated as a single column, with exact depth dependence
+
+Key observation. `Occurs010` at `K` reads depths `K+1, K+2, K+3` at **time 1**, and `1 = 2*0 + 1`.
+So the entire target lives in the **odd-time column at `s = 0`**:
+
+```
+F s k := recon d k (2s+1)        d(2j) = true, d(2j+1) = !(v j)
+
+RecurrenceObligation  <=>  for every W there is K >= W with
+                           (F 0 (K+1), F 0 (K+2), F 0 (K+3)) = (false, true, false)
+```
+
+### Exact depth dependence (`column_form.py`, N = 12 v-bits, all 2^12 assignments)
+
+| depth `k` | depends on | ones / 4096 |
+|---|---|---|
+| 0 | — | 0 (constant) |
+| 1 | `v0` | 2048 |
+| 2 | `v0` | 2048 |
+| 3 | `v1` | 2048 |
+| 4 | `v0,v1` | 1024 |
+| 5 | `v0..v2` | 2048 |
+| 6 | `v0..v2` | 2560 |
+| 7 | `v0..v3` | 2048 |
+| 8 | `v0..v3` | 1280 |
+| 9 | `v0..v4` | 2048 |
+| 10 | `v0..v4` | 2432 |
+| 11..22 | one new `v` per two depths | odd `k`: 2048 |
+
+Two structural facts, both new here:
+
+1. **Footprint.** `F 0 k` depends on exactly `v 0 .. v (k/2)` — for odd `k` through `k/2`, for even
+   `k` through `k/2 - 1`. So **depth `k` reads exactly the first `floor(k/2)` bits of `v`**, no more
+   and no fewer. Depth is a *growing window anchored at the left*, not a sliding window — which is why
+   periodic structure in `v` does not immediately give periodic structure in `k`.
+2. **Odd depths are exactly balanced.** For every odd `k` in range, `F 0 k` is `true` on exactly 2048
+   of 4096 assignments. Even depths are unbalanced (1024, 2560, 1280, 2432, 1600, 2464, 1872, 1896,
+   1820, 2094).
+
+### Depths 1–4 table cross-verified against the enumeration
+
+```
+k=1 matches !(v0)     on all 4096 assignments: True
+k=2 matches v0        on all 4096 assignments: True
+k=3 matches !(v1)     on all 4096 assignments: True
+k=4 matches v0 && v1  on all 4096 assignments: True
+```
+
+So the compiled Lean table of §15 and this independent enumeration agree.
+
+### What this changes
+
+The target is no longer about pool combinatorics, strips, or free-bit trees. It is:
+
+> the odd-time column `F 0` at `s = 0` contains `0,1,0` at unbounded depth, where depth `k` is a
+> Boolean function of `v 0 .. v (k/2)`, and `v = u empty` is the only constrained object.
+
+The only unconditional information about `v` is the upstream gap law (after 146, a black is followed
+by the next black at distance 3 or 5). **Nothing in this repository constrains `v`**, and the kit
+containing `Rule30GateTrap` is not a dependency.
+
+### The honest blocker
+
+The footprint theorem cuts both ways. Because depth `k` reads the first `floor(k/2)` bits of `v`, the
+target quantifies over Boolean functions of growing arity. Consequently:
+
+- a finitely-branching-tree argument (König) cannot apply directly — the "state" is an unbounded
+  prefix, not a finite one;
+- a periodicity argument does not apply — the dependence is on a *prefix*, not a *window*.
+
+What would bridge it is a **renormalisation**: a rule relating `F 0 (k+2)` to `F 0 k` plus one new
+`v` bit. The upstream warning `u_empty_transform_not_spaced` says the existing spacing translation is
+not such a rule, so a renormalisation would have to be found rather than inherited. That, not another
+probe, is the next real target.
+
 
 **Withdrawn:** "no unconditional fact about `u empty` exists anywhere in this repository." The scope
 was the checked local revision, but the summary table read as "anywhere", which is the error this
