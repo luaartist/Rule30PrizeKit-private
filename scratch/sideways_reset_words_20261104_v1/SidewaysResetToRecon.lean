@@ -937,6 +937,35 @@ theorem recon_upper_zero_cone_of_lower_zero_tail (a : Nat → Bool) (t K0 : Nat)
       rw [show t + (h + 1) = t + h + 1 by omega]
       exact hup k (by omega)
 
+/-- **Constant-Width Diagonal Strip Zero-Boundary Lemma**:
+    If the bottom row `t = 0` (`Theta a`) vanishes on `[K0, ∞)`, then at every height `h`, the
+    pair at offset `K0` from the diagonal `(h + K0, h + K0 + 1)` on row `h` is pinned to
+    `(false, false)`, compressing the entire active state between the diagonal `k = h`
+    (`recon a h h = a h`) and the zero cone `k ≥ h + K0` to constant width `K0`. -/
+theorem recon_strip_zero_boundary_of_zero_tail (a : Nat → Bool) (K0 : Nat)
+    (h0 : ∀ k, K0 ≤ k → recon a k 0 = false) (h : Nat) :
+    reconPair a (h + K0) h = (false, false) := by
+  have hcone := recon_upper_zero_cone_of_lower_zero_tail a 0 K0 h0 h
+  have h1 : recon a (h + K0) h = false := by
+    simpa using hcone (h + K0) (by omega)
+  have h2 : recon a (h + K0 + 1) h = false := by
+    simpa using hcone (h + K0 + 1) (by omega)
+  exact Prod.ext h1 h2
+
+/-- **Direct `Psi R` Contrapositive of the Upward Zero Cone**:
+    If at any height `h` and depth `k ≥ K0 + h` the right-driven sideways array has
+    `recon (alt (fun s => !u R s)) k h = true`, then `Psi R` cannot vanish on `[K0, ∞)`. -/
+theorem Psi_not_zero_from_of_upper_cone_witness (R : Nat → Bool) (K0 h k : Nat)
+    (hk : K0 + h ≤ k)
+    (hwit : recon (alt (fun s => !u R s)) k h = true) :
+    ¬ (∀ m, K0 ≤ m → Psi R m = false) := by
+  intro hzero
+  have hcone := recon_upper_zero_cone_of_lower_zero_tail (alt (fun s => !u R s)) 0 K0 hzero h k hk
+  have hfalse : recon (alt (fun s => !u R s)) k h = false := by
+    simpa using hcone
+  rw [hfalse] at hwit
+  exact Bool.noConfusion hwit
+
 #print axioms force_black_010
 #print axioms reset_0100
 #print axioms reset_0101
@@ -974,5 +1003,7 @@ theorem recon_upper_zero_cone_of_lower_zero_tail (a : Nat → Bool) (t K0 : Nat)
 #print axioms recon_three_output_black_of_five_words
 #print axioms recon_zero_tail_iff
 #print axioms recon_upper_zero_cone_of_lower_zero_tail
+#print axioms recon_strip_zero_boundary_of_zero_tail
+#print axioms Psi_not_zero_from_of_upper_cone_witness
 
 end Ruliology.SidewaysResetWords
