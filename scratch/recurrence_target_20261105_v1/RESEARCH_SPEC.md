@@ -152,9 +152,14 @@ the honest next step is to state which G2 hypothesis to add — not to re-run th
 `gap_diagnostic.py`. Transcribes `step` / `stages` / `limitFree` exactly as committed, then tests
 `v_avoid = ¬ limitFree seed` against the gap law at indices `≥ 146`.
 
-**Self-validation first.** The reconstruction of `limitFree` contains **0** occurrences of `010` over the
-whole tested range for both seeds — matching the compiled `limitFree_avoids`. The transcription is
-therefore validated before any gap claim is read.
+**Self-check, stated at its true strength.** The reconstruction of `limitFree` contains **0** occurrences
+of `010` over the whole tested range for both seeds, matching the compiled `limitFree_avoids`.
+
+This is a **regression check on one property — not a validation that the transcription is the function
+`limitFree`.** Many avoiding sequences share that property, so passing it cannot identify the function.
+Identity rests on two other things: the transcription follows the committed definitions term by term, and
+the coordinates below were reproduced independently by an external Wolfram computation. The property
+check would catch a transcription that failed to avoid — it would not catch one that avoided differently.
 
 | initial free bit | adjacent blacks | first gap violation |
 |---|---|---|
@@ -169,7 +174,12 @@ is a violation of `GapOK` from the fixed cutoff `146`.
 
 **This is the pre-declared null outcome.** Per §5, it establishes exactly one row:
 
-> the canonical avoiding witnesses with `x(0) = 0` and `x(0) = 1` do not satisfy `GapOK` from index `146`.
+> the canonical avoiding witnesses with `x(0) = 0` and `x(0) = 1` have **repeated violations in the
+> tested post-`146` interval** of the black-gap law.
+
+Phrasing safeguard: they are **not** shown to "leave G1 and stay out". The violations are observed in the
+tested interval; persistence beyond it is not established, and later eventual satisfaction stays
+unresolved. What is excluded is `GapOK` on the tested range, nothing more.
 
 It does **not** establish: that a gap law could not hold after a later cutoff; that no other avoiding
 boundary satisfies G1; that G1 is sufficient for Target A; anything about Target B or `CQ01Empty`.
@@ -201,6 +211,73 @@ which is not attempted here.
 - Eventual avoidance for the actual driver: **open**.
 - Eventual avoidance ⟹ finite support in a stated class: **open**.
 - No cross-implication between Targets A and B established.
+
+## 11. Next phase — constrained extension (class specified before implementing)
+
+**The question is reframed, not continued.** The diagnostic above ran the canonical selector and checked
+its failures *afterwards*. The next question is whether extensions can be chosen with the gap restriction
+participating from the start:
+
+> gap-compatible prefix + reconstruction avoidance  ⟹  which extensions remain possible?
+
+### Class specification — chosen: (b) arbitrary eventual cutoff plus nonvacuity
+
+| option | status |
+|---|---|
+| (a) fixed post-146 law and entry bit | **subsumed by (b)** as the case `W = 146`; not pursued separately |
+| **(b) arbitrary eventual cutoff + nonvacuity** | **chosen** |
+| (c) stronger trap-path constraints | **out of reach** — needs `Rule30GateTrap` in the build, currently absent |
+
+Why (b): it is the most permissive gap-only class, so a counterexample there refutes route (a) for *every*
+cutoff at once rather than for `146` alone. Class (c) cannot even be stated without the upstream module.
+
+Formally, class (b) is
+
+    ∃ W, GapOKfrom W v   ∧   unboundedly many black cells in v
+    with   d = boundaryOfFree (¬v)
+
+### The enabling observation, and its caveat
+
+If `v` is **eventually periodic**, then `x = ¬v` and hence `boundaryOfFree x` are eventually periodic in
+the boundary index, so `recon (boundaryOfFree x) k 1` should be **eventually periodic in `k`**. Then
+"avoids `010` at every depth" is *decidable*: for eventually periodic reconstruction, `010` either never
+occurs or occurs infinitely often, and one period plus a bounded transient decides which.
+
+**Caveat, stated before use:** I have *not* verified that the reconstruction of an eventually periodic
+boundary is eventually periodic. It is plausible from translation invariance of the recursion
+(`recon a (k+2) t` reads only lower depths at shifted times) but it is an assumption, not a lemma. It must
+be checked, or the search must verify periodicity empirically on the computed range rather than assume it.
+
+### Concrete search space
+
+Within the eventually-periodic subclass, the gap condition is purely combinatorial: a cyclic arrangement of
+gaps `g_1 … g_m ∈ {3,5}` with period `p = Σ g_i`, blacks at the cumulative sums. So the search is
+
+- enumerate cyclic gap words over `{3,5}` for total period `p ≤ P`;
+- build `v`, then `d = boundaryOfFree (¬v)`;
+- test avoidance over several periods of the reconstruction.
+
+This is finite and cheap, and it reaches exactly the part of class (b) where the infinite implication
+becomes decidable.
+
+### Interpretation rules, fixed in advance
+
+| outcome | establishes |
+|---|---|
+| a hit: gap-satisfying `v` whose reconstruction avoids `010` | a counterexample to route (a) **in the eventually-periodic subclass** of (b) — and, if the periodicity lemma is verified, in (b) itself |
+| no hit for `p ≤ P` | **evidence only** — says nothing about `p > P`, and nothing about non-periodic members of (b) |
+| any result at all | says **nothing** about class (c), nothing about `u_empty`, nothing about `CQ01Empty` |
+
+Even a complete search of the eventually-periodic subclass would **not** decide class (b), which contains
+non-periodic sequences. Exhaustion of a subclass is not exhaustion of the class — this is the same
+bounded-versus-infinite distinction that §5 and §9 exist to enforce.
+
+### Prerequisite ordering
+
+1. Verify or refute the eventual-periodicity-of-reconstruction lemma (small, and everything below leans on it).
+2. If verified: run the cyclic gap-word search, report hits and bounds.
+3. If refuted: the search must test periodicity empirically per candidate, and the decisive claim weakens to
+   "avoids `010` on the tested range" — the §9 standard again, not a certified infinite result.
 
 `CQ01Empty` is a milestone, not the center-column problem. The million-bit dataset is a finite resource;
 its existence supports experiments, not infinite theorems. No statement here should be phrased as
