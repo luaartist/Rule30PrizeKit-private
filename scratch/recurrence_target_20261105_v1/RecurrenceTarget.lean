@@ -123,4 +123,66 @@ theorem cq01Empty_of_recurrence
 #print axioms cq01Empty_of_recurrence_transfer
 #print axioms cq01Empty_of_recurrence
 
+/-- **The odd-index half of the driver.** `d (2s+1) = ! u empty s`, so the driver is completely
+    determined by the complement of the alternating right-half trace. -/
+theorem survivorDriver_odd (s : Nat) : survivorDriver (2 * s + 1) = !(u empty s) := by
+  show zrow (Psi empty) (2 * s + 1) 1 = !(u empty s)
+  rw [Psi_col]
+  exact alt_odd _ s
+
+/-- **NEW UNCONDITIONAL DYNAMICAL FACT.** The survivor driver has **no two consecutive `false`**.
+    One of any adjacent pair sits at an even index, and every even index is proved `true`
+    (`survivorDriver_self_even`, from `alt_even`), so a white followed by white is impossible.
+
+    This is unconditional: no `hcenter`, no periodicity, no hypothesis on the right half. It is
+    the kind of statement the toolkit was missing — every other dynamical lemma in the module is
+    stated under `hcenter`. -/
+theorem survivorDriver_no_two_false (t : Nat) :
+    ¬ (survivorDriver t = false ∧ survivorDriver (t + 1) = false) := by
+  rintro ⟨h0, h1⟩
+  rcases Nat.mod_two_eq_zero_or_one t with h | h
+  · have ht : t = 2 * (t / 2) := by omega
+    rw [ht, survivorDriver_self_even] at h0
+    exact Bool.noConfusion h0
+  · have ht : t + 1 = 2 * ((t + 1) / 2) := by omega
+    rw [ht, survivorDriver_self_even] at h1
+    exact Bool.noConfusion h1
+
+/-- Corollary in `Bool` form: at least one of `d t`, `d (t+1)` is `true`. -/
+theorem survivorDriver_or (t : Nat) : (survivorDriver t || survivorDriver (t + 1)) = true := by
+  cases h : survivorDriver t <;> cases h' : survivorDriver (t + 1) <;> simp_all
+  exact absurd ⟨h, h'⟩ (survivorDriver_no_two_false t)
+
+/-- **The feed.** `no_two_false` plus `xor a b = false ↔ a = b` characterises depth 2 of the
+    reconstruction exactly: it is `false` precisely where the driver is black twice in a row.
+    This is the form `recon` can actually consume. -/
+theorem recon_two_false_iff (t : Nat) :
+    recon survivorDriver 2 t = false ↔ (survivorDriver t = true ∧ survivorDriver (t + 1) = true) := by
+  rw [recon_two_eq]
+  constructor
+  · intro h
+    cases h0 : survivorDriver t <;> cases h1 : survivorDriver (t + 1) <;> simp_all
+    exact absurd ⟨h0, h1⟩ (survivorDriver_no_two_false t)
+  · rintro ⟨h0, h1⟩
+    rw [h0, h1]; rfl
+
+/-- At depth 2 the reconstruction is `true` exactly off the double-black driver positions. -/
+theorem recon_two_true_iff (t : Nat) :
+    recon survivorDriver 2 t = true ↔ ¬ (survivorDriver t = true ∧ survivorDriver (t + 1) = true) := by
+  constructor
+  · intro h hP
+    have hf : recon survivorDriver 2 t = false := (recon_two_false_iff t).mpr hP
+    rw [h] at hf
+    exact Bool.noConfusion hf
+  · intro h
+    cases hr : recon survivorDriver 2 t with
+    | false => exact absurd ((recon_two_false_iff t).mp hr) h
+    | true => rfl
+
+#print axioms survivorDriver_odd
+#print axioms survivorDriver_no_two_false
+#print axioms survivorDriver_or
+#print axioms recon_two_false_iff
+#print axioms recon_two_true_iff
+
 end Rule30RecurrenceTarget

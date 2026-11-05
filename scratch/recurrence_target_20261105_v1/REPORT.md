@@ -429,3 +429,52 @@ proof source and is not re-run here. It stays in the toolset as a grounding inst
 described -- when a wall is hit, or a proof needs to be explainable before it is implemented. The
 AND/NAND and depth/time distinctions are certified by source definitions and recurrence equations,
 not by anything the forest renders.
+
+## 14. The first unconditional dynamical facts about the survivor driver
+
+All compiled in `RecurrenceTarget.lean`, all `[propext, Quot.sound]`, no `sorryAx`:
+
+```lean
+theorem survivorDriver_odd (s) : survivorDriver (2*s+1) = !(u empty s)
+theorem survivorDriver_no_two_false (t) :
+    ¬ (survivorDriver t = false ∧ survivorDriver (t+1) = false)
+theorem survivorDriver_or (t) : (survivorDriver t || survivorDriver (t+1)) = true
+theorem recon_two_false_iff (t) :
+    recon survivorDriver 2 t = false ↔ (survivorDriver t = true ∧ survivorDriver (t+1) = true)
+theorem recon_two_true_iff (t) :
+    recon survivorDriver 2 t = true ↔ ¬ (survivorDriver t = true ∧ survivorDriver (t+1) = true)
+```
+
+`no_two_false` is unconditional in the sense the toolkit lacked: no `hcenter`, no periodicity,
+no hypothesis on the right half. It follows from `alt_even` via `survivorDriver_self_even` — one
+of any adjacent pair is even, and even is always black.
+
+### Does it feed the machine? Partly, and not to completion — stated plainly
+
+`recon_two_false_iff` / `recon_two_true_iff` are the **feed**: they convert the driver fact into an
+exact statement about `recon` at depth 2, which is the form the recurrence consumes.
+
+But they are **not sufficient**, and the reason is already measured:
+
+- `no_two_false` is implied by `d(2s) = true`, and `d(2s) = true` **is the definition of the `T_W`
+  class** used in §10–§13. That class grows at ≈1.5×/bit to `n = 20` with no death and no uniform
+  extension block of length ≤ 3.
+- So the unconditional facts now in the toolkit are strictly inside a class already shown not to force
+  `010` within tested horizons.
+- The target needs three consecutive depths `K+1, K+2, K+3`; the new levers act at **depth 2 only**.
+
+**Verdict: new unconditional lemmas, real and compiled; R6/R7 unchanged.** This adds tools, not
+distance.
+
+### Where the next unconditional fact must come from
+
+Exactly one place is left unexplored. The driver is
+
+```
+d(2s)   = true            -- proved, unconditional
+d(2s+1) = !(u empty s)    -- proved
+```
+
+so the only remaining degree of freedom is `u empty`, i.e. `drv altCol empty (2s+1) 1` — column 1 at odd
+steps of the alternating-driven evolution from the empty right half. **No unconditional fact about
+`u empty` exists in this repository.** That object, not the pool combinatorics, is the next bleed.
