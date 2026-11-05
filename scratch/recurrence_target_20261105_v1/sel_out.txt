@@ -36,10 +36,30 @@ scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:599:6: warning:
 
 Hint: Replace the deprecated name:
   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Rule30FrontierSelectability.colStateOf : (Nat → Bool) → (T P : Nat) → Nat → Rule30FrontierSelectability.ColState T P
-Rule30FrontierSelectability.stepState_corresponds : ∀ (T P : Nat) (hP : 0 < P) (a : Nat → Bool),
-  (∀ (t : Nat), T ≤ t → a (t + P) = a t) →
-    ∀ (k : Nat),
-      Rule30FrontierSelectability.stepState T P hP (Rule30FrontierSelectability.colStateOf a T P k) =
-        Rule30FrontierSelectability.colStateOf a T P (k + 1)
-'Rule30FrontierSelectability.stepState_corresponds' depends on axioms: [propext, Quot.sound]
+@Rule30FrontierSelectability.collision_propagates : ∀ {α : Type} (F : α → α) (S : Nat → α),
+  (∀ (k : Nat), F (S k) = S (k + 1)) → ∀ {μ ν : Nat}, S μ = S ν → ∀ (q : Nat), S (μ + q) = S (ν + q)
+Rule30FrontierSelectability.stepState_collision_propagates : ∀ (T P : Nat),
+  0 < P →
+    ∀ (a : Nat → Bool),
+      (∀ (t : Nat), T ≤ t → a (t + P) = a t) →
+        ∀ {μ ν : Nat},
+          Rule30FrontierSelectability.colStateOf a T P μ = Rule30FrontierSelectability.colStateOf a T P ν →
+            ∀ (q : Nat),
+              Rule30FrontierSelectability.colStateOf a T P (μ + q) =
+                Rule30FrontierSelectability.colStateOf a T P (ν + q)
+Rule30FrontierSelectability.stepState_periodic_tail : ∀ (T P : Nat),
+  0 < P →
+    ∀ (a : Nat → Bool),
+      (∀ (t : Nat), T ≤ t → a (t + P) = a t) →
+        ∀ {μ ν : Nat},
+          μ < ν →
+            Rule30FrontierSelectability.colStateOf a T P μ = Rule30FrontierSelectability.colStateOf a T P ν →
+              ∃ d,
+                0 < d ∧
+                  ∀ (k : Nat),
+                    μ ≤ k →
+                      Rule30FrontierSelectability.colStateOf a T P (k + d) =
+                        Rule30FrontierSelectability.colStateOf a T P k
+'Rule30FrontierSelectability.collision_propagates' does not depend on any axioms
+'Rule30FrontierSelectability.stepState_collision_propagates' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.stepState_periodic_tail' depends on axioms: [propext, Quot.sound]

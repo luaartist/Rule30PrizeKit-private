@@ -638,8 +638,51 @@ theorem stepState_corresponds (T P : Nat) (hP : 0 < P) (a : Nat → Bool)
         recon_tail_periodic a T P hper (k + 1) T (by omega)
       rw [hlast, hT]
 
+/-- **Generic collision propagation.** Deterministic evolution alone: no injectivity, no choice, no
+    finite state space, no reconstruction.
+
+    The induction step is exactly `S (μ+q+1) = F (S (μ+q)) = F (S (ν+q)) = S (ν+q+1)`.
+
+    Note `μ < ν` is NOT required. That becomes necessary only when turning a collision into a
+    *positive* depth period. -/
+theorem collision_propagates {α : Type} (F : α → α) (S : Nat → α)
+    (hstep : ∀ k, F (S k) = S (k + 1))
+    {μ ν : Nat} (hcollision : S μ = S ν) :
+    ∀ q, S (μ + q) = S (ν + q) := by
+  intro q
+  induction q with
+  | zero => simpa using hcollision
+  | succ q ih =>
+      simpa only [Nat.add_succ] using
+        ((hstep (μ + q)).symm.trans
+          ((congrArg F ih).trans (hstep (ν + q))))
+
+/-- Specialisation to the reconstruction orbit. All reconstruction-specific reasoning is discharged by
+    `stepState_corresponds`; the propagation itself stays generic. -/
+theorem stepState_collision_propagates (T P : Nat) (hP : 0 < P) (a : Nat → Bool)
+    (hper : ∀ t, T ≤ t → a (t + P) = a t)
+    {μ ν : Nat} (h : colStateOf a T P μ = colStateOf a T P ν) :
+    ∀ q, colStateOf a T P (μ + q) = colStateOf a T P (ν + q) :=
+  collision_propagates (stepState T P hP) (colStateOf a T P)
+    (stepState_corresponds T P hP a hper) h
+
+/-- Positive depth period from a collision with `μ < ν`. `d = ν - μ > 0`. -/
+theorem stepState_periodic_tail (T P : Nat) (hP : 0 < P) (a : Nat → Bool)
+    (hper : ∀ t, T ≤ t → a (t + P) = a t)
+    {μ ν : Nat} (hμν : μ < ν) (h : colStateOf a T P μ = colStateOf a T P ν) :
+    ∃ d, 0 < d ∧ ∀ k, μ ≤ k → colStateOf a T P (k + d) = colStateOf a T P k := by
+  refine ⟨ν - μ, by omega, ?_⟩
+  intro k hk
+  have hk' : k = μ + (k - μ) := by omega
+  have hd : μ + (k - μ) + (ν - μ) = ν + (k - μ) := by omega
+  rw [hk', hd]
+  exact (stepState_collision_propagates T P hP a hper h (k - μ)).symm
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.colStateOf
-#check @Rule30FrontierSelectability.stepState_corresponds
-#print axioms Rule30FrontierSelectability.stepState_corresponds
+#check @Rule30FrontierSelectability.collision_propagates
+#check @Rule30FrontierSelectability.stepState_collision_propagates
+#check @Rule30FrontierSelectability.stepState_periodic_tail
+#print axioms Rule30FrontierSelectability.collision_propagates
+#print axioms Rule30FrontierSelectability.stepState_collision_propagates
+#print axioms Rule30FrontierSelectability.stepState_periodic_tail
