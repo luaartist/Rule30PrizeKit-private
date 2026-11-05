@@ -202,7 +202,93 @@ it would say that `alt_even` is insufficient as a proof principle, not that `x =
 
 **Status of R7:** open. No barrier theorem is claimed.
 
-## 11. What the next handoff should be
+## 12. Normalized fractions, descendant counts, and one correction to my own framing
+
+Correction first. I wrote that the tree growth "points toward rigidity being a genuine dead end".
+That is a research intuition, not a mathematical conclusion, and it is withdrawn. The accurate
+statement is §10's: **finite-prefix avoidance is plentiful in absolute count**; nothing about
+infinitude or extinction follows.
+
+### 12.1 Normalized fractions
+
+The full binary tree also grows by 2× per bit, so survivor *counts* are uninformative on their own.
+`survival_fractions.py`, `T_0`:
+
+| n | `\|T_0(n)\|` | `2^n` | fraction | per-bit growth |
+|---:|---:|---:|---:|---:|
+| 10 | 49 | 1,024 | 4.7852 % | 1.400 |
+| 13 | 186 | 8,192 | 2.2705 % | 1.590 |
+| 16 | 696 | 65,536 | 1.0620 % | 1.513 |
+| 18 | 1,650 | 262,144 | 0.6294 % | 1.549 |
+| 20 | 3,804 | 1,048,576 | 0.3628 % | 1.525 |
+
+These reproduce the reviewer's independently computed figures to four decimal places. Counts grow
+≈1.525×/bit while the tree grows 2×/bit, so the fraction falls steadily. **Neither trend settles
+infinitude:** increasing counts do not give an infinite branch, and a vanishing fraction does not
+give extinction — an infinite set of paths can occupy a vanishing share of prefixes.
+
+### 12.2 Backward descendant counts `E(n,m)`
+
+`E(n,m) = #{p ∈ T_0(n) : p has an extension in T_0(m)}`, computed as `|{q[:n] : q ∈ T_0(m)}|`.
+
+| n \ m | 13 | 16 | 18 | 20 |
+|---:|---:|---:|---:|---:|
+| 8 | 21 | 21 | 21 | 21 |
+| 10 | 42 | 42 | 42 | 42 |
+| 13 | 186 | **169** | **169** | **169** |
+| 16 | – | 696 | 608 | **608** |
+| 18 | – | – | 1,650 | 1,429 |
+
+Two facts stand out, and both are facts about the computed tree only:
+
+1. **Attrition is front-loaded.** `E(13,16) = E(13,18) = E(13,20) = 169`; `E(16,18) = E(16,20) = 608`.
+   No level-13 prefix that survived to level 16 died before level 20, and the same holds for level 16.
+   All the killing happens early (186 → 169 by level 16; 23 → 21 by level 13).
+2. **Surviving prefixes branch fairly evenly.** 169 level-13 prefixes carry the 3,804 level-20
+   descendants (mean ≈ 22.5, maximum 54 from a single prefix). So this is *not* the "most old
+   prefixes die, a small subset supplies everything" shape — 90.9 % of level-13 prefixes persist.
+
+The front-loaded pattern is the first signal that a **state-family extension rule** (the reviewer's
+second certificate type) might exist: surviving prefixes appear to reach a regime after which they
+keep extending. It is a signal, not a certificate — `E(n,m)` stabilising between two finite `m` does
+not show it stabilises for all `m`.
+
+### 12.3 Nesting — the earlier `W` table was not six confirmations
+
+`T_0 ⊆ T_1 ⊆ T_2 ⊆ …`, because avoiding every offset avoids the offsets beyond any later cutoff.
+Nonemptiness of `T_0` at a level therefore already implies nonemptiness of `T_W` at that level. The
+`W = 0..6` numbers in §10 measure **how much freedom initial exceptions add**; they are not
+independent survival evidence. Read as one fact plus a freedom measurement from here on.
+
+Note the logical asymmetry the reviewer named: a certified infinite path in **any one fixed** `T_W`
+refutes the universal rigidity-only claim, whereas proving the universal claim by this route requires
+**every** fixed `T_W` to have no infinite path — not merely `T_0`.
+
+### 12.4 Status
+
+R7 stays **open**. Not promoted:
+
+- finite growth → not infinitude;
+- survival to `n = 20` → not permanent extendibility;
+- a repeating visible suffix → not a certificate, because the reconstruction can retain information
+  outside the visible suffix (`EC-READOUT-NOT-LEVER` applies to *any* compressed state, including a
+  proposed free-bit period, unless the extension rule is proved).
+
+Candidate certificates, in the order I would try them:
+
+1. **an explicit recursively specified `x`** (periodic or morphic) with a proof that its reconstructed
+   row avoids `010` — testable now by writing down candidates from the persistent level-13 set;
+2. **a state-family extension rule** — the front-loaded attrition in §12.2 is the reason to look;
+3. **a well-founded measure on surviving prefixes** proving `T_W` terminates.
+
+### 12.5 The forest, kept in view
+
+`grok_400_trees.py` was the instrument that made the coordinates legible: it established that
+`aAnd`/`aNand` are different objects, that the driver sits at depth 1 while the target sits at time 1,
+and that 99 of 100 positions are live. It is not a proof source and it is not re-run here. It stays in
+the toolset as a **grounding instrument** for exactly the case described — when a wall is hit or a
+proof needs to be explainable before it is implemented, the forest is the fastest way to render the
+current position concretely. Recorded so it is not mistaken for abandoned work.
 
 Bounded task: extend `T_W` deeper and look for either a self-similar structure (which would allow an
 explicit infinite branch to be *written down* and verified symbolically) or a rank function on
