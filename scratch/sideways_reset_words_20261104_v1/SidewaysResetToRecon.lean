@@ -937,11 +937,15 @@ theorem recon_upper_zero_cone_of_lower_zero_tail (a : Nat → Bool) (t K0 : Nat)
       rw [show t + (h + 1) = t + h + 1 by omega]
       exact hup k (by omega)
 
-/-- **Constant-Width Diagonal Strip Zero-Boundary Lemma**:
-    If the bottom row `t = 0` (`Theta a`) vanishes on `[K0, ∞)`, then at every height `h`, the
-    pair at offset `K0` from the diagonal `(h + K0, h + K0 + 1)` on row `h` is pinned to
-    `(false, false)`, compressing the entire active state between the diagonal `k = h`
-    (`recon a h h = a h`) and the zero cone `k ≥ h + K0` to constant width `K0`. -/
+/-- **Growing-Cone Zero-Boundary Pair Lemma** (corollary of `recon_upper_zero_cone_of_lower_zero_tail`):
+    If the bottom row `t = 0` (`lam a`) vanishes on `[K0, ∞)`, then at every height `h`, the
+    pair at depth `h + K0` (`(h + K0, h + K0 + 1)`) on row `h` is pinned to `(false, false)`.
+    Note on coordinates: the driver boundary of `recon` is vertical at depth `k = 1`
+    (`recon a 0 h = false`, `recon a 1 h = a h`), NOT on the diagonal `k = h`
+    (see `recon_diag_two` and `recon_diag_false` below). Thus the active cone between
+    depth `k = 1` and the zero cone `k = h + K0` has linearly growing width `h + K0 - 1`
+    (`Rule30ZeroBoundary.zrow_edge`), which is why `FinSupp (Psi R)` forces `¬ EventuallyPeriodic (u R)`
+    (`Rule30ZeroBoundary.free_not_eventuallyPeriodic`). -/
 theorem recon_strip_zero_boundary_of_zero_tail (a : Nat → Bool) (K0 : Nat)
     (h0 : ∀ k, K0 ≤ k → recon a k 0 = false) (h : Nat) :
     reconPair a (h + K0) h = (false, false) := by
@@ -951,6 +955,17 @@ theorem recon_strip_zero_boundary_of_zero_tail (a : Nat → Bool) (K0 : Nat)
   have h2 : recon a (h + K0 + 1) h = false := by
     simpa using hcone (h + K0 + 1) (by omega)
   exact Prod.ext h1 h2
+
+/-- At depth `k = 2` and time `t = 2`, `recon a 2 2 = xor (a 3) (a 2)` (the input boundary is at
+    depth `k = 1`, `recon a 1 t = a t`, not on the diagonal `k = t`). -/
+theorem recon_diag_two (a : Nat → Bool) :
+    recon a 2 2 = xor (a 3) (a 2) := by
+  simp [recon]
+
+/-- Explicit refutation of the false diagonal identity `recon a k k = a k` at `k = 2`. -/
+theorem recon_diag_false : ∃ a : Nat → Bool, recon a 2 2 ≠ a 2 := by
+  refine ⟨fun _ => true, ?_⟩
+  decide
 
 /-- **Direct `Psi R` Contrapositive of the Upward Zero Cone**:
     If at any height `h` and depth `k ≥ K0 + h` the right-driven sideways array has
@@ -1004,6 +1019,8 @@ theorem Psi_not_zero_from_of_upper_cone_witness (R : Nat → Bool) (K0 h k : Nat
 #print axioms recon_zero_tail_iff
 #print axioms recon_upper_zero_cone_of_lower_zero_tail
 #print axioms recon_strip_zero_boundary_of_zero_tail
+#print axioms recon_diag_two
+#print axioms recon_diag_false
 #print axioms Psi_not_zero_from_of_upper_cone_witness
 
 end Ruliology.SidewaysResetWords
