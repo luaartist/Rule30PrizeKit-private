@@ -44,7 +44,7 @@ all assignments.
 | Boolean rule `D = (¬B) ∧ C` protects `BCD`, `CDE` | **compiled**, `FrontierSelection.lean`, no `sorryAx` |
 | **locality** | **compiled**, `recon_locality`, no `sorryAx` |
 | **newest-bit cancellation** | **compiled**, `recon_newest_cancel`, no `sorryAx` |
-| L1 / L2 as `boundaryOfFree` specializations | **next** — needs the `Nat` division bound (`1+i` odd ⇒ `(1+i)/2 ≤ n-1`) |
+| L1 / L2 as `boundaryOfFree` specializations | **compiled** — `recon_free_preserved`, `recon_free_cancel`, no `sorryAx` |
 | selection realises `D*`, preserves earlier depths | measured (n ≤ 5); Lean open |
 | extension / nonterminality preservation | open |
 | infinite avoiding path | open |
@@ -63,7 +63,28 @@ The remaining work in both is the same arithmetic side-condition, and it is wher
 appears — so it must be done with care: `(1+i)/2` needs the parity case split, and `omega` alone will
 not close it. This is deliberately left as the next step rather than stated prematurely.
 
-## 5. Scope, unchanged
+## 6. L1 / L2 now compiled
+
+`FrontierSelectability.lean` gained four more declarations, all `EXIT=0`, all axioms
+`[propext, Quot.sound]`:
+
+```lean
+theorem odd_index_div_lt (j n : Nat) (hbound : j ≤ 2 * n) (hodd : j % 2 ≠ 0) : j / 2 < n
+theorem boundaryOfFree_eq_upto (x y) (n) (hxy : ∀ i < n, x i = y i) (j) (hj : j ≤ 2*n) :
+    boundaryOfFree x j = boundaryOfFree y j
+theorem recon_free_preserved (x y) (n) (hxy) (k) (hk : k ≤ 2 * n) :
+    recon (boundaryOfFree x) k 1 = recon (boundaryOfFree y) k 1
+theorem recon_free_cancel (x y) (n) (hxy) :
+    xor (recon (boundaryOfFree x) (2*n+1) 1) (recon (boundaryOfFree y) (2*n+1) 1)
+      = xor (x n) (y n)
+```
+
+The division reasoning is confined to `odd_index_div_lt` and never enters the reconstruction
+induction — `omega` sees the quotient–remainder identity `j % 2 + 2 * (j / 2) = j` and finishes
+linearly. `(2*n+1) % 2 = 1` and `(2*n+1) / 2 = n` are likewise single `omega` calls. `xor_rearrange`
+is the Boolean step, kept separate from the arithmetic just as `xor_step` was.
+
+`boundaryOfFree` is declared **once**, before all of it; no second boundary convention is introduced.
 
 Nothing here constructs an infinite path or identifies one with the actual survivor. An infinite
 avoiding path would be a member of the rigidity-only class; the equation `x_s = ¬u_empty(s)` already
