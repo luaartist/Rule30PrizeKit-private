@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """
-frontier_footprint.py -- does the successor theorem need unbounded memory, or a finite case split?
+frontier_footprint.py -- how hard is phi_k to COMPUTE?  (measures that, and nothing else)
+
+** WITHDRAWN CONCLUSION. ** An earlier version of this header inferred "unbounded footprint =>
+no finite case split can prove the successor theorem".  That inference is FALSE and is retracted.
+The footprint governs how hard the new output bit D is to COMPUTE.  It says nothing about how hard D
+is to PROVE SAFE.  The safety proof is a 3-bit case split on (B,C,D,E), constant in prefix length.
+The successor theorem IS provable: choose D := (not B) and C, giving BCD != 010 and CDE != 010 for
+every E.  See SELECTION_RULE.md, select_output_v4.py (21/21 seeds survive 60 levels) and
+FrontierSelection.lean (compiled, Lean 4.35.0).
 
 WHY THIS IS THE RIGHT NEXT STEP
 Q2 of nonterminal_closure.py showed there is NO fixed escape bit (bit 1 fails on `11`, bit 0 on `0`).

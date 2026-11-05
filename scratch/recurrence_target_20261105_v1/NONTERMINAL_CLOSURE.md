@@ -1,3 +1,11 @@
+> **STATUS: §4's hardness conclusion and §5's first bullet are WITHDRAWN.** They claim that the
+> unbounded `φ_k` footprint blocks a finite case split, hence the successor theorem. That is false:
+> the footprint concerns how hard the output bit `D` is to *compute*, not how hard it is to *prove
+> safe*. The successor theorem is **provable** by selecting `D := (¬B) ∧ C`, which forces `BCD ≠ 010`
+> and `CDE ≠ 010` for every `E`. See `SELECTION_RULE.md`, `select_output_v4.py` (21/21 seeds survive
+> 60 levels; fixed bits 0/21) and `FrontierSelection.lean` (compiles, Lean 4.35.0, EXIT=0).
+> §1–§3 stand.
+
 # Nonterminal closure: the right target, and three reasons the obvious proofs fail
 
 Probes: `nonterminal_closure.py`, `frontier_footprint.py`, `block_substitution.py`, and the
