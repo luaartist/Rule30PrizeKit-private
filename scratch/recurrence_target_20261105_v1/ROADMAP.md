@@ -1,0 +1,148 @@
+# ROADMAP — two levels, and drift rules that keep them apart
+
+Progress is measured by **which quantified obligation is discharged**, not by compiled wrappers, probes,
+or tested bits.
+
+## 0. Finish line
+
+`c(t)` = single-seed center bit. Official target `Rule30Prize.Problem1 := ¬ EventuallyPeriodic center`,
+i.e. `∀ T, ∀ P > 0, ∃ t ≥ T, c (t+P) ≠ c t`.
+
+**Completion criterion.** The final declaration carries no unresolved mathematical premise:
+
+```lean
+theorem problem1_closed : Rule30Prize.Problem1 := ...
+```
+
+`OpenHypothesis → Problem1` is a **reduction, not closure**. Same test for any compiled theorem whose
+recurrence/support obligation is still a hypothesis. This is the most important line here.
+
+## 1. Two levels — never merge
+
+| level | target | needs |
+|---|---|---|
+| **L1** | `CQ01Empty` := `¬ FinSupp (Ψ empty)` | driver-specific argument (recurrence **or** support) |
+| **L2** | `Rule30Prize.Problem1` | a **uniform all-period** argument |
+
+Current certificate work strengthens L1's foundations and supplies **nothing** toward L2's quantifier.
+
+**Chain of strict weakenings:** `CQ01Empty ⊂ CQ01 ⊂ period-2 exclusion ⊂ … ⊂ Problem1`.
+
+`CQ01Empty` fixes `R = empty`; `CQ01` quantifies over every finitely supported right half. Excluding
+period 2 excludes no other period. Powers-of-two exclusion still leaves periods with odd factors.
+Period 1 is **already proved** — a template, not progress.
+
+## 2. Frozen — do not reopen
+
+Coordinates and boundary convention; locality and newest-bit cancellation; `selectOutput` / `safe_step` /
+`stages` / `limitFree`; the skeleton-only counterexample; the survivor's forced `K = 3`; tail periodicity
+at every depth — all compiled per reported kernel runs. Canonical witnesses' repeated post-`146` gap
+violations: computed and cross-checked, **not** Lean-proved.
+
+Research value, precisely: **the recurrence proof must use information beyond the even-black skeleton.**
+The generic witness does not settle the survivor; `K = 3` does not give unbounded recurrence. Reopen only
+to repair an integration defect or invoke a proved lemma — not for more tree statistics.
+
+## 3. Level 1 — two routes, kept separate
+
+**3A recurrence.** `d(t) = zrow (Ψ empty) (t,1)`; prove
+`∀ W, ∃ K ≥ W, (recon d (K+1) 1, recon d (K+2) 1, recon d (K+3) 1) = (0,1,0)`.
+*Missing discovery:* a driver-specific reason the actual reconstruction cannot eventually avoid `010`.
+Finite counts, coin-like distributions, locally safe constructions — none substitute.
+
+**3B support.** Upstream `Rule30GateTrap` gives trap entry at 293, `u_empty 146 = 1`, black gaps
+`∈ {3,5}`, and `CQ01Empty_of_Q01Gap`. **`Q01Gap` is open.** This route may prove support without proving
+unbounded `010` — do not demand the stronger pattern theorem if another mechanism suffices.
+
+**Acceptance:** `theorem cq01Empty_closed : CQ01Empty := ...`, obligation discharged, not carried.
+
+## 4. Level 2 — all-period interfaces (alternatives, not stages)
+
+**5A seed-specific.** `SeedTraceShiftFree`, with kit equivalence `problem1_iff_seedTraceShiftFree`.
+Obligation: *two distinct time-shifts of the seed evolution must eventually differ at the center.*
+`EdgeObservable` is a stronger sufficient hypothesis the kit leaves **open**; use it only if it yields a
+tractable invariant — being defined is not evidence of being easier.
+
+**5B all-period coupled.** `problem1_of_canonical_CQ` reduces Problem 1 to `CQ ω` for **all** periodic
+nonconstant `ω` with `ω 0 = 1`. Parameters explicit: `P > 0`, `ω (t+P) = ω t`, `ω 0 = 1`,
+`∃ t, ω t = 0`. *Missing discovery:* a uniform theorem about arbitrary periodic drivers, not a growing
+list of finite period checks.
+
+**5A and 5B are alternatives.** An all-period seed-specific argument can bypass `CQ01` entirely; do not
+treat `CQ01Empty → CQ01 → 5B` as mandatory.
+
+## 5. Period ledger
+
+| coverage | meaning |
+|---|---|
+| period 1 | existing partial result |
+| `CQ01Empty` | one survivor-support milestone |
+| `CQ01` | uniform period-2 exclusion |
+| finitely many further periods | partial results |
+| every `T`, every `P > 0` | **Problem 1** |
+
+Do not reduce remaining periods to balanced words by assuming Problem 2 — those reductions are
+conditional and Problem 2 is open.
+
+## 6. Computation: certificates, never universality
+
+Legitimate: prefix-plus-period state; exact repeated full state; transient and output cycle **including
+wraparound windows**; reproducible per-candidate certificates.
+
+Computation can refute an overbroad conjecture or certify a bounded instance. It **cannot** establish a
+universal theorem by exhausting periods below a cap. For all-period closure it must expose an argument
+**uniform in the unbounded parameters**.
+
+## 7. Drift rules — operational
+
+1. **Name the obligation** being discharged, from §0, before starting.
+2. **Acceptance test**: does the result carry an `OpenHypothesis` premise? Then it is a reduction — log it.
+3. **No reopening frozen items** for extra statistics.
+4. **Label bounded results bounded** at write time, naming class and cutoff.
+5. **A null computation is not a barrier** — pre-declare interpretation before running.
+6. **Every claim names its class**: skeleton / G1 gap language / G2 trap-path / G3 actual trajectory.
+7. **Concentration check**: when work stops changing the answer to "which obligation is discharged," stop
+   that line. More ground inside a class is not progress on the quantifier.
+
+## 8. Order from the present position
+
+```text
+[FROZEN] skeleton counterexample + survivor K=3 + tail periodicity
+        ├─ L1: recurrence OR direct support  →  CQ01Empty        ← milestone
+        │                                      → (optional) CQ01
+        └─ L2: seed trace shift-freedom OR canonical periodic coupled drivers
+                                               → Problem1        ← prize
+                                               → independent replay + submission
+```
+
+**Warning, which is also the planning principle:** no verified chain says "finish the next finite probe
+and Problem 1 follows." The next probe is finished; the next *discovery* is not started. Covering more
+ground computationally is a **minimal stake** — it has to be concentrated rather than exhaustive when set
+against the larger picture. The unclosed obligation is a uniform infinite argument, and L2 is attempted
+only after L1 closes.
+
+## 9. Submission checklist (only after a genuine all-period argument)
+
+Pin kit/toolchain/deps/hashes; clean-checkout build; check exact final type and every explicit premise;
+inspect axiom dependencies, reject `sorryAx` and new unproved assumptions; confirm the definitions still
+represent the single-seed center column; write the human-readable uniform step; independent verifier
+reproduces build and certificates.
+
+## 10. Correction to an earlier claim of mine
+
+I reported `pigeonhole_gen` as absent from the local tree. **It is present** at
+`lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryBarriers.lean:163`:
+
+```lean
+theorem pigeonhole_gen {A : Type} (L : List A) (f : Nat → A) (hf : ∀ m, f m ∈ L) :
+    ∃ m n, m < n ∧ n ≤ L.length ∧ f m = f n
+```
+
+The absence report was an artifact of `Select-String ... | Select-Object -First 6`: truncation fired
+before the search reached the `lean/` subdirectory, so a genuine match was never examined. **A truncated
+search is not a search.** Also present locally: `pigeonhole_fin {M} (a : Nat → Fin M)` at
+`Rule30FadedMemoryReservoir.lean:642`.
+
+Consequence: **no Mathlib needed.** The list-indexed form takes an explicit `List` of admissible states,
+which fits the "enumerate Boolean words of length `T+P`" plan better than a `Fintype` instance would. Its
+axiom audit should still be checked — a `Classical.choice` dependency is a record to note, not a gap.
