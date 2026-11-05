@@ -291,10 +291,36 @@ The first is the enabling lemma: **the temporal cutoff `T` and period `P` are co
 finite set. The second supplies the boundary parameters for the class: `v` eventually periodic from `S`
 with period `p` gives boundary cutoff `2S` and period `2p`.
 
-So the assumption flagged in §11 is **no longer an assumption**. Depth-periodicity now follows from a
-finite-state pigeonhole argument on the state `(R_k, R_{k+1})`, with the successor map wrapping the last
-index `T+P-1` to `T` — **not** to time `0`. That wrap is the part that is easy to get wrong; the prefix
-`0 … T-1` is transient and must be stored, not skipped.
+**Withdrawn (was: "so the assumption flagged in §11 is no longer an assumption").** That overstated it.
+What `recon_tail_periodic` establishes is strictly conditional:
+
+> **IF** the boundary has tail period `(T, P)`, **THEN** every depth has the same `(T, P)`.
+
+It does **not** establish: that `(R_k, R_{k+1})` is finite for the genuine driver (no such `(T,P)` is
+known for `d`); nor depth periodicity by pigeonhole (that argument is not formalized); nor anything about
+`zrow (Ψ empty)`. Source-verified: the file contains no `stepState`, `sigma`, encoding, decoding, or
+`F(S_k) = S_{k+1}` declaration. So "not implemented" is source-verified.
+
+What survives is the enabling step: *given* `(T,P)`, `R_k` is determined by its `T+P` values on
+`0 … T-1, T … T+P-1`, so the depth state is a finite object. The pigeonhole step and the driver bridge
+remain open.
+
+**Implementation guard.** `recon_tail_periodic` permits `P = 0` (the equality is then vacuous), and a zero
+period imposes no restriction on an infinite tail and cannot justify the encoding. The encoding theorem
+must therefore carry its **own** `P > 0` premise rather than inherit positivity from that lemma.
+
+**Next mathematical object** — not another witness: the exact type of `stepState S_k = S_{k+1}`, with the
+transient `0 … T-1` retained, `P > 0` carried explicitly, and the wrap `T+P → T` (never `→ 0`).
+
+The successor map, the state, and the transition for the record:
+
+```
+σ i        = i+1 if i+1 < N else T                       N = T+P
+S_k        = (u, v) with u i = R_k i, v i = R_{k+1} i,  0 ≤ i < N
+F (u, v)   = (v, w) with w i = v (σ i) ⊕ (v i ∨ u i)
+target     = F (S_k) = S_{k+1}
+```
+
 
 Still **not** formalized: the pigeonhole step itself (finite state ⟹ eventual repetition in depth), and
 the exact-update correspondence for the state transition.

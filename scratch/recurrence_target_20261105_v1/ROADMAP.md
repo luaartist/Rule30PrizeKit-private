@@ -24,7 +24,10 @@ recurrence/support obligation is still a hypothesis. This is the most important 
 | **L1** | `CQ01Empty` := `¬ FinSupp (Ψ empty)` | driver-specific argument (recurrence **or** support) |
 | **L2** | `Rule30Prize.Problem1` | a **uniform all-period** argument |
 
-Current certificate work strengthens L1's foundations and supplies **nothing** toward L2's quantifier.
+Current certificate work does **not** strengthen L1's foundations, and this must stay consistent with
+the bridge obligation in §1.1: because no theorem yet lets the genuine driver enter the finite-state
+model, the correspondence work is not foundational progress on `CQ01Empty` — it is **conditional
+infrastructure**. It supplies nothing toward L2's quantifier either.
 
 **Superseded — implications corrected.** Earlier versions of this file wrote
 `CQ01Empty ⊂ CQ01 ⊂ period-2 exclusion ⊂ … ⊂ Problem1` as a chain of strict logical implications.
@@ -80,6 +83,13 @@ to repair an integration defect or invoke a proved lemma — not for more tree s
 `∀ W, ∃ K ≥ W, (recon d (K+1) 1, recon d (K+2) 1, recon d (K+3) 1) = (0,1,0)`.
 *Missing discovery:* a driver-specific reason the actual reconstruction cannot eventually avoid `010`.
 Finite counts, coin-like distributions, locally safe constructions — none substitute.
+
+**3A is more specific than "eventual periodicity of `d`."** Its target is *recurrent `(0,1,0)` at
+reconstruction times `1,1,1`* — a pattern obligation on the depth axis, not a periodicity obligation on
+the time axis. Consequence: a generic periodic-boundary theorem (which is what the finite-state branch
+supplies) does **not** discharge 3A; an additional theorem is required to convert periodicity into
+recurrence of that pattern. Only the *support* formulation is served directly, by
+`not_finSupp_Psi_of_eventuallyPeriodic` (eventual periodicity of `u R` ⟹ `¬ FinSupp (Ψ R)`).
 
 **3B support.** Upstream `Rule30GateTrap` gives trap entry at 293, `u_empty 146 = 1`, black gaps
 `∈ {3,5}`, and `CQ01Empty_of_Q01Gap`. **`Q01Gap` is open.** This route may prove support without proving
