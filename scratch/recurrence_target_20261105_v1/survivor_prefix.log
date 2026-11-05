@@ -1,0 +1,7 @@
+"r(1..6) = {0, 1, 1, 0, 1, 0}   (expected {0,1,1,0,1,0})"
+"(r4,r5,r6) = {0, 1, 0}   (expected {0,1,0})"
+"Occurs010 at K=3 ? True"
+"extensions tested (9 free tail bits): 512"
+"extensions WITH a 010 in depths 1..6: 512"
+"extensions WITHOUT any 010 in depths 1..6: 0   (expected 0)"
+"distinct r(1..6) segments over all 512 tails: 1   (expected 1)"

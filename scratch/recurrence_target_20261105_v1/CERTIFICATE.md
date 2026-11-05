@@ -78,3 +78,64 @@ law. Interpretation rules, fixed in advance:
 - `cancel_check.wls` deleted; `xor_step` / `xor_left_cancel` cover its ground with `decide`.
 
 **Branch frozen.** Further tree statistics are unnecessary for this result.
+
+## 7. RETRACTION — "bounded facts cannot exclude an infinite avoiding sequence"
+
+That sentence, in an earlier version of this reply and in my reasoning, is **false**. It also
+contradicted L1 in the same file. Withdrawn.
+
+**The error.** `limitFree` starts from `safe_one`, which is vacuous, and preserves only the seed bit at
+index `0`. It never extends an *arbitrary* preassigned prefix. To extend a prefix while retaining
+avoidance, the prefix must already be `Safe` — and L1 is exactly why: agreement below `n` fixes every
+reconstructed output through depth `2n`. A prefix that already determines a `010` cannot be repaired by
+any later choice.
+
+**The concrete obstruction.** The survivor's actual free bits begin `x(0..2) = ¬u(empty)(0..2) = (0,1,1)`.
+Computed (`survivor_prefix.wls`, and independently in Lean):
+
+    r(1..6) = (0, 1, 1, 0, 1, 0)        so (r4, r5, r6) = (0, 1, 0) = Occurs010 at K = 3
+
+Brute force over all 512 extensions of those three bits: **all 512** contain a `010` within depths
+1..6, and the segment `r(1..6)` is identical across all 512 tails (one distinct segment).
+
+**Compiled** (axioms `[propext, Quot.sound]`, `surv3_occurs` in fact on **no axioms at all**):
+
+| declaration | content |
+|---|---|
+| `surv3_occurs` | `Occurs010 (boundaryOfFree surv3) 3` — pure computation |
+| `survivor_prefix_forces_occurs` | `x 0 = false → x 1 = true → x 2 = true → Occurs010 (boundaryOfFree x) 3` |
+| `survivor_prefix_not_everywhere_avoiding` | such `x` is **not** everywhere-avoiding |
+
+**Consequence.** The everywhere-avoiding certificate describes a *different* member of the
+rigidity-only class. The actual survivor is not everywhere-avoiding; it fails at `K = 3`.
+
+## 8. Corrected status table
+
+| claim | status |
+|---|---|
+| Some rigidity-only boundary avoids every occurrence | **compiled** (`rigidity_only_avoiding_boundary`) |
+| Every finite prefix extends to an everywhere-avoiding boundary | **FALSE** — compiled refutation above |
+| Every finite prefix extends to an *eventually* avoiding boundary | **not established by this certificate** |
+| The actual survivor has unbounded occurrences | **open** |
+
+Everywhere-avoidance and eventual-avoidance must stay separate: an occurrence at `K = 3` is fully
+compatible with a sequence avoiding `010` after some later cutoff. The certificate supplies no
+cutoff-dependent extension theorem, so it does not transfer to the survivor.
+
+## 9. Finite facts are not universally powerless
+
+A finite observation alone proves no recurrence, but a **finite entry certificate plus an invariant
+closure theorem** can. That is the upstream architecture (`Rule30GateTrap`: finite entry plus
+invariant closure giving constraints at all later times), and it is not excluded by anything here.
+
+So the earlier phrasing "any successful argument must constrain the odd bits at infinitely many depths"
+is right as a description of the completed argument's *effect*, and too restrictive as a claim about
+where a proof must *begin*. Withdrawn in the second reading.
+
+**The genuinely open problem** is a compatibility question, not an impossibility theorem:
+
+> the known gap constraint has not yet been shown incompatible with eventual depthwise `010`
+> avoidance for the actual reconstruction.
+
+Two routes stay separate: (a) prove the gap language alone forces the recurrence; (b) use stronger
+properties of the trap trajectory or of the driven evolution.

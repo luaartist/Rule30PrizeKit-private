@@ -456,16 +456,52 @@ theorem not_universal_rigidity_recurrence :
   obtain ⟨K, _, hocc⟩ := h (limitFree (fun _ => false)) 0
   exact limitFree_avoids (fun _ => false) K hocc
 
+/-- Reference sequence agreeing with the survivor's first three free bits.
+    `x(0..2) = ¬u(empty)(0..2) = (0, 1, 1)`. -/
+def surv3 (i : Nat) : Bool :=
+  if i = 0 then false else if i = 1 then true else if i = 2 then true else false
+
+/-- The concrete reconstruction for that prefix: depths `4, 5, 6` are `0, 1, 0`. -/
+theorem surv3_occurs : Occurs010 (boundaryOfFree surv3) 3 := by
+  unfold Occurs010 boundaryOfFree surv3 recon
+  decide
+
+/-- **A finite prefix of the actual survivor ALREADY forbids everywhere-avoidance.**
+
+    Any free-bit sequence with `x 0 = false`, `x 1 = true`, `x 2 = true` has `010` at offset `3`,
+    because by L1 (`recon_free_preserved`, `n = 3`) agreement below `3` fixes every output through
+    depth `6`, and the fixed outputs there are `(0,1,1,0,1,0)`.
+
+    This REFUTES an earlier claim of mine, that for every finite bound `B` there is an
+    everywhere-avoiding sequence agreeing with the survivor below `B`. That claim contradicted L1:
+    `limitFree` preserves only the seed bit, so arbitrary finite-prefix agreement with avoidance
+    retained was never available. -/
+theorem survivor_prefix_forces_occurs (x : Nat → Bool)
+    (h0 : x 0 = false) (h1 : x 1 = true) (h2 : x 2 = true) :
+    Occurs010 (boundaryOfFree x) 3 := by
+  have hxy : ∀ i, i < 3 → x i = surv3 i := by
+    intro i hi
+    have h3 : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+    rcases h3 with rfl | rfl | rfl <;> simp [surv3, h0, h1, h2]
+  have hpres : ∀ k, k ≤ 2 * 3 →
+      recon (boundaryOfFree x) k 1 = recon (boundaryOfFree surv3) k 1 :=
+    fun k hk => recon_free_preserved x surv3 3 hxy k hk
+  exact (occurs010_congr (boundaryOfFree x) (boundaryOfFree surv3) 3
+    (hpres 4 (by omega)) (hpres 5 (by omega)) (hpres 6 (by omega))).2 surv3_occurs
+
+/-- The survivor-shaped prefix is NOT everywhere-avoiding. The everywhere-avoiding
+    `limitFree` witness is a DIFFERENT member of the rigidity-only class. -/
+theorem survivor_prefix_not_everywhere_avoiding (x : Nat → Bool)
+    (h0 : x 0 = false) (h1 : x 1 = true) (h2 : x 2 = true) :
+    ¬ ∀ K, ¬ Occurs010 (boundaryOfFree x) K := by
+  intro h
+  exact h 3 (survivor_prefix_forces_occurs x h0 h1 h2)
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.stages_safe
-#check @Rule30FrontierSelectability.stages_stable
-#check @Rule30FrontierSelectability.limitFree_agrees
-#check @Rule30FrontierSelectability.limitFree_avoids
-#check @Rule30FrontierSelectability.rigidity_only_avoiding_boundary
-#check @Rule30FrontierSelectability.not_universal_rigidity_recurrence
-#print axioms Rule30FrontierSelectability.stages_safe
-#print axioms Rule30FrontierSelectability.stages_stable
-#print axioms Rule30FrontierSelectability.limitFree_avoids
-#print axioms Rule30FrontierSelectability.rigidity_only_avoiding_boundary
-#print axioms Rule30FrontierSelectability.not_universal_rigidity_recurrence
+#check @Rule30FrontierSelectability.surv3_occurs
+#check @Rule30FrontierSelectability.survivor_prefix_forces_occurs
+#check @Rule30FrontierSelectability.survivor_prefix_not_everywhere_avoiding
+#print axioms Rule30FrontierSelectability.surv3_occurs
+#print axioms Rule30FrontierSelectability.survivor_prefix_forces_occurs
+#print axioms Rule30FrontierSelectability.survivor_prefix_not_everywhere_avoiding
