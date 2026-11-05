@@ -1,0 +1,4 @@
+﻿grok_400_trees.py
+*.pyc
+__pycache__/
+cap_err.txt
