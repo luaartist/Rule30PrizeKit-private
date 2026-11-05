@@ -147,7 +147,60 @@ the honest next step is to state which G2 hypothesis to add — not to re-run th
   eventual complement.
 - Obtaining `Rule30GateTrap` in the build: makes class G2 statable without a named hypothesis.
 
-## 8. Scope discipline
+## 9. Finite diagnostic — RESULT (null outcome, pre-declared)
+
+`gap_diagnostic.py`. Transcribes `step` / `stages` / `limitFree` exactly as committed, then tests
+`v_avoid = ¬ limitFree seed` against the gap law at indices `≥ 146`.
+
+**Self-validation first.** The reconstruction of `limitFree` contains **0** occurrences of `010` over the
+whole tested range for both seeds — matching the compiled `limitFree_avoids`. The transcription is
+therefore validated before any gap claim is read.
+
+| initial free bit | adjacent blacks | first gap violation |
+|---|---|---|
+| `x(0) = 0` | `v(148) = v(149) = 1` | black at `148`, next-black gap `1` |
+| `x(0) = 1` | `v(149) = v(150) = 1` | black at `149`, next-black gap `1` |
+
+Counts over the tested range (`≥ 146`, 200 free bits): **19** gap violations for seed 0, **20** for seed 1.
+Not an isolated index.
+
+Either allowed next-black gap (3 or 5) requires the following bit to be white, so an adjacent black pair
+is a violation of `GapOK` from the fixed cutoff `146`.
+
+**This is the pre-declared null outcome.** Per §5, it establishes exactly one row:
+
+> the canonical avoiding witnesses with `x(0) = 0` and `x(0) = 1` do not satisfy `GapOK` from index `146`.
+
+It does **not** establish: that a gap law could not hold after a later cutoff; that no other avoiding
+boundary satisfies G1; that G1 is sufficient for Target A; anything about Target B or `CQ01Empty`.
+
+**No further violation hunt.** Accumulating more failures along the same construction tests nothing new.
+
+### What it does establish
+
+The simplest avoiding construction does not automatically survive the first additional actual-driver
+constraint. So the two questions separate cleanly:
+
+1. Can the avoiding construction be modified while preserving the gap-language restrictions?
+2. Can those restrictions be proved incompatible with eventual avoidance?
+
+Neither is answered. The skeleton-only counterexample remains valid and is untouched.
+
+### Provenance
+
+Coordinates computed by a Python transcription; independently reported by external Wolfram computation
+of the same construction, agreeing on `(148,149)` and `(149,150)`. **Not** a Lean theorem about
+`limitFree` — a Lean proof of the coordinates would need a `decide`-style evaluation of ~150 stages,
+which is not attempted here.
+
+## 10. Accounting, corrected
+
+- Skeleton-only recurrence refuted: **compiled**.
+- Survivor forces `K = 3`: **compiled**.
+- Canonical witnesses fail `GapOK` at `146`: **computed, cross-checked, not Lean-proved**.
+- Eventual avoidance for the actual driver: **open**.
+- Eventual avoidance ⟹ finite support in a stated class: **open**.
+- No cross-implication between Targets A and B established.
 
 `CQ01Empty` is a milestone, not the center-column problem. The million-bit dataset is a finite resource;
 its existence supports experiments, not infinite theorems. No statement here should be phrased as
