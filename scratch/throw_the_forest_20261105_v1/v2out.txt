@@ -1,0 +1,32 @@
+model: C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\throw_the_forest_20261105_v1\grok_400_trees.py  (98278505 bytes)
+imported in 8.1s
+resolved 400 trees
+
+== L0. image cardinality ==
+  distinct ensemble outputs over the sweep: 380   (2.0s)
+  range [1.154762, 1.297977]
+  spacing: min 0.0000009725  max 0.0058102700  median 0.0001255675
+  min spacing / 1e-6 = 0.9725
+
+== L1. iterate the ensemble as a 1D map ==
+  k= 0: onsets [2, 4]  periods [1]  non-repeating 0/7
+  k= 4: onsets [2, 3]  periods [1]  non-repeating 0/7
+  k=24: onsets [1, 2]  periods [1]  non-repeating 0/7
+  k=99: onsets [1, 2]  periods [1]  non-repeating 0/7
+
+== L2/L3. cellular automaton on a ring, then thresholded ==
+  N= 5 real: onset 1 period 1   distinct centre values 2   (0.3s)
+  N= 7 real: onset 2 period 1   distinct centre values 3   (0.5s)
+  N=11 real: onset 2 period 1   distinct centre values 3   (0.9s)
+
+  thresholded to binary at the median:
+  N= 5 binary: onset 1 period 1   density 0.003
+  N= 7 binary: onset 0 period 2   density 0.003
+  N=11 binary: onset 0 period 1   density 0.007
+
+== L4. Rule-30-style statistics on the binary centre column ==
+  length 2000  density 0.0010  distinct real values 3
+  bit runs: 2  max 1998  mean 1000.00
+  010 occurrences 0  -- none, so no return gaps
+
+== total 10.0s ==

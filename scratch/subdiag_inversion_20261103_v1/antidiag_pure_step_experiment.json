@@ -1,0 +1,639 @@
+{
+  "delta12_matches_lean_cert": true,
+  "delta12_reachable_state_count": 9,
+  "delta12_full_trajectories": [
+    {
+      "seed_index": 0,
+      "free_bits_b4_b5_b6": [
+        0,
+        0,
+        0
+      ],
+      "refutation_step": 0,
+      "steps": [
+        {
+          "stage_s": 0,
+          "state": {
+            "prevBit": 0,
+            "diagEven": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "diagOdd": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "even_len": 15,
+          "odd_len": 16,
+          "forced_bm": 1,
+          "gm_fails": false,
+          "probe_fails": true,
+          "refutes": true
+        }
+      ]
+    },
+    {
+      "seed_index": 1,
+      "free_bits_b4_b5_b6": [
+        0,
+        0,
+        1
+      ],
+      "refutation_step": 0,
+      "steps": [
+        {
+          "stage_s": 0,
+          "state": {
+            "prevBit": 1,
+            "diagEven": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "diagOdd": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          "even_len": 15,
+          "odd_len": 16,
+          "forced_bm": 0,
+          "gm_fails": false,
+          "probe_fails": true,
+          "refutes": true
+        }
+      ]
+    },
+    {
+      "seed_index": 2,
+      "free_bits_b4_b5_b6": [
+        0,
+        1,
+        0
+      ],
+      "refutation_step": 1,
+      "steps": [
+        {
+          "stage_s": 0,
+          "state": {
+            "prevBit": 0,
+            "diagEven": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "diagOdd": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "even_len": 15,
+          "odd_len": 16,
+          "forced_bm": 1,
+          "gm_fails": false,
+          "probe_fails": false,
+          "refutes": false
+        },
+        {
+          "stage_s": 1,
+          "state": {
+            "prevBit": 1,
+            "diagEven": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            "diagOdd": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "even_len": 16,
+          "odd_len": 17,
+          "forced_bm": 1,
+          "gm_fails": true,
+          "probe_fails": false,
+          "refutes": true
+        }
+      ]
+    },
+    {
+      "seed_index": 3,
+      "free_bits_b4_b5_b6": [
+        1,
+        0,
+        0
+      ],
+      "refutation_step": 1,
+      "steps": [
+        {
+          "stage_s": 0,
+          "state": {
+            "prevBit": 0,
+            "diagEven": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "diagOdd": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "even_len": 15,
+          "odd_len": 16,
+          "forced_bm": 0,
+          "gm_fails": false,
+          "probe_fails": false,
+          "refutes": false
+        },
+        {
+          "stage_s": 1,
+          "state": {
+            "prevBit": 0,
+            "diagEven": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            "diagOdd": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "even_len": 16,
+          "odd_len": 17,
+          "forced_bm": 1,
+          "gm_fails": false,
+          "probe_fails": true,
+          "refutes": true
+        }
+      ]
+    },
+    {
+      "seed_index": 4,
+      "free_bits_b4_b5_b6": [
+        1,
+        0,
+        1
+      ],
+      "refutation_step": 2,
+      "steps": [
+        {
+          "stage_s": 0,
+          "state": {
+            "prevBit": 1,
+            "diagEven": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "diagOdd": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "even_len": 15,
+          "odd_len": 16,
+          "forced_bm": 0,
+          "gm_fails": false,
+          "probe_fails": false,
+          "refutes": false
+        },
+        {
+          "stage_s": 1,
+          "state": {
+            "prevBit": 0,
+            "diagEven": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "diagOdd": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1
+            ]
+          },
+          "even_len": 16,
+          "odd_len": 17,
+          "forced_bm": 1,
+          "gm_fails": false,
+          "probe_fails": false,
+          "refutes": false
+        },
+        {
+          "stage_s": 2,
+          "state": {
+            "prevBit": 1,
+            "diagEven": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "diagOdd": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          "even_len": 17,
+          "odd_len": 18,
+          "forced_bm": 0,
+          "gm_fails": false,
+          "probe_fails": true,
+          "refutes": true
+        }
+      ]
+    }
+  ],
+  "slice_summaries_12_to_24": [
+    {
+      "Delta": 12,
+      "M": 16,
+      "is_even_M": true,
+      "num_seeds": 5,
+      "distinct_reachable_states": 9,
+      "max_refutation_step": 2,
+      "refuted_by_gm_only": 1,
+      "refuted_by_probe_only": 4,
+      "refuted_by_both": 0
+    },
+    {
+      "Delta": 13,
+      "M": 17,
+      "is_even_M": false,
+      "num_seeds": 8,
+      "distinct_reachable_states": 16,
+      "max_refutation_step": 4,
+      "refuted_by_gm_only": 1,
+      "refuted_by_probe_only": 6,
+      "refuted_by_both": 1
+    },
+    {
+      "Delta": 14,
+      "M": 18,
+      "is_even_M": true,
+      "num_seeds": 8,
+      "distinct_reachable_states": 13,
+      "max_refutation_step": 3,
+      "refuted_by_gm_only": 3,
+      "refuted_by_probe_only": 5,
+      "refuted_by_both": 0
+    },
+    {
+      "Delta": 15,
+      "M": 19,
+      "is_even_M": false,
+      "num_seeds": 13,
+      "distinct_reachable_states": 28,
+      "max_refutation_step": 9,
+      "refuted_by_gm_only": 3,
+      "refuted_by_probe_only": 9,
+      "refuted_by_both": 1
+    },
+    {
+      "Delta": 16,
+      "M": 20,
+      "is_even_M": true,
+      "num_seeds": 13,
+      "distinct_reachable_states": 21,
+      "max_refutation_step": 2,
+      "refuted_by_gm_only": 3,
+      "refuted_by_probe_only": 9,
+      "refuted_by_both": 1
+    },
+    {
+      "Delta": 17,
+      "M": 21,
+      "is_even_M": false,
+      "num_seeds": 21,
+      "distinct_reachable_states": 42,
+      "max_refutation_step": 7,
+      "refuted_by_gm_only": 3,
+      "refuted_by_probe_only": 15,
+      "refuted_by_both": 3
+    },
+    {
+      "Delta": 18,
+      "M": 22,
+      "is_even_M": true,
+      "num_seeds": 21,
+      "distinct_reachable_states": 37,
+      "max_refutation_step": 4,
+      "refuted_by_gm_only": 2,
+      "refuted_by_probe_only": 14,
+      "refuted_by_both": 5
+    },
+    {
+      "Delta": 19,
+      "M": 23,
+      "is_even_M": false,
+      "num_seeds": 34,
+      "distinct_reachable_states": 48,
+      "max_refutation_step": 2,
+      "refuted_by_gm_only": 9,
+      "refuted_by_probe_only": 23,
+      "refuted_by_both": 2
+    },
+    {
+      "Delta": 20,
+      "M": 24,
+      "is_even_M": true,
+      "num_seeds": 34,
+      "distinct_reachable_states": 58,
+      "max_refutation_step": 4,
+      "refuted_by_gm_only": 8,
+      "refuted_by_probe_only": 25,
+      "refuted_by_both": 1
+    },
+    {
+      "Delta": 21,
+      "M": 25,
+      "is_even_M": false,
+      "num_seeds": 55,
+      "distinct_reachable_states": 98,
+      "max_refutation_step": 7,
+      "refuted_by_gm_only": 6,
+      "refuted_by_probe_only": 38,
+      "refuted_by_both": 11
+    },
+    {
+      "Delta": 22,
+      "M": 26,
+      "is_even_M": true,
+      "num_seeds": 55,
+      "distinct_reachable_states": 94,
+      "max_refutation_step": 5,
+      "refuted_by_gm_only": 13,
+      "refuted_by_probe_only": 34,
+      "refuted_by_both": 8
+    },
+    {
+      "Delta": 23,
+      "M": 27,
+      "is_even_M": false,
+      "num_seeds": 89,
+      "distinct_reachable_states": 148,
+      "max_refutation_step": 4,
+      "refuted_by_gm_only": 9,
+      "refuted_by_probe_only": 63,
+      "refuted_by_both": 17
+    },
+    {
+      "Delta": 24,
+      "M": 28,
+      "is_even_M": true,
+      "num_seeds": 89,
+      "distinct_reachable_states": 131,
+      "max_refutation_step": 4,
+      "refuted_by_gm_only": 15,
+      "refuted_by_probe_only": 57,
+      "refuted_by_both": 17
+    }
+  ]
+}

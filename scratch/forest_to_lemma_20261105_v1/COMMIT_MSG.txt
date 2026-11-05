@@ -1,0 +1,22 @@
+extract+bridge(forest to lemma): capacity, a sign error, and a proved bridge
+
+1) CAPACITY. Exact binary reduction of every split (t < -0.5 IMPOSSIBLE,
+   -0.5 <= t < 0.5 bit_i == 0, t >= 0.5 TAUTOLOGY) over all 400 trees:
+   209136/407928 leaves reachable (51.3 pct), 99/100 positions live, 0/400
+   trees constant, median 58 live bits per tree. The forest is NOT
+   capacity-limited, so the 90.3 pct matched-density leaf turnover is genuine
+   arrangement sensitivity rather than a degenerate-model artifact.
+
+2) SIGN ERROR IN MY OWN EARLIER WORK. The repo driver is center t &&
+   center (t+1) -- AND, from cell_eq_L_effective line 254. My census script
+   negated it and reported "a has no 010", which is true for NAND and FALSE
+   for AND (30 occurrences in 397). The buggy script is kept for the record.
+
+3) BRIDGE, PROVED. 010 in the AND driver at K is equivalent to 0110 in the
+   centre column at K. Positions match exactly, 30 = 30, first witness K = 7
+   with c[7:11] = 0110. Three theorems, axioms [propext] only, no sorryAx.
+
+4) LEDGER. Target restated as Unbounded0110 on the centre column: OPEN.
+   C6 open; C7 measurement says the forest does not separate real from coin
+   returns; C8 refuted (EC-READOUT-NOT-LEVER). No axiom, no sorry counted as
+   a proof.

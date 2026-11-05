@@ -1,0 +1,12 @@
+job_id=LN210-AUDIT-D5-R4 lane=R30-LN-210 gate=R30-VM-050 kind=audit target=delta5_branch_a_complete_exclusion
+exit=0 elapsed_s=5.1 peak_rss_mb=596.3
+stdout_sha256=e4ef88afab69a9aec56902ad63392248e307c180cc0afe8f18a7beffbd476e04
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+--- STDOUT ---
+delta5_branch_a_complete_exclusion : ∀ (a : Nat → Bool) (n : Nat), ¬Delta5CandidateSurvivesFor a n
+'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+--- STDERR ---
+

@@ -1,0 +1,172 @@
+INFO:__main__:
+🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 
+INFO:__main__:MUTAGEN GANK: RandomForest → Pure Python
+INFO:__main__:CHALLENGE 1: Response Time Prediction from CCD Task EEG
+INFO:__main__:🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 
+
+INFO:__main__:📂 HBN Dataset: /home/ai-conceptions/workspace/HBN_EEG_Dataset
+INFO:__main__:   Challenge 1: CCD task data (17,913 trials)
+INFO:__main__:================================================================================
+INFO:__main__:LOADING REAL CCD TRIAL DATA WITH RESPONSE TIMES
+INFO:__main__:================================================================================
+INFO:__main__:📋 Loading labels from: /home/ai-conceptions/workspace/HBN_EEG_Dataset/ccd_labels.csv
+INFO:__main__:   ✅ Found 17913 trials with response time labels
+INFO:__main__:   📊 Response time range: [0.008s, 2.992s]
+INFO:__main__:   📊 Mean RT: 1.544s ± 0.570s
+INFO:__main__:
+📁 Loading from processed trials: /home/ai-conceptions/workspace/HBN_EEG_Dataset/processed_ccd_data
+INFO:__main__:   Loaded 1000 trials with real RT labels...
+INFO:__main__:   Loaded 2000 trials with real RT labels...
+INFO:__main__:   Loaded 3000 trials with real RT labels...
+INFO:__main__:   Loaded 4000 trials with real RT labels...
+INFO:__main__:   Loaded 5000 trials with real RT labels...
+INFO:__main__:   Loaded 6000 trials with real RT labels...
+INFO:__main__:   Loaded 7000 trials with real RT labels...
+INFO:__main__:   Loaded 8000 trials with real RT labels...
+INFO:__main__:   Loaded 9000 trials with real RT labels...
+INFO:__main__:   Loaded 10000 trials with real RT labels...
+INFO:__main__:   Loaded 11000 trials with real RT labels...
+INFO:__main__:   Loaded 12000 trials with real RT labels...
+INFO:__main__:   Loaded 13000 trials with real RT labels...
+INFO:__main__:   Loaded 14000 trials with real RT labels...
+INFO:__main__:   Loaded 15000 trials with real RT labels...
+INFO:__main__:   Loaded 16000 trials with real RT labels...
+INFO:__main__:   Loaded 17000 trials with real RT labels...
+INFO:__main__:   ✅ Loaded 17913 trials with REAL response time labels
+INFO:__main__:
+================================================================================
+INFO:__main__:REAL CCD TRIAL DATASET LOADED ✅
+INFO:__main__:================================================================================
+INFO:__main__:Total samples: 5,373,900
+INFO:__main__:Channels: 129
+INFO:__main__:Trials: 17913
+INFO:__main__:REAL response time range: [0.0078s, 2.9922s]
+INFO:__main__:REAL response time mean: 1.5437s ± 0.5696s
+INFO:__main__:EEG amplitude range: [-3.89e-01, 3.74e-01] V
+INFO:__main__:================================================================================
+INFO:__main__:
+📊 Data splits:
+INFO:__main__:   Training: 4,299,120 samples
+INFO:__main__:   Validation: 1,074,780 samples
+
+How many forests? (50=test, 2187=full): INFO:quantum_evolution_forest:Quantum Evolution Forest initialized
+INFO:quantum_evolution_forest:  Target forests: 2187
+INFO:quantum_evolution_forest:  CPU cores: 24
+INFO:__main__:
+🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 
+INFO:__main__:STAGE 1: MASS GENERATION
+INFO:__main__:🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 🧬 
+INFO:quantum_evolution_forest:
+======================================================================
+INFO:quantum_evolution_forest:STAGE 1: MASS GENERATION - Training 2,187 forests
+INFO:quantum_evolution_forest:======================================================================
+INFO:quantum_evolution_forest:  Generated 100/2187 forests...
+INFO:quantum_evolution_forest:  Generated 200/2187 forests...
+INFO:quantum_evolution_forest:  Generated 300/2187 forests...
+INFO:quantum_evolution_forest:  Generated 400/2187 forests...
+INFO:quantum_evolution_forest:  Generated 500/2187 forests...
+INFO:quantum_evolution_forest:  Generated 600/2187 forests...
+INFO:quantum_evolution_forest:  Generated 700/2187 forests...
+INFO:quantum_evolution_forest:  Generated 800/2187 forests...
+INFO:quantum_evolution_forest:  Generated 900/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1000/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1100/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1200/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1300/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1400/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1500/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1600/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1700/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1800/2187 forests...
+INFO:quantum_evolution_forest:  Generated 1900/2187 forests...
+INFO:quantum_evolution_forest:  Generated 2000/2187 forests...
+INFO:quantum_evolution_forest:  Generated 2100/2187 forests...
+INFO:quantum_evolution_forest:
+✅ Stage 1 complete in 39054.1s
+INFO:quantum_evolution_forest:   Total trees: 10935
+INFO:quantum_evolution_forest:   Avg coherence: 0.6130
+INFO:__main__:
+⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ ⚡ 
+INFO:quantum_evolution_forest:
+======================================================================
+INFO:quantum_evolution_forest:STAGE 2: COHERENCE FLOOD - Survival of the fittest
+INFO:quantum_evolution_forest:======================================================================
+INFO:quantum_evolution_forest:  Before: 10935 trees, avg coherence 0.6130
+INFO:quantum_evolution_forest:  Threshold: 0.6775
+INFO:quantum_evolution_forest:  After: 3280 trees, avg coherence 0.7874
+INFO:quantum_evolution_forest:  Improvement: 28.4%
+INFO:__main__:
+🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 🔧 
+INFO:quantum_evolution_forest:
+======================================================================
+INFO:quantum_evolution_forest:STAGE 3: ERROR CORRECTION + CROSS-VALIDATION
+INFO:quantum_evolution_forest:======================================================================
+INFO:quantum_evolution_forest:  Applying pentaverse error correction...
+INFO:quantum_evolution_forest:  Cross-validating on validation set...
+INFO:quantum_evolution_forest:  Reranking by coherence + CV score...
+INFO:quantum_evolution_forest:  Before: 3280 trees
+INFO:quantum_evolution_forest:  After: 1640 trees, avg score 0.8391
+INFO:__main__:
+🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 🧪 
+INFO:quantum_evolution_forest:
+======================================================================
+INFO:quantum_evolution_forest:STAGE 4: MUTATION FLOOD - Quantum evolution
+INFO:quantum_evolution_forest:======================================================================
+INFO:quantum_evolution_forest:  Introducing quantum mutations...
+INFO:quantum_evolution_forest:  Before: 1640 trees
+INFO:quantum_evolution_forest:  After: 984 trees
+INFO:quantum_evolution_forest:  Avg mutations: 2.0
+INFO:__main__:
+🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 🏆 
+INFO:quantum_evolution_forest:
+======================================================================
+INFO:quantum_evolution_forest:STAGE 5: FINAL COHERENCE STUDY - Top of the crop
+INFO:quantum_evolution_forest:======================================================================
+INFO:quantum_evolution_forest:  Performing deep coherence analysis...
+INFO:quantum_evolution_forest:  Initial candidates: 10935
+INFO:quantum_evolution_forest:  Final selection: 22
+INFO:quantum_evolution_forest:  Avg coherence: 0.9315
+INFO:quantum_evolution_forest:  Avg generations: 4.0
+INFO:quantum_evolution_forest:  Avg survival stages: 4.0
+INFO:__main__:
+💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 
+INFO:__main__:THE GANK: Exporting to Pure Python
+INFO:__main__:💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 💾 
+INFO:quantum_evolution_forest:
+======================================================================
+INFO:quantum_evolution_forest:EXPORTING EVOLVED FOREST - Pure Python (NO PICKLE)
+INFO:quantum_evolution_forest:======================================================================
+INFO:quantum_evolution_forest:  Converting 22 trees to Python...
+INFO:quantum_evolution_forest:    Converted 20/22 trees...
+INFO:quantum_evolution_forest:
+✅ Converted 22 trees to pure Python!
+INFO:quantum_evolution_forest:📄 Output: /home/ai-conceptions/workspace/00_MUTAGEN_GANK_CHALLENGE_1/evolved_challenge1_forest_2187forests.py
+INFO:quantum_evolution_forest:📏 File size: 19.40 KB
+INFO:quantum_evolution_forest:📊 Lines of code: 238
+INFO:quantum_evolution_forest:🔥 THE GANK IS COMPLETE - RandomForest → Pure Python!
+INFO:__main__:
+================================================================================
+INFO:__main__:MUTAGEN GANK TRAINING COMPLETE! 🔥
+INFO:__main__:================================================================================
+INFO:__main__:Total runtime: 39154.7s (652.6 minutes)
+INFO:__main__:Training data: REAL CCD task EEG with REAL response time labels
+INFO:__main__:Trials used: 17913
+INFO:__main__:Initial forests: 2187
+INFO:__main__:Initial trees: ~10935
+INFO:__main__:Final elite: 22
+INFO:__main__:Survival rate: 0.20%
+INFO:__main__:
+📈 Coherence evolution:
+INFO:__main__:   Initial: 0.6130
+INFO:__main__:   Final: 0.9315
+INFO:__main__:   Improvement: +52.0%
+INFO:__main__:
+📄 Output: /home/ai-conceptions/workspace/00_MUTAGEN_GANK_CHALLENGE_1/evolved_challenge1_forest_2187forests.py
+INFO:__main__:   File size: 19.40 KB
+INFO:__main__:   Format: Pure Python (NO PICKLE)
+INFO:__main__:   Transparency: 100% readable by humans and judges
+INFO:__main__:
+✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ ✅ 
+INFO:__main__:RandomForest → Pure Python COMPLETE!
+INFO:__main__:Challenge 1 elite trees ready for submission integration!
+INFO:__main__:================================================================================

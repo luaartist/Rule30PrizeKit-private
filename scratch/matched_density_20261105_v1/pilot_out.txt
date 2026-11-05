@@ -1,0 +1,12 @@
+== loading model ==
+  imported in 0.07s; 400 trees
+
+== pilot: 25 rows x 10 shuffles x 400 trees ==
+  275 ensemble evaluations in 0.092s  ->  0.33 ms per evaluation
+
+== cost model for the full run ==
+  evaluations needed : 1200 x (1 + 100) = 121200
+  estimated runtime  : 40.5s  (0.7 min)
+  plus instrumented pass (leaf IDs) at same count: another 40.5s if done separately
+
+wrote pilot_cost.json

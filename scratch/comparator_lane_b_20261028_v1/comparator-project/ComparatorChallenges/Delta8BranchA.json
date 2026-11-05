@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.Delta8BranchAChallenge",
+  "solution_module": "Delta8PortScratch",
+  "theorem_names": [
+    "WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

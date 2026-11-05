@@ -1,0 +1,164 @@
+# CUDA-Free Inference Engine — Master Task List
+
+## Phase 0: Evidence & Crash Recovery ✅
+- [x] Fix OOM crash (70% VRAM ceiling guard)
+- [x] Split 24GB partition test (49.85 GB loaded, FP32 exact)
+- [x] Package + OpenTimestamp evidence (`.ots` on blockchain)
+
+## Phase 1: Research & Analysis ✅
+- [x] Wolfram meta-analysis (CUDA-API equivalence, cost-per-token)
+- [x] Review `quantum_epoch2_model_analysis` (290 tensors mapped)
+- [x] Find [modeling_tph.py](file:///home/ai-conceptions/workspace/quantum-mesh/ai-model-testing/Model_4/tph-quantum-hf/modeling_tph.py) (TPH model class discovered)
+- [x] Document TPH .pt + model relationship ([tph_model_explained.md](file:///home/ai-conceptions/.gemini/antigravity/brain/8ef16087-818b-4e75-ba88-0a500f424f2c/tph_model_explained.md))
+
+## Phase 2: OpenCL Kernel Library ✅
+- [x] Build [opencl_kernels.py](file:///home/ai-conceptions/workspace/blender-grok-builder-v5/opencl_kernels.py) (7 kernels: GEMM, GEMM+bias, LayerNorm, ReLU, VecAdd, Softmax, Gather)
+- [x] Verify all kernels vs numpy reference — ALL PASS
+
+## Phase 3: PyTorch Environment Fix ✅
+- [x] Install custom wheel into venv (`numpy<2` + `torch-2.1.0a0+gfx803`)
+- [x] Verify `transformers` + `torch` + [safetensors](file:///home/ai-conceptions/workspace/quantum-mesh/ai-model-testing/Model_4/tph-quantum-hf/model.safetensors) work together in venv
+- [x] Run full HuggingFace `from_pretrained` TPH pipeline
+- [x] Save CPU reference output (ground truth for OpenCL verification)
+
+## Phase 4: OpenCL TPH Forward Pass (CUDA Replacement)
+- [ ] Build `tph_gpu_forward.py` — full forward pass on GPU via OpenCL
+- [ ] Load TPH safetensors into OpenCL buffers
+- [ ] Execute: embed → 5 folder layers (linear→LN→relu) → output proj
+- [ ] Compare GPU output vs CPU reference (must match within 1e-4)
+- [ ] Benchmark: time per forward pass, power draw
+
+## Phase 5: PyTorch v2.4 Vessel Build (ACTIVE)
+- [x] Clone `release/2.4` into `pytorch_gfx803_latest/pytorch_latest` ✅
+- [x] Confirm Patch 1 fixed upstream ([.cpp](file:///home/ai-conceptions/workspace/Rocm_Project/hip_gpu_test.cpp) drop bug) ✅
+- [x] Patch 2 (AVX2→HIP get_call_ptr): **NOT FOUND** in v2.4 — refactored out ✅
+- [x] Verify Patch 3 (Codegen AVX/VSX mirror) — **APPLIED**: Added HIP_CXX_FLAGS + HIP_CLANG_FLAGS mirroring ✅
+  - Discovery: Dependencies.cmake:1071 copies HIP_CXX_FLAGS→HIP_CLANG_FLAGS BEFORE Codegen runs
+  - Fix: Append to BOTH flags in Codegen.cmake so hipcc receives HAVE_AVX2_CPU_DEFINITION
+  - Without this: DispatchStub.h struct has different # of fields in CPU vs HIP TUs → ABI crash
+- [x] Confirm NumPy 2.x fix upstream (`PyDataType_ELSIZE` macro, tensor_numpy.cpp:418) ✅
+- [x] Scan 34 build logs (100MB) — error patterns identified ✅
+- [x] Grok meta package review — torchvision/HIP math Priority 1-2 ✅
+- [x] Create [build_pytorch_v24_vessel.sh](file:///home/ai-conceptions/workspace/Rocm_Project/build_pytorch_v24_vessel.sh) build script ✅
+- [ ] Rename dirs: `pytorch_gfx803_build` → `_v21_ARCHIVE`, `pytorch_gfx803_latest` → `pytorch_gfx803_build`
+- [ ] Run submodule init (recursive)
+- [ ] Run `tools/amd_build/build_amd.py`
+- [ ] Execute build (6-12h background)
+- [ ] Install wheel + verify GPU detection
+- [ ] Build torchvision from source
+- [ ] Install quantum frameworks: TorchQuantum, PennyLane, Qiskit Aer
+- [ ] Verify full forward pass with new wheel
+
+## Phase 6: EEG Transformerless Net — Sandbox & Architecture
+- [x] Forward-pass eeg.pkl through competition model → (1.600, -0.254) in 114ms
+- [x] Build sandbox: `eeg_analysis_sandbox/` with 10 workbench stations
+- [x] Copy flavor 000 (instance_000 + safety + wolfram_research + LayerNorm weights)
+- [x] Copy mutagen_gank engine (quantum_evolution_forest.py + trainer + converter)
+- [x] Copy & fix all quantum prototypes (9 scripts, 8 docs — ALL RUN ✅)
+- [x] Sync QUTRIT_F_STOP_IMPLEMENTATION.py dependency
+- [x] Verify Qiskit env (`qiskit_working` — Qiskit 2.3.0)
+- [x] Copy Bid_Data (BDQ processor, 5D synthesis, SQLite)
+- [x] Copy EEG corpus (80+ files: adapters, formulas, monitors, bridges)
+- [x] Create MASTER_CHECKLIST.md — pull-list with use-case definitions
+- [x] Generate INDEX files via tee for every folder
+
+### Phase 6b: Research & Refactor (CURRENT)
+- [x] PCA on 295 subjects → 6 components → 74.8% variance explained ✅
+- [x] Ternary discretization → 103/729 flavors occupied (14.1%) ✅
+- [x] 253/253 Birthday Paradox pairs significant (100%) ✅
+- [x] ANOVA: F=6.48 C1, F=9.56 C2, η²=0.61-0.70 LARGE effect ✅
+- [x] Kruskal-Wallis non-parametric: H=148.75, p=1.7e-12 ✅
+- [x] Research mutagen adaptation — 3-layer evolution stack identified ✅
+- [x] Read [quantum_evolution_forest.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/mutagen_gank/quantum_evolution_forest.py) — 5-stage culling, tree→Python export, Blake provenance ✅
+- [x] Read [eeg_particle_adapter.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/eeg_particle_adapter.py) — 129ch↔particle bridge, 729-flavor decomposition ✅
+- [x] Grok meta analysis on 3 priority files (QEF, EPA, EFE) ✅
+- [x] Identified [eeg_formula_evolution.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/EEG/eeg_formula_evolution.py) as the GA predecessor for mutagen engine ✅
+- [x] Design mutable intermediate layer: [MutableBinderLayer](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/mutable_binder.py#69-445) (PCA rotation, flavor boundaries, feature masks) ✅
+- [x] Build [chain_modules/mutable_binder.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/mutable_binder.py) — GA for binder transforms ✅
+- [x] Build [chain_modules/binder_fitness.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/binder_fitness.py) — η² fitness evaluation ✅
+- [x] Run 10-gen evolution experiment → η²: 0.6374→0.7271 (+14.1%), C2=0.77, 86/729 flavors ✅
+- [x] Dual-stack evolution: original+augmented PCA paths (latent variable preservation) ✅
+  - C1 broke 0.70 (0.7099) for first time with c1_weight=0.6
+  - Augmented path: 0.52 η² — preserved as latent reserve for 729-node expansion
+  - Incident report: [dual_stack_incident_report.md](file:///home/ai-conceptions/.gemini/antigravity/brain/8ef16087-818b-4e75-ba88-0a500f424f2c/dual_stack_incident_report.md)
+- [x] Grok meta analysis on dual_stack_binder.py ✅
+- [x] Wire evolved binder config into [chain_daemon.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py) hot-reload ✅
+  - mtime-based hot-reload of `best_binder_config.json`
+  - Network sensor (Phase 6e) via socket probe to 8.8.8.8:53
+  - [run_cycle()](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py#213-253) now calls both [_load_binder_config()](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py#78-94) and [check_network()](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py#95-110)
+- [x] Agent005 TDD affirmation + roadmap sync mail sent ✅
+- [ ] Wire flavor 000 governance tokens to node prediction outputs
+- [ ] Prototype: `workbench/10_flavor_node_network/src/` — 295-node net
+- [ ] True dual-GA: evolve on BOTH paths simultaneously (grok meta recommendation)
+
+### Phase 6c: Blake Hash Ledger ✅
+- [x] Build [04_blake_ledger.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/04_blake_ledger.py) — 590 entries, 0.34MB SQLite
+- [x] Hash 295 EEG feature vectors → determinism ✅ ALL MATCH
+- [x] Store/retrieve PCA results from ledger → 10/10 retrieval ✅
+- [ ] Create `blake_ledger_validation.wl` Wolfram notebook
+
+### Phase 6d: Fiber Binders + Chain Manager ✅
+- [x] Build [05_fiber_binder.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/05_fiber_binder.py) — 4 micro-forests (7-10 trees)
+- [x] Binder A (features→pca) R²=0.9932
+- [x] Binder B (pca→flavor) R²=0.9392
+- [x] Binder C (features→pred_c1) R²=0.9834
+- [x] Binder D (features→pred_c2) R²=0.9589
+- [x] Chain test: 295 subjects in 24.7ms ✅
+- [x] Build [chain_modules/chain_manager.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_manager.py) — topological sort + blake hash tracking ✅
+- [ ] Create `fiber_binder_analysis.wl` Wolfram notebook
+
+### Phase 6g: Tier 1 — Module Decomposition ✅
+- [x] Analyze [simplified_monitor.py](file:///home/ai-conceptions/workspace/000_EEG_CLI/COMPLETE_PACKAGE/simplified_monitor.py) (3027 lines) — 8-section chunked writeup
+- [x] Clone as backup → `simplified_monitor_chain_clone.py`
+- [x] Extract [chain_modules/formula_engine.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/formula_engine.py) — backdoor system (headless)
+- [x] Extract [chain_modules/compute_backend.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/compute_backend.py) — ctypes .so wrapper (so_available=True)
+- [x] Extract [chain_modules/chain_daemon.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py) — headless autonomous server
+- [x] Extract [chain_modules/chain_manager.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_manager.py) — trigger-on-completion pipeline
+- [x] Integration test: 8/8 tests ✅ (imports, formula exec, evolution, .so, binders, forward pass)
+- [x] Agent005 mailbox handoff: paper sent, QEC layer received
+- [x] QEC layer `qec/qec_layer.py` integrated (PHI=1.618 threshold, Ghost State detection)
+- [x] [__init__.py](file:///home/ai-conceptions/workspace/blender-grok-builder-v5/__init__.py) updated to expose `QECLayer` + `validate_stargate_protocol`
+- [x] Grok meta analysis: architectural coherence confirmed, 2 action items (pkl→safetensors, polling→inotify)
+
+### Phase 6g-T1: Safetensors Weight Migration ✅
+- [x] Build [chain_modules/weight_converter.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/weight_converter.py) — pkl↔safetensors converter
+- [x] Fixed [_extract_tree_data](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/weight_converter.py#27-74) for both MultiOutputRegressor (binder_a) and ExtraTreesRegressor (b/c/d)
+- [x] Converted all 4 binders: 396 tensors → 444KB safetensors (Blake2b provenance hashes)
+- [x] Round-trip verification: ALL 4 EXACT MATCH ✅
+- [x] [chain_daemon.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py) upgraded: safetensors-first loading with pkl fallback + security warning
+
+### Phase 6g-T2: Inotify File Watcher ✅
+- [x] Switched from `inotify_simple` (Python 3.14 only) to `pyinotify` 0.9.6
+- [x] [chain_daemon.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/src/chain_modules/chain_daemon.py) upgraded: pyinotify kernel-event watcher with polling fallback
+- [x] Verified: `daemon._has_inotify()` → True ✅
+
+### Phase 6g-T3: DynoFlux UI Clone → Chain Management Interface ✅
+- [x] Agent005 mailbox handoff sent: [AGENT_ANTIGRAVITY_UI_BUILD_HANDOFF_20260325_152800.md](file:///home/ai-conceptions/workspace/MuonAnomalyStudy/000AgentInbox/AGENT005_INBOX/AGENT_ANTIGRAVITY_UI_BUILD_HANDOFF_20260325_152800.md)
+- [x] Anti-slop design directives: no bright gradients, real CSS grid, monospace code, Grafana-style dark theme
+- [x] Agent005 delivered [chain_management.html](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/ui/chain_management.html) (319 lines) + [chain_api.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/workbench/10_flavor_node_network/ui/chain_api.py) (8 endpoints)
+- [x] Antigravity patched `/api/binders` for safetensors compat, added `/api/chain/run` + `/api/formula/create`
+- [x] HTML validated well-formed, daemon auto-loads safetensors on startup
+
+### Phase 6e: Offline Sensing
+- [ ] Build `06_network_sensor.py` — detect online/offline state
+- [ ] Batch queue for offline computation
+- [ ] Online sync with ledger
+- [ ] Create `network_sensing_protocol.wl` Wolfram notebook
+
+### Phase 6f: Mutagen Evolution (Binder Adaptation)
+- [ ] Read [quantum_evolution_forest.py](file:///home/ai-conceptions/workspace/eeg_analysis_sandbox/mutagen_gank/quantum_evolution_forest.py) in depth
+- [ ] Adapt culling engine to evolve fiber binders
+- [ ] Fitness function = ANOVA η² on flavor groupings
+- [ ] Run 10-generation evolution experiment
+- [ ] Create `mutagen_fitness_landscape.wl` Wolfram notebook
+
+## Phase 7: Model 5 GPU Forward Pass (Scale Test)
+- [ ] Build `model5_gpu_forward.py` — 20-block transformer on GPU
+- [ ] Add softmax kernel for attention
+- [ ] Verify quantum 7D state matches CPU reference
+- [ ] Benchmark at scale (2.8 GB model through 8 GB GPU)
+
+## Phase 8: Publication & Timestamp
+- [ ] Write technical report
+- [ ] OpenTimestamp final codebase
+- [ ] Decide: arXiv/Zenodo vs hold

@@ -1,0 +1,147 @@
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_multiples' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.residueLift_dyadic_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_cone_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n2_latest_failure_stage4' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n3_latest_failure_stage2' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_nonBranchA_n0_n1_latest_failure_bounds' depends on axioms: [propext,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkTerminalProbeWitness_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_node_count_eq_116' does not depend on any axioms
+'WolframRule30CertificateSoundness.delta5_forest_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+scratch/delta7_lean_port_handoff_20261028_v1/Delta7Debug.lean:2712:45: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+scratch/delta7_lean_port_handoff_20261028_v1/Delta7Debug.lean:2714:2: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+true
+true
+"SOME stage=0 M=16 r=2 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=5 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=6 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=7 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=8 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=9 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=11 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"SOME stage=0 M=16 r=12 oddProbe baseOk=true divOk=true eval=false period=32 st2=false term=true"
+"RUN_NONE stage=1 M=32 r=0 reason=WolframRule30CertificateSoundness.TerminalReason.oddProbe"
+"SOME stage=1 M=32 r=1 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=3 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=64 term=true"
+"SOME stage=1 M=32 r=10 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=1 M=32 r=19 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=1 M=32 r=20 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=1 M=32 r=29 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=30 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=31 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=2 M=64 r=13 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=128 term=true"
+"SOME stage=2 M=64 r=15 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=2 M=64 r=16 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=2 M=64 r=17 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=128 term=true"
+"SOME stage=2 M=64 r=26 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=2 M=64 r=47 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=2 M=64 r=48 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=2 M=64 r=58 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=3 M=128 r=4 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=3 M=128 r=36 oddProbe baseOk=true divOk=true eval=false period=256 st2=true term=true"
+"SOME stage=3 M=128 r=45 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=3 M=128 r=78 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=3 M=128 r=100 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=256 term=true"
+"SOME stage=3 M=128 r=110 oddProbe baseOk=true divOk=true eval=false period=256 st2=true term=true"
+"SOME stage=3 M=128 r=113 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=4 M=128 r=68 oddProbe baseOk=true divOk=true eval=false period=256 st2=true term=true"
+"SOME stage=4 M=128 r=109 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=4 M=256 r=14 oddProbe baseOk=true divOk=true eval=false period=512 st2=true term=true"
+"SOME stage=4 M=256 r=174 oddProbe baseOk=true divOk=true eval=false period=512 st2=false term=true"
+"SOME stage=5 M=256 r=49 oddProbe baseOk=true divOk=true eval=false period=512 st2=true term=true"
+"SOME stage=5 M=256 r=177 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=512 term=true"
+"SOME stage=5 M=512 r=46 oddProbe baseOk=true divOk=true eval=false period=512 st2=true term=true"
+"SOME stage=5 M=512 r=302 oddProbe baseOk=true divOk=true eval=false period=512 st2=true term=true"
+"SOME stage=6 M=1024 r=398 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=2048 term=true"
+"SOME stage=6 M=1024 r=654 oddProbe baseOk=true divOk=true eval=false period=2048 st2=false term=true"
+"SOME stage=6 M=1024 r=910 oddProbe baseOk=true divOk=true eval=false period=2048 st2=true term=true"
+"SOME stage=7 M=2048 r=1166 oddProbe baseOk=true divOk=true eval=false period=4096 st2=false term=true"
+"SOME stage=8 M=4096 r=2190 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=8192 term=true"
+"SOME stage=9 M=8192 r=142 oddProbe baseOk=true divOk=true eval=false period=16384 st2=false term=true"
+"SOME stage=10 M=16384 r=4238 oddProbe baseOk=true divOk=true eval=false period=16384 st2=false term=true"
+"SOME stage=10 M=16384 r=12430 oddProbe baseOk=true divOk=true eval=false period=16384 st2=false term=true"
+"SOME stage=0 M=16 r=0 gmCollision baseOk=false divOk=true st2=true bNext=true periodEF=32 term=false"
+"SOME stage=0 M=16 r=1 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=2 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=3 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=4 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=5 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=6 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=32 term=true"
+"SOME stage=0 M=16 r=7 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=8 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=14 oddProbe baseOk=true divOk=true eval=false period=32 st2=true term=true"
+"SOME stage=0 M=16 r=15 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=32 term=true"
+"SOME stage=1 M=32 r=25 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=26 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=27 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=28 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=1 M=32 r=29 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=2 M=64 r=9 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=128 term=true"
+"SOME stage=2 M=64 r=11 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=2 M=64 r=12 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=2 M=64 r=13 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=128 term=true"
+"SOME stage=2 M=64 r=43 oddProbe baseOk=true divOk=true eval=false period=64 st2=true term=true"
+"SOME stage=2 M=64 r=44 oddProbe baseOk=true divOk=true eval=false period=64 st2=false term=true"
+"SOME stage=3 M=128 r=41 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=3 M=128 r=74 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=3 M=128 r=106 oddProbe baseOk=true divOk=true eval=false period=256 st2=true term=true"
+"SOME stage=3 M=128 r=109 oddProbe baseOk=true divOk=true eval=false period=256 st2=false term=true"
+"SOME stage=4 M=128 r=45 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=256 term=true"
+"SOME stage=4 M=128 r=105 oddProbe baseOk=true divOk=true eval=false period=256 st2=true term=true"
+"SOME stage=4 M=256 r=10 oddProbe baseOk=true divOk=true eval=false period=512 st2=true term=true"
+"SOME stage=4 M=256 r=170 oddProbe baseOk=true divOk=true eval=false period=512 st2=false term=true"
+"SOME stage=6 M=1024 r=42 oddProbe baseOk=true divOk=true eval=false period=2048 st2=false term=true"
+"SOME stage=6 M=1024 r=298 oddProbe baseOk=true divOk=true eval=false period=2048 st2=true term=true"
+"SOME stage=6 M=1024 r=394 oddProbe baseOk=true divOk=true eval=false period=2048 st2=false term=true"
+"SOME stage=6 M=1024 r=650 oddProbe baseOk=true divOk=true eval=false period=2048 st2=true term=true"
+"SOME stage=7 M=2048 r=554 oddProbe baseOk=true divOk=true eval=false period=4096 st2=true term=true"
+"SOME stage=7 M=2048 r=906 oddProbe baseOk=true divOk=true eval=false period=4096 st2=true term=true"
+"SOME stage=7 M=2048 r=1162 oddProbe baseOk=true divOk=true eval=false period=4096 st2=false term=true"
+"SOME stage=7 M=2048 r=1834 oddProbe baseOk=true divOk=true eval=false period=4096 st2=false term=true"
+"SOME stage=8 M=4096 r=810 oddProbe baseOk=true divOk=true eval=false period=4096 st2=true term=true"
+"SOME stage=8 M=4096 r=2186 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=8192 term=true"
+"SOME stage=8 M=4096 r=2858 oddProbe baseOk=true divOk=true eval=false period=4096 st2=true term=true"
+"SOME stage=9 M=8192 r=138 oddProbe baseOk=true divOk=true eval=false period=16384 st2=false term=true"
+"SOME stage=9 M=8192 r=1578 oddProbe baseOk=true divOk=true eval=false period=16384 st2=false term=true"
+"SOME stage=9 M=8192 r=1930 oddProbe baseOk=true divOk=true eval=false period=16384 st2=false term=true"
+"SOME stage=9 M=8192 r=3978 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=16384 term=true"
+"SOME stage=9 M=8192 r=7722 oddProbe baseOk=true divOk=true eval=false period=16384 st2=true term=true"
+"SOME stage=9 M=8192 r=8074 oddProbe baseOk=true divOk=true eval=false period=16384 st2=true term=true"
+"SOME stage=10 M=16384 r=4234 oddProbe baseOk=true divOk=true eval=false period=16384 st2=true term=true"
+"SOME stage=10 M=16384 r=5674 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=32768 term=true"
+"SOME stage=10 M=16384 r=12426 oddProbe baseOk=true divOk=true eval=false period=16384 st2=true term=true"
+"SOME stage=10 M=16384 r=14218 gmCollision baseOk=true divOk=true st2=true bNext=true periodEF=32768 term=true"
+"SOME stage=11 M=16384 r=3626 oddProbe baseOk=true divOk=true eval=false period=32768 st2=true term=true"
+"SOME stage=11 M=16384 r=11818 oddProbe baseOk=true divOk=true eval=false period=32768 st2=false term=true"
+"SOME stage=11 M=16384 r=13866 oddProbe baseOk=true divOk=true eval=false period=32768 st2=false term=true"
+"SOME stage=12 M=32768 r=6026 oddProbe baseOk=true divOk=true eval=false period=32768 st2=true term=true"
+"SOME stage=12 M=32768 r=22410 oddProbe baseOk=true divOk=true eval=false period=32768 st2=true term=true"

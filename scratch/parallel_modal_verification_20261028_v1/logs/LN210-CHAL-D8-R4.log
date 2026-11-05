@@ -1,0 +1,54 @@
+job_id=LN210-CHAL-D8-R4 lane=R30-LN-210 gate=R30-VM-050 kind=challenge_compile target=challenges/Delta8BranchAChallenge.lean
+exit=0 elapsed_s=54.0 peak_rss_mb=2089.5
+stdout_sha256=c96858ac66851587f58ffd5d9d6eec8b7221cd56ac5ef7b34c06ac82dfc83534
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+--- STDOUT ---
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_multiples' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.residueLift_dyadic_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_cone_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n2_latest_failure_stage4' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n3_latest_failure_stage2' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_nonBranchA_n0_n1_latest_failure_bounds' depends on axioms: [propext,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkTerminalProbeWitness_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_node_count_eq_116' does not depend on any axioms
+'WolframRule30CertificateSoundness.delta5_forest_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/work/challenges/Delta8BranchAChallenge.lean:4615:8: warning: declaration uses `sorry`
+'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [sorryAx]
+
+--- STDERR ---
+

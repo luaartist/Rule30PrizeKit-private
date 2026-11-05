@@ -1,0 +1,43 @@
+{
+  "boundary": "Python independently reproduces all exported Wolfram calendar and phase checks. This is exact finite residue/cycle verification plus mathematical lifting, not theorem-prover certification or evidence that physical time exists.",
+  "passed": true,
+  "reproduced_checks": {
+    "angular_calendar_separation": true,
+    "civil_day_interior_preservation": true,
+    "civil_day_rollover_preservation": true,
+    "gregorian_days_per_400": true,
+    "gregorian_leaps_per_400": true,
+    "gregorian_mean_year": true,
+    "leap_rule_period_400": true,
+    "phase_wrap_at_period": true,
+    "rotation_orbit_distinct": true,
+    "serial_day_400_year_shift": true,
+    "serial_day_step_homomorphism": true,
+    "tropical_phase_at_365": true
+  },
+  "same_check_names": true,
+  "schema": "earth-time-wolfram-python-portability-v2",
+  "source_hashes": {
+    "python_model": "2c7d9e9bfb3643f8948bcff3acc5d031eb6917245c5a221f85c9a0f730e2af83",
+    "wolfram_result": "d3d81d070f755e1f50eee616aa653ebd2b6c9b2a150033d843e032fa5dea74b9",
+    "wolfram_script": "d211190a3d35888375d606e0c4e3cab65b0caf8419add7981fec6c6946998a69"
+  },
+  "wolfram_engine": {
+    "system": "Microsoft Windows (64-bit)",
+    "version": "14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)"
+  },
+  "wolfram_exported_checks": {
+    "angular_calendar_separation": true,
+    "civil_day_interior_preservation": true,
+    "civil_day_rollover_preservation": true,
+    "gregorian_days_per_400": true,
+    "gregorian_leaps_per_400": true,
+    "gregorian_mean_year": true,
+    "leap_rule_period_400": true,
+    "phase_wrap_at_period": true,
+    "rotation_orbit_distinct": true,
+    "serial_day_400_year_shift": true,
+    "serial_day_step_homomorphism": true,
+    "tropical_phase_at_365": true
+  }
+}

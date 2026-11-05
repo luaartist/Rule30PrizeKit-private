@@ -1,0 +1,2498 @@
+{
+ "Rule30PrizeKit": {
+  "count": 238,
+  "content_in_target": 9,
+  "new": [
+   {
+    "path": "equivalents/Rule30Equivalents/ApproximateRecurrence.lean",
+    "bytes": 7251,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ErdosRenyi.lean",
+    "bytes": 21865,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LinearRecurrence.lean",
+    "bytes": 23667,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Lines.lean",
+    "bytes": 6032,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LocalLimit.lean",
+    "bytes": 17655,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/MaxOrderComplexity.lean",
+    "bytes": 33267,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/PerronFrobenius.lean",
+    "bytes": 27976,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/RandomNaturalBoundary.lean",
+    "bytes": 33876,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Substitutive.lean",
+    "bytes": 9902,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Szego.lean",
+    "bytes": 5713,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/SzegoContour.lean",
+    "bytes": 40556,
+    "sorry": 0
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/SzegoPolynomial.lean",
+    "bytes": 28777,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30BackwardTube.lean",
+    "bytes": 14095,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30BackwardVacuum.lean",
+    "bytes": 4860,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30CenterRuns.lean",
+    "bytes": 26051,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/FiveTailTube.lean",
+    "bytes": 772452,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/SixTailBackward.lean",
+    "bytes": 177321,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/SixTailEndpoints.lean",
+    "bytes": 54510,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/StripeMeeting.lean",
+    "bytes": 60274,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/StripeTail13Completion.lean",
+    "bytes": 7256,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/WhiteEndChecks.lean",
+    "bytes": 7180,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/WhitePaddingFamilies.lean",
+    "bytes": 590327,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles3.lean",
+    "bytes": 3544,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ClockMask.lean",
+    "bytes": 6170,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ColumnSeparation.lean",
+    "bytes": 8261,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ControlledResponse.lean",
+    "bytes": 15895,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30DrivenPrefix.lean",
+    "bytes": 5231,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeErosion.lean",
+    "bytes": 24670,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ExactReturn.lean",
+    "bytes": 6478,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FeedbackErasure.lean",
+    "bytes": 6711,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteClockCertificate.lean",
+    "bytes": 11301,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteClockSixteen.lean",
+    "bytes": 5771,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteStrips.lean",
+    "bytes": 11445,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiveTail.lean",
+    "bytes": 3307,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiveTailReduction.lean",
+    "bytes": 4512,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ForbiddenSuffix.lean",
+    "bytes": 5361,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PackedReconstruction.lean",
+    "bytes": 2302,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PaddedWords.lean",
+    "bytes": 5141,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodicProfileCounter.lean",
+    "bytes": 6609,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Problem3.lean",
+    "bytes": 8767,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30RestrictedBackwardTube.lean",
+    "bytes": 9211,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ShortTail.lean",
+    "bytes": 11396,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SixTail.lean",
+    "bytes": 3795,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SixTailReduction.lean",
+    "bytes": 4978,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SixTailSharpened.lean",
+    "bytes": 5941,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SpacingGapCounterexample.lean",
+    "bytes": 3156,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SpacingRenormalization.lean",
+    "bytes": 6902,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SparsePreimage.lean",
+    "bytes": 2565,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30StripeMeeting.lean",
+    "bytes": 41831,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30SuffixFamilies.lean",
+    "bytes": 3866,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30TerminalClock.lean",
+    "bytes": 6474,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30TraceAmbiguity.lean",
+    "bytes": 4063,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30TraceEdge.lean",
+    "bytes": 3902,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30TraceMerge.lean",
+    "bytes": 8695,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30UniformWhitePadding.lean",
+    "bytes": 5022,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30VacuumExample.lean",
+    "bytes": 2598,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhiteEnd.lean",
+    "bytes": 25612,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhitePad10111.lean",
+    "bytes": 13336,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhitePadding.lean",
+    "bytes": 5938,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhitePadding10101.lean",
+    "bytes": 3175,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhitePaddingVacuumCriterion.lean",
+    "bytes": 4885,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhitePulse.lean",
+    "bytes": 15951,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhiteTailErosion.lean",
+    "bytes": 7996,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WordRotation.lean",
+    "bytes": 3629,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30XorRigidity.lean",
+    "bytes": 12891,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFour.lean",
+    "bytes": 11202,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFourComplete.lean",
+    "bytes": 4825,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFrontLift.lean",
+    "bytes": 26673,
+    "sorry": 0
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroPredecessor.lean",
+    "bytes": 1837,
+    "sorry": 0
+   }
+  ],
+  "same_name_different": [
+   {
+    "path": "Rule30PrizeKit.lean",
+    "src_bytes": 1807,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "Rule30PrizeKit.lean",
+      "bytes": 1602,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "Rule30Submission.lean",
+    "src_bytes": 1829,
+    "src_sorry": 3,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "Rule30Submission.lean",
+      "bytes": 175749,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents.lean",
+    "src_bytes": 4738,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents.lean",
+      "bytes": 3511,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/AlgebraicDFinite.lean",
+    "src_bytes": 13900,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/AlgebraicDFinite.lean",
+      "bytes": 13852,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/AlgebraicDegree.lean",
+    "src_bytes": 43214,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/AlgebraicDegree.lean",
+      "bytes": 43094,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Autocorrelation.lean",
+    "src_bytes": 11855,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Autocorrelation.lean",
+      "bytes": 11469,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Automatic.lean",
+    "src_bytes": 20187,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Automatic.lean",
+      "bytes": 19671,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/AutomatonGroup.lean",
+    "src_bytes": 14250,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/AutomatonGroup.lean",
+      "bytes": 13844,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Basic.lean",
+    "src_bytes": 1388,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Basic.lean",
+      "bytes": 1347,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/BinaryIrrational.lean",
+    "src_bytes": 21958,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/BinaryIrrational.lean",
+      "bytes": 21892,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/BlackTimes.lean",
+    "src_bytes": 7509,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/BlackTimes.lean",
+      "bytes": 7114,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/BoundedRemainder.lean",
+    "src_bytes": 21543,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/BoundedRemainder.lean",
+      "bytes": 21130,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/BuchiArithmetic.lean",
+    "src_bytes": 22179,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/BuchiArithmetic.lean",
+      "bytes": 22096,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/BuchiConverse.lean",
+    "src_bytes": 21427,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/BuchiConverse.lean",
+      "bytes": 21314,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/CenterFormulas.lean",
+    "src_bytes": 10470,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/CenterFormulas.lean",
+      "bytes": 10366,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/CesaroMeans.lean",
+    "src_bytes": 17073,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/CesaroMeans.lean",
+      "bytes": 16663,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Christol.lean",
+    "src_bytes": 27756,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Christol.lean",
+      "bytes": 27619,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Circuits.lean",
+    "src_bytes": 11655,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Circuits.lean",
+      "bytes": 11267,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Cobham.lean",
+    "src_bytes": 18599,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Cobham.lean",
+      "bytes": 18568,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Computability.lean",
+    "src_bytes": 15648,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Computability.lean",
+      "bytes": 15179,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ContextFree.lean",
+    "src_bytes": 29267,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/ContextFree.lean",
+      "bytes": 29147,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/CoupledHalves.lean",
+    "src_bytes": 5831,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/CoupledHalves.lean",
+      "bytes": 5412,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/DFinite.lean",
+    "src_bytes": 12336,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/DFinite.lean",
+      "bytes": 11932,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/DiophantineGraph.lean",
+    "src_bytes": 23757,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/DiophantineGraph.lean",
+      "bytes": 23582,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/EmpiricalMeasures.lean",
+    "src_bytes": 19871,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/EmpiricalMeasures.lean",
+      "bytes": 19463,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Expansions.lean",
+    "src_bytes": 28139,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Expansions.lean",
+      "bytes": 27732,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/FiniteRings.lean",
+    "src_bytes": 2994,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/FiniteRings.lean",
+      "bytes": 2604,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Fluctuations.lean",
+    "src_bytes": 35961,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Fluctuations.lean",
+      "bytes": 35552,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/FrozenBoundary.lean",
+    "src_bytes": 15800,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/FrozenBoundary.lean",
+      "bytes": 15417,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/FrozenBoundaryCore.lean",
+    "src_bytes": 23923,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/FrozenBoundaryCore.lean",
+      "bytes": 23495,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/FrozenBoundaryPeriodTwo.lean",
+    "src_bytes": 16804,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/FrozenBoundaryPeriodTwo.lean",
+      "bytes": 16414,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Genericity.lean",
+    "src_bytes": 22804,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Genericity.lean",
+      "bytes": 22352,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/GoldenPowers.lean",
+    "src_bytes": 13773,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/GoldenPowers.lean",
+      "bytes": 13708,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/HolderMeans.lean",
+    "src_bytes": 11221,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/HolderMeans.lean",
+      "bytes": 10831,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Holonomic.lean",
+    "src_bytes": 9865,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Holonomic.lean",
+      "bytes": 9453,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/IntegerRows.lean",
+    "src_bytes": 6344,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/IntegerRows.lean",
+      "bytes": 6296,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Invertibility.lean",
+    "src_bytes": 12457,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Invertibility.lean",
+      "bytes": 12022,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/IrrationalityExponent.lean",
+    "src_bytes": 14696,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/IrrationalityExponent.lean",
+      "bytes": 14303,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/IteratedLogarithm.lean",
+    "src_bytes": 68960,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/IteratedLogarithm.lean",
+      "bytes": 68538,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Lagrange.lean",
+    "src_bytes": 38379,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Lagrange.lean",
+      "bytes": 38024,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LargeDeviations.lean",
+    "src_bytes": 18227,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LargeDeviations.lean",
+      "bytes": 17552,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LempelZiv.lean",
+    "src_bytes": 9567,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LempelZiv.lean",
+      "bytes": 9179,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LimitPoints.lean",
+    "src_bytes": 13049,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LimitPoints.lean",
+      "bytes": 12959,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LinearComplexity.lean",
+    "src_bytes": 20777,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LinearComplexity.lean",
+      "bytes": 20351,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LinearRelations.lean",
+    "src_bytes": 58674,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LinearRelations.lean",
+      "bytes": 58494,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LogicAutomata.lean",
+    "src_bytes": 8477,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LogicAutomata.lean",
+      "bytes": 8420,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/LongestRuns.lean",
+    "src_bytes": 18962,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/LongestRuns.lean",
+      "bytes": 18578,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Lyndon.lean",
+    "src_bytes": 10569,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Lyndon.lean",
+      "bytes": 10500,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/MeromorphicExtension.lean",
+    "src_bytes": 14977,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/MeromorphicExtension.lean",
+      "bytes": 14894,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Minkowski.lean",
+    "src_bytes": 13770,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Minkowski.lean",
+      "bytes": 13304,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Mixing.lean",
+    "src_bytes": 70847,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Mixing.lean",
+      "bytes": 69752,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/MonadicLogic.lean",
+    "src_bytes": 30452,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/MonadicLogic.lean",
+      "bytes": 30377,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/NaturalBoundary.lean",
+    "src_bytes": 5508,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/NaturalBoundary.lean",
+      "bytes": 5436,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/NumberTheory.lean",
+    "src_bytes": 39092,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/NumberTheory.lean",
+      "bytes": 38994,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Odometer.lean",
+    "src_bytes": 13742,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Odometer.lean",
+      "bytes": 13662,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/OfflineGap.lean",
+    "src_bytes": 32850,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/OfflineGap.lean",
+      "bytes": 32672,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/OmegaRegular.lean",
+    "src_bytes": 11172,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/OmegaRegular.lean",
+      "bytes": 10709,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/OneTapeGap.lean",
+    "src_bytes": 56220,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/OneTapeGap.lean",
+      "bytes": 55980,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/OneTapeRegular.lean",
+    "src_bytes": 26051,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/OneTapeRegular.lean",
+      "bytes": 25924,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/OrbitFrequencies.lean",
+    "src_bytes": 13667,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/OrbitFrequencies.lean",
+      "bytes": 13284,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/OrderDefinable.lean",
+    "src_bytes": 13534,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/OrderDefinable.lean",
+      "bytes": 13441,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/PeriodicPoints.lean",
+    "src_bytes": 14807,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/PeriodicPoints.lean",
+      "bytes": 14417,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/PisotBase.lean",
+    "src_bytes": 6582,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/PisotBase.lean",
+      "bytes": 6185,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/PisotNumbers.lean",
+    "src_bytes": 12686,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/PisotNumbers.lean",
+      "bytes": 12272,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/PowerSeriesF2.lean",
+    "src_bytes": 16403,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/PowerSeriesF2.lean",
+      "bytes": 16311,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Preimages.lean",
+    "src_bytes": 31232,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Preimages.lean",
+      "bytes": 30751,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/PresburgerExpansion.lean",
+    "src_bytes": 24744,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/PresburgerExpansion.lean",
+      "bytes": 24354,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ProblemThree.lean",
+    "src_bytes": 21045,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/ProblemThree.lean",
+      "bytes": 8833,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ProblemTwo.lean",
+    "src_bytes": 12559,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/ProblemTwo.lean",
+      "bytes": 12490,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ProfiniteIntegers.lean",
+    "src_bytes": 7065,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/ProfiniteIntegers.lean",
+      "bytes": 6988,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/QueryComplexity.lean",
+    "src_bytes": 7902,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/QueryComplexity.lean",
+      "bytes": 7508,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/RandomConfigurations.lean",
+    "src_bytes": 53649,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/RandomConfigurations.lean",
+      "bytes": 53130,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Realization.lean",
+    "src_bytes": 5275,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Realization.lean",
+      "bytes": 5207,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/RegularSequences.lean",
+    "src_bytes": 5286,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/RegularSequences.lean",
+      "bytes": 5233,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ReturnTimes.lean",
+    "src_bytes": 15882,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/ReturnTimes.lean",
+      "bytes": 15465,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/RightHalfReturns.lean",
+    "src_bytes": 10630,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/RightHalfReturns.lean",
+      "bytes": 10574,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/ShiftOrbit.lean",
+    "src_bytes": 16304,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/ShiftOrbit.lean",
+      "bytes": 16234,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/SkolemMahlerLech.lean",
+    "src_bytes": 22193,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/SkolemMahlerLech.lean",
+      "bytes": 22099,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Strassmann.lean",
+    "src_bytes": 14461,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Strassmann.lean",
+      "bytes": 14349,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/StrongerStatements.lean",
+    "src_bytes": 44237,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/StrongerStatements.lean",
+      "bytes": 43997,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Symmetry.lean",
+    "src_bytes": 20129,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Symmetry.lean",
+      "bytes": 20067,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TFunction.lean",
+    "src_bytes": 11741,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TFunction.lean",
+      "bytes": 11340,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TFunctionCycles.lean",
+    "src_bytes": 19755,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TFunctionCycles.lean",
+      "bytes": 19365,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TailLanguage.lean",
+    "src_bytes": 11658,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TailLanguage.lean",
+      "bytes": 11287,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Tauberian.lean",
+    "src_bytes": 32958,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Tauberian.lean",
+      "bytes": 32876,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Transcendence.lean",
+    "src_bytes": 3970,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Transcendence.lean",
+      "bytes": 3566,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TransformsSeeds.lean",
+    "src_bytes": 52385,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TransformsSeeds.lean",
+      "bytes": 52288,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TwoAdic.lean",
+    "src_bytes": 39623,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TwoAdic.lean",
+      "bytes": 39518,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TwoAdicPeriods.lean",
+    "src_bytes": 11392,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TwoAdicPeriods.lean",
+      "bytes": 11302,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/TypicalConditions.lean",
+    "src_bytes": 43699,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/TypicalConditions.lean",
+      "bytes": 43244,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/Typicality.lean",
+    "src_bytes": 26341,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/Typicality.lean",
+      "bytes": 25937,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/UniformMorphic.lean",
+    "src_bytes": 5324,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/UniformMorphic.lean",
+      "bytes": 5284,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/WordForms.lean",
+    "src_bytes": 29738,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/WordForms.lean",
+      "bytes": 29308,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/Rule30Equivalents/WordsAutomata.lean",
+    "src_bytes": 73600,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/Rule30Equivalents/WordsAutomata.lean",
+      "bytes": 73462,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "equivalents/scripts/CheckAxioms.lean",
+    "src_bytes": 17840,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "equivalents/scripts/CheckAxioms.lean",
+      "bytes": 17280,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology.lean",
+    "src_bytes": 7008,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology.lean",
+      "bytes": 3447,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/BusyBeaverLifetimes.lean",
+    "src_bytes": 24375,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/BusyBeaverLifetimes.lean",
+      "bytes": 24329,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30BlackRunBlocks.lean",
+    "src_bytes": 13130,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30BlackRunBlocks.lean",
+      "bytes": 13089,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+    "src_bytes": 51100,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+      "bytes": 51052,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Blocks.lean",
+    "src_bytes": 9771,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Blocks.lean",
+      "bytes": 9730,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap0.lean",
+    "src_bytes": 11987,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap0.lean",
+      "bytes": 11946,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap1.lean",
+    "src_bytes": 8107,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap1.lean",
+      "bytes": 8066,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap2.lean",
+    "src_bytes": 8192,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap2.lean",
+      "bytes": 8151,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap3.lean",
+    "src_bytes": 9509,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap3.lean",
+      "bytes": 9468,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap4.lean",
+    "src_bytes": 10593,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap4.lean",
+      "bytes": 10552,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap5.lean",
+    "src_bytes": 9118,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/EtherTrap5.lean",
+      "bytes": 9077,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles0.lean",
+    "src_bytes": 1971,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles0.lean",
+      "bytes": 1930,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles1.lean",
+    "src_bytes": 1471,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles1.lean",
+      "bytes": 1430,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles2.lean",
+    "src_bytes": 1475,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles2.lean",
+      "bytes": 1434,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks0.lean",
+    "src_bytes": 7577,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks0.lean",
+      "bytes": 7536,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks1.lean",
+    "src_bytes": 7701,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks1.lean",
+      "bytes": 7660,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks2.lean",
+    "src_bytes": 7824,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks2.lean",
+      "bytes": 7783,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks3.lean",
+    "src_bytes": 7829,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryWidth52Chunks3.lean",
+      "bytes": 7788,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Coupled.lean",
+    "src_bytes": 10724,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Coupled.lean",
+      "bytes": 10528,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Diagonals.lean",
+    "src_bytes": 12305,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Diagonals.lean",
+      "bytes": 12264,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean",
+    "src_bytes": 24748,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30DrivenLeft.lean",
+      "bytes": 24683,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Ether.lean",
+    "src_bytes": 86544,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Ether.lean",
+      "bytes": 86468,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThree.lean",
+    "src_bytes": 18173,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherThree.lean",
+      "bytes": 18132,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeLeft.lean",
+    "src_bytes": 12447,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeLeft.lean",
+      "bytes": 12364,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeNoWall.lean",
+    "src_bytes": 92331,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeNoWall.lean",
+      "bytes": 92240,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeReach.lean",
+    "src_bytes": 3861,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeReach.lean",
+      "bytes": 3797,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeSkeleton.lean",
+    "src_bytes": 9420,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeSkeleton.lean",
+      "bytes": 9344,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeTrap.lean",
+    "src_bytes": 28062,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherThreeTrap.lean",
+      "bytes": 28021,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherTrap.lean",
+    "src_bytes": 18862,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherTrap.lean",
+      "bytes": 18810,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30EtherTrapWidth20.lean",
+    "src_bytes": 7904,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30EtherTrapWidth20.lean",
+      "bytes": 7828,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FactorWindow.lean",
+    "src_bytes": 75597,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FactorWindow.lean",
+      "bytes": 75556,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteBlackRunBlocks.lean",
+    "src_bytes": 12131,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FiniteBlackRunBlocks.lean",
+      "bytes": 12083,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteBlackRuns.lean",
+    "src_bytes": 28614,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FiniteBlackRuns.lean",
+      "bytes": 28566,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean",
+    "src_bytes": 17903,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FiniteConfigs.lean",
+      "bytes": 17862,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteDiagonals.lean",
+    "src_bytes": 10089,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FiniteDiagonals.lean",
+      "bytes": 10041,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteMaskedJen.lean",
+    "src_bytes": 7139,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FiniteMaskedJen.lean",
+      "bytes": 7098,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30FiniteWhiteRuns.lean",
+    "src_bytes": 29729,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30FiniteWhiteRuns.lean",
+      "bytes": 29667,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Jen.lean",
+    "src_bytes": 13230,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Jen.lean",
+      "bytes": 13196,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30LightCone.lean",
+    "src_bytes": 5451,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30LightCone.lean",
+      "bytes": 5377,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean",
+    "src_bytes": 11261,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30MaskedJen.lean",
+      "bytes": 11220,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodFourSkeleton.lean",
+    "src_bytes": 60971,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodFourSkeleton.lean",
+      "bytes": 60763,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean",
+    "src_bytes": 18141,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwo.lean",
+      "bytes": 18093,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoCoupled.lean",
+    "src_bytes": 11264,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoCoupled.lean",
+      "bytes": 11216,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoLanguage.lean",
+    "src_bytes": 9010,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoLanguage.lean",
+      "bytes": 9043,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoSideways.lean",
+    "src_bytes": 28356,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoSideways.lean",
+      "bytes": 28113,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoWidth5.lean",
+    "src_bytes": 5090,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoWidth5.lean",
+      "bytes": 5049,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoWidth6.lean",
+    "src_bytes": 6760,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PeriodTwoWidth6.lean",
+      "bytes": 6719,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30PredecessorCounts.lean",
+    "src_bytes": 9410,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30PredecessorCounts.lean",
+      "bytes": 9359,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Predecessors.lean",
+    "src_bytes": 27397,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Predecessors.lean",
+      "bytes": 27358,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Prize.lean",
+    "src_bytes": 5280,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Prize.lean",
+      "bytes": 5239,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Realization.lean",
+    "src_bytes": 21971,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Realization.lean",
+      "bytes": 21808,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30RightPeriods.lean",
+    "src_bytes": 42581,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30RightPeriods.lean",
+      "bytes": 42533,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificateTable.lean",
+    "src_bytes": 3702,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificateTable.lean",
+      "bytes": 3661,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificates.lean",
+    "src_bytes": 60217,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30StripCertificates.lean",
+      "bytes": 60119,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhiteRunEight.lean",
+    "src_bytes": 11563,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30WhiteRunEight.lean",
+      "bytes": 11522,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30WhiteSeed.lean",
+    "src_bytes": 5836,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30WhiteSeed.lean",
+      "bytes": 5795,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30Window.lean",
+    "src_bytes": 11536,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30Window.lean",
+      "bytes": 11429,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean",
+    "src_bytes": 62531,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundary.lean",
+      "bytes": 62261,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryBarriers.lean",
+    "src_bytes": 50999,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryBarriers.lean",
+      "bytes": 50895,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryLanes.lean",
+    "src_bytes": 23306,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryLanes.lean",
+      "bytes": 23254,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundarySmall.lean",
+    "src_bytes": 6844,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundarySmall.lean",
+      "bytes": 6801,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripe.lean",
+    "src_bytes": 47258,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripe.lean",
+      "bytes": 47210,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFamily.lean",
+    "src_bytes": 7078,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFamily.lean",
+      "bytes": 7004,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFront.lean",
+    "src_bytes": 18941,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryStripeFront.lean",
+      "bytes": 18830,
+      "sorry": 0
+     }
+    ]
+   },
+   {
+    "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryWidth52.lean",
+    "src_bytes": 3034,
+    "src_sorry": 0,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "lean/Ruliology/CellularAutomata/Rule30ZeroBoundaryWidth52.lean",
+      "bytes": 2972,
+      "sorry": 0
+     }
+    ]
+   }
+  ]
+ },
+ "wolfram-rule30-challenge": {
+  "count": 536,
+  "content_in_target": 534,
+  "new": [],
+  "same_name_different": [
+   {
+    "path": "Rule30DeltaSliceCertificateChecker.lean",
+    "src_bytes": 48786,
+    "src_sorry": 1,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     },
+     {
+      "path": "scratch/comparator_lane_b_20261028_v1/comparator-project/Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     },
+     {
+      "path": "scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     },
+     {
+      "path": "scratch/delta5_genuine_branch_batch_run_v1/LeanSource/Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     }
+    ]
+   },
+   {
+    "path": "lean/Rule30DeltaSliceCertificateChecker.lean",
+    "src_bytes": 48786,
+    "src_sorry": 1,
+    "src_newer": false,
+    "target_candidates": [
+     {
+      "path": "Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     },
+     {
+      "path": "scratch/comparator_lane_b_20261028_v1/comparator-project/Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     },
+     {
+      "path": "scratch/delta5_branching_smoke_r2_s7_v1/LeanSource/Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     },
+     {
+      "path": "scratch/delta5_genuine_branch_batch_run_v1/LeanSource/Rule30DeltaSliceCertificateChecker.lean",
+      "bytes": 119248,
+      "sorry": 1
+     }
+    ]
+   }
+  ]
+ }
+}

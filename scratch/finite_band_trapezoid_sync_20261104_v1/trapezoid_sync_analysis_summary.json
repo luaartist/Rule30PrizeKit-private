@@ -1,0 +1,67 @@
+{
+  "period7_cycle_summary": {
+    "temporal_vector_length": 14,
+    "initial_trace": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    "cycle_start_index": 1,
+    "cycle_start_depth": 2,
+    "full_state_period": 728,
+    "unique_states": 729
+  },
+  "single_defect_cycle_summary": {
+    "cycle_start_depth": 8,
+    "cycle_period": 728,
+    "distinct_states_before_repeat": 735,
+    "black_count_per_cycle": 389
+  },
+  "sideways_control_summary": {
+    "black_count_1_599": 326,
+    "max_black_1_599": 599,
+    "largest_black_spacing": [
+      9,
+      558,
+      567
+    ],
+    "white_cells_between_those_blacks": 8,
+    "first_actual_model_u_difference": 153,
+    "first_actual_model_Psi_difference": 308,
+    "Psi_at_599": 1,
+    "values_at_first_Psi_difference": {
+      "actual": 1,
+      "model": 0
+    },
+    "black_counts_1_599_by_control": {
+      "actual": 326,
+      "single_defect_period7": 328,
+      "pure_period7": 328
+    }
+  },
+  "initial_crystal_trapezoid_analysis": {
+    "T_lo": 2,
+    "T_hi": 306,
+    "generic_29step_trapezoid_base": [
+      59,
+      307
+    ],
+    "specific_s0_coalescence_sharpened_base": [
+      7,
+      307
+    ],
+    "first_upper_driver_break_t": 307,
+    "first_row0_discrepancy_depth_k": 308
+  }
+}

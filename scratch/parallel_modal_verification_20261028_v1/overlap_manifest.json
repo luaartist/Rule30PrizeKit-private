@@ -1,0 +1,77 @@
+[
+  {
+    "map_id": "R30-OV-300",
+    "lanes": [
+      "R30-LN-220",
+      "R30-LN-200"
+    ],
+    "shared_hashes": {
+      "delta8_rows_csv": "7e59c4d0a1c4021f27a40deae36f4da09741fcebdb3862f62d9c0b47d171c228",
+      "delta7_rows_csv": "82152b0bfd6de689e9435f780bae7a09be21d1d2d59aa2b53dc67856d71ad944",
+      "deltaD5_source": "b4f4e9811801c6a33ec9a2e270593b1278b89cfc6631ad7408bfff20bebc0be1",
+      "deltaD7_source": "bb4a6ecaa79be0959775314e58b44738d54664a06ec97009413875f8b8a79014",
+      "deltaD8_source": "a6af27dea74a197c2a8da8e654036631a1a7be04e21734f8057baf7f653fb925"
+    },
+    "partial_established": "Same rows/leaves/counts on Wolfram and Lean sides for Delta=5/7/8: full compiles exit 0, per-tree semantic checks true 105/105, Delta=8 per-leaf checks true 130/130.",
+    "solver": "AGENT006 Modal cascade (rule30-lean-verify) + Wolfram Engine local reruns",
+    "missing_gate": "R30-VM-050 theorem-level independent replay (comparator-style evidence recorded; a real comparator run remains optional/OPEN)"
+  },
+  {
+    "map_id": "R30-OV-310",
+    "lanes": [
+      "R30-LN-240",
+      "R30-LN-200"
+    ],
+    "shared_hashes": {
+      "deltaD5_source": "b4f4e9811801c6a33ec9a2e270593b1278b89cfc6631ad7408bfff20bebc0be1",
+      "deltaD7_source": "bb4a6ecaa79be0959775314e58b44738d54664a06ec97009413875f8b8a79014",
+      "deltaD8_source": "a6af27dea74a197c2a8da8e654036631a1a7be04e21734f8057baf7f653fb925"
+    },
+    "partial_established": "Lean semantic checker exercised as the sole acceptance gate in 235 independent fresh-process jobs; no candidate generator output was accepted as proof.",
+    "solver": "Lean semantic checkers (checkLeafSem / checkLeafSemD7Lift / checkLeafSemD8Lift) on Modal",
+    "missing_gate": "Accepted Lean theorem per reused candidate continuation (none generated in this task); rejected/timeout records stay outside the proof"
+  },
+  {
+    "map_id": "R30-OV-320",
+    "lanes": [
+      "R30-LN-200"
+    ],
+    "shared_hashes": {},
+    "partial_established": "Finite slice witnesses (CertTree forests) re-verified; shared finite-witness language confirmed only.",
+    "solver": "AGENT006 (this cascade)",
+    "missing_gate": "Explicit lift theorem from slice survival predicates to official dynamics (R30-BR-140); no infinite-time persistence claim made"
+  },
+  {
+    "map_id": "R30-OV-330",
+    "lanes": [
+      "R30-LN-200",
+      "R30-LN-210"
+    ],
+    "shared_hashes": {
+      "job_results": "job_results.json (per-job stdout/stderr SHA-256)"
+    },
+    "partial_established": "Provenance chain: structured job IDs, per-job logs, and duplicate independent SHA-256 of every source/olean/challenge artifact (consistent: {'Rule30DeltaSliceCertificateChecker.lean': True, 'Rule30Delta7SliceCertificateChecker.lean': True, 'Delta8PortScratch.lean': True, 'challenges/Delta5BranchAChallenge.lean': True, 'challenges/Delta7BranchAChallenge.lean': True, 'challenges/Delta8BranchAChallenge.lean': True, 'build/Rule30DeltaSliceCertificateChecker.olean': True, 'build/Rule30Delta7SliceCertificateChecker.olean': True, 'build/Delta8PortScratch.olean': True}).",
+    "solver": "AGENT006 Modal cascade bookkeeping",
+    "missing_gate": "No Rule30 dynamics claim: an explicit encoding/alignment theorem would be required; provenance integrity alone proves nothing mathematical"
+  },
+  {
+    "map_id": "R30-OV-340",
+    "lanes": [
+      "R30-LN-210"
+    ],
+    "shared_hashes": {
+      "deltaD5_elaborated_statement": [
+        "7278712176e9c0ed50c720a5427c8d3317f2dee55ae9380df33d220ee6ce9c7a"
+      ],
+      "deltaD7_elaborated_statement": [
+        "175123c88acb08223c799dbacc7c81c85455888bfbd7e4b816b469e2dc39bdb0"
+      ],
+      "deltaD8_elaborated_statement": [
+        "9fc22237fb3238c59599cc4c53c00085e1d9baa83c646b371be5f44da3809731"
+      ]
+    },
+    "partial_established": "OpenAI comparator pattern copied: challenge .lean (sorry in challenge copy only) + JSON with permitted_axioms for all 3 theorems; replay = fresh-process kernel recheck + elaborated statement hash + axiom audit (see challenge JSONs).",
+    "solver": "AGENT006 (artifacts + Modal replay jobs)",
+    "missing_gate": "A real comparator/lean4export run (did NOT run; everything honestly labeled comparator-style). Quasi-RH 7/8 is not an ingredient."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "black_count_1_599": 326,
+  "max_black_1_599": 599,
+  "largest_black_spacing": [
+    9,
+    558,
+    567
+  ],
+  "white_cells_between_those_blacks": 8,
+  "first_actual_model_u_difference": 153,
+  "first_actual_model_Psi_difference": 308,
+  "Psi_at_599": 1,
+  "values_at_first_Psi_difference": {
+    "actual": 1,
+    "model": 0
+  },
+  "black_counts_1_599_by_control": {
+    "actual": 326,
+    "single_defect_period7": 328,
+    "pure_period7": 328
+  }
+}

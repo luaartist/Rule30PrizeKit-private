@@ -1,0 +1,427 @@
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §11. `Δ = 8` Port (scratch): Two-Branch Initialization, Stage Machine, Mod-32 Forest
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- Port of the Δ=7 machinery to Δ=8 (EVEN D) following
+-- scratch/delta8_lean_port_handoff_20261028_v1/HANDOFF_PACKET.md.
+-- Δ=8 differences: boundary `M = 2*n + 8`; stage pair still columns `6+2s, 7+2s`
+-- with free bit `u 3`; probes even `8+2s` / odd `9+2s` at depth `2*r + 8 + s`;
+-- the odd terminal probe is TWO-STEP (flipped even intermediate, then column
+-- `9+2s`); stage-0 modulus 32 -> mod-32 forest; transitions include split4.
+-- Claim boundary: standalone-framework exclusion only; NOT Problem1.
+
+theorem bool_and5_eq_true (a b c d e : Bool) (h : (a && b && c && d && e) = true) :
+    a = true ∧ b = true ∧ c = true ∧ d = true ∧ e = true := by
+  revert h
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+/-- **Concrete `Δ = 8` Candidate-Survival Predicate**: boundary `M = 2 * n + 8`. -/
+structure Delta8CandidateSurvivesFor (a : Nat → Bool) (n : Nat) : Prop where
+  hBranchA : 2 ≤ n
+  hLeadZero : ∀ i < n, a i = false
+  hFirstOne : a n = true
+  hSecondZero : a (n + 1) = false
+  hGoldenMean : ∀ i : Nat, (a i && a (i + 1)) = false
+  hBoundary : ∀ s : Nat,
+    subDiag a (2 * n + 8) 0 s = true ∧
+    subDiag a (2 * n + 8) 1 s = true
+
+/-- Existential `Δ = 8` slice-survival predicate. -/
+def Delta8SliceSurvives (n : Nat) : Prop :=
+  ∃ a : Nat → Bool, Delta8CandidateSurvivesFor a n
+
+/-- `Δ = 8` slice-survival restricted to one initial branch `u 3 = b`. -/
+def Delta8SliceSurvivesBranch (b : Bool) (n : Nat) : Prop :=
+  ∃ a : Nat → Bool, Delta8CandidateSurvivesFor a n ∧ relCarrier a n 3 = b
+
+theorem Delta8CandidateSurvivesFor.relCarrier_one {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) :
+    relCarrier a n 1 = true :=
+  hSurv.hFirstOne
+
+theorem Delta8CandidateSurvivesFor.relCarrier_two {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) :
+    relCarrier a n 2 = false :=
+  hSurv.hSecondZero
+
+/-- Golden-Mean at the stage boundary for Δ=8: bits `3+s` and `4+s` are never both true. -/
+theorem Delta8CandidateSurvivesFor.relCarrier_gm8 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) (s : Nat) :
+    (relCarrier a n (3 + s) && relCarrier a n (4 + s)) = false := by
+  have h1 : 3 + s = (s + 2) + 1 := by omega
+  have h2 : 4 + s = (s + 3) + 1 := by omega
+  rw [h1, h2]
+  dsimp [relCarrier]
+  have hIdx : n + (s + 3) = (n + (s + 2)) + 1 := by omega
+  rw [hIdx]
+  exact hSurv.hGoldenMean (n + (s + 2))
+
+/-- Even probe for Δ=8: boundary `.1` (sub-diagonal 0) is column `8 + 2*s`. -/
+theorem Delta8CandidateSurvivesFor.rawWave_even_probe8 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) (s : Nat) :
+    rawWave (relCarrier a n) (8 + 2 * s) (2 * n + 8 + s) = true := by
+  have h1 := (hSurv.hBoundary s).1
+  unfold subDiag at h1
+  rw [reconLeft_eq_rawWave a n hSurv.hLeadZero (8 + 2 * s) (2 * n + 8 + s) (s + 0) (by omega)] at h1
+  exact h1
+
+/-- Odd probe for Δ=8: boundary `.2` (sub-diagonal 1) is column `9 + 2*s`. -/
+theorem Delta8CandidateSurvivesFor.rawWave_odd_probe8 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) (s : Nat) :
+    rawWave (relCarrier a n) (9 + 2 * s) (2 * n + 8 + s) = true := by
+  have h2 := (hSurv.hBoundary s).2
+  unfold subDiag at h2
+  rw [reconLeft_eq_rawWave a n hSurv.hLeadZero (9 + 2 * s) (2 * n + 8 + s) (s + 1) (by omega)] at h2
+  exact h2
+
+theorem Delta8CandidateSurvivesFor.even_probe_forces_bit8 {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) (s : Nat) :
+    relCarrier a n (4 + s) =
+      !(rawWave (zeroTop (relCarrier a n) (4 + s)) (8 + 2 * s) (2 * n + 8 + s)) := by
+  have hEven := hSurv.rawWave_even_probe8 s
+  have hCol : 8 + 2 * s = 2 * (4 + s) := by omega
+  rw [hCol] at hEven ⊢
+  have hXor := rawWave_even_col_top_bit_xor (relCarrier a n) (4 + s) (by omega) (2 * n + 8 + s) (by omega)
+  rw [hXor] at hEven
+  revert hEven
+  cases relCarrier a n (4 + s) <;>
+  cases rawWave (zeroTop (relCarrier a n) (4 + s)) (2 * (4 + s)) (2 * n + 8 + s) <;>
+  decide
+
+/-- `ValidPeriodicCol.eval_at_progression` generalized to `+8`
+    (same proof as `+7`; only the base-depth/progression offset changes). -/
+theorem ValidPeriodicCol.eval_at_progression8 {v : Nat → Bool} {delta p : Nat}
+    {trans : List Bool} {per : PTree}
+    (hValid : ValidPeriodicCol v delta p trans per)
+    (s r M q : Nat)
+    (hBase : delta ≤ 2 * r + 8 + s)
+    (hDiv : (2 * M) % p = 0) :
+    rawWave v delta (2 * (r + q * M) + 8 + s) = evalPeriodicCol delta p trans per (2 * r + 8 + s) := by
+  have hMul : 2 * (r + q * M) = 2 * r + q * (2 * M) := by
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_comm 2 q, Nat.mul_assoc]
+  have hSplit : 2 * (r + q * M) + 8 + s = (2 * r + 8 + s) + (q * ((2 * M) / p)) * p := by
+    have hExact : ((2 * M) / p) * p = 2 * M := mul_div_exact_of_mod_eq_zero hDiv
+    calc
+      2 * (r + q * M) + 8 + s = (2 * r + 8 + s) + q * (2 * M) := by omega
+      _ = (2 * r + 8 + s) + q * (((2 * M) / p) * p) := by rw [hExact]
+      _ = (2 * r + 8 + s) + (q * ((2 * M) / p)) * p := by rw [Nat.mul_assoc]
+  rw [hSplit, hValid.periodic_mul (2 * r + 8 + s) hBase (q * ((2 * M) / p)),
+      evalPeriodicCol_eq_rawWave hValid (2 * r + 8 + s)]
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §11.1. Two-branch Δ=8 initialization / coverage.
+-- The Δ=7 initial-pair REUSE CONJECTURE is verified here, not assumed:
+-- `initD8Pair` is definitionally the packet's construction, and
+-- `initD8Pair_valid` proves its validity using only `u 1 = true`,
+-- `u 2 = false`, and `b = u 3` — nothing Δ=7-specific.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+/-- Δ=8 stage state: pair of columns `6+2s, 7+2s` plus previous bit `u (3+s)`. -/
+structure ValidStageState8 (u : Nat → Bool) (s : Nat) (st : StageState) : Prop where
+  pair : ValidPeriodicPair u (6 + 2 * s) st.1
+  hPrev : st.2 = u (3 + s)
+
+/-- Explicit Δ=8 stage-0 column pair (packet): free bit `b = u 3` enters at
+    `stepPair 6 b`; the other even step uses the fixed `u 2 = false`. -/
+def initD8Pair (b : Bool) : ColPairState :=
+  stepPair 7 false (stepPair 6 b
+    (stepPair 5 false (stepPair 4 false
+      (stepPair 3 false initPeriodicCols12Fixed))))
+
+def initD8Full (b : Bool) : StageState :=
+  (initD8Pair b, b)
+
+theorem initD8Pair_valid (u : Nat → Bool) (hu1 : u 1 = true) (hu2 : u 2 = false)
+    (b : Bool) (hb : b = u 3) :
+    ValidPeriodicPair u 6 (initD8Pair b) := by
+  have h12 : ValidPeriodicPair u 1 initPeriodicCols12Fixed :=
+    initPeriodicCols12Fixed_valid u hu1
+  have h23 : ValidPeriodicPair u 2 (stepPair 3 false initPeriodicCols12Fixed) :=
+    stepPair_preserves_valid u 1 false initPeriodicCols12Fixed (by omega) h12
+  have h34 : ValidPeriodicPair u 3 (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed)) :=
+    stepPair_preserves_valid u 2 false _ (fun _ => hu2.symm) h23
+  have h45 : ValidPeriodicPair u 4 (stepPair 5 false (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed))) :=
+    stepPair_preserves_valid u 3 false _ (by omega) h34
+  have h56 : ValidPeriodicPair u 5 (stepPair 6 b (stepPair 5 false (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed)))) :=
+    stepPair_preserves_valid u 4 b _ (fun _ => hb) h45
+  have h67 : ValidPeriodicPair u 6 (stepPair 7 false (stepPair 6 b (stepPair 5 false (stepPair 4 false (stepPair 3 false initPeriodicCols12Fixed))))) :=
+    stepPair_preserves_valid u 5 false _ (by omega) h56
+  exact h67
+
+/-- Stage-0 validity + branch coverage for Δ=8: every candidate's own branch
+    bit `b = relCarrier a n 3` gives a valid initial stage state. -/
+theorem initD8Full_valid {a : Nat → Bool} {n : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a n) :
+    ValidStageState8 (relCarrier a n) 0 (initD8Full (relCarrier a n 3)) :=
+  ⟨initD8Pair_valid (relCarrier a n) hSurv.relCarrier_one hSurv.relCarrier_two
+      (relCarrier a n 3) rfl,
+   rfl⟩
+
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+-- §11.2. Δ=8 stage-step / terminal soundness.
+-- Advance: even column `8+2s` at `dBase = 2*r + 8 + s` (flip to forced bit
+-- `u (4+s)`), then odd step `9+2*s` -> stage-`s+1` pair `(8+2s, 9+2s)`.
+-- oddProbe terminal is TWO-STEP: build the flipped even intermediate
+-- (`stepPair (8+2s)`, flip, `stepPair (9+2s)`), then evaluate column `9+2s`.
+-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+def advanceStageStatePair8 (s M r : Nat) (st : StageState) : Option StageState :=
+  let deltaEven := 8 + 2 * s
+  let dBase := 2 * r + 8 + s
+  let sEvenFalse := stepPair deltaEven false st.1
+  if decide (deltaEven ≤ dBase) && ((2 * M) % sEvenFalse.1 == 0) then
+    let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+    if !(st.2 && bNext) then
+      let sEvenTrue := flipPairCol1 bNext sEvenFalse
+      let sNext := stepPair (9 + 2 * s) false sEvenTrue
+      some (sNext, bNext)
+    else
+      none
+  else
+    none
+
+def checkTerminalStageStatePair8 (s M r : Nat) (reason : TerminalReason) (st : StageState) : Bool :=
+  match reason with
+  | .oddProbe =>
+      let deltaEven := 8 + 2 * s
+      let deltaOdd := 9 + 2 * s
+      let dBase := 2 * r + 8 + s
+      let sEvenFalse := stepPair deltaEven false st.1
+      let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+      let sOdd := stepPair deltaOdd false (flipPairCol1 bNext sEvenFalse)
+      decide (deltaEven ≤ dBase) && decide (deltaOdd ≤ dBase) &&
+      ((2 * M) % sEvenFalse.1 == 0) && ((2 * M) % sOdd.1 == 0) &&
+      (evalPairCol1 deltaOdd sOdd dBase == false)
+  | .gmCollision =>
+      let deltaEven := 8 + 2 * s
+      let dBase := 2 * r + 8 + s
+      let sEvenFalse := stepPair deltaEven false st.1
+      let bNext := !(evalPairCol1 deltaEven sEvenFalse dBase)
+      decide (deltaEven ≤ dBase) && ((2 * M) % sEvenFalse.1 == 0) &&
+      st.2 && bNext
+
+theorem sEvenFalse_valid8 (u : Nat → Bool) (s : Nat) (pair : ColPairState)
+    (hPair : ValidPeriodicPair u (6 + 2 * s) pair) :
+    ValidPeriodicPair (zeroTop u (4 + s)) (7 + 2 * s) (stepPair (8 + 2 * s) false pair) := by
+  have hPair0 : ValidPeriodicPair (zeroTop u (4 + s)) (6 + 2 * s) pair := by
+    apply hPair.congr_carrier
+    intro k _hk1 hk2
+    have hNe : k ≠ 4 + s := by omega
+    simp [zeroTop, hNe]
+  have hStep := stepPair_preserves_valid (zeroTop u (4 + s)) (6 + 2 * s) false pair
+    (fun _ => by
+      have hDiv : (6 + 2 * s + 2) / 2 = 4 + s := by omega
+      rw [hDiv]
+      simp [zeroTop])
+    hPair0
+  have hEq1 : 6 + 2 * s + 1 = 7 + 2 * s := by omega
+  have hEq2 : 6 + 2 * s + 2 = 8 + 2 * s := by omega
+  rw [hEq1, hEq2] at hStep
+  exact hStep
+
+theorem even_probe_forces_bNext8 {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a (r + q * M))
+    (pair : ColPairState)
+    (hPair : ValidPeriodicPair (relCarrier a (r + q * M)) (6 + 2 * s) pair)
+    (hBase : 8 + 2 * s ≤ 2 * r + 8 + s)
+    (hDiv : (2 * M) % (stepPair (8 + 2 * s) false pair).1 = 0) :
+    (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false pair) (2 * r + 8 + s)) =
+      relCarrier a (r + q * M) (4 + s) := by
+  have hFalsePair := sEvenFalse_valid8 (relCarrier a (r + q * M)) s pair hPair
+  have hCol1 := hFalsePair.col1_eq (by omega : 7 + 2 * s + 1 = 8 + 2 * s)
+  have hEval := hCol1.eval_at_progression8 s r M q hBase hDiv
+  unfold evalPairCol1
+  rw [← hEval]
+  exact (hSurv.even_probe_forces_bit8 s).symm
+
+theorem advanceStageStatePair8_sound {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a (r + q * M))
+    (st st' : StageState)
+    (hValid : ValidStageState8 (relCarrier a (r + q * M)) s st)
+    (hAdv : advanceStageStatePair8 s M r st = some st') :
+    ValidStageState8 (relCarrier a (r + q * M)) (s + 1) st' := by
+  unfold advanceStageStatePair8 at hAdv
+  dsimp only at hAdv
+  split at hAdv
+  · rename_i hCond1
+    split at hAdv
+    · injection hAdv with hSt'
+      subst hSt'
+      have hSplit1 := bool_and2_eq_true hCond1
+      have hBase : 8 + 2 * s ≤ 2 * r + 8 + s := of_decide_eq_true hSplit1.1
+      have hDiv : (2 * M) % (stepPair (8 + 2 * s) false st.1).1 = 0 := of_decide_eq_true hSplit1.2
+      let bNext := !(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1) (2 * r + 8 + s))
+      have hbNext : bNext = relCarrier a (r + q * M) (4 + s) :=
+        even_probe_forces_bNext8 hSurv st.1 hValid.pair hBase hDiv
+      have hFalsePair := sEvenFalse_valid8 (relCarrier a (r + q * M)) s st.1 hValid.pair
+      have hFlip : ValidPeriodicPair (relCarrier a (r + q * M)) (7 + 2 * s)
+          (flipPairCol1 bNext (stepPair (8 + 2 * s) false st.1)) := by
+        have hEqOdd : 2 * (4 + s) - 1 = 7 + 2 * s := by omega
+        rw [← hEqOdd] at hFalsePair ⊢
+        exact flipPairCol1_valid (relCarrier a (r + q * M)) (4 + s) (by omega) bNext hbNext
+          (stepPair (8 + 2 * s) false st.1) hFalsePair
+      have hNextPair := stepPair_preserves_valid (relCarrier a (r + q * M)) (7 + 2 * s) false
+        (flipPairCol1 bNext (stepPair (8 + 2 * s) false st.1)) (by omega) hFlip
+      have hEq6 : 7 + 2 * s + 1 = 6 + 2 * (s + 1) := by omega
+      have hEq7 : 7 + 2 * s + 2 = 9 + 2 * s := by omega
+      rw [hEq6, hEq7] at hNextPair
+      refine ⟨hNextPair, ?_⟩
+      dsimp only
+      have hIdx : 3 + (s + 1) = 4 + s := by omega
+      rw [hIdx]
+      exact hbNext
+    · contradiction
+  · contradiction
+
+theorem checkTerminalStageStatePair8_sound {a : Nat → Bool} {s M r q : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a (r + q * M))
+    (reason : TerminalReason) (st : StageState)
+    (hValid : ValidStageState8 (relCarrier a (r + q * M)) s st)
+    (hTerm : checkTerminalStageStatePair8 s M r reason st = true) :
+    False := by
+  cases reason with
+  | oddProbe =>
+      unfold checkTerminalStageStatePair8 at hTerm
+      dsimp only at hTerm
+      have hSplit := bool_and5_eq_true _ _ _ _ _ hTerm
+      have hBaseE : 8 + 2 * s ≤ 2 * r + 8 + s := of_decide_eq_true hSplit.1
+      have hBaseO : 9 + 2 * s ≤ 2 * r + 8 + s := of_decide_eq_true hSplit.2.1
+      have hDivE : (2 * M) % (stepPair (8 + 2 * s) false st.1).1 = 0 :=
+        of_decide_eq_true hSplit.2.2.1
+      have hDivO : (2 * M) % (stepPair (9 + 2 * s) false
+          (flipPairCol1 (!(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1)
+            (2 * r + 8 + s))) (stepPair (8 + 2 * s) false st.1))).1 = 0 :=
+        of_decide_eq_true hSplit.2.2.2.1
+      have hEvalFalse : evalPairCol1 (9 + 2 * s)
+          (stepPair (9 + 2 * s) false
+            (flipPairCol1 (!(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1)
+              (2 * r + 8 + s))) (stepPair (8 + 2 * s) false st.1)))
+          (2 * r + 8 + s) = false :=
+        bool_eq_false_of_beq _ hSplit.2.2.2.2
+      have hbNext : (!(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1)
+            (2 * r + 8 + s))) = relCarrier a (r + q * M) (4 + s) :=
+        even_probe_forces_bNext8 hSurv st.1 hValid.pair hBaseE hDivE
+      have hFalsePair := sEvenFalse_valid8 (relCarrier a (r + q * M)) s st.1 hValid.pair
+      have hFlip : ValidPeriodicPair (relCarrier a (r + q * M)) (7 + 2 * s)
+          (flipPairCol1 (!(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1)
+            (2 * r + 8 + s))) (stepPair (8 + 2 * s) false st.1)) := by
+        have hEqOdd : 2 * (4 + s) - 1 = 7 + 2 * s := by omega
+        rw [← hEqOdd] at hFalsePair ⊢
+        exact flipPairCol1_valid (relCarrier a (r + q * M)) (4 + s) (by omega)
+          (!(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1) (2 * r + 8 + s)))
+          hbNext (stepPair (8 + 2 * s) false st.1) hFalsePair
+      have hOddPair := stepPair_preserves_valid (relCarrier a (r + q * M)) (7 + 2 * s) false
+        (flipPairCol1 (!(evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1)
+          (2 * r + 8 + s))) (stepPair (8 + 2 * s) false st.1)) (by omega) hFlip
+      have hEq8 : 7 + 2 * s + 1 = 8 + 2 * s := by omega
+      have hEq9 : 7 + 2 * s + 2 = 9 + 2 * s := by omega
+      rw [hEq8, hEq9] at hOddPair
+      have hCol1 := hOddPair.col1_eq (by omega : 8 + 2 * s + 1 = 9 + 2 * s)
+      have hEval := hCol1.eval_at_progression8 s r M q hBaseO hDivO
+      have hTrue := hSurv.rawWave_odd_probe8 s
+      unfold evalPairCol1 at hEvalFalse
+      rw [hEval, hEvalFalse] at hTrue
+      contradiction
+  | gmCollision =>
+      unfold checkTerminalStageStatePair8 at hTerm
+      dsimp only at hTerm
+      have hSplit := bool_and4_eq_true _ _ _ _ hTerm
+      have hBase : 8 + 2 * s ≤ 2 * r + 8 + s := of_decide_eq_true hSplit.1
+      have hDiv : (2 * M) % (stepPair (8 + 2 * s) false st.1).1 = 0 := of_decide_eq_true hSplit.2.1
+      have hbNext : (!evalPairCol1 (8 + 2 * s) (stepPair (8 + 2 * s) false st.1) (2 * r + 8 + s)) =
+          relCarrier a (r + q * M) (4 + s) :=
+        even_probe_forces_bNext8 hSurv st.1 hValid.pair hBase hDiv
+      have hGM := hSurv.relCarrier_gm8 s
+      rw [← hValid.hPrev, ← hbNext, hSplit.2.2.1, hSplit.2.2.2] at hGM
+      contradiction
+
+def runStagesToLeaf8 (M r : Nat) : Nat → Nat → StageState → Option StageState
+  | 0, _, st => some st
+  | rem + 1, k, st =>
+      match advanceStageStatePair8 k M r st with
+      | some st' => runStagesToLeaf8 M r rem (k + 1) st'
+      | none => none
+
+/-- Branch-specific Δ=8 semantic leaf checker: stages run from `initD8Full b`,
+    so the `u3 = false` and `u3 = true` forests never share a leaf checker. -/
+def checkLeafSemD8 (b : Bool) (s M r : Nat) (reason : TerminalReason) : Bool :=
+  match runStagesToLeaf8 M r s 0 (initD8Full b) with
+  | some st => checkTerminalStageStatePair8 s M r reason st
+  | none => false
+
+theorem runStagesToLeaf8_sound {a : Nat → Bool} {M r q : Nat}
+    (hSurv : Delta8CandidateSurvivesFor a (r + q * M)) :
+    ∀ (rem k : Nat) (st stFinal : StageState),
+      ValidStageState8 (relCarrier a (r + q * M)) k st →
+      runStagesToLeaf8 M r rem k st = some stFinal →
+      ValidStageState8 (relCarrier a (r + q * M)) (k + rem) stFinal
+  | 0, k, st, stFinal, hValid, hRun => by
+      dsimp only [runStagesToLeaf8] at hRun
+      injection hRun with hEq
+      subst hEq
+      have hAdd : k + 0 = k := by omega
+      rw [hAdd]
+      exact hValid
+  | rem + 1, k, st, stFinal, hValid, hRun => by
+      dsimp only [runStagesToLeaf8] at hRun
+      cases hAdv : advanceStageStatePair8 k M r st with
+      | none =>
+          rw [hAdv] at hRun
+          contradiction
+      | some st' =>
+          rw [hAdv] at hRun
+          have hValid' := advanceStageStatePair8_sound hSurv st st' hValid hAdv
+          have ih := runStagesToLeaf8_sound hSurv rem (k + 1) st' stFinal hValid' hRun
+          have hAdd : (k + 1) + rem = k + (rem + 1) := by omega
+          rw [hAdd] at ih
+          exact ih
+
+/-- **Branch Leaf Soundness (`checkLeafSemD8`)**: a leaf accepted by the
+    branch-`b` checker refutes every Δ=8 candidate in its progression whose
+    initial branch bit `u 3` equals `b`. -/
+theorem checkLeafSemD8_sound :
+    ∀ (b : Bool) (s M r : Nat) (reason : TerminalReason),
+      checkLeafSemD8 b s M r reason = true →
+      ∀ q : Nat, ¬ Delta8SliceSurvivesBranch b (r + q * M) := by
+  intro b s M r reason hLeaf q ⟨a, hSurv, hb⟩
+  unfold checkLeafSemD8 at hLeaf
+  cases hRun : runStagesToLeaf8 M r s 0 (initD8Full b) with
+  | none =>
+      rw [hRun] at hLeaf
+      contradiction
+  | some stFinal =>
+      rw [hRun] at hLeaf
+      have hInit : ValidStageState8 (relCarrier a (r + q * M)) 0 (initD8Full b) := by
+        rw [← hb]
+        exact initD8Full_valid hSurv
+      have hFinal0 := runStagesToLeaf8_sound hSurv s 0 (initD8Full b) stFinal hInit hRun
+      have hZeroAdd : 0 + s = s := by omega
+      rw [hZeroAdd] at hFinal0
+      exact checkTerminalStageStatePair8_sound hSurv reason stFinal hFinal0 hLeaf
+
+--GENERATED--
+
+/-- **Unconditional `Δ = 8` Slice Exclusion (standalone framework only)**:
+    case split on the candidate's free bit `u 3`; both branches excluded by
+    their branch-specific mod-32 forests. NOT Problem1. -/
+theorem delta8_slice_complete_exclusion :
+    ∀ n : Nat, ¬ Delta8SliceSurvives n := by
+  intro n ⟨a, hSurv⟩
+  cases hb : relCarrier a n 3 with
+  | false =>
+      exact delta8_branch_F_complete_exclusion n ⟨a, hSurv, hb⟩
+  | true =>
+      exact delta8_branch_T_complete_exclusion n ⟨a, hSurv, hb⟩
+
+theorem delta8_branch_a_complete_exclusion (a : Nat → Bool) (n : Nat) :
+    ¬ Delta8CandidateSurvivesFor a n :=
+  fun hSurv => delta8_slice_complete_exclusion n ⟨a, hSurv⟩
+
+#print axioms ValidPeriodicCol.eval_at_progression8
+#print axioms initD8Full_valid
+#print axioms checkLeafSemD8_sound
+#print axioms delta8_forestF_sem_valid
+#print axioms delta8_forestT_sem_valid
+#print axioms delta8_slice_complete_exclusion
+#print axioms delta8_branch_a_complete_exclusion
+
+end WolframRule30CertificateSoundness

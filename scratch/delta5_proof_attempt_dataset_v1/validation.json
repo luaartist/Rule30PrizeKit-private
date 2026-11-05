@@ -1,0 +1,35 @@
+{
+  "all_observed_candidate_outcomes_true": true,
+  "bounded_node_count_matches_lean_theorem": true,
+  "delta6_status": "not included; requires its own verified semantic-checker connection before a transfer dataset is created",
+  "frozen_split": {
+    "holdout_roots": [
+      6,
+      7
+    ],
+    "record_id_overlap": false,
+    "train_roots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "lean_tree_and_csv_state_multisets_match": true,
+  "local_checker_replay_all_roots": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true
+  },
+  "original_exports_not_used_as_policy_inputs": true,
+  "schema_version": "delta5-proof-attempt-v1",
+  "terminal_leaf_count_matches_lean_comment": true,
+  "untested_alternatives_have_no_assumed_outcome": true
+}

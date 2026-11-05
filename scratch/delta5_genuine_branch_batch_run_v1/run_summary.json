@@ -1,0 +1,25 @@
+{
+  "elapsed_ms": 85937,
+  "export_hashes_after": {
+    "2187forests": "35a0c83992f2bd23f5b4741eff28400f84158b613cd2c6cde206fdfdd6f0e355",
+    "50forests": "00004d6dbc2e62df14cb30099a0116e1f1dbb5c9348b730630af1734ee0fc3d1"
+  },
+  "followup_batch_started": false,
+  "generated_candidates": 20,
+  "holdout_access": false,
+  "parent_states_with_multiple_accepted_actions": 0,
+  "planned_candidates": 20,
+  "run_id": "delta5-genuine-split2-branch-batch-run-v1",
+  "smoke_hash_after": "59f52a7f61ca182f63186258254266f35458e9d9f3ff17ff8783a40fa51510bb",
+  "smoke_hash_before": "59f52a7f61ca182f63186258254266f35458e9d9f3ff17ff8783a40fa51510bb",
+  "source_hash_after": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "source_hash_before": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "status_counts": {
+    "checker_rejected": 15,
+    "timeout": 5
+  },
+  "stopped_for_cap": false,
+  "train_hash_after": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea",
+  "train_hash_before": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea",
+  "training_or_fitting_performed": false
+}

@@ -1,0 +1,470 @@
+{
+  "comparator": [
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.3,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 64.8,
+          "exit": 0,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta5BranchA.json",
+      "control": null,
+      "control_ok": null,
+      "elapsed_s": 64.8,
+      "exit": 0,
+      "expected_reject": false,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 1579.1,
+      "requested_mode": "auto",
+      "tail": "2533:0: 'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2534:0: 'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2535:0: 'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2536:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2537:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2538:0: 'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2539:0: 'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2540:0: 'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2541:0: 'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2543:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2544:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (2 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Rule30DeltaSliceCertificateChecker\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n",
+      "verdict": "COMPARATOR_PASS_UNSANDBOXED"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.8,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 94.8,
+          "exit": 0,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta7BranchA.json",
+      "control": null,
+      "control_ok": null,
+      "elapsed_s": 94.8,
+      "exit": 0,
+      "expected_reject": false,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2089.4,
+      "requested_mode": "auto",
+      "tail": ": [propext]\ninfo: Rule30Delta7SliceCertificateChecker.lean:2543:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:2544:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3400:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3401:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3402:0: 'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3403:0: 'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3404:0: 'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3405:0: 'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3406:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3407:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3408:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (2 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Rule30Delta7SliceCertificateChecker\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n",
+      "verdict": "COMPARATOR_PASS_UNSANDBOXED"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 2.3,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 109.9,
+          "exit": 0,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta8BranchA.json",
+      "control": null,
+      "control_ok": null,
+      "elapsed_s": 109.9,
+      "exit": 0,
+      "expected_reject": false,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2080.9,
+      "requested_mode": "auto",
+      "tail": "an:3405:0: 'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:3406:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:3407:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Delta8PortScratch.lean:3408:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Delta8PortScratch.lean:4610:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression8' depends on axioms: [propext, Quot.sound]\ninfo: Delta8PortScratch.lean:4611:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod32' depends on axioms: [propext, Quot.sound]\ninfo: Delta8PortScratch.lean:4612:0: 'WolframRule30CertificateSoundness.initD8Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:4613:0: 'WolframRule30CertificateSoundness.checkLeafSemD8_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:4614:0: 'WolframRule30CertificateSoundness.checkLeafSemD8Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:4615:0: 'WolframRule30CertificateSoundness.delta8_forestF_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:4616:0: 'WolframRule30CertificateSoundness.delta8_forestT_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:4617:0: 'WolframRule30CertificateSoundness.delta8_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Delta8PortScratch.lean:4618:0: 'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (2 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Delta8PortScratch\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n",
+      "verdict": "COMPARATOR_PASS_UNSANDBOXED"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.3,
+          "exit": 1,
+          "mode": "paranoid"
+        }
+      ],
+      "config": "Delta5BranchA.json",
+      "control": null,
+      "control_ok": null,
+      "elapsed_s": 0.3,
+      "exit": 1,
+      "expected_reject": false,
+      "final_mode": "paranoid",
+      "peak_rss_mb": 186.0,
+      "requested_mode": "paranoid",
+      "tail": "bwrap: Can't mkdir /run/user: Read-only file system\nerror: Child exited with 1\nResolving dependencies\n",
+      "verdict": "SANDBOX_UNAVAILABLE"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "paranoid"
+        }
+      ],
+      "config": "Delta7BranchA.json",
+      "control": null,
+      "control_ok": null,
+      "elapsed_s": 0.1,
+      "exit": 1,
+      "expected_reject": false,
+      "final_mode": "paranoid",
+      "peak_rss_mb": 186.0,
+      "requested_mode": "paranoid",
+      "tail": "bwrap: Can't mkdir /run/user: Read-only file system\nerror: Child exited with 1\nResolving dependencies\n",
+      "verdict": "SANDBOX_UNAVAILABLE"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "paranoid"
+        }
+      ],
+      "config": "Delta8BranchA.json",
+      "control": null,
+      "control_ok": null,
+      "elapsed_s": 0.1,
+      "exit": 1,
+      "expected_reject": false,
+      "final_mode": "paranoid",
+      "peak_rss_mb": 187.2,
+      "requested_mode": "paranoid",
+      "tail": "bwrap: Can't mkdir /run/user: Read-only file system\nerror: Child exited with 1\nResolving dependencies\n",
+      "verdict": "SANDBOX_UNAVAILABLE"
+    }
+  ],
+  "controls": [
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 26.0,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta5BranchA.json",
+      "control": "sorry_solution",
+      "control_ok": true,
+      "elapsed_s": 26.0,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 1576.0,
+      "requested_mode": "auto",
+      "tail": "info: ComparatorChallenges/Delta5BranchAChallenge.lean:987:0: 'WolframRule30CertificateSoundness.residueLift_dyadic_sound' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:988:0: 'WolframRule30CertificateSoundness.reconLeft_cone_locality' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:989:0: 'WolframRule30CertificateSoundness.delta5_branchA_n2_latest_failure_stage4' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:990:0: 'WolframRule30CertificateSoundness.delta5_branchA_n3_latest_failure_stage2' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:991:0: 'WolframRule30CertificateSoundness.delta5_nonBranchA_n0_n1_latest_failure_bounds' depends on axioms: [propext,\n Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:992:0: 'WolframRule30CertificateSoundness.checkTerminalProbeWitness_sound' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:993:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:994:0: 'WolframRule30CertificateSoundness.delta5_forest_node_count_eq_116' does not depend on any axioms\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:995:0: 'WolframRule30CertificateSoundness.delta5_forest_valid' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:996:0: 'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]\nwarning: ComparatorChallenges/Delta5BranchAChallenge.lean:2538:8: declaration uses `sorry`\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [sorryAx]\nBuild completed successfully (2 jobs).\nerror: Illegal axiom detected: 'sorryAx'\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Delta5BranchAChallenge\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 42.6,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta5BranchA.json",
+      "control": "empty_axioms",
+      "control_ok": true,
+      "elapsed_s": 42.6,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 1576.0,
+      "requested_mode": "auto",
+      "tail": "eSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2533:0: 'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2534:0: 'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2535:0: 'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2536:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2537:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2538:0: 'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2539:0: 'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2540:0: 'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2541:0: 'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2543:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30DeltaSliceCertificateChecker.lean:2544:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (2 jobs).\nerror: Illegal axiom detected: 'propext'\nExporting #[WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Rule30DeltaSliceCertificateChecker\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 39.6,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta5BranchA.json",
+      "control": "wrong_theorem",
+      "control_ok": true,
+      "elapsed_s": 39.6,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 1565.6,
+      "requested_mode": "auto",
+      "tail": "AChallenge.lean:996:0: 'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]\nwarning: ComparatorChallenges/Delta5BranchAChallenge.lean:2538:8: declaration uses `sorry`\ninfo: ComparatorChallenges/Delta5BranchAChallenge.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [sorryAx]\nBuild completed successfully (2 jobs).\nPANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant WolframRule30CertificateSoundness.no_such_theorem not found in environment.\nbacktrace:\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9621e05) [0x2ab5b115be05]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9618987) [0x2ab5b1152987]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x2ab5b1152a6b]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(panic spec at LeanExport.dumpConstant+0x279) [0x55ec1093c2c9]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(List.forIn'.loop [arity\u2193] spec at LeanExport.dumpEnv+0x262) [0x55ec10955322]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.dumpEnv [\u03bb]+0x167) [0x55ec10955797]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.dumpEnv [boxed, \u03bb]+0x13) [0x55ec109559f3]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x2ab5b11634d0]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.M.run [arity\u2193]+0x33) [0x55ec1092ddd3]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9616367) [0x2ab5b1150367]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x96169da) [0x2ab5b11509da]\n/lib/x86_64-linux-gnu/libc.so.6(+0x891f5) [0x2ab5b16bd1f5]\n/lib/x86_64-linux-gnu/libc.so.6(+0x10989c) [0x2ab5b173d89c]\nerror: Child exited with 134\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.no_such_theorem, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Delta5BranchAChallenge\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 69.3,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta7BranchA.json",
+      "control": "sorry_solution",
+      "control_ok": true,
+      "elapsed_s": 69.3,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2102.1,
+      "requested_mode": "auto",
+      "tail": "ratorChallenges/Delta7BranchAChallenge.lean:2544:0: 'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2545:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2546:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2547:0: 'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2548:0: 'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2549:0: 'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2550:0: 'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2551:0: 'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2552:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:2553:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nwarning: ComparatorChallenges/Delta7BranchAChallenge.lean:3405:8: declaration uses `sorry`\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:3409:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [sorryAx]\nBuild completed successfully (2 jobs).\nerror: Illegal axiom detected: 'sorryAx'\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Delta7BranchAChallenge\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.2,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 92.4,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta7BranchA.json",
+      "control": "empty_axioms",
+      "control_ok": true,
+      "elapsed_s": 92.4,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2103.3,
+      "requested_mode": "auto",
+      "tail": "ound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]\ninfo: Rule30Delta7SliceCertificateChecker.lean:2543:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:2544:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3400:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3401:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3402:0: 'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3403:0: 'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3404:0: 'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3405:0: 'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3406:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3407:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Rule30Delta7SliceCertificateChecker.lean:3408:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (2 jobs).\nerror: Illegal axiom detected: 'propext'\nExporting #[WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Rule30Delta7SliceCertificateChecker\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 65.6,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta7BranchA.json",
+      "control": "wrong_theorem",
+      "control_ok": true,
+      "elapsed_s": 65.6,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2099.9,
+      "requested_mode": "auto",
+      "tail": "553:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nwarning: ComparatorChallenges/Delta7BranchAChallenge.lean:3405:8: declaration uses `sorry`\ninfo: ComparatorChallenges/Delta7BranchAChallenge.lean:3409:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [sorryAx]\nBuild completed successfully (2 jobs).\nPANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant WolframRule30CertificateSoundness.no_such_theorem not found in environment.\nbacktrace:\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9621e05) [0x2b889f96fe05]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9618987) [0x2b889f966987]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x2b889f966a6b]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(panic spec at LeanExport.dumpConstant+0x279) [0x563e8e8ca2c9]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(List.forIn'.loop [arity\u2193] spec at LeanExport.dumpEnv+0x262) [0x563e8e8e3322]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.dumpEnv [\u03bb]+0x167) [0x563e8e8e3797]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.dumpEnv [boxed, \u03bb]+0x13) [0x563e8e8e39f3]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x2b889f9774d0]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.M.run [arity\u2193]+0x33) [0x563e8e8bbdd3]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9616367) [0x2b889f964367]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x96169da) [0x2b889f9649da]\n/lib/x86_64-linux-gnu/libc.so.6(+0x891f5) [0x2b889fed11f5]\n/lib/x86_64-linux-gnu/libc.so.6(+0x10989c) [0x2b889ff5189c]\nerror: Child exited with 134\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.no_such_theorem, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Delta7BranchAChallenge\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 75.9,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta8BranchA.json",
+      "control": "sorry_solution",
+      "control_ok": true,
+      "elapsed_s": 75.9,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2080.4,
+      "requested_mode": "auto",
+      "tail": "icateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3409:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3410:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3411:0: 'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3412:0: 'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3413:0: 'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3414:0: 'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3415:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3416:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:3417:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nwarning: ComparatorChallenges/Delta8BranchAChallenge.lean:4615:8: declaration uses `sorry`\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:4619:0: 'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [sorryAx]\nBuild completed successfully (2 jobs).\nerror: Illegal axiom detected: 'sorryAx'\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Delta8BranchAChallenge\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 125.2,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta8BranchA.json",
+      "control": "empty_axioms",
+      "control_ok": true,
+      "elapsed_s": 125.2,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2085.3,
+      "requested_mode": "auto",
+      "tail": "Rule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:3405:0: 'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:3406:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:3407:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Delta8PortScratch.lean:3408:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Delta8PortScratch.lean:4610:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression8' depends on axioms: [propext, Quot.sound]\ninfo: Delta8PortScratch.lean:4611:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod32' depends on axioms: [propext, Quot.sound]\ninfo: Delta8PortScratch.lean:4612:0: 'WolframRule30CertificateSoundness.initD8Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:4613:0: 'WolframRule30CertificateSoundness.checkLeafSemD8_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:4614:0: 'WolframRule30CertificateSoundness.checkLeafSemD8Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Delta8PortScratch.lean:4615:0: 'WolframRule30CertificateSoundness.delta8_forestF_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:4616:0: 'WolframRule30CertificateSoundness.delta8_forestT_sem_valid' depends on axioms: [propext]\ninfo: Delta8PortScratch.lean:4617:0: 'WolframRule30CertificateSoundness.delta8_slice_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: Delta8PortScratch.lean:4618:0: 'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nBuild completed successfully (2 jobs).\nerror: Illegal axiom detected: 'propext'\nExporting #[WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Delta8PortScratch\n",
+      "verdict": "COMPARATOR_FAIL"
+    },
+    {
+      "attempts": [
+        {
+          "elapsed_s": 0.1,
+          "exit": 1,
+          "mode": "sandbox"
+        },
+        {
+          "elapsed_s": 65.7,
+          "exit": 1,
+          "mode": "nosandbox"
+        }
+      ],
+      "config": "Delta8BranchA.json",
+      "control": "wrong_theorem",
+      "control_ok": true,
+      "elapsed_s": 65.7,
+      "exit": 1,
+      "expected_reject": true,
+      "final_mode": "nosandbox",
+      "peak_rss_mb": 2067.3,
+      "requested_mode": "auto",
+      "tail": "417:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nwarning: ComparatorChallenges/Delta8BranchAChallenge.lean:4615:8: declaration uses `sorry`\ninfo: ComparatorChallenges/Delta8BranchAChallenge.lean:4619:0: 'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [sorryAx]\nBuild completed successfully (2 jobs).\nPANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant WolframRule30CertificateSoundness.no_such_theorem not found in environment.\nbacktrace:\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9621e05) [0x2afc2626fe05]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9618987) [0x2afc26266987]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(lean_panic_fn_borrowed+0x2b) [0x2afc26266a6b]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(panic spec at LeanExport.dumpConstant+0x279) [0x5621d46072c9]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(List.forIn'.loop [arity\u2193] spec at LeanExport.dumpEnv+0x262) [0x5621d4620322]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.dumpEnv [\u03bb]+0x167) [0x5621d4620797]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.dumpEnv [boxed, \u03bb]+0x13) [0x5621d46209f3]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(<apply/3>+0x970) [0x2afc262774d0]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport(LeanExport.M.run [arity\u2193]+0x33) [0x5621d45f8dd3]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x9616367) [0x2afc26264367]\n/root/.elan/toolchains/leanprover--lean4---v4.35.0/bin/../lib/lean/libleanshared.so(+0x96169da) [0x2afc262649da]\n/lib/x86_64-linux-gnu/libc.so.6(+0x891f5) [0x2afc267d11f5]\n/lib/x86_64-linux-gnu/libc.so.6(+0x10989c) [0x2afc2685189c]\nerror: Child exited with 134\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.no_such_theorem, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.Delta8BranchAChallenge\n",
+      "verdict": "COMPARATOR_FAIL"
+    }
+  ],
+  "inputs": {
+    "ComparatorChallenges/Delta5BranchA.json": "1a2d1e143ac8c158bf62d68787e39910063896789157c1770158e5785add81a5",
+    "ComparatorChallenges/Delta5BranchAChallenge.lean": "f19afdda8810bdc0b5d144a9927a8e02133e7ee1908de02856f2a8e569f1bb0f",
+    "ComparatorChallenges/Delta7BranchA.json": "3e9de5aeff8db566edb7eb3d03cf0a60caee43c1fd101398a485866752a28131",
+    "ComparatorChallenges/Delta7BranchAChallenge.lean": "ad5d0d0ee235cb4edf78883c5d3ddfebbf8ec4e2b126698427bf3c87cfe3257d",
+    "ComparatorChallenges/Delta8BranchA.json": "3b4e11ada08aa53817ffe1f77c4ae86c84062575303360d44028626f360f199c",
+    "ComparatorChallenges/Delta8BranchAChallenge.lean": "45dc0ae73d1ab15e78afe0f6ee0a27996705363891c6844755d3a08a5bde917d",
+    "Delta8PortScratch.lean": "a6af27dea74a197c2a8da8e654036631a1a7be04e21734f8057baf7f653fb925",
+    "Rule30Delta7SliceCertificateChecker.lean": "bb4a6ecaa79be0959775314e58b44738d54664a06ec97009413875f8b8a79014",
+    "Rule30DeltaSliceCertificateChecker.lean": "b4f4e9811801c6a33ec9a2e270593b1278b89cfc6631ad7408bfff20bebc0be1",
+    "lake-manifest.json": "3bf0850c679bdb37f1700febee8be0eb60cdad7aff4b69f43f4a2d21fce0eb41",
+    "lakefile.lean": "a048e74ba0be15e56886e2e0abdcaea200fd9ff06022d744ccfeafb9786f2974",
+    "lean-toolchain": "27e73059e3a4d568450f74e39c2f79676c4f8d41373fff15170690f124e3bacd"
+  },
+  "probe": {
+    "bwrap_userns": {
+      "elapsed_s": 0.0,
+      "exit": 1,
+      "ok": false,
+      "peak_rss_mb": 185.1,
+      "stderr": "bwrap: loopback: Failed RTM_NEWADDR: No such file or directory\n",
+      "stdout": ""
+    },
+    "challenge_configs": [
+      "Delta5BranchA.json",
+      "Delta5BranchAChallenge.lean",
+      "Delta7BranchA.json",
+      "Delta7BranchAChallenge.lean",
+      "Delta8BranchA.json",
+      "Delta8BranchAChallenge.lean"
+    ],
+    "checkers": "cadical clang con-leche con-ron lake ld.lld lean lean4lean leanc leanchecker leanchecker-paranoid leanexport leanir leanmake leantar llvm-ar nanoda_bin ",
+    "comparator_cmd": "Judge a solution against a challenge\n\nUSAGE:\n  lake comparator [--config <FILE>] [--challenge-from-export <FILE>]\n                  [--solution-from-export <FILE>] [--paranoid]\n",
+    "inputs": {
+      "ComparatorChallenges/Delta5BranchA.json": "1a2d1e143ac8c158bf62d68787e39910063896789157c1770158e5785add81a5",
+      "ComparatorChallenges/Delta5BranchAChallenge.lean": "f19afdda8810bdc0b5d144a9927a8e02133e7ee1908de02856f2a8e569f1bb0f",
+      "ComparatorChallenges/Delta7BranchA.json": "3e9de5aeff8db566edb7eb3d03cf0a60caee43c1fd101398a485866752a28131",
+      "ComparatorChallenges/Delta7BranchAChallenge.lean": "ad5d0d0ee235cb4edf78883c5d3ddfebbf8ec4e2b126698427bf3c87cfe3257d",
+      "ComparatorChallenges/Delta8BranchA.json": "3b4e11ada08aa53817ffe1f77c4ae86c84062575303360d44028626f360f199c",
+      "ComparatorChallenges/Delta8BranchAChallenge.lean": "45dc0ae73d1ab15e78afe0f6ee0a27996705363891c6844755d3a08a5bde917d",
+      "Delta8PortScratch.lean": "a6af27dea74a197c2a8da8e654036631a1a7be04e21734f8057baf7f653fb925",
+      "Rule30Delta7SliceCertificateChecker.lean": "bb4a6ecaa79be0959775314e58b44738d54664a06ec97009413875f8b8a79014",
+      "Rule30DeltaSliceCertificateChecker.lean": "b4f4e9811801c6a33ec9a2e270593b1278b89cfc6631ad7408bfff20bebc0be1",
+      "lake-manifest.json": "3bf0850c679bdb37f1700febee8be0eb60cdad7aff4b69f43f4a2d21fce0eb41",
+      "lakefile.lean": "a048e74ba0be15e56886e2e0abdcaea200fd9ff06022d744ccfeafb9786f2974",
+      "lean-toolchain": "27e73059e3a4d568450f74e39c2f79676c4f8d41373fff15170690f124e3bacd"
+    },
+    "versions": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\nLake version 5.0.0-src+eb6cafb (Lean version 4.35.0)\nleanprover/lean4:v4.35.0\n"
+  },
+  "run_id": "20261029T032712Z",
+  "summary": "comparator passes: 3/6 (0 sandboxed). axiom audits clean: 3/3. negative controls all rejected: True. `comparator_run` may be claimed true ONLY for configs with a COMPARATOR_PASS verdict AND controls rejected; UNSANDBOXED passes must be reported as weaker isolation. Prior comparator-style results remain partial evidence and are not relabeled.",
+  "verify": [
+    {
+      "axiom_audit_exit": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_clean": true,
+      "build_exit": 0,
+      "config": "Delta5BranchA.json",
+      "elapsed_s": 5.8,
+      "module": "Rule30DeltaSliceCertificateChecker",
+      "ok": true,
+      "peak_rss_mb": 1091.1,
+      "raw": "'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "theorem": "WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion"
+    },
+    {
+      "axiom_audit_exit": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_clean": true,
+      "build_exit": 0,
+      "config": "Delta7BranchA.json",
+      "elapsed_s": 5.7,
+      "module": "Rule30Delta7SliceCertificateChecker",
+      "ok": true,
+      "peak_rss_mb": 1097.0,
+      "raw": "'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "theorem": "WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion"
+    },
+    {
+      "axiom_audit_exit": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axioms_clean": true,
+      "build_exit": 0,
+      "config": "Delta8BranchA.json",
+      "elapsed_s": 5.5,
+      "module": "Delta8PortScratch",
+      "ok": true,
+      "peak_rss_mb": 1093.7,
+      "raw": "'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "theorem": "WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion"
+    }
+  ]
+}

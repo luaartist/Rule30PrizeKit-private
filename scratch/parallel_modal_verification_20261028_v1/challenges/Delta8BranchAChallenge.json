@@ -1,0 +1,46 @@
+{
+  "challenge_module": "ComparatorChallenges.Delta8BranchAChallenge",
+  "solution_module": "Delta8PortScratch",
+  "theorem_names": [
+    "WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false,
+  "kind": "comparator-style (fresh-process kernel recheck + elaborated statement hash + axiom audit)",
+  "comparator_run": false,
+  "label": "comparator-style, NOT comparator",
+  "source_file": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\scratch\\delta8_lean_port_handoff_20261028_v1\\Delta8PortScratch.lean",
+  "source_sha256": "a6af27dea74a197c2a8da8e654036631a1a7be04e21734f8057baf7f653fb925",
+  "challenge_file": "Delta8BranchAChallenge.lean",
+  "challenge_sha256": "45dc0ae73d1ab15e78afe0f6ee0a27996705363891c6844755d3a08a5bde917d",
+  "statement_text_sha256": "0906a734bf3c52f12879088023c8623eb8ec164d1c73e1800ff8862b304e4784",
+  "statement_text": "theorem delta8_branch_a_complete_exclusion (a : Nat \u2192 Bool) (n : Nat) :\r\n    \u00ac Delta8CandidateSurvivesFor a n",
+  "elaborated_statement_sha256": [
+    "9fc22237fb3238c59599cc4c53c00085e1d9baa83c646b371be5f44da3809731"
+  ],
+  "replay_job_ids": [
+    "LN200-CHECK-D8-R1",
+    "LN200-CHECK-D8-R2",
+    "LN200-CHECK-D8-R3",
+    "LN200-CHECK-D8-R4"
+  ],
+  "audit_job_ids": [
+    "SMOKE-AUDIT-D8",
+    "LN210-AUDIT-D8-R1",
+    "LN210-AUDIT-D8-R2",
+    "LN210-AUDIT-D8-R3",
+    "LN210-AUDIT-D8-R4"
+  ],
+  "gate": "R30-VM-050",
+  "challenge_compile_job_ids": [
+    "LN210-CHAL-D8-R1",
+    "LN210-CHAL-D8-R2",
+    "LN210-CHAL-D8-R3",
+    "LN210-CHAL-D8-R4"
+  ]
+}

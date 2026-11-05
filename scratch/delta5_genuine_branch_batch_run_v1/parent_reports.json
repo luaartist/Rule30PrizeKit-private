@@ -1,0 +1,323 @@
+[
+  {
+    "accepted_candidate_ids": [],
+    "bounded_search_summary": "bounded_search_found_no_accepted_continuation",
+    "candidate_generation_work": {
+      "executed": 3,
+      "fixed_pairs": [
+        [
+          "oddProbe",
+          "oddProbe"
+        ],
+        [
+          "oddProbe",
+          "gmCollision"
+        ],
+        [
+          "gmCollision",
+          "gmCollision"
+        ]
+      ],
+      "planned": 3
+    },
+    "canonical_cost": {
+      "leaf_count": 2,
+      "max_stage": 1,
+      "node_count": 3
+    },
+    "cost_difference_vs_canonical": {
+      "alternative_cost": {
+        "leaf_count": 2,
+        "max_stage": 1,
+        "node_count": 3
+      },
+      "delta_leaves": 0,
+      "delta_max_stage": 0,
+      "delta_nodes": 0
+    },
+    "newly_shorter_accepted_candidate_ids": [],
+    "parent": {
+      "modulus": 8,
+      "residue": 3,
+      "stage": 0
+    },
+    "parent_record_id": "delta5_r3_s0_M8_n3",
+    "semantic_status_counts": {
+      "timeout": 3
+    },
+    "ties_among_proposed_three_node_candidates": {
+      "accepted_count": 0,
+      "all_accepted_same_size": false,
+      "note": "All proposed candidates are 3-node/2-leaf stage-(s+1) constructions; multiple accepted candidates are size ties, not a preference."
+    }
+  },
+  {
+    "accepted_candidate_ids": [],
+    "bounded_search_summary": "bounded_search_found_no_accepted_continuation",
+    "candidate_generation_work": {
+      "executed": 3,
+      "fixed_pairs": [
+        [
+          "oddProbe",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "gmCollision"
+        ]
+      ],
+      "planned": 3
+    },
+    "canonical_cost": {
+      "leaf_count": 2,
+      "max_stage": 4,
+      "node_count": 3
+    },
+    "cost_difference_vs_canonical": {
+      "alternative_cost": {
+        "leaf_count": 2,
+        "max_stage": 4,
+        "node_count": 3
+      },
+      "delta_leaves": 0,
+      "delta_max_stage": 0,
+      "delta_nodes": 0
+    },
+    "newly_shorter_accepted_candidate_ids": [],
+    "parent": {
+      "modulus": 64,
+      "residue": 57,
+      "stage": 3
+    },
+    "parent_record_id": "delta5_r1_s3_M64_n57",
+    "semantic_status_counts": {
+      "checker_rejected": 1,
+      "timeout": 2
+    },
+    "ties_among_proposed_three_node_candidates": {
+      "accepted_count": 0,
+      "all_accepted_same_size": false,
+      "note": "All proposed candidates are 3-node/2-leaf stage-(s+1) constructions; multiple accepted candidates are size ties, not a preference."
+    }
+  },
+  {
+    "accepted_candidate_ids": [],
+    "bounded_search_summary": "bounded_search_found_no_accepted_continuation",
+    "candidate_generation_work": {
+      "executed": 4,
+      "fixed_pairs": [
+        [
+          "oddProbe",
+          "oddProbe"
+        ],
+        [
+          "oddProbe",
+          "gmCollision"
+        ],
+        [
+          "gmCollision",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "gmCollision"
+        ]
+      ],
+      "planned": 4
+    },
+    "canonical_cost": {
+      "leaf_count": 3,
+      "max_stage": 5,
+      "node_count": 5
+    },
+    "cost_difference_vs_canonical": {
+      "alternative_cost": {
+        "leaf_count": 2,
+        "max_stage": 4,
+        "node_count": 3
+      },
+      "delta_leaves": -1,
+      "delta_max_stage": -1,
+      "delta_nodes": -2
+    },
+    "newly_shorter_accepted_candidate_ids": [],
+    "parent": {
+      "modulus": 64,
+      "residue": 34,
+      "stage": 3
+    },
+    "parent_record_id": "delta5_r2_s3_M64_n34",
+    "semantic_status_counts": {
+      "checker_rejected": 4
+    },
+    "ties_among_proposed_three_node_candidates": {
+      "accepted_count": 0,
+      "all_accepted_same_size": false,
+      "note": "All proposed candidates are 3-node/2-leaf stage-(s+1) constructions; multiple accepted candidates are size ties, not a preference."
+    }
+  },
+  {
+    "accepted_candidate_ids": [],
+    "bounded_search_summary": "bounded_search_found_no_accepted_continuation",
+    "candidate_generation_work": {
+      "executed": 3,
+      "fixed_pairs": [
+        [
+          "oddProbe",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "gmCollision"
+        ]
+      ],
+      "planned": 3
+    },
+    "canonical_cost": {
+      "leaf_count": 2,
+      "max_stage": 4,
+      "node_count": 3
+    },
+    "cost_difference_vs_canonical": {
+      "alternative_cost": {
+        "leaf_count": 2,
+        "max_stage": 4,
+        "node_count": 3
+      },
+      "delta_leaves": 0,
+      "delta_max_stage": 0,
+      "delta_nodes": 0
+    },
+    "newly_shorter_accepted_candidate_ids": [],
+    "parent": {
+      "modulus": 64,
+      "residue": 53,
+      "stage": 3
+    },
+    "parent_record_id": "delta5_r5_s3_M64_n53",
+    "semantic_status_counts": {
+      "checker_rejected": 3
+    },
+    "ties_among_proposed_three_node_candidates": {
+      "accepted_count": 0,
+      "all_accepted_same_size": false,
+      "note": "All proposed candidates are 3-node/2-leaf stage-(s+1) constructions; multiple accepted candidates are size ties, not a preference."
+    }
+  },
+  {
+    "accepted_candidate_ids": [],
+    "bounded_search_summary": "bounded_search_found_no_accepted_continuation",
+    "candidate_generation_work": {
+      "executed": 4,
+      "fixed_pairs": [
+        [
+          "oddProbe",
+          "oddProbe"
+        ],
+        [
+          "oddProbe",
+          "gmCollision"
+        ],
+        [
+          "gmCollision",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "gmCollision"
+        ]
+      ],
+      "planned": 4
+    },
+    "canonical_cost": {
+      "leaf_count": 3,
+      "max_stage": 8,
+      "node_count": 6
+    },
+    "cost_difference_vs_canonical": {
+      "alternative_cost": {
+        "leaf_count": 2,
+        "max_stage": 6,
+        "node_count": 3
+      },
+      "delta_leaves": -1,
+      "delta_max_stage": -2,
+      "delta_nodes": -3
+    },
+    "newly_shorter_accepted_candidate_ids": [],
+    "parent": {
+      "modulus": 256,
+      "residue": 194,
+      "stage": 5
+    },
+    "parent_record_id": "delta5_r2_s5_M256_n194",
+    "semantic_status_counts": {
+      "checker_rejected": 4
+    },
+    "ties_among_proposed_three_node_candidates": {
+      "accepted_count": 0,
+      "all_accepted_same_size": false,
+      "note": "All proposed candidates are 3-node/2-leaf stage-(s+1) constructions; multiple accepted candidates are size ties, not a preference."
+    }
+  },
+  {
+    "accepted_candidate_ids": [],
+    "bounded_search_summary": "bounded_search_found_no_accepted_continuation",
+    "candidate_generation_work": {
+      "executed": 3,
+      "fixed_pairs": [
+        [
+          "oddProbe",
+          "gmCollision"
+        ],
+        [
+          "gmCollision",
+          "oddProbe"
+        ],
+        [
+          "gmCollision",
+          "gmCollision"
+        ]
+      ],
+      "planned": 3
+    },
+    "canonical_cost": {
+      "leaf_count": 2,
+      "max_stage": 6,
+      "node_count": 3
+    },
+    "cost_difference_vs_canonical": {
+      "alternative_cost": {
+        "leaf_count": 2,
+        "max_stage": 6,
+        "node_count": 3
+      },
+      "delta_leaves": 0,
+      "delta_max_stage": 0,
+      "delta_nodes": 0
+    },
+    "newly_shorter_accepted_candidate_ids": [],
+    "parent": {
+      "modulus": 256,
+      "residue": 213,
+      "stage": 5
+    },
+    "parent_record_id": "delta5_r5_s5_M256_n213",
+    "semantic_status_counts": {
+      "checker_rejected": 3
+    },
+    "ties_among_proposed_three_node_candidates": {
+      "accepted_count": 0,
+      "all_accepted_same_size": false,
+      "note": "All proposed candidates are 3-node/2-leaf stage-(s+1) constructions; multiple accepted candidates are size ties, not a preference."
+    }
+  }
+]

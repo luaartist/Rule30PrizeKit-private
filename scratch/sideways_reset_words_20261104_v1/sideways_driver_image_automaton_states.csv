@@ -1,0 +1,13 @@
+mask,shortest_driver_word,possible_pair_states,full_reset,forces_final_black
+15,,00;01;10;11,False,False
+11,0,00;01;11,False,False
+7,1,00;01;10,False,False
+9,00,00;11,False,False
+6,01,01;10,False,False
+10,010,01;11,False,True
+5,011,00;10,False,False
+8,0100,11,True,True
+4,0101,10,True,False
+3,0110,00;01,False,False
+2,01010,01,True,True
+1,01011,00,True,False

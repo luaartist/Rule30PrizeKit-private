@@ -1,0 +1,57 @@
+{
+	"schema":"qutrit-telescopic-clock-formula-audit-v1",
+	"engine":{
+		"version":"14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)",
+		"system":"Microsoft Windows (64-bit)"
+	},
+	"source_folder":"QutritTelescopicAtomicClock",
+	"audit_completed":true,
+	"checks":{
+		"balanced_qutrit_normalized":true,
+		"real_nonzero_qutrit_symbolic_norm":true,
+		"zero_amplitude_is_singular":true,
+		"all_frequency_step_ratios_exceed_one":true,
+		"frequency_sequence_strictly_increases":true,
+		"marked_points_are_not_scale_drops":true,
+		"reported_marker_orders_do_not_match_formula":true,
+		"fractional_redshift_independent_of_clock_frequency":true,
+		"frequency_multiplication_alone_does_not_define_uncertainty":true
+	},
+	"computed":{
+		"markers":[
+			100,
+			316,
+			632,
+			1000
+		],
+		"marker_log10_frequency":[
+			44.053762466305116567,
+			130.39933787243140560,
+			283.92404360558868332,
+			496.11932308885071206
+		],
+		"marker_floor_orders":[
+			44,
+			130,
+			283,
+			496
+		],
+		"claimed_orders_from_results_section":[
+			12,
+			14,
+			16,
+			18
+		],
+		"minimum_step_ratio":1.5045,
+		"maximum_step_ratio":6,
+		"final_log10_frequency":496.11932308885071206
+	},
+	"findings":{
+		"implemented_qutrit_math":"The normalized three-component vector is unit norm for nonzero amplitudes; the all-zero input is singular.",
+		"telescopic_recurrence":"Every implemented multiplier is greater than one, so the sequence has no frequency drop. Indices 100,316,632,1000 are labels only.",
+		"reported_orders":"The formula's computed orders differ from the 10^12,10^14,10^16,>10^18 narrative values.",
+		"metrology_boundary":"Multiplying a numerical frequency does not by itself realize a clock transition or improve fractional uncertainty. A physical oscillator, comparison protocol, noise model, and uncertainty budget are absent.",
+		"earth_time_role":"The exact caesium frequency can anchor the SI second definition. The speculative telescopic multiplier is not used to define Earth civil or orbital time."
+	},
+	"claim_boundary":"This audit checks the supplied formulas. It does not validate the proposed device or its physical precision claims."
+}

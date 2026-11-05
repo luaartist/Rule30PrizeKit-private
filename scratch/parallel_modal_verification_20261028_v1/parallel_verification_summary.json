@@ -1,0 +1,775 @@
+{
+  "task": "AGENTX_TASK_TO_AGENT006_PARALLEL_MODAL_VERIFICATION_20261028_214452",
+  "solver": "AGENT006 (Claude Code Terminal), Modal app rule30-lean-verify + local Wolfram Engine",
+  "honesty_label": "Lane B is comparator-style; the real comparator/lean4export did NOT run.",
+  "job_count": 291,
+  "jobs_ok": 287,
+  "total_job_elapsed_s": 2615.5,
+  "max_job_elapsed_s": 437.0,
+  "builds": [
+    {
+      "job_id": "BUILD-D5",
+      "ok": true,
+      "source_sha256": "b4f4e9811801c6a33ec9a2e270593b1278b89cfc6631ad7408bfff20bebc0be1"
+    },
+    {
+      "job_id": "BUILD-D7",
+      "ok": true,
+      "source_sha256": "bb4a6ecaa79be0959775314e58b44738d54664a06ec97009413875f8b8a79014"
+    },
+    {
+      "job_id": "BUILD-D8",
+      "ok": true,
+      "source_sha256": "a6af27dea74a197c2a8da8e654036631a1a7be04e21734f8057baf7f653fb925"
+    }
+  ],
+  "source_anchor_match": {
+    "D5": true,
+    "D7": true,
+    "D8": true
+  },
+  "lane_verdicts": {
+    "R30-LN-200 (Lane A: parallel lean_check + per-tree checks)": "PASS: 12/12 full compiles exit 0 across D5/D7/D8 x4 reps; stdout hash-stable per file: {'Rule30DeltaSliceCertificateChecker.lean': True, 'Rule30Delta7SliceCertificateChecker.lean': True, 'Delta8PortScratch.lean': True}; per-tree semantic checks true: 105/105",
+    "R30-LN-210 (Lane B: comparator-STYLE replay pack)": "PASS (comparator-style): real comparator did NOT run; fresh-process kernel recheck + elaborated statement hash + axiom audit for 3 theorems x4 reps; axioms within permitted set: {'D5': True, 'D7': True, 'D8': True}; challenge compiles (sorry by design): Delta5BranchAChallenge.lean: exit 0 (2/2 reps); Delta7BranchAChallenge.lean: exit 0 (2/4 reps); Delta8BranchAChallenge.lean: exit 0 (2/4 reps). NOTE: D7/D8 reps R1/R2 failed on a CRLF double-CR write artifact in the challenge copies (source files untouched); fixed by byte-exact write and re-run as R3/R4.",
+    "R30-LN-200/070 (per-leaf Delta=8 semantic checks)": "PASS: checkLeafSemD8Lift true for 130/130 terminal leaves",
+    "R30-LN-220 (Lane C: Wolfram anchor spot-check)": "PASS: Delta=7 rows hash matches handoff anchor (True); Delta=8 rows byte-identical anchor re-confirmed (True)",
+    "R30-LN-230 (Lane D: Delta=9/10/11 outlines, no Lean ports)": "Delta=9: rows_present, rows=485, stage0M=32; Delta=10: rows_present, rows=373, stage0M=32; Delta=11: rows_present, rows=1367, stage0M=64",
+    "R30-VM-060 (Lane E: statement/intention audit sheets)": "DRAFT sheets written for Delta=5/7/8 in audit_sheets/; awaiting AGENTX/user reviewer sign-off (gate stays PARTIAL until signed)",
+    "Hash lane (duplicate artifact hashing)": "per-target file hash consistent across independent jobs: {'Rule30DeltaSliceCertificateChecker.lean': True, 'Rule30Delta7SliceCertificateChecker.lean': True, 'Delta8PortScratch.lean': True, 'challenges/Delta5BranchAChallenge.lean': True, 'challenges/Delta7BranchAChallenge.lean': True, 'challenges/Delta8BranchAChallenge.lean': True, 'build/Rule30DeltaSliceCertificateChecker.olean': True, 'build/Rule30Delta7SliceCertificateChecker.olean': True, 'build/Delta8PortScratch.olean': True}"
+  },
+  "lane_c_hashes": {
+    "delta7_rows_sha256": "82152b0bfd6de689e9435f780bae7a09be21d1d2d59aa2b53dc67856d71ad944",
+    "delta7_rows_anchor": "82152b0bfd6de689e9435f780bae7a09be21d1d2d59aa2b53dc67856d71ad944",
+    "delta8_rows_sha256": "7e59c4d0a1c4021f27a40deae36f4da09741fcebdb3862f62d9c0b47d171c228",
+    "delta8_rows_anchor": "7e59c4d0a1c4021f27a40deae36f4da09741fcebdb3862f62d9c0b47d171c228",
+    "delta7_match": true,
+    "delta8_match": true
+  },
+  "outlines": {
+    "delta9": {
+      "delta": 9,
+      "csv": "delta9_bfs_rows.csv",
+      "status": "rows_present",
+      "closed_stage_final": {
+        "closed_stage": "11",
+        "final_d0": "31",
+        "final_d1": "32",
+        "rows_reported": 485
+      },
+      "total_rows_nodes_est": 485,
+      "stage0_modulus": 32,
+      "stage0_rows": 96,
+      "branch_split_rows": {
+        "0": 274,
+        "1": 211
+      },
+      "branch_split_stage0": {
+        "0": 65,
+        "1": 31
+      },
+      "terminal_rows": 281,
+      "terminal_status_counts": {
+        "eliminated_odd_probe": 234,
+        "eliminated_GM_collision": 47
+      },
+      "unique_terminal_keys": 232,
+      "cross_branch_duplicate_keys": [
+        [
+          0,
+          32,
+          2
+        ],
+        [
+          0,
+          32,
+          3
+        ],
+        [
+          0,
+          32,
+          4
+        ],
+        [
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          32,
+          11
+        ],
+        [
+          0,
+          32,
+          12
+        ],
+        [
+          0,
+          32,
+          14
+        ],
+        [
+          0,
+          32,
+          15
+        ],
+        [
+          0,
+          32,
+          16
+        ],
+        [
+          0,
+          32,
+          19
+        ],
+        [
+          0,
+          32,
+          20
+        ],
+        [
+          0,
+          32,
+          21
+        ],
+        [
+          0,
+          32,
+          25
+        ],
+        [
+          0,
+          32,
+          30
+        ],
+        [
+          1,
+          64,
+          23
+        ],
+        [
+          1,
+          64,
+          32
+        ],
+        [
+          1,
+          64,
+          55
+        ],
+        [
+          1,
+          64,
+          58
+        ],
+        [
+          2,
+          128,
+          41
+        ]
+      ],
+      "max_stage": 11,
+      "max_modulus": 32768,
+      "estimated_forest_nodes_total": 485,
+      "estimated_forest_nodes_by_branch": {
+        "0": 274,
+        "1": 211
+      },
+      "note": "Outline only (R30-LN-230 in this task). No Lean port started. Gate for any future port: R30-VM-030 + R30-VM-040 + count reconciliation."
+    },
+    "delta10": {
+      "delta": 10,
+      "csv": "delta10_bfs_rows.csv",
+      "status": "rows_present",
+      "closed_stage_final": {
+        "closed_stage": "8",
+        "final_d0": "26",
+        "final_d1": "27",
+        "rows_reported": 373
+      },
+      "total_rows_nodes_est": 373,
+      "stage0_modulus": 32,
+      "stage0_rows": 96,
+      "branch_split_rows": {
+        "1": 159,
+        "0": 214
+      },
+      "branch_split_stage0": {
+        "1": 39,
+        "0": 57
+      },
+      "terminal_rows": 239,
+      "terminal_status_counts": {
+        "eliminated_odd_probe": 164,
+        "eliminated_GM_collision": 75
+      },
+      "unique_terminal_keys": 182,
+      "cross_branch_duplicate_keys": [
+        [
+          0,
+          32,
+          1
+        ],
+        [
+          0,
+          32,
+          2
+        ],
+        [
+          0,
+          32,
+          3
+        ],
+        [
+          0,
+          32,
+          4
+        ],
+        [
+          0,
+          32,
+          5
+        ],
+        [
+          0,
+          32,
+          6
+        ],
+        [
+          0,
+          32,
+          7
+        ],
+        [
+          0,
+          32,
+          8
+        ],
+        [
+          0,
+          32,
+          9
+        ],
+        [
+          0,
+          32,
+          10
+        ],
+        [
+          0,
+          32,
+          13
+        ],
+        [
+          0,
+          32,
+          14
+        ],
+        [
+          0,
+          32,
+          17
+        ],
+        [
+          0,
+          32,
+          18
+        ],
+        [
+          0,
+          32,
+          20
+        ],
+        [
+          0,
+          32,
+          21
+        ],
+        [
+          0,
+          32,
+          22
+        ],
+        [
+          0,
+          32,
+          23
+        ],
+        [
+          0,
+          32,
+          26
+        ],
+        [
+          0,
+          32,
+          27
+        ],
+        [
+          0,
+          32,
+          29
+        ],
+        [
+          0,
+          32,
+          30
+        ],
+        [
+          0,
+          32,
+          31
+        ],
+        [
+          1,
+          128,
+          25
+        ],
+        [
+          1,
+          128,
+          56
+        ],
+        [
+          1,
+          128,
+          64
+        ],
+        [
+          1,
+          128,
+          88
+        ],
+        [
+          1,
+          128,
+          96
+        ],
+        [
+          1,
+          128,
+          121
+        ],
+        [
+          4,
+          512,
+          335
+        ]
+      ],
+      "max_stage": 8,
+      "max_modulus": 2048,
+      "estimated_forest_nodes_total": 373,
+      "estimated_forest_nodes_by_branch": {
+        "1": 159,
+        "0": 214
+      },
+      "note": "Outline only (R30-LN-230 in this task). No Lean port started. Gate for any future port: R30-VM-030 + R30-VM-040 + count reconciliation."
+    },
+    "delta11": {
+      "delta": 11,
+      "csv": "delta11_bfs_rows.csv",
+      "status": "rows_present",
+      "closed_stage_final": {
+        "closed_stage": "13",
+        "final_d0": "37",
+        "final_d1": "38",
+        "rows_reported": 1367
+      },
+      "total_rows_nodes_est": 1367,
+      "stage0_modulus": 64,
+      "stage0_rows": 320,
+      "branch_split_rows": {
+        "0": 760,
+        "1": 607
+      },
+      "branch_split_stage0": {
+        "0": 176,
+        "1": 144
+      },
+      "terminal_rows": 806,
+      "terminal_status_counts": {
+        "eliminated_odd_probe": 666,
+        "eliminated_GM_collision": 140
+      },
+      "unique_terminal_keys": 599,
+      "cross_branch_duplicate_keys": [
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          0,
+          64,
+          1
+        ],
+        [
+          0,
+          64,
+          2
+        ],
+        [
+          0,
+          64,
+          4
+        ],
+        [
+          0,
+          64,
+          5
+        ],
+        [
+          0,
+          64,
+          6
+        ],
+        [
+          0,
+          64,
+          8
+        ],
+        [
+          0,
+          64,
+          9
+        ],
+        [
+          0,
+          64,
+          10
+        ],
+        [
+          0,
+          64,
+          11
+        ],
+        [
+          0,
+          64,
+          12
+        ],
+        [
+          0,
+          64,
+          13
+        ],
+        [
+          0,
+          64,
+          14
+        ],
+        [
+          0,
+          64,
+          15
+        ],
+        [
+          0,
+          64,
+          16
+        ],
+        [
+          0,
+          64,
+          17
+        ],
+        [
+          0,
+          64,
+          19
+        ],
+        [
+          0,
+          64,
+          20
+        ],
+        [
+          0,
+          64,
+          21
+        ],
+        [
+          0,
+          64,
+          22
+        ],
+        [
+          0,
+          64,
+          23
+        ],
+        [
+          0,
+          64,
+          24
+        ],
+        [
+          0,
+          64,
+          25
+        ],
+        [
+          0,
+          64,
+          32
+        ],
+        [
+          0,
+          64,
+          36
+        ],
+        [
+          0,
+          64,
+          37
+        ],
+        [
+          0,
+          64,
+          39
+        ],
+        [
+          0,
+          64,
+          41
+        ],
+        [
+          0,
+          64,
+          42
+        ],
+        [
+          0,
+          64,
+          43
+        ],
+        [
+          0,
+          64,
+          45
+        ],
+        [
+          0,
+          64,
+          46
+        ],
+        [
+          0,
+          64,
+          47
+        ],
+        [
+          0,
+          64,
+          48
+        ],
+        [
+          0,
+          64,
+          49
+        ],
+        [
+          0,
+          64,
+          51
+        ],
+        [
+          0,
+          64,
+          52
+        ],
+        [
+          0,
+          64,
+          53
+        ],
+        [
+          0,
+          64,
+          54
+        ],
+        [
+          0,
+          64,
+          56
+        ],
+        [
+          0,
+          64,
+          57
+        ],
+        [
+          0,
+          64,
+          61
+        ],
+        [
+          1,
+          128,
+          0
+        ],
+        [
+          1,
+          128,
+          3
+        ],
+        [
+          1,
+          128,
+          16
+        ],
+        [
+          1,
+          128,
+          21
+        ],
+        [
+          1,
+          128,
+          25
+        ],
+        [
+          1,
+          128,
+          29
+        ],
+        [
+          1,
+          128,
+          30
+        ],
+        [
+          1,
+          128,
+          31
+        ],
+        [
+          1,
+          128,
+          32
+        ],
+        [
+          1,
+          128,
+          33
+        ],
+        [
+          1,
+          128,
+          34
+        ],
+        [
+          1,
+          128,
+          40
+        ],
+        [
+          1,
+          128,
+          44
+        ],
+        [
+          1,
+          128,
+          53
+        ],
+        [
+          1,
+          128,
+          67
+        ],
+        [
+          1,
+          128,
+          71
+        ],
+        [
+          1,
+          128,
+          78
+        ],
+        [
+          1,
+          128,
+          82
+        ],
+        [
+          1,
+          128,
+          98
+        ],
+        [
+          1,
+          128,
+          99
+        ],
+        [
+          1,
+          128,
+          108
+        ],
+        [
+          1,
+          128,
+          111
+        ],
+        [
+          1,
+          128,
+          113
+        ],
+        [
+          1,
+          128,
+          114
+        ],
+        [
+          1,
+          128,
+          115
+        ],
+        [
+          1,
+          128,
+          117
+        ],
+        [
+          2,
+          128,
+          7
+        ],
+        [
+          2,
+          128,
+          59
+        ],
+        [
+          3,
+          512,
+          223
+        ],
+        [
+          3,
+          512,
+          349
+        ],
+        [
+          3,
+          512,
+          479
+        ]
+      ],
+      "max_stage": 13,
+      "max_modulus": 262144,
+      "estimated_forest_nodes_total": 1367,
+      "estimated_forest_nodes_by_branch": {
+        "0": 760,
+        "1": 607
+      },
+      "note": "Outline only (R30-LN-230 in this task). No Lean port started. Gate for any future port: R30-VM-030 + R30-VM-040 + count reconciliation."
+    }
+  },
+  "claim_boundary": "Standalone slice exclusions only. No Problem1/Problem2 claim. Delta=8 NOT promoted in this task. No root edit, no commit, no push."
+}

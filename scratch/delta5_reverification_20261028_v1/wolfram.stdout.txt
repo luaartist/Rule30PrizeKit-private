@@ -1,0 +1,31 @@
+Wolfram Language Version: 14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)
+
+=== Running Wolfram Language Regression Fixtures ===
+[PASS] Fixture A: Exact agreement between direct reconLeft, raw unwrapped W_delta(d), and canonical W_delta(d) across n in {2,3,5,7}.
+[PASS] Fixture B: Raw unwrapped initial odd probe W_5(2n+5) == 1 for n in {7 (d=19), 198 (d=401), 1222 (d=2449)}.
+[PASS] Fixture C: Raw unwrapped Stage-9 wave pairs match all 8 lifts mod 4096 for families 7 and 198.
+[PASS] Fixture D: Raw unwrapped terminal eliminations at stages 11, 12, 13 & unwrapped two-depth state returns verified.
+
+=== Running Full Wolfram Language BFS Certificate for Delta = 5 (Stages 0..13) ===
+[PASS] Delta = 5 completely closed at stage s = 13 (delta = 31, 32). Exported 116 rows.
+
+=== Running Fixture E: Independent Unwrapped 6-Point Audit of Exported Delta = 5 Certificate ===
+  [PASS] Criterion 1: Initial carrier prefix (u_1=1, u_2=0) and full mod-8 initial partition (0..7 mod 8) present at Stage 0.
+  [PASS] Criterion 2 & 6: Complete residue lifts verified at every stage 0..13; zero survivors remain at Stage 13.
+  [PASS] Criterion 3 & 4: All 116 certificate rows passed RAW UNWRAPPED two-depth state returns and unwrapped probe/GM checks.
+  [PASS] Criterion 5A (Branch A n in {2, 3}, 8 valid 6-bit prefixes beginning 10):
+         - n = 2 (M = 9):  8/8 prefixes fail within j <= 4; latest first failure = Stage 4 (tail-free within u_1..u_6).
+         - n = 3 (M = 11): 8/8 prefixes fail within j <= 2; latest first failure = Stage 2 (tail-free within u_1..u_4).
+  [PASS] Criterion 5B (Separate non-Branch-A boundary cases n in {0, 1} outside n >= 2):
+         - n = 0 (M = 5):  8/8 prefixes fail at j = 0; latest first failure = Stage 0 (tail-free within u_1..u_2).
+         - n = 1 (M = 7):  Excluded from Branch A (m = 1 < 2 leading zeros; prefixes 101000 and 101010 survive j <= 4 and require stage 5 / u_7).
+
+=== Verifying Two-Depth State-Return Closure Table for Delta = 5..11 in Wolfram Language ===
+  Delta = 5 -> closed at stage s = 13 (final anti-diagonals delta = 31, 32)
+  Delta = 6 -> closed at stage s = 2 (final anti-diagonals delta = 10, 11)
+  Delta = 7 -> closed at stage s = 12 (final anti-diagonals delta = 31, 32)
+  Delta = 8 -> closed at stage s = 9 (final anti-diagonals delta = 26, 27)
+  Delta = 9 -> closed at stage s = 11 (final anti-diagonals delta = 31, 32)
+  Delta = 10 -> closed at stage s = 8 (final anti-diagonals delta = 26, 27)
+  Delta = 11 -> closed at stage s = 13 (final anti-diagonals delta = 37, 38)
+[PASS] Exported Wolfram Language summary certificate to certificates/delta5_to_11_closure_summary_wl.csv.

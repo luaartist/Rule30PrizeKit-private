@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "model_path": "C:\\Users\\walla\\source\\repos\\springboard\\models\\grok_400_trees.py",
+    "model_sha256_of_raw_bytes": "1cded468a66e2f358dd1b9378e68932ebd11f6f5ffc1bea8bd1c6e41f1a97791",
+    "model_sha256_note": "raw bytes; LF-normalised hash differs on Windows, see FOREST_RESULTS",
+    "initial_condition": "single seed, cell(0,c)=1 iff c==0",
+    "boundary": "outside cone = 0",
+    "row_indices": [
+      0,
+      1200
+    ],
+    "window": "c = -49..+50, 100 cells, centre column at index 49",
+    "feature_order": "features[k] = cell(t, -49+k), increasing c",
+    "encoding": "raw 0/1 minus 0.5 -> {-0.5,+0.5}",
+    "n_shuffles": 100,
+    "shuffle_seed_root": 20261105,
+    "seed_per_row": "random.Random(SEED_ROOT + t)",
+    "duplicates_retained": true,
+    "python": "3.11.5"
+  },
+  "sanity": {
+    "zero_input_repeated_identical": true,
+    "identity_permutation_ok": true,
+    "zero_variance_rows": 0,
+    "duplicate_shuffle_instances": 35
+  },
+  "ensemble": {
+    "abs_diff_mean": 0.07637178773637536,
+    "abs_diff_max": 0.2852854268000009,
+    "signed_diff_mean": 0.028131372779250163,
+    "signed_diff_min": -0.2841461527250002,
+    "signed_diff_max": 0.2852854268000009,
+    "rank_mean": 59.123333333333335,
+    "rank_min": 0,
+    "rank_max": 100,
+    "rows_in_5pct_tails": 105
+  },
+  "leaf": {
+    "leaf_change_frac_mean": 361.3810833333333,
+    "leaf_change_frac_max": 384.19,
+    "hidden_by_equal_value_mean": 0.29746666666666666,
+    "tvd_mean": 0.38775520833333377,
+    "tvd_median": 0.4038166666666668,
+    "tvd_max": 0.4961916666666686,
+    "occupied_orig_mean": 82.775,
+    "occupied_shuf_mean": 238.4775
+  },
+  "zero_input": {
+    "ensemble": 1.4407499375000001,
+    "signature_distinct": 103
+  },
+  "all_one_input": {
+    "ensemble": 1.1741424725000011,
+    "signature_distinct": 348
+  },
+  "runtime_seconds": 352.70922899246216
+}

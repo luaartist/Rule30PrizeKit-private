@@ -1,0 +1,98 @@
+{
+	"wolfram_version":"14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)",
+	"source_model":"dali crosstrucutring-original.nb: 4D tesseract, XY\/ZW rotations, linear 4D-to-3D projection",
+	"projection_matrix":[
+		[
+			1,
+			0,
+			0,
+			0.5
+		],
+		[
+			0,
+			1,
+			0,
+			0.5
+		],
+		[
+			0,
+			0,
+			1,
+			0.5
+		]
+	],
+	"scope":"Exact symbolic geometry plus an explicitly labeled exploratory coordinate-as-amplitude encoding",
+	"source_defined_schrodinger_bridge":false,
+	"required_missing_definitions":[
+		"encode: PointCloudState -> HilbertState",
+		"point-cloud Hamiltonian H",
+		"observer\/camera vector",
+		"projection plane and alignment predicate"
+	],
+	"checks":{
+		"rotation_is_orthogonal":{
+			"claim":"The notebook's XY and ZW rotation preserves the Euclidean 4D norm.",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		},
+		"linear_projection_formula":{
+			"claim":"The source projection is (x+w\/2,y+w\/2,z+w\/2).",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		},
+		"central_projection_ray_collinearity":{
+			"claim":"For d != qw, the central projection is collinear with the visible qxyz ray.",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		},
+		"scalar_hamiltonian_norm":{
+			"claim":"A scalar Hermitian Hamiltonian preserves the encoded vector norm.",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		},
+		"scalar_hamiltonian_projection_alignment":{
+			"claim":"Global-phase SchrÃ¶dinger evolution commutes with the linear projection up to the same global phase.",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		},
+		"non_scalar_counterexample_not_collinear":{
+			"claim":"A Hermitian non-scalar Hamiltonian need not preserve the projected observer ray.",
+			"passed":true,
+			"result":"True",
+			"details":{
+				"base":[
+					"3\/2",
+					"3\/2",
+					"3\/2"
+				],
+				"evolved":[
+					"1 + I\/2",
+					"-1\/2*I",
+					"-1 + I\/2"
+				],
+				"minors":[
+					"-3\/2 - (3*I)\/2",
+					"-3",
+					"-3\/2 + (3*I)\/2"
+				]
+			}
+		},
+		"non_scalar_counterexample_norm_preserved":{
+			"claim":"The same counterexample preserves Hilbert norm even though projected alignment fails.",
+			"passed":true,
+			"result":"True",
+			"details":{}
+		}
+	},
+	"all_checks_passed":true,
+	"interpretation":{
+		"geometry":"Central perspective ray collinearity is an identity of that projection, not evidence of quantum evolution or an observer theorem.",
+		"schrodinger":"Norm preservation does not imply projected-ray alignment. Alignment is automatic only for the tested scalar Hamiltonian\/global phase; the exact non-scalar counterexample preserves norm but breaks collinearity.",
+		"claim_boundary":"No source artifact defines the needed point-cloud-to-wavefunction encoding, cloud Hamiltonian, or observer plane. The control test therefore cannot validate a physical alignment claim."
+	}
+}

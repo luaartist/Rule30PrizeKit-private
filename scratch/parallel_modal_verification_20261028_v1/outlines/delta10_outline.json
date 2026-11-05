@@ -1,0 +1,188 @@
+{
+  "delta": 10,
+  "csv": "delta10_bfs_rows.csv",
+  "status": "rows_present",
+  "closed_stage_final": {
+    "closed_stage": "8",
+    "final_d0": "26",
+    "final_d1": "27",
+    "rows_reported": 373
+  },
+  "total_rows_nodes_est": 373,
+  "stage0_modulus": 32,
+  "stage0_rows": 96,
+  "branch_split_rows": {
+    "1": 159,
+    "0": 214
+  },
+  "branch_split_stage0": {
+    "1": 39,
+    "0": 57
+  },
+  "terminal_rows": 239,
+  "terminal_status_counts": {
+    "eliminated_odd_probe": 164,
+    "eliminated_GM_collision": 75
+  },
+  "unique_terminal_keys": 182,
+  "cross_branch_duplicate_keys": [
+    [
+      0,
+      32,
+      1
+    ],
+    [
+      0,
+      32,
+      2
+    ],
+    [
+      0,
+      32,
+      3
+    ],
+    [
+      0,
+      32,
+      4
+    ],
+    [
+      0,
+      32,
+      5
+    ],
+    [
+      0,
+      32,
+      6
+    ],
+    [
+      0,
+      32,
+      7
+    ],
+    [
+      0,
+      32,
+      8
+    ],
+    [
+      0,
+      32,
+      9
+    ],
+    [
+      0,
+      32,
+      10
+    ],
+    [
+      0,
+      32,
+      13
+    ],
+    [
+      0,
+      32,
+      14
+    ],
+    [
+      0,
+      32,
+      17
+    ],
+    [
+      0,
+      32,
+      18
+    ],
+    [
+      0,
+      32,
+      20
+    ],
+    [
+      0,
+      32,
+      21
+    ],
+    [
+      0,
+      32,
+      22
+    ],
+    [
+      0,
+      32,
+      23
+    ],
+    [
+      0,
+      32,
+      26
+    ],
+    [
+      0,
+      32,
+      27
+    ],
+    [
+      0,
+      32,
+      29
+    ],
+    [
+      0,
+      32,
+      30
+    ],
+    [
+      0,
+      32,
+      31
+    ],
+    [
+      1,
+      128,
+      25
+    ],
+    [
+      1,
+      128,
+      56
+    ],
+    [
+      1,
+      128,
+      64
+    ],
+    [
+      1,
+      128,
+      88
+    ],
+    [
+      1,
+      128,
+      96
+    ],
+    [
+      1,
+      128,
+      121
+    ],
+    [
+      4,
+      512,
+      335
+    ]
+  ],
+  "max_stage": 8,
+  "max_modulus": 2048,
+  "estimated_forest_nodes_total": 373,
+  "estimated_forest_nodes_by_branch": {
+    "1": 159,
+    "0": 214
+  },
+  "note": "Outline only (R30-LN-230 in this task). No Lean port started. Gate for any future port: R30-VM-030 + R30-VM-040 + count reconciliation."
+}

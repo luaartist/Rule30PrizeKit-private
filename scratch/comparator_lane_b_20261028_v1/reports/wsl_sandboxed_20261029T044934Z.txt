@@ -1,0 +1,26 @@
+# WSL sandboxed comparator 20261029T044934Z
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+bubblewrap 0.4.0
+6.18.54.1-microsoft-standard-WSL2
+-- generating lake-manifest.json via one-off build, then stripping .lake --
+warning: ComparatorChallenges/Delta5BranchAChallenge.lean:2538:8: declaration uses `sorry`
+info: ComparatorChallenges/Delta5BranchAChallenge.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [sorryAx]
+Build completed successfully (8 jobs).
+
+== Delta5BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+bwrap: Unknown option --clearenv
+error: Child exited with 1
+Resolving dependencies
+RESULT Delta5BranchA exit=1 elapsed=0s sandboxed=yes
+
+== Delta7BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+bwrap: Unknown option --clearenv
+error: Child exited with 1
+Resolving dependencies
+RESULT Delta7BranchA exit=1 elapsed=0s sandboxed=yes
+
+== Delta8BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+bwrap: Unknown option --clearenv
+error: Child exited with 1
+Resolving dependencies
+RESULT Delta8BranchA exit=1 elapsed=0s sandboxed=yes

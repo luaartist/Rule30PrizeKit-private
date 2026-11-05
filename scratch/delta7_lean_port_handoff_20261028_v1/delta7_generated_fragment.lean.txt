@@ -1,0 +1,208 @@
+def delta7LeafOkF (stage M r : Nat) (reason : TerminalReason) : Bool :=
+  match stage, M, r, reason with
+  | 0, 16, 2, .oddProbe => true
+  | 0, 16, 5, .oddProbe => true
+  | 0, 16, 6, .oddProbe => true
+  | 0, 16, 7, .oddProbe => true
+  | 0, 16, 8, .oddProbe => true
+  | 0, 16, 9, .oddProbe => true
+  | 0, 16, 11, .oddProbe => true
+  | 0, 16, 12, .oddProbe => true
+  | 1, 32, 0, .oddProbe => true
+  | 1, 32, 1, .oddProbe => true
+  | 1, 32, 3, .gmCollision => true
+  | 1, 32, 10, .oddProbe => true
+  | 1, 32, 19, .oddProbe => true
+  | 1, 32, 20, .oddProbe => true
+  | 1, 32, 29, .oddProbe => true
+  | 1, 32, 30, .oddProbe => true
+  | 1, 32, 31, .oddProbe => true
+  | 2, 64, 13, .gmCollision => true
+  | 2, 64, 15, .oddProbe => true
+  | 2, 64, 16, .oddProbe => true
+  | 2, 64, 17, .gmCollision => true
+  | 2, 64, 26, .oddProbe => true
+  | 2, 64, 47, .oddProbe => true
+  | 2, 64, 48, .oddProbe => true
+  | 2, 64, 58, .oddProbe => true
+  | 3, 128, 4, .oddProbe => true
+  | 3, 128, 36, .oddProbe => true
+  | 3, 128, 45, .oddProbe => true
+  | 3, 128, 78, .oddProbe => true
+  | 3, 128, 100, .gmCollision => true
+  | 3, 128, 110, .oddProbe => true
+  | 3, 128, 113, .oddProbe => true
+  | 4, 128, 68, .oddProbe => true
+  | 4, 128, 109, .oddProbe => true
+  | 4, 256, 14, .oddProbe => true
+  | 4, 256, 174, .oddProbe => true
+  | 5, 256, 49, .oddProbe => true
+  | 5, 256, 177, .gmCollision => true
+  | 5, 512, 46, .oddProbe => true
+  | 5, 512, 302, .oddProbe => true
+  | 6, 1024, 398, .gmCollision => true
+  | 6, 1024, 654, .oddProbe => true
+  | 6, 1024, 910, .oddProbe => true
+  | 7, 2048, 1166, .oddProbe => true
+  | 8, 4096, 2190, .gmCollision => true
+  | 9, 8192, 142, .oddProbe => true
+  | 10, 16384, 4238, .oddProbe => true
+  | 10, 16384, 12430, .oddProbe => true
+  | _, _, _, _ => false
+
+def delta7TreeF0 : CertTree :=
+  .split2 0 16 0 (.leaf 1 32 0 .oddProbe) (.split2 1 32 16 (.leaf 2 64 16 .oddProbe) (.leaf 2 64 48 .oddProbe))
+
+def delta7TreeF1 : CertTree :=
+  .split2 0 16 1 (.leaf 1 32 1 .oddProbe) (.split2 1 32 17 (.leaf 2 64 17 .gmCollision) (.split2 2 64 49 (.step1 3 128 49 (.split2 4 128 49 (.leaf 5 256 49 .oddProbe) (.leaf 5 256 177 .gmCollision))) (.leaf 3 128 113 .oddProbe)))
+
+def delta7TreeF2 : CertTree :=
+  .leaf 0 16 2 .oddProbe
+
+def delta7TreeF3 : CertTree :=
+  .split2 0 16 3 (.leaf 1 32 3 .gmCollision) (.leaf 1 32 19 .oddProbe)
+
+def delta7TreeF4 : CertTree :=
+  .split2 0 16 4 (.split2 1 32 4 (.split2 2 64 4 (.leaf 3 128 4 .oddProbe) (.step1 3 128 68 (.leaf 4 128 68 .oddProbe))) (.split2 2 64 36 (.leaf 3 128 36 .oddProbe) (.leaf 3 128 100 .gmCollision))) (.leaf 1 32 20 .oddProbe)
+
+def delta7TreeF5 : CertTree :=
+  .leaf 0 16 5 .oddProbe
+
+def delta7TreeF6 : CertTree :=
+  .leaf 0 16 6 .oddProbe
+
+def delta7TreeF7 : CertTree :=
+  .leaf 0 16 7 .oddProbe
+
+def delta7TreeF8 : CertTree :=
+  .leaf 0 16 8 .oddProbe
+
+def delta7TreeF9 : CertTree :=
+  .leaf 0 16 9 .oddProbe
+
+def delta7TreeF10 : CertTree :=
+  .split2 0 16 10 (.leaf 1 32 10 .oddProbe) (.split2 1 32 26 (.leaf 2 64 26 .oddProbe) (.leaf 2 64 58 .oddProbe))
+
+def delta7TreeF11 : CertTree :=
+  .leaf 0 16 11 .oddProbe
+
+def delta7TreeF12 : CertTree :=
+  .leaf 0 16 12 .oddProbe
+
+def delta7TreeF13 : CertTree :=
+  .split2 0 16 13 (.split2 1 32 13 (.leaf 2 64 13 .gmCollision) (.split2 2 64 45 (.leaf 3 128 45 .oddProbe) (.step1 3 128 109 (.leaf 4 128 109 .oddProbe)))) (.leaf 1 32 29 .oddProbe)
+
+def delta7TreeF14 : CertTree :=
+  .split2 0 16 14 (.split2 1 32 14 (.split2 2 64 14 (.split2 3 128 14 (.leaf 4 256 14 .oddProbe) (.split2 4 256 142 (.split2 5 512 142 (.split2 6 1024 142 (.split2 7 2048 142 (.split2 8 4096 142 (.leaf 9 8192 142 .oddProbe) (.split2 9 8192 4238 (.leaf 10 16384 4238 .oddProbe) (.leaf 10 16384 12430 .oddProbe))) (.leaf 8 4096 2190 .gmCollision)) (.leaf 7 2048 1166 .oddProbe)) (.leaf 6 1024 654 .oddProbe)) (.split2 5 512 398 (.leaf 6 1024 398 .gmCollision) (.leaf 6 1024 910 .oddProbe)))) (.leaf 3 128 78 .oddProbe)) (.split2 2 64 46 (.split2 3 128 46 (.split2 4 256 46 (.leaf 5 512 46 .oddProbe) (.leaf 5 512 302 .oddProbe)) (.leaf 4 256 174 .oddProbe)) (.leaf 3 128 110 .oddProbe))) (.leaf 1 32 30 .oddProbe)
+
+def delta7TreeF15 : CertTree :=
+  .split2 0 16 15 (.split2 1 32 15 (.leaf 2 64 15 .oddProbe) (.leaf 2 64 47 .oddProbe)) (.leaf 1 32 31 .oddProbe)
+
+def delta7LeafOkT (stage M r : Nat) (reason : TerminalReason) : Bool :=
+  match stage, M, r, reason with
+  | 0, 16, 0, .gmCollision => true
+  | 0, 16, 1, .oddProbe => true
+  | 0, 16, 2, .oddProbe => true
+  | 0, 16, 3, .oddProbe => true
+  | 0, 16, 4, .oddProbe => true
+  | 0, 16, 5, .oddProbe => true
+  | 0, 16, 6, .gmCollision => true
+  | 0, 16, 7, .oddProbe => true
+  | 0, 16, 8, .oddProbe => true
+  | 0, 16, 14, .oddProbe => true
+  | 0, 16, 15, .gmCollision => true
+  | 1, 32, 25, .oddProbe => true
+  | 1, 32, 26, .oddProbe => true
+  | 1, 32, 27, .oddProbe => true
+  | 1, 32, 28, .oddProbe => true
+  | 1, 32, 29, .oddProbe => true
+  | 2, 64, 9, .gmCollision => true
+  | 2, 64, 11, .oddProbe => true
+  | 2, 64, 12, .oddProbe => true
+  | 2, 64, 13, .gmCollision => true
+  | 2, 64, 43, .oddProbe => true
+  | 2, 64, 44, .oddProbe => true
+  | 3, 128, 41, .oddProbe => true
+  | 3, 128, 74, .oddProbe => true
+  | 3, 128, 106, .oddProbe => true
+  | 3, 128, 109, .oddProbe => true
+  | 4, 128, 45, .gmCollision => true
+  | 4, 128, 105, .oddProbe => true
+  | 4, 256, 10, .oddProbe => true
+  | 4, 256, 170, .oddProbe => true
+  | 6, 1024, 42, .oddProbe => true
+  | 6, 1024, 298, .oddProbe => true
+  | 6, 1024, 394, .oddProbe => true
+  | 6, 1024, 650, .oddProbe => true
+  | 7, 2048, 554, .oddProbe => true
+  | 7, 2048, 906, .oddProbe => true
+  | 7, 2048, 1162, .oddProbe => true
+  | 7, 2048, 1834, .oddProbe => true
+  | 8, 4096, 810, .oddProbe => true
+  | 8, 4096, 2186, .gmCollision => true
+  | 8, 4096, 2858, .oddProbe => true
+  | 9, 8192, 138, .oddProbe => true
+  | 9, 8192, 1578, .oddProbe => true
+  | 9, 8192, 1930, .oddProbe => true
+  | 9, 8192, 3978, .gmCollision => true
+  | 9, 8192, 7722, .oddProbe => true
+  | 9, 8192, 8074, .oddProbe => true
+  | 10, 16384, 4234, .oddProbe => true
+  | 10, 16384, 5674, .gmCollision => true
+  | 10, 16384, 12426, .oddProbe => true
+  | 10, 16384, 14218, .gmCollision => true
+  | 11, 16384, 3626, .oddProbe => true
+  | 11, 16384, 11818, .oddProbe => true
+  | 11, 16384, 13866, .oddProbe => true
+  | 12, 32768, 6026, .oddProbe => true
+  | 12, 32768, 22410, .oddProbe => true
+  | _, _, _, _ => false
+
+def delta7TreeT0 : CertTree :=
+  .leaf 0 16 0 .gmCollision
+
+def delta7TreeT1 : CertTree :=
+  .leaf 0 16 1 .oddProbe
+
+def delta7TreeT2 : CertTree :=
+  .leaf 0 16 2 .oddProbe
+
+def delta7TreeT3 : CertTree :=
+  .leaf 0 16 3 .oddProbe
+
+def delta7TreeT4 : CertTree :=
+  .leaf 0 16 4 .oddProbe
+
+def delta7TreeT5 : CertTree :=
+  .leaf 0 16 5 .oddProbe
+
+def delta7TreeT6 : CertTree :=
+  .leaf 0 16 6 .gmCollision
+
+def delta7TreeT7 : CertTree :=
+  .leaf 0 16 7 .oddProbe
+
+def delta7TreeT8 : CertTree :=
+  .leaf 0 16 8 .oddProbe
+
+def delta7TreeT9 : CertTree :=
+  .split2 0 16 9 (.split2 1 32 9 (.leaf 2 64 9 .gmCollision) (.split2 2 64 41 (.leaf 3 128 41 .oddProbe) (.step1 3 128 105 (.leaf 4 128 105 .oddProbe)))) (.leaf 1 32 25 .oddProbe)
+
+def delta7TreeT10 : CertTree :=
+  .split2 0 16 10 (.split2 1 32 10 (.split2 2 64 10 (.split2 3 128 10 (.leaf 4 256 10 .oddProbe) (.split2 4 256 138 (.split2 5 512 138 (.split2 6 1024 138 (.split2 7 2048 138 (.split2 8 4096 138 (.leaf 9 8192 138 .oddProbe) (.split2 9 8192 4234 (.leaf 10 16384 4234 .oddProbe) (.leaf 10 16384 12426 .oddProbe))) (.leaf 8 4096 2186 .gmCollision)) (.leaf 7 2048 1162 .oddProbe)) (.leaf 6 1024 650 .oddProbe)) (.split2 5 512 394 (.leaf 6 1024 394 .oddProbe) (.split2 6 1024 906 (.leaf 7 2048 906 .oddProbe) (.split2 7 2048 1930 (.split2 8 4096 1930 (.leaf 9 8192 1930 .oddProbe) (.split2 9 8192 6026 (.step1 10 16384 6026 (.split2 11 16384 6026 (.leaf 12 32768 6026 .oddProbe) (.leaf 12 32768 22410 .oddProbe))) (.leaf 10 16384 14218 .gmCollision))) (.split2 8 4096 3978 (.leaf 9 8192 3978 .gmCollision) (.leaf 9 8192 8074 .oddProbe))))))) (.leaf 3 128 74 .oddProbe)) (.split2 2 64 42 (.split2 3 128 42 (.split2 4 256 42 (.split2 5 512 42 (.leaf 6 1024 42 .oddProbe) (.split2 6 1024 554 (.leaf 7 2048 554 .oddProbe) (.split2 7 2048 1578 (.split2 8 4096 1578 (.leaf 9 8192 1578 .oddProbe) (.split2 9 8192 5674 (.leaf 10 16384 5674 .gmCollision) (.step1 10 16384 13866 (.leaf 11 16384 13866 .oddProbe)))) (.split2 8 4096 3626 (.split2 9 8192 3626 (.step1 10 16384 3626 (.leaf 11 16384 3626 .oddProbe)) (.step1 10 16384 11818 (.leaf 11 16384 11818 .oddProbe))) (.leaf 9 8192 7722 .oddProbe))))) (.split2 5 512 298 (.leaf 6 1024 298 .oddProbe) (.split2 6 1024 810 (.split2 7 2048 810 (.leaf 8 4096 810 .oddProbe) (.leaf 8 4096 2858 .oddProbe)) (.leaf 7 2048 1834 .oddProbe)))) (.leaf 4 256 170 .oddProbe)) (.leaf 3 128 106 .oddProbe))) (.leaf 1 32 26 .oddProbe)
+
+def delta7TreeT11 : CertTree :=
+  .split2 0 16 11 (.split2 1 32 11 (.leaf 2 64 11 .oddProbe) (.leaf 2 64 43 .oddProbe)) (.leaf 1 32 27 .oddProbe)
+
+def delta7TreeT12 : CertTree :=
+  .split2 0 16 12 (.split2 1 32 12 (.leaf 2 64 12 .oddProbe) (.leaf 2 64 44 .oddProbe)) (.leaf 1 32 28 .oddProbe)
+
+def delta7TreeT13 : CertTree :=
+  .split2 0 16 13 (.split2 1 32 13 (.leaf 2 64 13 .gmCollision) (.split2 2 64 45 (.step1 3 128 45 (.leaf 4 128 45 .gmCollision)) (.leaf 3 128 109 .oddProbe))) (.leaf 1 32 29 .oddProbe)
+
+def delta7TreeT14 : CertTree :=
+  .leaf 0 16 14 .oddProbe
+
+def delta7TreeT15 : CertTree :=
+  .leaf 0 16 15 .gmCollision
+

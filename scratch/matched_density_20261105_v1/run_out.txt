@@ -1,0 +1,77 @@
+== setup ==
+  proxy built and cross-verified separately: 12.6s
+== zero-input calibration ==
+  all-zero feature vector x5 identical: True
+  ensemble 1.4407499375000001
+  distinct leaf ids in signature: 103
+  all-one  ensemble 1.1741424725000011   distinct leaf ids 348
+  zero vs one share leaf ids: 0
+
+== sanity checks ==
+  identity permutation reproduces signature and output: True (row 5)
+  uniform (all-zero) window unchanged by shuffling: True
+
+== main loop: 1200 rows x 100 shuffles ==
+  row 100/1200  29s elapsed  eta 319s
+  row 200/1200  56s elapsed  eta 280s
+  row 300/1200  87s elapsed  eta 262s
+  row 400/1200  116s elapsed  eta 231s
+  row 500/1200  143s elapsed  eta 200s
+  row 600/1200  168s elapsed  eta 168s
+  row 700/1200  208s elapsed  eta 148s
+  row 800/1200  235s elapsed  eta 118s
+  row 900/1200  268s elapsed  eta 89s
+  row 1000/1200  301s elapsed  eta 60s
+  row 1100/1200  328s elapsed  eta 30s
+  row 1200/1200  352s elapsed  eta 0s
+  loop done in 352s
+
+== results ==
+  density k over the 1200 windows: min 1 max 65 mean 49.06
+  |ensemble diff|           mean 0.07637179  max 0.28528543
+  signed diff (cancellation) mean +0.02813137  min -0.28414615  max +0.28528543
+  leaf-change fraction      mean 361.3811  max 384.1900
+  leaf changed, value equal mean 0.30 trees per row
+  rows with zero shuffle variance: 0
+  duplicate shuffle instances (kept in sample): 35
+
+  by 200-row block:
+         block  mean |diff|    mean sgn  mean leafchg  mean hidden  mean k
+       0-199    0.09391010 +0.00458356      356.3218         0.25   44.13
+     200-399    0.09418339 +0.00047802      365.0738         0.26   50.16
+     400-599    0.09274489 +0.00092982      364.2477         0.30   50.31
+     600-799    0.07890823 +0.06431272      363.9090         0.32   49.88
+     800-999    0.05244876 +0.05244876      359.5455         0.33   49.85
+    1000-1199   0.04603536 +0.04603536      359.1886         0.32   50.00
+
+  rank of the original among its 100 controls (0 = lowest, 100 = highest):
+    mean 59.12   min 0   max 100
+    (under exchangeability expect mean 50.5; rows are dependent, see report)
+    rows in the extreme 5%/95% tails: 105 of 1200
+
+== per-tree leaf-distribution distance (original windows vs shuffled controls) ==
+  TVD over all 1,200 rows: mean 0.387755  median 0.403817  max 0.496192  min 0.162317
+  occupied leaves per tree: original mean 82.8 (max 202), shuffled mean 238.5 (max 634)
+  by block (mean TVD across 400 trees):
+    block 0: mean 0.244746  max 0.418850
+    block 1: mean 0.213538  max 0.419400
+    block 2: mean 0.211332  max 0.397250
+    block 3: mean 0.571948  max 0.833250
+    block 4: mean 0.880308  max 0.999900
+    block 5: mean 0.897972  max 0.999900
+
+== examples (largest and smallest, not only striking) ==
+  largest |diff|:
+    t= 319 k= 48 orig=1.65242785 mean=1.36714242 absdiff=0.28528543 rank=100 leafchg=367.100
+    t= 101 k= 53 orig=1.08314800 mean=1.36729415 absdiff=0.28414615 rank=  1 leafchg=370.970
+    t= 588 k= 46 orig=1.10805065 mean=1.38897905 absdiff=0.28092840 rank=  0 leafchg=379.840
+    t= 485 k= 60 orig=1.60889830 mean=1.33132467 absdiff=0.27757363 rank=100 leafchg=352.220
+    t= 579 k= 48 orig=1.63326180 mean=1.36006366 absdiff=0.27319814 rank=100 leafchg=359.980
+  smallest |diff|:
+    t= 305 k= 55 orig=1.35249431 mean=1.35341334 absdiff=0.00091903 rank= 51 leafchg=362.700
+    t= 748 k= 46 orig=1.37285951 mean=1.37354450 absdiff=0.00068499 rank= 44 leafchg=358.760
+    t= 649 k= 50 orig=1.34275816 mean=1.34321140 absdiff=0.00045324 rank= 52 leafchg=375.150
+    t= 580 k= 54 orig=1.33347156 mean=1.33375772 absdiff=0.00028616 rank= 51 leafchg=360.630
+    t= 739 k= 52 orig=1.35798298 mean=1.35776387 absdiff=0.00021911 rank= 49 leafchg=361.340
+
+wrote per_row.csv, per_tree.csv, summary.json

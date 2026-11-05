@@ -1,0 +1,4 @@
+proxy built in 13.1s; 400 trees
+comparisons: 16000, mismatches: 0
+leaf ids distinct per tree? sample: [156, 1, 1, 1, 1]
+id/None check: 0 None

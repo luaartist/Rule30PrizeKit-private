@@ -1,0 +1,13 @@
+✓ Initialized. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-9fWnBGTvGHCy0TcDTK1YqZ
+✓ Created objects.
+├── ✓ Uploaded 
+│   C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\comparator_lane_
+│   b_20261028_v1\modal_comparator.py
+├── ✓ Created Function probe.
+├── ✓ Created Function run_comparator.
+└── ✓ Created Function setup_project.
+{'exit': 2, 'ok': False, 'elapsed_s': 0.0, 'peak_rss_mb': 58.9, 'stdout': '', 'stderr': '/bin/sh: 1: set: Illegal option -o pipefail\n', 'config': 'Delta5BranchA.json', 'how': 'sandbox'}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-9fWnBGTvGHCy0TcDTK1YqZ

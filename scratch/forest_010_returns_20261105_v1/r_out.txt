@@ -1,0 +1,28 @@
+== setup ==
+  proxy 13.3s
+  building real stream...
+  real: 200000 bits -> 25040 occ, 25039 gaps (5s) mean 7.9867
+  coin 0: 25085 occ, mean gap 7.9723
+  coin 1: 25038 occ, mean gap 7.9877
+  coin 2: 25136 occ, mean gap 7.9567
+  coin 3: 24803 occ, mean gap 8.0633
+  coin 4: 25095 occ, mean gap 7.9697
+  gap==1 absent? real True  coin [True, True, True, True, True]
+
+== encoding: raw_gap ==
+  1200 real + 1200 coin windows (4s)
+  real output: {"n": 1200, "mean": 1.5709504481, "sd": 0.0146668116, "min": 1.5255880475, "max": 1.5979222775, "distinct": 803}
+  coin output: {"n": 1200, "mean": 1.5705871458, "sd": 0.0148439151, "min": 1.5255880475, "max": 1.5973456425, "distinct": 783}
+  range overlap [1.52558805, 1.59734564]  width 0.07175760
+  output histogram TVD (25 bins) real vs coin: 0.0800
+  leaf-signature frac differing: cross 0.0818   real-vs-real 0.0840   coin-vs-coin 0.0842
+
+== encoding: zscored_gap ==
+  1200 real + 1200 coin windows (7s)
+  real output: {"n": 1200, "mean": 1.4298254031, "sd": 0.0980591747, "min": 1.0334845775, "max": 1.71852755, "distinct": 1200}
+  coin output: {"n": 1200, "mean": 1.4274020439, "sd": 0.0970346771, "min": 1.038679815, "max": 1.7416754575, "distinct": 1200}
+  range overlap [1.03867982, 1.71852755]  width 0.67984773
+  output histogram TVD (25 bins) real vs coin: 0.0483
+  leaf-signature frac differing: cross 0.9375   real-vs-real 0.9419   coin-vs-coin 0.9384
+
+wrote summary_010_returns.json

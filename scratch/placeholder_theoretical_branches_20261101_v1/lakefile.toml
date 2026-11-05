@@ -1,0 +1,100 @@
+name = "rule30_placeholder_theoretical_branches"
+version = "0.1.0"
+defaultTargets = [
+  "CorePredicates",
+  "BranchC_BareSeparator",
+  "BranchA_SliceCertificates",
+  "BranchA_TailDescent",
+  "PeriodTwo_SpacetimeBridge",
+  "GeneralPeriod_Routes",
+  "ProblemTwo_ProbabilityBridge",
+  "NavierStokes_ForcedComputationBridge",
+  "WarningExchangeConnector",
+  "QuantumDuality_PrologueBridge",
+  "BlockTree_BoundaryClosure",
+  "ErrorConnector_Section1_PeriodTwoAndSlice",
+  "ErrorConnector_Section2_BareSeparator",
+  "ErrorConnector_Section3_GeneralPeriodAndBlockTree",
+  "ErrorConnector_Section4_ProbNavierStokesQuantum",
+  "MasterBranchRouter"
+]
+
+[[require]]
+name = "rule30prize"
+path = "../../lean"
+
+[[lean_lib]]
+name = "Rule30GeneralPeriodBridge"
+srcDir = "../general_period_proof_20261030_v1"
+
+[[lean_lib]]
+name = "Rule30PredictiveWindow"
+srcDir = "../general_period_proof_20261030_v1"
+
+[[lean_lib]]
+name = "Rule30FiniteBand"
+srcDir = "../general_period_proof_20261030_v1"
+
+[[lean_lib]]
+name = "Rule30Delta8SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Rule30Delta9SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Rule30Delta10SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "Rule30Delta11SliceCertificateChecker"
+srcDir = "../.."
+
+[[lean_lib]]
+name = "CorePredicates"
+
+[[lean_lib]]
+name = "BranchC_BareSeparator"
+
+[[lean_lib]]
+name = "BranchA_SliceCertificates"
+
+[[lean_lib]]
+name = "BranchA_TailDescent"
+
+[[lean_lib]]
+name = "PeriodTwo_SpacetimeBridge"
+
+[[lean_lib]]
+name = "GeneralPeriod_Routes"
+
+[[lean_lib]]
+name = "ProblemTwo_ProbabilityBridge"
+
+[[lean_lib]]
+name = "NavierStokes_ForcedComputationBridge"
+
+[[lean_lib]]
+name = "WarningExchangeConnector"
+
+[[lean_lib]]
+name = "QuantumDuality_PrologueBridge"
+
+[[lean_lib]]
+name = "BlockTree_BoundaryClosure"
+
+[[lean_lib]]
+name = "ErrorConnector_Section1_PeriodTwoAndSlice"
+
+[[lean_lib]]
+name = "ErrorConnector_Section2_BareSeparator"
+
+[[lean_lib]]
+name = "ErrorConnector_Section3_GeneralPeriodAndBlockTree"
+
+[[lean_lib]]
+name = "ErrorConnector_Section4_ProbNavierStokesQuantum"
+
+[[lean_lib]]
+name = "MasterBranchRouter"

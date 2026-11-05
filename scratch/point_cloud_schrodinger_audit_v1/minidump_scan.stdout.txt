@@ -1,0 +1,42 @@
+[
+  {
+    "path": "C:\\ColdVault\\WolframNBPointCloudStudy.DMP",
+    "bytes": 5672913880,
+    "elapsed_s": 49.141,
+    "match_counts": {
+      "Point3DBox": 20,
+      "project4Dto3D": 19,
+      "rotationMatrix4D": 13,
+      "ViewPoint": 20,
+      "Graphics3D": 20,
+      "Schrodinger": 10,
+      "Hamiltonian": 20,
+      "wavefunction": 20,
+      "observer": 20,
+      "camera": 20,
+      "NCache": 20,
+      "pointclouddata": 20,
+      "WolframNB": 20
+    }
+  },
+  {
+    "path": "C:\\ColdVault\\WolframNBRender5dto6d.DMP",
+    "bytes": 5645321140,
+    "elapsed_s": 49.265,
+    "match_counts": {
+      "Point3DBox": 20,
+      "project4Dto3D": 19,
+      "rotationMatrix4D": 13,
+      "ViewPoint": 20,
+      "Graphics3D": 20,
+      "Schrodinger": 10,
+      "Hamiltonian": 20,
+      "wavefunction": 20,
+      "observer": 20,
+      "camera": 20,
+      "NCache": 20,
+      "pointclouddata": 20,
+      "WolframNB": 20
+    }
+  }
+]

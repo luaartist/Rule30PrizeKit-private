@@ -1,0 +1,177 @@
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_twoDepth_stateReturn_multiples' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.residueLift_dyadic_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_cone_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n2_latest_failure_stage4' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branchA_n3_latest_failure_stage2' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_nonBranchA_n0_n1_latest_failure_bounds' depends on axioms: [propext,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkTerminalProbeWitness_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_node_count_eq_116' does not depend on any axioms
+'WolframRule30CertificateSoundness.delta5_forest_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]
+'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression8' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod32' depends on axioms: [propext, Quot.sound]
+'WolframRule30CertificateSoundness.initD8Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WolframRule30CertificateSoundness.checkLeafSemD8_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FAIL b=false s=0 M=32 r=0 WolframRule30CertificateSoundness.TerminalReason.oddProbe ODD baseE=true baseO=false divE=true divO=true evalOdd=false perE=32 perO=64 dBase=8
+OK b=false s=0 M=32 r=3 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=4 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=5 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=6 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=9 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=13 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=15 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=17 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=18 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=23 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=24 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=26 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=27 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=28 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=0 M=32 r=30 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=2 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=7 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=10 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=12 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=14 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=16 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=1 M=32 r=19 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=21 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=1 M=32 r=25 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=1 M=32 r=31 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+FAIL b=false s=2 M=128 r=1 WolframRule30CertificateSoundness.TerminalReason.oddProbe ODD baseE=true baseO=false divE=true divO=true evalOdd=false perE=128 perO=256 dBase=12
+OK b=false s=2 M=128 r=20 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=2 M=128 r=33 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=72 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=75 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=84 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=2 M=128 r=86 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=93 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=104 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=107 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=116 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=118 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=2 M=128 r=125 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=3 M=128 r=61 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=3 M=128 r=97 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=3 M=256 r=40 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=3 M=256 r=43 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=3 M=256 r=136 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=3 M=256 r=139 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=4 M=128 r=29 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=4 M=128 r=65 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=4 M=256 r=8 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=4 M=256 r=11 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=4 M=256 r=22 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=4 M=256 r=52 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=4 M=256 r=54 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=512 r=150 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=512 r=180 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=512 r=438 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=1024 r=168 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=1024 r=171 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=1024 r=424 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=5 M=1024 r=427 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=5 M=1024 r=939 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=6 M=1024 r=436 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=6 M=1024 r=694 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=6 M=1024 r=918 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=6 M=1024 r=936 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=6 M=2048 r=1707 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=7 M=1024 r=680 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=7 M=2048 r=182 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=false s=7 M=2048 r=406 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=7 M=2048 r=683 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=8 M=2048 r=1206 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=8 M=2048 r=1430 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=8 M=4096 r=2996 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=8 M=4096 r=4020 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=9 M=4096 r=948 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=false s=9 M=4096 r=1972 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+FAIL b=true s=0 M=32 r=0 WolframRule30CertificateSoundness.TerminalReason.oddProbe ODD baseE=true baseO=false divE=true divO=true evalOdd=false perE=32 perO=64 dBase=8
+OK b=true s=0 M=32 r=1 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=0 M=32 r=2 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=5 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=9 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=10 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=11 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=12 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=13 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=14 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=18 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=19 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=0 M=32 r=20 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=0 M=32 r=21 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=22 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=0 M=32 r=23 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=0 M=32 r=24 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=0 M=32 r=25 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=26 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=27 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=28 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=29 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=30 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=0 M=32 r=31 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=1 M=32 r=3 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=1 M=32 r=6 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=1 M=32 r=8 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=1 M=32 r=15 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=1 M=32 r=17 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=2 M=128 r=16 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=2 M=128 r=68 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=2 M=128 r=71 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=2 M=128 r=80 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=2 M=128 r=100 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=2 M=128 r=103 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=2 M=128 r=112 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=3 M=256 r=36 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=3 M=256 r=39 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=3 M=256 r=132 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=3 M=256 r=135 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=4 M=256 r=4 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=4 M=256 r=7 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=4 M=256 r=48 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=4 M=256 r=167 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=5 M=512 r=176 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=5 M=1024 r=164 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=5 M=1024 r=420 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=5 M=1024 r=932 WolframRule30CertificateSoundness.TerminalReason.gmCollision
+OK b=true s=6 M=1024 r=432 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=7 M=1024 r=676 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=8 M=4096 r=2992 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=8 M=4096 r=4016 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=9 M=4096 r=944 WolframRule30CertificateSoundness.TerminalReason.oddProbe
+OK b=true s=9 M=4096 r=1968 WolframRule30CertificateSoundness.TerminalReason.oddProbe

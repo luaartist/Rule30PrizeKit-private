@@ -1,0 +1,23 @@
+{
+  "temporal_vector_length": 14,
+  "initial_trace": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+  ],
+  "cycle_start_index": 1,
+  "cycle_start_depth": 2,
+  "full_state_period": 728,
+  "unique_states": 729
+}

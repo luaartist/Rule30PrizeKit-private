@@ -1,0 +1,9 @@
+job_id=LN210-CHAL-D7-R2 lane=R30-LN-210 gate=R30-VM-050 kind=challenge_compile target=challenges/Delta7BranchAChallenge.lean
+exit=1 elapsed_s=0.5 peak_rss_mb=183.6
+stdout_sha256=6967230b367c07aa431ae88c90a262e282b7e65e4ea13f8b17b1ef2c63fc4f12
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+--- STDOUT ---
+/work/challenges/Delta7BranchAChallenge.lean:10:3: error: isolated carriage returns are not allowed
+
+--- STDERR ---
+

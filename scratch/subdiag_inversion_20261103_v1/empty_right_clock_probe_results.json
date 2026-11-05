@@ -1,0 +1,164 @@
+{
+  "two_convention_shift_identity_verified": true,
+  "u_even_prefix_20": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "u_odd_prefix_20": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "scan_range": {
+    "max_s": 2500,
+    "max_p": 250
+  },
+  "positive_margin_windows": [
+    {
+      "p": 7,
+      "s0": 1,
+      "s_last": 145,
+      "l": 151,
+      "margin_B": 274
+    },
+    {
+      "p": 14,
+      "s0": 1,
+      "s_last": 138,
+      "l": 151,
+      "margin_B": 246
+    },
+    {
+      "p": 21,
+      "s0": 1,
+      "s_last": 131,
+      "l": 151,
+      "margin_B": 218
+    },
+    {
+      "p": 28,
+      "s0": 1,
+      "s_last": 124,
+      "l": 151,
+      "margin_B": 190
+    },
+    {
+      "p": 35,
+      "s0": 1,
+      "s_last": 117,
+      "l": 151,
+      "margin_B": 162
+    },
+    {
+      "p": 42,
+      "s0": 1,
+      "s_last": 110,
+      "l": 151,
+      "margin_B": 134
+    },
+    {
+      "p": 49,
+      "s0": 1,
+      "s_last": 103,
+      "l": 151,
+      "margin_B": 106
+    },
+    {
+      "p": 56,
+      "s0": 1,
+      "s_last": 96,
+      "l": 151,
+      "margin_B": 78
+    },
+    {
+      "p": 63,
+      "s0": 1,
+      "s_last": 89,
+      "l": 151,
+      "margin_B": 50
+    },
+    {
+      "p": 70,
+      "s0": 1,
+      "s_last": 82,
+      "l": 151,
+      "margin_B": 22
+    }
+  ],
+  "candidate_5b_defect_control": {
+    "Psi_at_599": 1,
+    "black_counts_1_599": {
+      "actual": 326,
+      "single_defect_period7": 328,
+      "pure_period7": 328
+    },
+    "first_actual_model_u_difference": 153,
+    "first_actual_model_Psi_difference": 308,
+    "values_at_first_Psi_difference": {
+      "actual": 1,
+      "model": 0
+    },
+    "u_hat_vs_u_per7_differing_depths": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "u_per7_exact_spatial_period": 728,
+    "u_per7_black_cells_per_728_period": 389,
+    "single_row_perturbation_coalescence": {
+      "total_cases": 30576,
+      "uncoalesced_cases": 0,
+      "max_delta_k": 29
+    },
+    "isolated_s153_defect_full_coalescence_depth": 1640,
+    "counterexamples": {
+      "white_run_le_7_refuted_at": {
+        "white_run_length": 8,
+        "first_white_depth": 559,
+        "last_white_depth": 566,
+        "bounding_black_depths": [
+          558,
+          567
+        ]
+      },
+      "monotone_defect_positivity_refuted_at_depth": 313,
+      "period_728_refuted_at_depth": 735
+    }
+  }
+}

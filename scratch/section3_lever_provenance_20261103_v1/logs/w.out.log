@@ -1,0 +1,721 @@
+ℹ [5/20] Replayed Rule30GeneralPeriodBridge
+info: ../general_period_proof_20261030_v1/Rule30GeneralPeriodBridge.lean:152:0: 'Rule30GeneralPeriod.reconstruct_locality' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30GeneralPeriodBridge.lean:153:0: 'Rule30GeneralPeriod.reconstruct_eq_cell' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30GeneralPeriodBridge.lean:154:0: 'Rule30GeneralPeriod.periodic_reconstruct_eq_cell' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30GeneralPeriodBridge.lean:155:0: 'Rule30GeneralPeriod.periodic_origin_compatible' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30GeneralPeriodBridge.lean:156:0: 'Rule30GeneralPeriod.problem1_of_universal_boundary_obstruction' depends on axioms: [propext, Quot.sound]
+ℹ [6/20] Replayed Rule30PredictiveWindow
+info: ../general_period_proof_20261030_v1/Rule30PredictiveWindow.lean:99:0: 'Rule30GeneralPeriod.equal_future_of_predictive' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30PredictiveWindow.lean:100:0: 'Rule30GeneralPeriod.eventuallyPeriodic_of_predictive_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30PredictiveWindow.lean:101:0: 'Rule30GeneralPeriod.left_branches_under_center_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30PredictiveWindow.lean:102:0: 'Rule30GeneralPeriod.problem1_of_left_predictive_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [7/20] Replayed Rule30FiniteBand
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:221:0: 'Rule30GeneralPeriod.bandAgree_step' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:222:0: 'Rule30GeneralPeriod.band_future_agree' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:223:0: 'Rule30GeneralPeriod.left_eventuallyPeriodic_of_closed_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:224:0: 'Rule30GeneralPeriod.no_closed_band_under_center_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:225:0: 'Rule30GeneralPeriod.problem1_of_closed_band_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:226:0: 'Rule30GeneralPeriod.collision_under_center_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:227:0: 'Rule30GeneralPeriod.collision_requires_outer_reach' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:228:0: 'Rule30GeneralPeriod.bounded_refinement_impossible' depends on axioms: [propext, Quot.sound]
+info: ../general_period_proof_20261030_v1/Rule30FiniteBand.lean:229:0: 'Rule30GeneralPeriod.problem1_of_bounded_collision_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [11/20] Replayed Ruliology.CellularAutomata.Rule30DrivenLeft
+warning: Ruliology/CellularAutomata/Rule30DrivenLeft.lean:352:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Ruliology/CellularAutomata/Rule30DrivenLeft.lean:355:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Ruliology/CellularAutomata/Rule30DrivenLeft.lean:391:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Ruliology/CellularAutomata/Rule30DrivenLeft.lean:394:71: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [14/20] Replayed GeneralPeriod_Routes
+warning: GeneralPeriod_Routes.lean:36:8: declaration uses `sorry`
+warning: GeneralPeriod_Routes.lean:93:8: declaration uses `sorry`
+warning: GeneralPeriod_Routes.lean:141:8: declaration uses `sorry`
+warning: GeneralPeriod_Routes.lean:174:8: declaration uses `sorry`
+warning: GeneralPeriod_Routes.lean:207:8: declaration uses `sorry`
+ℹ [15/20] Replayed BlockTree_BoundaryClosure
+info: BlockTree_BoundaryClosure.lean:389:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.stepBoundaryBlock_matches_global' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:390:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.wolfram_five_cell_example_00000' does not depend on any axioms
+info: BlockTree_BoundaryClosure.lean:391:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.wolfram_five_cell_example_10000' does not depend on any axioms
+info: BlockTree_BoundaryClosure.lean:392:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.internal_block_alone_not_closed' does not depend on any axioms
+info: BlockTree_BoundaryClosure.lean:393:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.stepBoundaryBlock_left_always_open' depends on axioms: [propext]
+info: BlockTree_BoundaryClosure.lean:394:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.stepBoundaryBlock_right_closed_of_last_true' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:395:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.stepBoundaryBlock_right_open_of_last_false' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:396:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.shrunkInterior_completely_closed' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:397:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_admissible_state_of_strict_rank_descent' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:398:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.problem1_of_block_tree_decreasing_rank' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:399:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.countdownRank_strict_decrease' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:400:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.countdownRank_saturates_at_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:401:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.countdown_descent_complete_of_boundary_refuted' depends on axioms: [propext,
+ Quot.sound]
+info: BlockTree_BoundaryClosure.lean:402:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.vliwSubDiagRawSafe_iff' depends on axioms: [propext]
+⚠ [16/20] Replayed ProblemTwo_ProbabilityBridge
+warning: ProblemTwo_ProbabilityBridge.lean:302:8: declaration uses `sorry`
+warning: ProblemTwo_ProbabilityBridge.lean:308:8: declaration uses `sorry`
+info: ProblemTwo_ProbabilityBridge.lean:322:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.standard_problem2_alone_does_not_imply_problem1' depends on axioms: [propext,
+ Quot.sound]
+⚠ [17/20] Replayed NavierStokes_ForcedComputationBridge
+warning: NavierStokes_ForcedComputationBridge.lean:387:8: declaration uses `sorry`
+warning: NavierStokes_ForcedComputationBridge.lean:395:8: declaration uses `sorry`
+ℹ [19/20] Replayed ErrorConnector_Section3_GeneralPeriodAndBlockTree
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9654:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.shrunkInteriorTwoSteps_completely_closed' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9655:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.block_shrinkage_width_formula' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9656:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.pigeonhole_band_state_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9657:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rule_left_bijective_iff' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9658:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.pigeonhole_phase_aligned_band_agreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9659:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_succ_shrink_step' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9660:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_outer_inflow_iff_next_edge' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9661:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_cone_shrink_steps' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9662:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_implies_col_minus_one_sameWindow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9663:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_eq_of_phase_aligned' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9664:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_cone_shrink_phase_aligned' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9665:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.outer_inflow_multi_step_edge_iff' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9666:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.phase_aligned_window_continuation_iff_outer_inflow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9667:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_iff_col_minus_one_sameWindow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9668:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_forces_simultaneous_inflow_and_window_branching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9669:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subcone_window_match_supplies_infinite_continuation_and_refutes_period' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9670:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exterior_discrepancy_beyond_support_refutes_period' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9671:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subcone_window_match_or_discrepancy_refutes_period' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9672:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_subcone_witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9673:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.reconstruct_shift_offset' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9674:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.reconstruct_at_time_eq_cell' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9675:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.right_neighbor_sameWindow_forces_left_cell_eq' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9676:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.right_neighbor_sameWindow_implies_bandAgree_and_left_sameWindow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9677:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_forces_not_right_neighbor_sameWindow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9678:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subcone_right_neighbor_window_match_refutes_period' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9679:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_subcone_bandAgree_or_window_match_for_any_phase_aligned_pair' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9680:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.active_cone_annulus_true_witness_of_bandAgree_t' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9681:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandClosed_iff_phaseAlignedPredictiveWindow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9682:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_phaseAlignedPredictiveWindow_under_center_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9683:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subcone_witness_of_any_section3_route' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9684:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.shrunkInteriorSteps_zero_one_two' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9685:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exists_minimal_discrepancy_of_not_bandAgree' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9686:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.every_phase_aligned_pair_yields_subcone_bandCollision' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9687:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.explicit_horizon_bounded_collision_under_center_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9688:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.monotoneBoundedCollision_lt_horizon' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9689:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.blockTreeDescentCertificate_of_bounded_collision_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9690:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.problem1_via_block_tree_collision_refinement_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9691:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_admissible_state_below_rank_ge_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9692:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_generalPeriodBlockTreeCertificate' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9693:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.nonempty_generalPeriodBlockTreeCertificate_iff_subcone_witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9694:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.generalPeriodBlockTreeCertificate_of_period_ge_three_refinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9695:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_first_left_subdiag' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9696:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_second_left_subdiag' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9697:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_reconstruct_first_and_second_subdiag' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9698:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_pred_of_lt_pred' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9699:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sharpened_subcone_bandCollision_of_period_ge_two' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9700:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_third_left_subdiag_neg_step' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9701:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_third_left_subdiag_step_two' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9702:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_three_zero_eq_true' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9703:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_third_left_subdiag_closed_form' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9704:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_fourth_left_subdiag_true' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9705:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_fifth_left_subdiag_closed_form' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9706:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_sixth_left_subdiag_closed_form' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9707:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_four_of_lt_sub_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9708:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_seventh_left_subdiag_false_of_pos' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9709:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sharpened_subcone_bandCollision_of_lt_sub_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9710:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighth_left_subdiag_step_xor' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9711:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighth_left_subdiag_step_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9712:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighth_left_subdiag_step_two_neg' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9713:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighth_left_subdiag_closed_form_mod_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9714:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_third_fifth_sixth_subdiag_odd_period_inversion' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9715:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighth_subdiag_mod_four_two_period_inversion' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9716:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_four_of_lt_of_ge_eight' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9717:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_sharpened_subcone_bandCollision_of_ge_eight' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9718:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_seven_zero_and_eight_zero' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9719:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_seventh_left_subdiag_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9720:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighth_left_subdiag_closed_form' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9721:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_ninth_left_subdiag_true' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9722:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_nine_of_lt_sub_nine' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9723:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sharpened_subcone_bandCollision_of_lt_sub_nine' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9724:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_tenth_left_subdiag_succ_eq_eighth' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9725:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_tenth_left_subdiag_closed_form' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9726:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eleventh_left_subdiag_closed_form' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9727:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twelfth_left_subdiag_mod_four_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9728:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twelfth_left_subdiag_closed_form_of_ge_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9729:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_nine_of_lt_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9730:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_sharpened_subcone_bandCollision_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9731:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_step_eq_rule' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9732:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_mono_and_double' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9733:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.synchronizing_subdiag_period_preservation' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9734:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.all_zero_subdiag_period_doubling' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9735:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_step_two_period_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9736:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.every_left_subdiag_eventually_two_pow_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9737:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_period_preserved_or_half_period_antiperiodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9738:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_consecutive_subdiag_period_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9739:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.every_left_subdiag_eventually_two_pow_half_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9740:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.every_left_subdiag_eventually_two_pow_div_two_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9741:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exists_lt_true_or_all_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9742:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_shift_mul' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9743:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_step_two_explicit_onset' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9744:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_explicit_onset_two_pow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9745:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_consecutive_subdiag_period_doubling_explicit_onset' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9746:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_explicit_onset_two_pow_div_two' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9747:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_all_ge_of_window_eq' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9748:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_exists_true_in_window' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9749:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_forces_subdiag_eq_on_segment' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9750:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_forces_exterior_subdiag_false_on_segment' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9751:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_periodic_subdiag_true_witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9752:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_two_pow_mul' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9753:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_common_period_of_le' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9754:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_synchronizes_subdiag_pair_forever' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9755:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_subdiag_pair_discrepancy' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9756:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_thirteenth_left_subdiag_closed_form_of_ge_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9757:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_fourteenth_left_subdiag_closed_form_of_ge_six' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9758:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twelfth_or_thirteenth_left_subdiag_true_of_ge_sixteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9759:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_twelve_of_lt_sub_thirteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9760:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_of_periodic_subdiag_true_witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9761:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_of_subdiag_pair_discrepancy' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9762:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_or_exists_minimal_discrepancy' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9763:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_fifteenth_left_subdiag_closed_form_of_ge_six' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9764:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_fifteenth_eq_eighth_and_neg_fourteenth_of_ge_six' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9765:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_sixteenth_left_subdiag_closed_form_of_ge_eight' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9766:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_fourteenth_or_sixteenth_left_subdiag_true_of_ge_twenty_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9767:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_fourteen_of_lt_sub_sixteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9768:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.all_zero_subdiag_forces_parent_shift_eq' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9769:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.parent_shift_eq_annihilates_subdiag_to_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9770:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.all_zero_subdiag_latches_plus_two_to_true' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9771:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.strict_period_doubling_forces_all_true_and_neg_shift' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9772:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_second_left_subdiag_all' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9773:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_three_step_subdiag_period_doubling_explicit_onset' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9774:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_explicit_onset_two_pow_div_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9775:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_common_period_of_le_div_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9776:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_synchronizes_subdiag_pair_forever_div_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9777:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_subdiag_pair_discrepancy_div_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9778:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_of_subdiag_pair_discrepancy_div_three' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9779:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.strict_period_doubling_half_period_antiperiodic' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9780:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.strict_period_doubling_plus_five_and_six_periodic' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9781:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_step_one_keep_or_five_lock' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9782:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_five_step_subdiag_period_doubling_explicit_onset' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9783:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_explicit_onset_two_pow_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9784:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_common_period_of_le_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9785:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_synchronizes_subdiag_pair_forever_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9786:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_subdiag_pair_discrepancy_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9787:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_of_subdiag_pair_discrepancy_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9788:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_seventeenth_left_subdiag_closed_form_of_ge_eight' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9789:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_eighteenth_left_subdiag_closed_form_of_ge_ten' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9790:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_nineteenth_left_subdiag_closed_form_of_ge_eleven' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9791:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twentieth_left_subdiag_closed_form_of_ge_eleven' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9792:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_nineteenth_or_twentieth_left_subdiag_true_of_ge_thirty_one' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9793:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_nineteen_of_lt_sub_twenty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9794:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_first_left_subdiag_closed_form_of_ge_twelve' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9795:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_second_left_subdiag_closed_form_of_ge_twelve' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9796:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_third_left_subdiag_closed_form_of_ge_thirteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9797:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_fourth_left_subdiag_closed_form_of_ge_fourteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9798:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_fifth_left_subdiag_closed_form_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9799:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_sixth_left_subdiag_closed_form_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9800:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_seventh_left_subdiag_closed_form_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9801:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_eighth_left_subdiag_false_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9802:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_ninth_left_subdiag_step_four_neg_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9803:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_thirtieth_left_subdiag_true_of_ge_twenty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9804:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_thirty_of_lt_sub_thirty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9805:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sharpened_subcone_bandCollision_of_lt_sub_thirty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9806:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_first_or_twenty_second_left_subdiag_true_of_ge_thirty_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9807:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_twenty_one_of_lt_sub_twenty_two' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9808:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_fifth_or_twenty_sixth_left_subdiag_true_of_ge_forty_one' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9809:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_twenty_five_of_lt_sub_twenty_six' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9810:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_subdiag_eq_subdiagMod4Spec_of_ge_twenty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9811:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_eval_subdiag_eq' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9812:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_forces_subdiagMod4Spec_mod_eq' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9813:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.witnessSubdiag25_spec' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9814:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_twenty_five_of_le_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9815:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_twenty_five_of_ne_twenty_six' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9816:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_not_bandAgree_sub_twenty_one_of_lt_of_ge_fifty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9817:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_sharpened_subcone_bandCollision_sub_twenty_one_of_ge_fifty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9818:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_twenty_ninth_left_subdiag_step_one_of_ge_fifteen' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9819:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_thirty_first_left_subdiag_eq_neg_shift_twenty_ninth_of_ge_twenty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9820:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiagPeriodic_twenty_nine_to_thirty_three_period_eight' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9821:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_sub_twenty_five_of_eq_twenty_six' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9822:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_not_bandAgree_sub_twenty_five_of_lt_of_ge_fifty_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9823:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_sharpened_subcone_bandCollision_sub_twenty_five_of_ge_fifty_four' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9824:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_imp_add_twenty_five_lt' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9825:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_le_add_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9826:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.false_of_periodic_center_bandAgree_le_add_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9827:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_periodicCenterSub25Witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9828:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_sub25_witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9829:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.false_of_periodic_center_sameWindow_le_add_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9830:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_sub25_window_witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9831:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sub25_constant_threshold_sharpness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9832:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.two_pow_ge_add_one' depends on axioms: [propext, Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9833:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exponential_pigeonhole_horizon_gt_add_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9834:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.pigeonhole_upper_bound_insufficient_for_le_add_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9835:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.allTrueSubdiagWall_of_conditionalWallTransfer' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9836:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.verified_allTrueSubdiagWalls_four_nine_thirty' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9837:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_allTrueSubdiagWall' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9838:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.conditional_wall_transfer_not_bandAgree' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9839:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_onsetControlledWallWitness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9840:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.two_consecutive_all_true_forces_pred_all_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9841:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.all_false_and_all_true_forces_pred_all_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9842:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.two_consecutive_all_false_forces_pred_all_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9843:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_two_consecutive_all_false_subdiags' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9844:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_two_consecutive_all_true_subdiags_of_pos' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9845:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_sync_step_down' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9846:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.subdiag_sync_descend_steps' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9847:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_consecutive_subdiag_pair_synchronized_forever' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9848:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.not_bandAgree_of_consecutive_subdiag_sync_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9849:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_of_consecutive_subdiag_sync_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9850:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.same_subdiag_cell_eq_of_dvd_sub_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9851:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_implies_row_u_spatial_shift_eq_of_dvd_div_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9852:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_pair_forces_wider_bandAgree_and_window' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9853:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.three_way_bandAgree_refines_to_succ_width_and_window' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9854:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_cone_shrink_horizon_gap' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9855:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sub25HorizonGap_pos_of_bandAgree' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9856:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.three_way_refinement_branch3_gap_increase' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9857:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.linear_or_quadratic_state_bound_horizon_gt_add_twenty_five' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9858:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cell_succ_zero_eq_rule' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9859:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_forces_center_false_and_col_plus_one_discrepancy' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9860:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_succ_of_center_true_or_col_plus_one_eq_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9861:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sub25HorizonGap_strict_decrease_of_fixed_pair_succ' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9862:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_steps_of_center_true_or_col_plus_one_eq_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9863:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.minimal_bandCollision_and_col_minus_one_discrepancy_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9864:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_succ_shrink_step' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9865:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_cone_shrink_phase_aligned' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9866:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_implies_col_plus_one_sameWindow' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9867:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_blocks_compensating_discrepancy_and_forces_left_bandAgree' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9868:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_imp_add_twenty_five_lt_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9869:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.universal_not_rightBandAgree_sub_twenty_five_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9870:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_or_exists_minimal_discrepancy' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9871:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.compensating_discrepancy_forces_earlier_right_band_discrepancy' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9872:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.three_way_refinement_global_ceiling_gap_strict_descent' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9873:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.filter_bool_length_sum' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9874:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolStep_invariants' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9875:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolSteps_global_horizon_gap_descent' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9876:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_refl' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9877:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_symm' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9878:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_zero' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9879:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_succ_iff_center_true_or_col_plus_one_eq_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9880:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandCollision_iff_center_false_and_col_plus_one_discrepancy_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9881:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.bandAgree_forces_col_plus_one_eq_at_center_false' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9882:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.three_way_refinement_eliminates_compensating_discrepancy_at_false_center' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9883:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.sortedLt_filter' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9884:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exists_lt_pair_of_sortedLt_of_two_le_length' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9885:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.adaptiveRefinePoolStep_invariants' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9886:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.adaptiveRefinePoolSteps_global_progress_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9887:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.adaptiveRefinePoolSteps_refutes_periodic_center_of_falseCenterCount_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9888:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightBandAgree_zero' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9889:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refineRightPoolStep_invariants' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9890:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refineRightPoolSteps_invariants' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9891:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refineRightPoolSteps_blocks_compensating_discrepancy_and_forces_two_sided_bandAgree' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9892:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.falseCenterCount_le' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9893:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.falseCenterCount_add' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9894:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.falseCenterCount_lt_of_exists_true' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9895:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolStep_eq_self_of_not_isActualPoolSplit' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9896:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolSteps_length_bound_actualSplitCount' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9897:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exists_bandCollision_of_isActualPoolSplit' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9898:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.isActualPoolSplit_eq_false_of_center_true_or_col_plus_one_const' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9899:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.actualSplitCount_le_falseCenterCount_and_adaptive_eq' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9900:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolSteps_refutes_periodic_center_of_actualSplitCount_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9901:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolStep_length_eq_of_not_poolActuallySplits' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9902:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.adaptiveRefinePoolStep_length_eq_of_not_actualBranchStep' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9903:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.adaptiveRefinePoolSteps_length_le_two_pow_actualBranchCount' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9904:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.phaseAlignedPool_length' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9905:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.phaseAlignedPool_mem_bounds_and_mod' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9906:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.phaseAlignedPool_sortedLt' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9907:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_pool_actualBranchCount_bound_implies_sub25Witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9908:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_pool_actualBranchCount_bound_refutes_periodic_center' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9909:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.poolActuallySplits_eq_false_of_pairwise_poolBit_eq' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9910:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_actualBranchStep_of_col_plus_one_unanimous_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9911:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exists_bandCollision_and_col_plus_one_discrepancy_of_actualBranchStep' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9912:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.actualBranchCount_eq_actualSplitCount_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9913:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.actualSplitCount_add' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9914:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.actualSplitCount_eq_zero_and_pool_unchanged_of_rightBandAgree' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9915:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_concrete_actualBranchCount_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9916:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_concrete_actualSplitCount_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9917:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolStep_length_le' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9918:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refinePoolStep_length_add_stepDiscardCount' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9919:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.stepDiscardCount_eq_zero_of_not_isActualPoolSplit' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9920:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.pos_stepDiscardCount_of_isActualPoolSplit' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9921:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cumulativeDiscardCount_telescoping' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9922:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.two_le_refinePoolSteps_length_iff_cumulativeDiscardCount_le' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9923:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cumulativeDiscardCount_le_mul_actualSplitCount_of_step_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9924:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.skewed_retention_survival_witness_64_to_7' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9925:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.adaptiveCumulativeDiscardCount_eq_cumulativeDiscardCount_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9926:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_pool_cumulativeDiscardCount_bound_implies_sub25Witness' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9927:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_pool_cumulativeDiscardCount_bound_refutes_periodic_center' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9928:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.center_not_eventually_period_ge_three_of_concrete_cumulativeDiscardCount_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9929:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_forces_concrete_pool_almost_total_attrition' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9930:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.fixedLagXorSum_telescopes' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9931:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.fixedLagXorSum_shift_eq_of_common_multiple' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9932:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.fixed_lag_periodic_discrepancy_implies_period_two_mul' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9933:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.fixed_lag_periodic_discrepancy_implies_period_two_mul_prod' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9934:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.fixed_lag_periodic_discrepancy_implies_eventuallyPeriodic' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9935:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.eventuallyPeriodic_col_of_pairColDiscrepancy_eventuallyPeriodic' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9936:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_fixed_pair_col_plus_one_discrepancy_eventuallyPeriodic_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9937:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_fixed_pair_col_minus_one_discrepancy_eventuallyPeriodic_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9938:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_cannot_be_all_true_on_period' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9939:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.cumulativeDiscardCount_add' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9940:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.poolBit_eq_false_of_le_width' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9941:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.filter_poolBit_true_length_le_activeConeCount' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9942:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.stepDiscardCount_le_activeConeCount' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9943:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_split_and_zero_discard_of_all_le_width' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9944:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.nonempty_pool_retains_at_least_one' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9945:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_pool_exact_singleton_survival_and_discard_eq_sub_one_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9946:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.refineRightPoolStep_length_le' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9947:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rightCumulativeDiscardCount_telescoping' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9948:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.constructed_rightBandAgree_candidate_loss_accounting' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9949:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.activeConeCount_ge_length_sub_one_of_bandAgree_sortedLt' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9950:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.minority_bound_le_activeConeCount_of_bandAgree_sortedLt' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9951:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_trajectory_activeConeCount_ge_length_sub_one_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9952:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.two_le_refinePoolStep_of_three_le' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9953:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.singleton_pool_no_split' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9954:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.singleton_pool_steps_unchanged' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9955:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.exists_last_two_to_one_split_of_singleton_final' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9956:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.eq_pair_of_length_eq_two_of_sortedLt' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9957:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.poolBit_ne_of_isActualPoolSplit_pair' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9958:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.concrete_pool_last_two_to_one_split_under_hcenter' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9959:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.obstruction_to_last_two_to_one_split_refutes_periodic_center' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9960:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.fixed_lag_recurrence_certificate_refutes_periodic_center' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:9961:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.section3ErrorConnectorManifest_counts' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10018:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_imp_not_last_split_obstruction' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10019:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_imp_not_cumulativeDiscardCount_bound' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10020:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.periodic_center_imp_not_fixed_lag_certificate' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10109:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.seam_center_true_forces_left' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10110:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.seam_center_false_forces_xor' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10111:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.seam_left_injective' depends on axioms: [propext]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10112:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.seam_left_periodic_at_true_center' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10113:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.rule_center_true_right_irrelevant' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10114:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.right_true_absorbing_false_center' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10115:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.right_true_persists_two_false_centers' does not depend on any axioms
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10212:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.true_run_bandAgree' depends on axioms: [propext, Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10213:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.true_run_length_lt' depends on axioms: [propext, Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10214:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.true_run_length_lt_self' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10215:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.true_run_forces_late' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10339:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.run_length_le_period_sub_one' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10340:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.no_sync_window_within_period' depends on axioms: [propext,
+ Quot.sound]
+info: ErrorConnector_Section3_GeneralPeriodAndBlockTree.lean:10341:0: 'Ruliology.CellularAutomata.Rule30Prize.TheoreticalBranches.seam_band_cannot_trigger_synchronization' depends on axioms: [propext,
+ Quot.sound]
+Build completed successfully (20 jobs).

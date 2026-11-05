@@ -1,0 +1,29 @@
+=== PART 1: white attractor ladder K = 4..13 ===
+K | nStates | convQ | adicR | residue | chunksPresent | chunksMissing
+4 | 4 | True | 0 | 0 | {0,1} | {2,3,4,5,6,7}
+5 | 5 | True | 0 | 0 | {0,1} | {2,3,4,5,6,7}
+6 | 5 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+7 | 5 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+8 | 5 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+9 | 6 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+10 | 6 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+11 | 6 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+12 | 6 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+13 | 6 | True | 0 | 0 | {0} | {1,2,3,4,5,6,7}
+
+=== PART 2: K-ladder child substitution (does K+1 MULTIPLY out of K?) ===
+K=4 to K=5: projOK=False |children|=5 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0})
+K=5 to K=6: projOK=False |children|=5 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (4->{})
+K=6 to K=7: projOK=False |children|=5 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (5->{})
+K=7 to K=8: projOK=False |children|=5 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (6->{})
+K=8 to K=9: projOK=False |children|=6 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (7->{})
+K=9 to K=10: projOK=False |children|=6 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (4->{0}) (8->{})
+K=10 to K=11: projOK=False |children|=6 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (4->{0}) (9->{})
+K=11 to K=12: projOK=False |children|=6 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (4->{0}) (10->{})
+K=12 to K=13: projOK=False |children|=6 parent->childIndices: (0->{0}) (1->{0}) (2->{0}) (3->{0}) (4->{0}) (11->{})
+
+=== PART 3: why is the corner missing? preimage census ===
+(preimage count 0 = GARDEN OF EDEN: no white step can ever produce it)
+
+ToExpression::sntxi: Incomplete expression; more input is needed .
+

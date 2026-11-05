@@ -1,0 +1,714 @@
+{
+  "surviving_mod112_after_s3_j0": {
+    "16": [
+      [
+        false,
+        false
+      ]
+    ],
+    "32": [
+      [
+        false,
+        false
+      ]
+    ],
+    "50": [
+      [
+        true,
+        false
+      ]
+    ],
+    "72": [
+      [
+        false,
+        true
+      ]
+    ],
+    "88": [
+      [
+        false,
+        true
+      ]
+    ]
+  },
+  "surviving_mod448_after_s5_j0": {
+    "128": [
+      [
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "240": [
+      [
+        false,
+        false,
+        true,
+        false
+      ]
+    ],
+    "256": [
+      [
+        false,
+        false,
+        false,
+        false
+      ]
+    ],
+    "368": [
+      [
+        false,
+        false,
+        true,
+        false
+      ]
+    ],
+    "162": [
+      [
+        true,
+        false,
+        true,
+        false
+      ]
+    ],
+    "386": [
+      [
+        true,
+        false,
+        true,
+        false
+      ]
+    ],
+    "184": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "312": [
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ]
+  },
+  "deep_results_by_mod448": {
+    "128": [
+      {
+        "k0": 128,
+        "mod896": 128,
+        "mod1792": 128,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 576,
+        "mod896": 576,
+        "mod1792": 576,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1024,
+        "mod896": 128,
+        "mod1792": 1024,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1472,
+        "mod896": 576,
+        "mod1792": 1472,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      }
+    ],
+    "240": [
+      {
+        "k0": 240,
+        "mod896": 240,
+        "mod1792": 240,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 688,
+        "mod896": 688,
+        "mod1792": 688,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1136,
+        "mod896": 240,
+        "mod1792": 1136,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1584,
+        "mod896": 688,
+        "mod1792": 1584,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      }
+    ],
+    "256": [
+      {
+        "k0": 256,
+        "mod896": 256,
+        "mod1792": 256,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 8,
+          "j": 0,
+          "diag": 15,
+          "reason": "v_15 = False"
+        }
+      },
+      {
+        "k0": 704,
+        "mod896": 704,
+        "mod1792": 704,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 1,
+          "diag": 12,
+          "reason": "GM_11 at b(k0+6)=1, b(k0+7)=1"
+        }
+      },
+      {
+        "k0": 1152,
+        "mod896": 256,
+        "mod1792": 1152,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "refuted_at": {
+          "stage": 7,
+          "j": 0,
+          "diag": 13,
+          "reason": "v_13 = False"
+        }
+      },
+      {
+        "k0": 1600,
+        "mod896": 704,
+        "mod1792": 1600,
+        "tail": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 1,
+          "diag": 12,
+          "reason": "GM_11 at b(k0+6)=1, b(k0+7)=1"
+        }
+      }
+    ],
+    "368": [
+      {
+        "k0": 368,
+        "mod896": 368,
+        "mod1792": 368,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 816,
+        "mod896": 816,
+        "mod1792": 816,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1264,
+        "mod896": 368,
+        "mod1792": 1264,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1712,
+        "mod896": 816,
+        "mod1792": 1712,
+        "tail": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      }
+    ],
+    "162": [
+      {
+        "k0": 162,
+        "mod896": 162,
+        "mod1792": 162,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 610,
+        "mod896": 610,
+        "mod1792": 610,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1058,
+        "mod896": 162,
+        "mod1792": 1058,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      },
+      {
+        "k0": 1506,
+        "mod896": 610,
+        "mod1792": 1506,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 0,
+          "diag": 11,
+          "reason": "v_11 = False"
+        }
+      }
+    ],
+    "386": [
+      {
+        "k0": 386,
+        "mod896": 386,
+        "mod1792": 386,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 1,
+          "diag": 12,
+          "reason": "GM_11 at b(k0+6)=1, b(k0+7)=1"
+        }
+      },
+      {
+        "k0": 834,
+        "mod896": 834,
+        "mod1792": 834,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 9,
+          "j": 0,
+          "diag": 17,
+          "reason": "v_17 = False"
+        }
+      },
+      {
+        "k0": 1282,
+        "mod896": 386,
+        "mod1792": 1282,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 6,
+          "j": 1,
+          "diag": 12,
+          "reason": "GM_11 at b(k0+6)=1, b(k0+7)=1"
+        }
+      },
+      {
+        "k0": 1730,
+        "mod896": 834,
+        "mod1792": 1730,
+        "tail": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 8,
+          "j": 0,
+          "diag": 15,
+          "reason": "v_15 = False"
+        }
+      }
+    ],
+    "184": [
+      {
+        "k0": 184,
+        "mod896": 184,
+        "mod1792": 184,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 7,
+          "j": 0,
+          "diag": 13,
+          "reason": "v_13 = False"
+        }
+      },
+      {
+        "k0": 632,
+        "mod896": 632,
+        "mod1792": 632,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "refuted_at": {
+          "stage": 9,
+          "j": 0,
+          "diag": 17,
+          "reason": "v_17 = False"
+        }
+      },
+      {
+        "k0": 1080,
+        "mod896": 184,
+        "mod1792": 1080,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "refuted_at": {
+          "stage": 7,
+          "j": 0,
+          "diag": 13,
+          "reason": "v_13 = False"
+        }
+      },
+      {
+        "k0": 1528,
+        "mod896": 632,
+        "mod1792": 1528,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 8,
+          "j": 1,
+          "diag": 16,
+          "reason": "GM_11 at b(k0+8)=1, b(k0+9)=1"
+        }
+      }
+    ],
+    "312": [
+      {
+        "k0": 312,
+        "mod896": 312,
+        "mod1792": 312,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 5,
+          "j": 1,
+          "diag": 10,
+          "reason": "GM_11 at b(k0+5)=1, b(k0+6)=1"
+        }
+      },
+      {
+        "k0": 760,
+        "mod896": 760,
+        "mod1792": 760,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 5,
+          "j": 1,
+          "diag": 10,
+          "reason": "GM_11 at b(k0+5)=1, b(k0+6)=1"
+        }
+      },
+      {
+        "k0": 1208,
+        "mod896": 312,
+        "mod1792": 1208,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 5,
+          "j": 1,
+          "diag": 10,
+          "reason": "GM_11 at b(k0+5)=1, b(k0+6)=1"
+        }
+      },
+      {
+        "k0": 1656,
+        "mod896": 760,
+        "mod1792": 1656,
+        "tail": [
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "refuted_at": {
+          "stage": 5,
+          "j": 1,
+          "diag": 10,
+          "reason": "GM_11 at b(k0+5)=1, b(k0+6)=1"
+        }
+      }
+    ]
+  }
+}

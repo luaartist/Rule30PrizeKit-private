@@ -1,0 +1,19 @@
+✓ Initialized. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-t4X8lN4um16AW4mvPcyP7H
+✓ Created objects.
+├── ✓ Uploaded 
+│   C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\parallel_modal_v
+│   erification_20261028_v1\modal_verify_cascade.py
+├── ✓ Created Function build_olean.
+├── ✓ Created Function lean_check.
+├── ✓ Created Function file_hash.
+└── ✓ Created Function snippet.
+[cascade] phase chalretry: spawned 4 jobs (elapsed 0s)
+[cascade] LN210-CHAL-D7-R3: exit=0 elapsed=43.2s
+[cascade] LN210-CHAL-D7-R4: exit=0 elapsed=32.0s
+[cascade] LN210-CHAL-D8-R3: exit=0 elapsed=55.3s
+[cascade] LN210-CHAL-D8-R4: exit=0 elapsed=54.0s
+[cascade] done. jobs recorded=291 wall_s=61
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-t4X8lN4um16AW4mvPcyP7H

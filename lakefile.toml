@@ -21,6 +21,79 @@ name = "Rule30PrizeKit"
 [[lean_lib]]
 name = "Rule30Submission"
 
+# Official R44 / Chair44 3D monotile finite model and varying-geometry coarsening tower.
+[[lean_lib]]
+name = "R44"
+roots = ["R44"]
+
+# Core zero-dependency Rule 30 formalization and L-run depth 1..4 parity alternation.
+[[lean_lib]]
+name = "Rule30"
+
+# 729-state ternary preimage and ANF laws.
+[[lean_lib]]
+name = "Rule30TernaryPreimage"
+
+# Side-by-side triangle tiling for B1, B2, B3 triads.
+[[lean_lib]]
+name = "Rule30TriangleTiling"
+
+# 7x4 Ether crystal torus certificate.
+[[lean_lib]]
+name = "Rule30EtherTorusCheck"
+
+# Period-2 (Q01) forbidden free-bit word certificates across widths K = 2..9.
+[[lean_lib]]
+name = "Rule30PeriodTwoForbiddenWords"
+
+# K-universal Chair Ladder, general-m inductive child substitution, and R44 bridge.
+[[lean_lib]]
+name = "Rule30ChairLadder"
+
+# Minimal standalone Chair Ladder theorem file separating invariance, attraction, reachability, and contradiction.
+[[lean_lib]]
+name = "Rule30ChairLadderMinimal"
+
+# General-depth F2 shield law and Condrey bound.
+[[lean_lib]]
+name = "Rule30ShieldLaw"
+
+# Transient-to-pure time-shift reduction.
+[[lean_lib]]
+name = "Rule30TimeShiftReduction"
+
+# Ether discrepancy closure for Period 4 (0011), Period 3 (001, 011), and Period 2 (01).
+[[lean_lib]]
+name = "Rule30EtherDiscrepancy"
+
+# Standalone reservoir, fGate over-the-wall calculus, and goalpost reduction module.
+[[lean_lib]]
+name = "Rule30FadedMemoryReservoir"
+
+# Directed infinite-coordinate approximation and expanding-cone persistence harness.
+[[lean_lib]]
+name = "QuantumInfinityHarness"
+
+# Pure Lean 4 Core Prelude Bit-Collapse, Wavefront Sieve & Carrier Reduction.
+[[lean_lib]]
+name = "Rule30BitCollapseTransfer"
+
+# Standalone Verified Checkpoint Artifact for Theorems 1-170.
+[[lean_lib]]
+name = "Rule30BitCollapseTransfer170"
+
+# Preserved Baseline Artifact for Theorems 1-148 (Separator Localization & Bare-Separator Reduction).
+[[lean_lib]]
+name = "Rule30BitCollapseTransfer148"
+
+# Standalone Diagonal Composition & Sub-Diagonal Extraction Laws.
+[[lean_lib]]
+name = "Rule30DiagonalComposition"
+
+# Single-Column Audit & Diagonal Equivalence Module.
+[[lean_lib]]
+name = "Rule30SingleColumnAudit"
+
 # The official targets with `sorry`, for maintainers running Lean's comparator. Never import it.
 [[lean_lib]]
 name = "Rule30Challenge"

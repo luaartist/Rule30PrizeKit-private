@@ -1,0 +1,18 @@
+✓ Initialized. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-NQhoMmYr0War0pCOIPrI3t
+✓ Created objects.
+├── ✓ Uploaded 
+│   C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\parallel_modal_v
+│   erification_20261028_v1\modal_verify_cascade.py
+├── ✓ Created Function lean_check.
+├── ✓ Created Function build_olean.
+├── ✓ Created Function snippet.
+└── ✓ Created Function file_hash.
+[cascade] phase smoke: spawned 3 jobs (elapsed 0s)
+[cascade] SMOKE-AUDIT-D8: exit=0 elapsed=26.1s
+[cascade] SMOKE-TREE-D8-F0: exit=0 elapsed=25.7s
+[cascade] SMOKE-LEAF-D8-0: exit=0 elapsed=25.5s
+[cascade] done. jobs recorded=6 wall_s=31
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-NQhoMmYr0War0pCOIPrI3t

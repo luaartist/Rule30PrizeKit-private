@@ -1,6 +1,7 @@
 import Ruliology.CellularAutomata.Rule30Prize
 import Ruliology.CellularAutomata.Rule30Problem3
 import Rule30Equivalents
+import QuantumInfinityHarness
 
 /-!
 # Rule 30 Prize kit, version 1

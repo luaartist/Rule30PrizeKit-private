@@ -1,0 +1,273 @@
+{
+  "extension_id": "delta5-semantic-candidate-extension-v1",
+  "fixed_candidate_generation_order": {
+    "candidate_leaf_limit": 4,
+    "candidate_limit_per_parent": 2,
+    "candidate_node_limit": 15,
+    "candidate_shape": "CertTree.leaf parent_stage parent_modulus parent_residue reason",
+    "global_candidate_limit": 50,
+    "max_stage_beyond_parent": 2,
+    "parent_sort": "root_residue_mod_8 ASC, stage ASC, modulus ASC, residue ASC",
+    "per_parent_candidates": [
+      "terminal_odd_probe",
+      "terminal_gm_collision"
+    ]
+  },
+  "immutable_inputs": {
+    "dataset_v1": {
+      "README.md": {
+        "bytes": 2107,
+        "sha256": "280f1e39f5f29e356949c9027a771a7bb9802fff3bb1313a03599fb6a7e881bc"
+      },
+      "extract_dataset.py": {
+        "bytes": 19472,
+        "sha256": "1593e52e99f7702a81d55aacb4f3409a0c01f53c80ec944896715236d217b780"
+      },
+      "holdout_proof_attempts.jsonl": {
+        "bytes": 177003,
+        "sha256": "e79f6712d4732d6216a8c3f1d110c5ba0d310ca6566fbad45ae77506e6c75e0f"
+      },
+      "manifest.json": {
+        "bytes": 6479,
+        "sha256": "499873b086b6d01d652e6ffb02d587293d1a5f0f6b16b9978b050f1cf3951400"
+      },
+      "train_proof_attempts.jsonl": {
+        "bytes": 143864,
+        "sha256": "d89d990c86af918d21225809e224c71b6e401aad5f6183d6b4b8dcc55817d5ea"
+      },
+      "validation.json": {
+        "bytes": 871,
+        "sha256": "eb6895d43f8334de94e97950f01e803a7d37abef0549b0413a41297e37316402"
+      }
+    },
+    "lean_source": {
+      "path": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\Rule30DeltaSliceCertificateChecker.lean",
+      "sha256": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa"
+    }
+  },
+  "parents": [
+    {
+      "canonical_action": "split2",
+      "modulus": 8,
+      "record_id": "delta5_r1_s0_M8_n1",
+      "residue": 1,
+      "root": 1,
+      "stage": 0
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 16,
+      "record_id": "delta5_r1_s1_M16_n9",
+      "residue": 9,
+      "root": 1,
+      "stage": 1
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 32,
+      "record_id": "delta5_r1_s2_M32_n25",
+      "residue": 25,
+      "root": 1,
+      "stage": 2
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 64,
+      "record_id": "delta5_r1_s3_M64_n25",
+      "residue": 25,
+      "root": 1,
+      "stage": 3
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 64,
+      "record_id": "delta5_r1_s3_M64_n57",
+      "residue": 57,
+      "root": 1,
+      "stage": 3
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 128,
+      "record_id": "delta5_r1_s4_M128_n89",
+      "residue": 89,
+      "root": 1,
+      "stage": 4
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 256,
+      "record_id": "delta5_r1_s5_M256_n217",
+      "residue": 217,
+      "root": 1,
+      "stage": 5
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 8,
+      "record_id": "delta5_r2_s0_M8_n2",
+      "residue": 2,
+      "root": 2,
+      "stage": 0
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 16,
+      "record_id": "delta5_r2_s1_M16_n2",
+      "residue": 2,
+      "root": 2,
+      "stage": 1
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 32,
+      "record_id": "delta5_r2_s2_M32_n2",
+      "residue": 2,
+      "root": 2,
+      "stage": 2
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 64,
+      "record_id": "delta5_r2_s3_M64_n2",
+      "residue": 2,
+      "root": 2,
+      "stage": 3
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 64,
+      "record_id": "delta5_r2_s3_M64_n34",
+      "residue": 34,
+      "root": 2,
+      "stage": 3
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 128,
+      "record_id": "delta5_r2_s4_M128_n34",
+      "residue": 34,
+      "root": 2,
+      "stage": 4
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 128,
+      "record_id": "delta5_r2_s4_M128_n66",
+      "residue": 66,
+      "root": 2,
+      "stage": 4
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 256,
+      "record_id": "delta5_r2_s5_M256_n194",
+      "residue": 194,
+      "root": 2,
+      "stage": 5
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 512,
+      "record_id": "delta5_r2_s6_M512_n450",
+      "residue": 450,
+      "root": 2,
+      "stage": 6
+    },
+    {
+      "canonical_action": "step1",
+      "modulus": 1024,
+      "record_id": "delta5_r2_s7_M1024_n962",
+      "residue": 962,
+      "root": 2,
+      "stage": 7
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 8,
+      "record_id": "delta5_r3_s0_M8_n3",
+      "residue": 3,
+      "root": 3,
+      "stage": 0
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 8,
+      "record_id": "delta5_r5_s0_M8_n5",
+      "residue": 5,
+      "root": 5,
+      "stage": 0
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 16,
+      "record_id": "delta5_r5_s1_M16_n5",
+      "residue": 5,
+      "root": 5,
+      "stage": 1
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 32,
+      "record_id": "delta5_r5_s2_M32_n21",
+      "residue": 21,
+      "root": 5,
+      "stage": 2
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 64,
+      "record_id": "delta5_r5_s3_M64_n21",
+      "residue": 21,
+      "root": 5,
+      "stage": 3
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 64,
+      "record_id": "delta5_r5_s3_M64_n53",
+      "residue": 53,
+      "root": 5,
+      "stage": 3
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 128,
+      "record_id": "delta5_r5_s4_M128_n85",
+      "residue": 85,
+      "root": 5,
+      "stage": 4
+    },
+    {
+      "canonical_action": "split2",
+      "modulus": 256,
+      "record_id": "delta5_r5_s5_M256_n213",
+      "residue": 213,
+      "root": 5,
+      "stage": 5
+    }
+  ],
+  "runtime_limits_before_execution": {
+    "baseline_scratch_module_compilation_deadline_seconds": 120,
+    "max_lean_processes": 50,
+    "per_candidate_process_deadline_seconds": 10,
+    "stop_rule": "stop before a candidate whose process would exceed the remaining total deadline; record timeout when a process crosses its per-candidate deadline",
+    "total_verification_wall_clock_seconds": 600
+  },
+  "scope": {
+    "holdout_roots_excluded": [
+      6,
+      7
+    ],
+    "source_edits": false,
+    "train_roots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "training_or_fitting": false
+  }
+}

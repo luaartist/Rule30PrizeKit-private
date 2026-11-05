@@ -1,0 +1,10 @@
+Wolfram Language Version: 14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)
+
+=== Running Wolfram Language Regression Fixtures ===
+[PASS] Fixture A: Exact agreement between direct reconLeft, raw unwrapped W_delta(d), and canonical W_delta(d) across n in {2,3,5,7}.
+[PASS] Fixture B: Raw unwrapped initial odd probe W_5(2n+5) == 1 for n in {7 (d=19), 198 (d=401), 1222 (d=2449)}.
+[PASS] Fixture C: Raw unwrapped Stage-9 wave pairs match all 8 lifts mod 4096 for families 7 and 198.
+[PASS] Fixture D: Raw unwrapped terminal eliminations at stages 11, 12, 13 & unwrapped two-depth state returns verified.
+
+=== Detailed Delta=10 BFS rows probe (scratch only) ===
+DELTA10 closed=8 final=26,27 rows=373

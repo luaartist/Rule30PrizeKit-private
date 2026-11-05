@@ -1,0 +1,10 @@
+import Rule30DeltaSliceCertificateChecker
+
+namespace WolframRule30CertificateSoundness
+
+/-- Generated noncanonical candidate with no assumptions or added axioms. -/
+def candidateTree : CertTree := .leaf 3 64 34 .oddProbe
+
+#eval checkCertTree checkLeafSem candidateTree 64 34
+
+end WolframRule30CertificateSoundness

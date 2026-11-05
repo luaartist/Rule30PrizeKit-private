@@ -1,0 +1,17 @@
+{
+  "dataset_v1_hashes_match_before_execution": true,
+  "driver_elapsed_ms": 171875,
+  "extension_id": "delta5-semantic-candidate-extension-v1",
+  "generated_candidates": 50,
+  "holdout_roots_touched": [],
+  "planned_candidates": 50,
+  "result_file": "candidate_results.jsonl",
+  "setup_elapsed_ms_counted_against_total": 34111,
+  "source_hash_after": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "source_hash_before": "5448d253a6fb144ddd6f8b37cdcebbf7f319beb72586c145184da9607c2470aa",
+  "status_counts": {
+    "checker_rejected": 50
+  },
+  "stopped_for_total_limit": false,
+  "training_or_fitting_performed": false
+}

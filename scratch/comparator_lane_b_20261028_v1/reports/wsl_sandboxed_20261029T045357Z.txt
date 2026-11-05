@@ -1,0 +1,88 @@
+# WSL sandboxed comparator 20261029T045357Z
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+bubblewrap 0.8.0
+6.18.54.1-microsoft-standard-WSL2
+
+== Delta5BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+info: Rule30DeltaSliceCertificateChecker.lean:986:0: 'WolframRule30CertificateSoundness.delta5_forest_valid' depends on axioms: [propext]
+info: Rule30DeltaSliceCertificateChecker.lean:987:0: 'WolframRule30CertificateSoundness.delta5_full_116row_certificate_closure' depends on axioms: [propext, Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2533:0: 'WolframRule30CertificateSoundness.reconLeft_eq_rawWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2534:0: 'WolframRule30CertificateSoundness.rawWave_prefix_locality' depends on axioms: [propext, Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2535:0: 'WolframRule30CertificateSoundness.rawWave_even_col_top_bit_xor' depends on axioms: [propext, Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2536:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_depth2' depends on axioms: [propext]
+info: Rule30DeltaSliceCertificateChecker.lean:2537:0: 'WolframRule30CertificateSoundness.test_diff_prefix10_full_grid' depends on axioms: [propext]
+info: Rule30DeltaSliceCertificateChecker.lean:2538:0: 'WolframRule30CertificateSoundness.evalPeriodicCol_eq_rawWave' depends on axioms: [propext, Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2539:0: 'WolframRule30CertificateSoundness.test_stage13_ptree_speed' depends on axioms: [propext]
+info: Rule30DeltaSliceCertificateChecker.lean:2540:0: 'WolframRule30CertificateSoundness.stage13_rawWave_2080_and_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2541:0: 'WolframRule30CertificateSoundness.checkLeafSem_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]
+info: Rule30DeltaSliceCertificateChecker.lean:2543:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Rule30DeltaSliceCertificateChecker.lean:2544:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Rule30DeltaSliceCertificateChecker
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+RESULT Delta5BranchA exit=0 elapsed=71s sandboxed=yes
+
+== Delta7BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+info: Rule30Delta7SliceCertificateChecker.lean:2542:0: 'WolframRule30CertificateSoundness.delta5_forest_sem_valid' depends on axioms: [propext]
+info: Rule30Delta7SliceCertificateChecker.lean:2543:0: 'WolframRule30CertificateSoundness.delta5_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:2544:0: 'WolframRule30CertificateSoundness.delta5_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3400:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression7' depends on axioms: [propext, Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3401:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod16' depends on axioms: [propext, Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3402:0: 'WolframRule30CertificateSoundness.initD7Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3403:0: 'WolframRule30CertificateSoundness.checkLeafSemD7_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3404:0: 'WolframRule30CertificateSoundness.checkLeafSemD7Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3405:0: 'WolframRule30CertificateSoundness.delta7_forestF_sem_valid' depends on axioms: [propext]
+info: Rule30Delta7SliceCertificateChecker.lean:3406:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]
+info: Rule30Delta7SliceCertificateChecker.lean:3407:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Rule30Delta7SliceCertificateChecker.lean:3408:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Rule30Delta7SliceCertificateChecker
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+RESULT Delta7BranchA exit=0 elapsed=135s sandboxed=yes
+
+== Delta8BranchA (sandboxed, no --inadvisably-no-sandbox) ==
+info: Delta8PortScratch.lean:3406:0: 'WolframRule30CertificateSoundness.delta7_forestT_sem_valid' depends on axioms: [propext]
+info: Delta8PortScratch.lean:3407:0: 'WolframRule30CertificateSoundness.delta7_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Delta8PortScratch.lean:3408:0: 'WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Delta8PortScratch.lean:4610:0: 'WolframRule30CertificateSoundness.ValidPeriodicCol.eval_at_progression8' depends on axioms: [propext, Quot.sound]
+info: Delta8PortScratch.lean:4611:0: 'WolframRule30CertificateSoundness.reusable_slice_certificate_sound_mod32' depends on axioms: [propext, Quot.sound]
+info: Delta8PortScratch.lean:4612:0: 'WolframRule30CertificateSoundness.initD8Full_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Delta8PortScratch.lean:4613:0: 'WolframRule30CertificateSoundness.checkLeafSemD8_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Delta8PortScratch.lean:4614:0: 'WolframRule30CertificateSoundness.checkLeafSemD8Lift_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Delta8PortScratch.lean:4615:0: 'WolframRule30CertificateSoundness.delta8_forestF_sem_valid' depends on axioms: [propext]
+info: Delta8PortScratch.lean:4616:0: 'WolframRule30CertificateSoundness.delta8_forestT_sem_valid' depends on axioms: [propext]
+info: Delta8PortScratch.lean:4617:0: 'WolframRule30CertificateSoundness.delta8_slice_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Delta8PortScratch.lean:4618:0: 'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Delta8PortScratch
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+RESULT Delta8BranchA exit=0 elapsed=168s sandboxed=yes

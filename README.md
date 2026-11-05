@@ -165,3 +165,9 @@ A proof that needs Mathlib does not fit the catalog; submit it as it is.
 | `comparator/` | The official targets with `sorry`, for Lean's comparator. |
 | [`lean/`](lean) | The statements and the catalog of partial results, namespace `Ruliology.CellularAutomata`. |
 | [`equivalents/`](equivalents) | The equivalent forms of Problem 1, namespace `Rule30Equivalents`. |
+
+## Delta=5 research checkpoint (2026-10-27)
+
+`Rule30DeltaSliceCertificateChecker.lean` at commit `235eae0` is reported to compile under Lean 4.35.0 (EXIT=0) and contains a formal exclusion of the Delta=5 slice of Branch A (`delta5_branch_a_complete_exclusion`). This is a partial result in a self-contained framework, not a solution of Prize Problem 1 or 2, and its link to the official `Problem1` statement is not established in that file.
+
+See [`DELTA5_STATUS_NOTE.md`](DELTA5_STATUS_NOTE.md) for the exact claim, what was and was not verified, documentation corrections found on review, and re-verification steps. If you re-run the file and the result differs, update the note's re-run log.

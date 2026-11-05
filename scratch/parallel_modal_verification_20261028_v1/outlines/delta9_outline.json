@@ -1,0 +1,133 @@
+{
+  "delta": 9,
+  "csv": "delta9_bfs_rows.csv",
+  "status": "rows_present",
+  "closed_stage_final": {
+    "closed_stage": "11",
+    "final_d0": "31",
+    "final_d1": "32",
+    "rows_reported": 485
+  },
+  "total_rows_nodes_est": 485,
+  "stage0_modulus": 32,
+  "stage0_rows": 96,
+  "branch_split_rows": {
+    "0": 274,
+    "1": 211
+  },
+  "branch_split_stage0": {
+    "0": 65,
+    "1": 31
+  },
+  "terminal_rows": 281,
+  "terminal_status_counts": {
+    "eliminated_odd_probe": 234,
+    "eliminated_GM_collision": 47
+  },
+  "unique_terminal_keys": 232,
+  "cross_branch_duplicate_keys": [
+    [
+      0,
+      32,
+      2
+    ],
+    [
+      0,
+      32,
+      3
+    ],
+    [
+      0,
+      32,
+      4
+    ],
+    [
+      0,
+      32,
+      7
+    ],
+    [
+      0,
+      32,
+      11
+    ],
+    [
+      0,
+      32,
+      12
+    ],
+    [
+      0,
+      32,
+      14
+    ],
+    [
+      0,
+      32,
+      15
+    ],
+    [
+      0,
+      32,
+      16
+    ],
+    [
+      0,
+      32,
+      19
+    ],
+    [
+      0,
+      32,
+      20
+    ],
+    [
+      0,
+      32,
+      21
+    ],
+    [
+      0,
+      32,
+      25
+    ],
+    [
+      0,
+      32,
+      30
+    ],
+    [
+      1,
+      64,
+      23
+    ],
+    [
+      1,
+      64,
+      32
+    ],
+    [
+      1,
+      64,
+      55
+    ],
+    [
+      1,
+      64,
+      58
+    ],
+    [
+      2,
+      128,
+      41
+    ]
+  ],
+  "max_stage": 11,
+  "max_modulus": 32768,
+  "estimated_forest_nodes_total": 485,
+  "estimated_forest_nodes_by_branch": {
+    "0": 274,
+    "1": 211
+  },
+  "note": "Outline only (R30-LN-230 in this task). No Lean port started. Gate for any future port: R30-VM-030 + R30-VM-040 + count reconciliation."
+}

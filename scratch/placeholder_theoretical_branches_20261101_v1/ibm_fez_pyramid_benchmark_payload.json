@@ -1,0 +1,709 @@
+{
+  "benchmark_id": "heron_fez_rule30_layered_pyramid_d3_1793620925",
+  "evaluation_status": "DRY_RUN_MODEL_FORECAST_NOT_EXPERIMENTAL_MEASUREMENT",
+  "claim_separation_architecture": {
+    "CLASS_1_FORMAL_KERNEL": {
+      "engine": "Lean 4 (v4.35.0) in Rule30PrizeKit-private",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "sorryAx_count": 0,
+      "verified_theorems": [
+        "rule30_depth3_fourVector_center_trajectory: (center 0, center 1, center 2, center 3) = (true, true, false, true)",
+        "delta2_branch_a_exclusion_div4: complete 0-sorryAx exclusion of Delta=2 (4 | n) via wavefront diagonals k=6..10",
+        "branch_a_delta_le_4_exclusion: complete 0-sorryAx exclusion of Delta <= 4 for all n",
+        "delta6_branch_a_complete_exclusion: complete 0-sorryAx exclusion of Delta = 6 for all n via wavefront diagonals k=6..11"
+      ],
+      "noise_dependence": "NONE (exact mathematical proof)"
+    },
+    "CLASS_2_IDEAL_SIMULATOR_STATEVECTOR": {
+      "engine": "Qiskit Exact Statevector Verifier on Active Unitary Subcircuit (18 qubits)",
+      "verified_properties": [
+        "Transpiled structured circuit reproduces [1, 1, 0, 1] with exact probability 1.000000",
+        "Transpiled RZ-scrambled control circuit yields exact probability 0.088103 on [1, 1, 0, 1] (apex c[0]=1 is a control-only wire)",
+        "2-qubit Givens dual-rail preparation enforces <11|psi> = 0 identically prior to noise"
+      ],
+      "structured_statevector_eval": {
+        "active_unitary_qubits": 18,
+        "target_bitstring_little_endian": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "target_bitstring_qiskit_key": "1011",
+        "exact_ideal_target_probability": 1.0,
+        "shannon_entropy_bits": -0.0,
+        "top_bitstring_probabilities": {
+          "1011": 1.0
+        }
+      },
+      "scrambled_control_statevector_eval": {
+        "active_unitary_qubits": 18,
+        "target_bitstring_little_endian": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "target_bitstring_qiskit_key": "1011",
+        "exact_ideal_target_probability": 0.088103,
+        "shannon_entropy_bits": 3.4555,
+        "top_bitstring_probabilities": {
+          "0101": 0.172227,
+          "1101": 0.169236,
+          "0011": 0.119405,
+          "0001": 0.11829,
+          "1001": 0.100919,
+          "1011": 0.088103
+        }
+      }
+    },
+    "CLASS_3_PHYSICAL_HARDWARE_FEZ": {
+      "engine": "IBM Quantum Heron r2 (ibm_fez, 156 physical qubits)",
+      "measurement_status": "PENDING_LIVE_QPU_EXECUTION (values below are analytical calibration forecasts)",
+      "empirical_observables": [
+        "True Physical Signal = Structured Rule 30 Statistic - Matched Scrambled Control Statistic",
+        "Complete macro-step Rule 30 pyramid ladder across D in {1, 2, 3}",
+        "Mid-circuit transpiled gate-prefix decay diagnostic across Depths 10 -> 25 -> 50 -> 100 -> 150 -> 200 -> 250",
+        "Superposition Z_i Z_j and X_i X_j phase correlators vs. computational-basis trajectory",
+        "Four-tier mitigation ladder: O_raw -> O_per_qubit_tensor_readout_inv -> O_DD_XY4 -> O_ZNE"
+      ],
+      "category_firewall_note": "Hardware and error-mitigated estimators quantify physical silicon survival; they never substitute for a Lean 4 kernel proof."
+    }
+  },
+  "hardware": {
+    "backend": "ibm_fez",
+    "backend_version": "1.3.37",
+    "num_qubits": 156,
+    "status_msg": "active",
+    "pending_jobs": 2
+  },
+  "provenance_hashes": {
+    "submit_script_sha256": "0b3f82c8a6d985f21695a6b9b88b522eb5ab7f4c8ff76ffab6e659554f9efc60",
+    "catcher_v2_sha256": "2516f0a4ffc3c4e0ada483cfcb7588b122110d28a9a7eacde1691ed0b3f8e9a5",
+    "transpiled_structured_circuit_sha256": "db8dea5f7249e45013768d37bfd29b54f6d32e4b446f4421e47a0a54b6538e1d",
+    "transpiled_scrambled_control_sha256": "d2057cd30b60bee9e8ce91e4d68c227d5b1015038554dadf60de772feff04b48"
+  },
+  "circuit_spec": {
+    "name": "Rule30_Pyramid_v2_D3",
+    "depth_parameter": 3,
+    "expected_four_vector_center_trajectory": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "raw_qubits": 32,
+    "raw_clbits": 16,
+    "raw_depth": 23,
+    "transpiled_depth": 250,
+    "transpiled_ops": {
+      "sx": 272,
+      "rz": 152,
+      "cz": 145,
+      "x": 21,
+      "measure": 16
+    },
+    "superposition_correlator_circuits": [
+      "superposition_zz",
+      "superposition_xx"
+    ]
+  },
+  "layered_benchmark_controls": {
+    "matched_scrambled_control": {
+      "name": "Rule30_Pyramid_v2_D3_matched_scrambled_control",
+      "same_physical_qubits": true,
+      "transpiled_depth": 250,
+      "transpiled_ops": {
+        "sx": 272,
+        "rz": 152,
+        "cz": 145,
+        "x": 21,
+        "measure": 16
+      },
+      "exact_noiseless_statevector_eval": {
+        "active_unitary_qubits": 18,
+        "target_bitstring_little_endian": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "target_bitstring_qiskit_key": "1011",
+        "exact_ideal_target_probability": 0.088103,
+        "shannon_entropy_bits": 3.4555,
+        "top_bitstring_probabilities": {
+          "0101": 0.172227,
+          "1101": 0.169236,
+          "0011": 0.119405,
+          "0001": 0.11829,
+          "1001": 0.100919,
+          "1011": 0.088103
+        }
+      },
+      "analytical_forecast_contrast_vs_exact_simulated_scrambled": {
+        "structured_rule30_stat": 0.726546,
+        "scrambled_control_stat": 0.088103,
+        "true_physical_signal_contrast": 0.638443,
+        "combined_standard_error": 0.008253,
+        "signal_to_noise_z_score": 77.35,
+        "above_3sigma_noise_floor": true
+      },
+      "analytical_forecast_contrast_vs_depolarized_scrambled": {
+        "structured_rule30_stat": 0.726546,
+        "scrambled_control_stat": 0.081102,
+        "true_physical_signal_contrast": 0.645444,
+        "combined_standard_error": 0.008167,
+        "signal_to_noise_z_score": 79.03,
+        "above_3sigma_noise_floor": true
+      },
+      "analytical_forecast_contrast_vs_uniform_4bit_ref": {
+        "structured_rule30_stat": 0.726546,
+        "scrambled_control_stat": 0.0625,
+        "true_physical_signal_contrast": 0.664046,
+        "combined_standard_error": 0.007925,
+        "signal_to_noise_z_score": 83.79,
+        "above_3sigma_noise_floor": true
+      }
+    },
+    "complete_macro_step_pyramid_ladder_D1_to_D3": [
+      {
+        "macro_step_depth_D": 1,
+        "spacetime_sites": 4,
+        "active_unitary_qubits": 4,
+        "expected_center_trajectory": [
+          1,
+          1
+        ],
+        "ideal_statevector_target_prob": 1.0,
+        "raw_circuit_depth": 6,
+        "transpiled_depth": 9,
+        "cz_gates": 3,
+        "sx_gates": 6,
+        "forecast_cz_survival": 0.9934,
+        "forecast_raw_readout_survival": 0.959
+      },
+      {
+        "macro_step_depth_D": 2,
+        "spacetime_sites": 9,
+        "active_unitary_qubits": 9,
+        "expected_center_trajectory": [
+          1,
+          1,
+          0
+        ],
+        "ideal_statevector_target_prob": 1.0,
+        "raw_circuit_depth": 14,
+        "transpiled_depth": 97,
+        "cz_gates": 42,
+        "sx_gates": 84,
+        "forecast_cz_survival": 0.9116,
+        "forecast_raw_readout_survival": 0.8647
+      },
+      {
+        "macro_step_depth_D": 3,
+        "spacetime_sites": 16,
+        "active_unitary_qubits": 18,
+        "expected_center_trajectory": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "ideal_statevector_target_prob": 1.0,
+        "raw_circuit_depth": 23,
+        "transpiled_depth": 250,
+        "cz_gates": 145,
+        "sx_gates": 272,
+        "forecast_cz_survival": 0.7265,
+        "forecast_raw_readout_survival": 0.6771
+      }
+    ],
+    "mid_circuit_transpiled_gate_prefix_decay_diagnostic": {
+      "diagnostic_type": "MID_CIRCUIT_TRANSPILED_GATE_PREFIX_DECAY_DIAGNOSTIC",
+      "note": "Slices the transpiled D=3 instruction stream at intermediate gate-depth checkpoints to track 2Q CZ depolarization decay; see complete_macro_step_pyramid_ladder_D1_to_D3 for full Rule 30 macro-step circuits.",
+      "slices": [
+        {
+          "target_depth": 10,
+          "actual_slice_depth": 12,
+          "instructions_included": 24,
+          "cz_gates_in_slice": 3,
+          "sx_x_gates_in_slice": 11,
+          "baseline_cz_survival_est": 0.9934
+        },
+        {
+          "target_depth": 25,
+          "actual_slice_depth": 21,
+          "instructions_included": 59,
+          "cz_gates_in_slice": 12,
+          "sx_x_gates_in_slice": 28,
+          "baseline_cz_survival_est": 0.9739
+        },
+        {
+          "target_depth": 50,
+          "actual_slice_depth": 53,
+          "instructions_included": 118,
+          "cz_gates_in_slice": 27,
+          "sx_x_gates_in_slice": 59,
+          "baseline_cz_survival_est": 0.9423
+        },
+        {
+          "target_depth": 100,
+          "actual_slice_depth": 103,
+          "instructions_included": 236,
+          "cz_gates_in_slice": 56,
+          "sx_x_gates_in_slice": 114,
+          "baseline_cz_survival_est": 0.8839
+        },
+        {
+          "target_depth": 150,
+          "actual_slice_depth": 157,
+          "instructions_included": 354,
+          "cz_gates_in_slice": 86,
+          "sx_x_gates_in_slice": 172,
+          "baseline_cz_survival_est": 0.8274
+        },
+        {
+          "target_depth": 200,
+          "actual_slice_depth": 208,
+          "instructions_included": 472,
+          "cz_gates_in_slice": 118,
+          "sx_x_gates_in_slice": 236,
+          "baseline_cz_survival_est": 0.7711
+        },
+        {
+          "target_depth": 250,
+          "actual_slice_depth": 250,
+          "instructions_included": 590,
+          "cz_gates_in_slice": 145,
+          "sx_x_gates_in_slice": 293,
+          "baseline_cz_survival_est": 0.7265
+        }
+      ]
+    },
+    "input_mode_comparison": {
+      "computational_basis_input": "Tests classical 4-vector center trajectory [1, 1, 0, 1] reproduction",
+      "superposition_input_ZZ_XX": "Measures Z_i Z_j parity and X_i X_j phase correlators to verify genuine quantum interference"
+    }
+  },
+  "four_tier_mitigation_hierarchy_analytical_forecast": {
+    "forecast_disclaimer": "Analytical projections from live ibm_fez mapped coupler/readout calibration; not yet executed on QPU.",
+    "tier_1_O_raw": {
+      "method": "unmitigated_raw_detector_counts",
+      "description": "Unvarnished detector counts from the mapped physical qubits",
+      "forecast_4bit_trajectory_survival": 0.6771
+    },
+    "tier_2_O_per_qubit_tensor_product_readout_inversion": {
+      "method": "per_qubit_tensor_product_readout_inversion",
+      "description": "Per-qubit 2x2 assignment matrix tensor-product inversion calibrated via cal_all_0 and cal_all_1 (independent single-qubit readout model; distinct from correlated M3 or twirled TREX)",
+      "forecast_4bit_trajectory_survival": 0.7265
+    },
+    "tier_3_O_dynamical_decoupling_XY4": {
+      "method": "native_heron_xy4_spin_echo",
+      "description": "Balanced native Heron XY4 spin-echo sequences inserted at idle layer windows",
+      "circuit_depth_with_xy4": 258,
+      "forecast_4bit_trajectory_survival": 0.752
+    },
+    "tier_4_O_zero_noise_extrapolation_ZNE": {
+      "method": "digital_cz_gate_folding_1x_3x_5x",
+      "description": "Digital CZ gate folding at scale factors lambda in {1x, 3x, 5x} with linear & Richardson extrapolation",
+      "scale_factor_cz_counts": {
+        "1x": 145,
+        "3x": 435,
+        "5x": 725
+      },
+      "extrapolation_forecast": {
+        "zne_linear_zero_noise_est": 0.859648,
+        "zne_linear_noise_slope": -0.13561,
+        "zne_richardson_zero_noise_est": 0.992348
+      }
+    }
+  },
+  "mapped_calibration": {
+    "num_mapped_qubits": 32,
+    "mapped_qubits": [
+      3,
+      4,
+      10,
+      15,
+      16,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      37,
+      41,
+      45,
+      46,
+      47,
+      49,
+      50,
+      57,
+      60,
+      64,
+      67,
+      73,
+      81,
+      86,
+      101,
+      113,
+      118,
+      124,
+      136,
+      150
+    ],
+    "avg_mapped_readout_error": 0.0174713134765625,
+    "avg_mapped_cz_error": 0.0022007022463810433,
+    "individual_qubits": {
+      "3": {
+        "physical_qubit": 3,
+        "readout_error": 0.03662109375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00014014138191296188
+      },
+      "4": {
+        "physical_qubit": 4,
+        "readout_error": 0.005859375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00027153792053533874
+      },
+      "10": {
+        "physical_qubit": 10,
+        "readout_error": 0.00244140625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0001757871380744143
+      },
+      "15": {
+        "physical_qubit": 15,
+        "readout_error": 0.0185546875,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0004013125237308189
+      },
+      "16": {
+        "physical_qubit": 16,
+        "readout_error": 0.01171875,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00031943994335358094
+      },
+      "20": {
+        "physical_qubit": 20,
+        "readout_error": 0.02734375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00034516268927481055
+      },
+      "21": {
+        "physical_qubit": 21,
+        "readout_error": 0.0166015625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003820589930274686
+      },
+      "22": {
+        "physical_qubit": 22,
+        "readout_error": 0.00390625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00017562740078855542
+      },
+      "23": {
+        "physical_qubit": 23,
+        "readout_error": 0.00390625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0002026807097259942
+      },
+      "24": {
+        "physical_qubit": 24,
+        "readout_error": 0.00390625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00027988474295343927
+      },
+      "25": {
+        "physical_qubit": 25,
+        "readout_error": 0.013671875,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 9.4298747615977e-05
+      },
+      "26": {
+        "physical_qubit": 26,
+        "readout_error": 0.0048828125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003348086721268171
+      },
+      "37": {
+        "physical_qubit": 37,
+        "readout_error": 0.009765625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00023012493238706332
+      },
+      "41": {
+        "physical_qubit": 41,
+        "readout_error": 0.05859375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00021611774594769716
+      },
+      "45": {
+        "physical_qubit": 45,
+        "readout_error": 0.01611328125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00016229443454903066
+      },
+      "46": {
+        "physical_qubit": 46,
+        "readout_error": 0.0048828125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00046236112260873827
+      },
+      "47": {
+        "physical_qubit": 47,
+        "readout_error": 0.013671875,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003773993146140577
+      },
+      "49": {
+        "physical_qubit": 49,
+        "readout_error": 0.01806640625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0004387208381404301
+      },
+      "50": {
+        "physical_qubit": 50,
+        "readout_error": 0.00830078125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00028937833200985816
+      },
+      "57": {
+        "physical_qubit": 57,
+        "readout_error": 0.01025390625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0006678091299534995
+      },
+      "60": {
+        "physical_qubit": 60,
+        "readout_error": 0.03662109375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003187569040727695
+      },
+      "64": {
+        "physical_qubit": 64,
+        "readout_error": 0.00390625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003805913847095995
+      },
+      "67": {
+        "physical_qubit": 67,
+        "readout_error": 0.052734375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003203173174647814
+      },
+      "73": {
+        "physical_qubit": 73,
+        "readout_error": 0.01123046875,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0002890504677488116
+      },
+      "81": {
+        "physical_qubit": 81,
+        "readout_error": 0.02392578125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00012635817052525117
+      },
+      "86": {
+        "physical_qubit": 86,
+        "readout_error": 0.001953125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00032722521722602715
+      },
+      "101": {
+        "physical_qubit": 101,
+        "readout_error": 0.04638671875,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0005382159042679876
+      },
+      "113": {
+        "physical_qubit": 113,
+        "readout_error": 0.0791015625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.00023791849157417833
+      },
+      "118": {
+        "physical_qubit": 118,
+        "readout_error": 0.00146484375,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0003273032407258984
+      },
+      "124": {
+        "physical_qubit": 124,
+        "readout_error": 0.00390625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0002846078372276792
+      },
+      "136": {
+        "physical_qubit": 136,
+        "readout_error": 0.0078125,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0002276806750723978
+      },
+      "150": {
+        "physical_qubit": 150,
+        "readout_error": 0.0009765625,
+        "readout_duration_ns": 1660.0,
+        "sx_error": 0.0007057098483775316
+      }
+    },
+    "active_couplers": [
+      {
+        "edge": [
+          3,
+          4
+        ],
+        "cz_error": 0.0016033782320505063,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          3,
+          16
+        ],
+        "cz_error": 0.0018584512656047159,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          16,
+          23
+        ],
+        "cz_error": 0.002466571513267013,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          20,
+          21
+        ],
+        "cz_error": 0.0035126797344303684,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          21,
+          22
+        ],
+        "cz_error": 0.0020074602803050456,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          22,
+          23
+        ],
+        "cz_error": 0.0018999503370323023,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          23,
+          24
+        ],
+        "cz_error": 0.0017988874833568258,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          24,
+          25
+        ],
+        "cz_error": 0.0017555655551959315,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          25,
+          26
+        ],
+        "cz_error": 0.002092178311532439,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          25,
+          37
+        ],
+        "cz_error": 0.0018453825140488656,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          37,
+          45
+        ],
+        "cz_error": 0.0020767476598721746,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          45,
+          46
+        ],
+        "cz_error": 0.0027339913712326747,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          46,
+          47
+        ],
+        "cz_error": 0.002763416363409016,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          47,
+          48
+        ],
+        "cz_error": 0.001821510289053585,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          47,
+          57
+        ],
+        "cz_error": 0.0019222713986073725,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          48,
+          49
+        ],
+        "cz_error": 0.002654970352738678,
+        "cz_duration_ns": 68.0
+      },
+      {
+        "edge": [
+          49,
+          50
+        ],
+        "cz_error": 0.002598525526740225,
+        "cz_duration_ns": 68.0
+      }
+    ]
+  },
+  "execution_timing_estimate": {
+    "cz_count": 145,
+    "sx_plus_x_count": 293,
+    "unitary_duration_us": 13.992,
+    "readout_duration_us": 1.5,
+    "rep_delay_us": 250.0,
+    "single_shot_cycle_us": 265.492,
+    "shots_per_circuit": 4096,
+    "estimated_single_circuit_qpu_time_s": 1.0875,
+    "core_submission_batch_circuits": 3,
+    "estimated_core_3circuit_batch_qpu_time_s": 3.2624,
+    "full_diagnostic_suite_circuits": 18,
+    "estimated_full_18circuit_suite_qpu_time_s": 19.5742
+  }
+}

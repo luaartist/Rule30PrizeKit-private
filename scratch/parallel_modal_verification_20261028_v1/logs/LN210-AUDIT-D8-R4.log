@@ -1,0 +1,12 @@
+job_id=LN210-AUDIT-D8-R4 lane=R30-LN-210 gate=R30-VM-050 kind=audit target=delta8_branch_a_complete_exclusion
+exit=0 elapsed_s=3.2 peak_rss_mb=605.2
+stdout_sha256=afb848314f5136cf2a52ce316a0495a465dec62325a863ea1fe4b1369fbca2aa
+stderr_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+--- STDOUT ---
+delta8_branch_a_complete_exclusion : ∀ (a : Nat → Bool) (n : Nat), ¬Delta8CandidateSurvivesFor a n
+'WolframRule30CertificateSoundness.delta8_branch_a_complete_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+--- STDERR ---
+

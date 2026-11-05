@@ -1,0 +1,56 @@
+/-- **Lifted branch leaf checker (`checkLeafSemD8Lift`)**:
+    Per-leaf diagnostics (Delta8Debug.lean, compile_debug.stdout.log) show
+    the plain checker accepts 126 of the 129 branch leaves. Exactly three
+    leaves are rejected, all `oddProbe`, all failing ONLY the odd base-depth
+    guard `9 + 2*s ≤ 2*r + 8 + s` (runner reaches the leaf, divisibility
+    holds, and the computed odd-probe value is already `false`):
+    `(b=false, s=0, M=32, r=0)`, `(b=true, s=0, M=32, r=0)`,
+    `(b=false, s=2, M=128, r=1)`. These are exactly the leaves where
+    Wolfram's `nEval` lift fires at the `q=0` representative (independent
+    cross-check: diag_delta8_leaves.wls), and all three have `r < 2`.
+    So, only when `r < 2`, we also accept the plain checker evaluated at
+    the lifted representative `r + M`. Acceptance conditions are
+    unchanged; the soundness lemma discharges `q = 0` via the candidate's
+    `2 ≤ n` (`hBranchA`), which works exactly because `r < 2`, and covers
+    `q ≥ 1` by plain soundness at `r + M`. No other leaf uses the lift. -/
+def checkLeafSemD8Lift (b : Bool) (s M r : Nat) (reason : TerminalReason) : Bool :=
+  checkLeafSemD8 b s M r reason ||
+  (decide (r < 2) && checkLeafSemD8 b s M (r + M) reason)
+
+theorem checkLeafSemD8Lift_sound :
+    ∀ (b : Bool) (s M r : Nat) (reason : TerminalReason),
+      checkLeafSemD8Lift b s M r reason = true →
+      ∀ q : Nat, ¬ Delta8SliceSurvivesBranch b (r + q * M) := by
+  intro b s M r reason h q hSurv
+  by_cases h1 : checkLeafSemD8 b s M r reason = true
+  · exact checkLeafSemD8_sound b s M r reason h1 q hSurv
+  · have hor : checkLeafSemD8 b s M r reason = true ∨
+        (decide (r < 2) && checkLeafSemD8 b s M (r + M) reason) = true := by
+      unfold checkLeafSemD8Lift at h
+      cases hc : checkLeafSemD8 b s M r reason with
+      | true => exact Or.inl rfl
+      | false =>
+          cases hd : (decide (r < 2) && checkLeafSemD8 b s M (r + M) reason) with
+          | true => exact Or.inr rfl
+          | false =>
+              rw [hc, hd] at h
+              simp at h
+    have h2 : (decide (r < 2) && checkLeafSemD8 b s M (r + M) reason) = true := by
+      cases hor with
+      | inl hA => exact absurd hA h1
+      | inr hB => exact hB
+    have hAnd := bool_and2_eq_true h2
+    have hr : r < 2 := of_decide_eq_true hAnd.1
+    cases q with
+    | zero =>
+        obtain ⟨a, hCand, -⟩ := hSurv
+        have h2le := hCand.hBranchA
+        simp only [Nat.zero_mul, Nat.add_zero] at h2le
+        omega
+    | succ q' =>
+        have hLift := checkLeafSemD8_sound b s M (r + M) reason hAnd.2 q'
+        have hEq : r + (q' + 1) * M = (r + M) + q' * M := by
+          rw [Nat.succ_mul]
+          omega
+        rw [hEq] at hSurv
+        exact hLift hSurv

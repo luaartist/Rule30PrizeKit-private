@@ -1,0 +1,54 @@
+2025-10-24 21:15:13,212 - ================================================================================
+2025-10-24 21:15:13,212 - BDF BASELINE TRAINING WITH OVERFITTING CONTROL
+2025-10-24 21:15:13,212 - ================================================================================
+2025-10-24 21:15:13,212 - Data: /media/ai-conceptions/Runpod/eeg_samples
+2025-10-24 21:15:13,212 - Output: /home/ai-conceptions/workspace/NEUROGPT_TRAINING/models_bdf_baseline
+2025-10-24 21:15:13,212 - Max files: 200
+2025-10-24 21:15:13,212 - Target trials: 5000
+2025-10-24 21:15:13,213 - ================================================================================
+2025-10-24 21:15:13,213 - ================================================================================
+2025-10-24 21:15:13,213 - LOADING BDF DATA FOR OVERFITTING-CONTROLLED TRAINING
+2025-10-24 21:15:13,213 - ================================================================================
+2025-10-24 21:15:13,587 - Found 1550 BDF files (contrastChangeDetection task)
+2025-10-24 21:15:13,588 - 
+[1/200] Processing sub-NDARCU633GCZ_task-contrastChangeDetection_run-2_eeg.bdf
+2025-10-24 21:15:16,414 - 
+[11/200] Processing sub-NDARZZ740MLM_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:18,220 - 
+[21/200] Processing sub-NDARNU770PM5_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:20,300 - 
+[31/200] Processing sub-NDARFU395UBW_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:22,292 - 
+[41/200] Processing sub-NDARPZ344ZGE_task-contrastChangeDetection_run-2_eeg.bdf
+2025-10-24 21:15:24,002 - 
+[51/200] Processing sub-NDARYY022HBW_task-contrastChangeDetection_run-3_eeg.bdf
+2025-10-24 21:15:25,732 - 
+[61/200] Processing sub-NDARWT715BMK_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:27,651 - 
+[71/200] Processing sub-NDARRM122UPB_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:29,603 - 
+[81/200] Processing sub-NDARKV353MTD_task-contrastChangeDetection_run-2_eeg.bdf
+2025-10-24 21:15:31,469 - 
+[91/200] Processing sub-NDARPP622WV4_task-contrastChangeDetection_run-2_eeg.bdf
+2025-10-24 21:15:33,321 - 
+[101/200] Processing sub-NDARJR579FW7_task-contrastChangeDetection_run-2_eeg.bdf
+2025-10-24 21:15:35,012 - 
+[111/200] Processing sub-NDARPD568LHV_task-contrastChangeDetection_run-3_eeg.bdf
+2025-10-24 21:15:36,733 - 
+[121/200] Processing sub-NDARUL675RXW_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:38,480 - 
+[131/200] Processing sub-NDARVF159VP9_task-contrastChangeDetection_run-3_eeg.bdf
+2025-10-24 21:15:40,517 - 
+[141/200] Processing sub-NDARFR095UJK_task-contrastChangeDetection_run-2_eeg.bdf
+2025-10-24 21:15:42,891 - 
+[151/200] Processing sub-NDARBE103DHM_task-contrastChangeDetection_run-3_eeg.bdf
+2025-10-24 21:15:44,872 - 
+[161/200] Processing sub-NDARWW820WZN_task-contrastChangeDetection_run-3_eeg.bdf
+2025-10-24 21:15:46,623 - 
+[171/200] Processing sub-NDARUX534HZQ_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:48,634 - 
+[181/200] Processing sub-NDARKK000PNQ_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:50,373 - 
+[191/200] Processing sub-NDARFH018DLG_task-contrastChangeDetection_run-1_eeg.bdf
+2025-10-24 21:15:52,122 - No trials extracted!
+2025-10-24 21:15:52,122 - Failed to load data!

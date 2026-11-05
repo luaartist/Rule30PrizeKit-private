@@ -1,0 +1,45 @@
+{
+  "challenge_module": "ComparatorChallenges.Delta7BranchAChallenge",
+  "solution_module": "Rule30Delta7SliceCertificateChecker",
+  "theorem_names": [
+    "WolframRule30CertificateSoundness.delta7_branch_a_complete_exclusion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false,
+  "kind": "comparator-style (fresh-process kernel recheck + elaborated statement hash + axiom audit)",
+  "comparator_run": false,
+  "label": "comparator-style, NOT comparator",
+  "source_file": "C:\\Users\\walla\\source\\repos\\Rule30PrizeKit-private\\Rule30Delta7SliceCertificateChecker.lean",
+  "source_sha256": "bb4a6ecaa79be0959775314e58b44738d54664a06ec97009413875f8b8a79014",
+  "challenge_file": "Delta7BranchAChallenge.lean",
+  "challenge_sha256": "ad5d0d0ee235cb4edf78883c5d3ddfebbf8ec4e2b126698427bf3c87cfe3257d",
+  "statement_text_sha256": "e35cc9ce094cd399d51d8f9c1776fe70d981d13f0e25feac4c6b2e3f3aa10393",
+  "statement_text": "theorem delta7_branch_a_complete_exclusion (a : Nat \u2192 Bool) (n : Nat) :\r\n    \u00ac Delta7CandidateSurvivesFor a n",
+  "elaborated_statement_sha256": [
+    "175123c88acb08223c799dbacc7c81c85455888bfbd7e4b816b469e2dc39bdb0"
+  ],
+  "replay_job_ids": [
+    "LN200-CHECK-D7-R1",
+    "LN200-CHECK-D7-R2",
+    "LN200-CHECK-D7-R3",
+    "LN200-CHECK-D7-R4"
+  ],
+  "audit_job_ids": [
+    "LN210-AUDIT-D7-R1",
+    "LN210-AUDIT-D7-R2",
+    "LN210-AUDIT-D7-R3",
+    "LN210-AUDIT-D7-R4"
+  ],
+  "gate": "R30-VM-050",
+  "challenge_compile_job_ids": [
+    "LN210-CHAL-D7-R1",
+    "LN210-CHAL-D7-R2",
+    "LN210-CHAL-D7-R3",
+    "LN210-CHAL-D7-R4"
+  ]
+}
