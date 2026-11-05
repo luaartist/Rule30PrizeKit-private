@@ -151,13 +151,72 @@ theorem recon_free_cancel (x y : Nat → Bool) (n : Nat)
   rw [hx, hy] at h
   exact xor_rearrange _ _ _ _ h
 
+/-- Single-coordinate update of the free-bit sequence. -/
+def setFree (x : Nat → Bool) (n : Nat) (b : Bool) : Nat → Bool :=
+  fun i => if i = n then b else x i
+
+theorem setFree_self (x : Nat → Bool) (n : Nat) (b : Bool) : setFree x n b n = b := by
+  simp [setFree]
+
+theorem setFree_of_ne (x : Nat → Bool) (n : Nat) (b : Bool) {i : Nat} (h : i ≠ n) :
+    setFree x n b i = x i := by
+  simp [setFree, h]
+
+/-- Left cancellation for `xor`, kept separate from the arithmetic. -/
+theorem xor_left_cancel (a b c : Bool) (h : xor a b = xor a c) : b = c := by
+  cases a <;> cases b <;> cases c <;> first | rfl | exact absurd h (by decide)
+
+/-- **Selection.** Any desired output at depth `2n+1` (time 1) is realised by changing only free bit
+    `n`, while every output at depth `≤ 2n` is preserved.
+
+    Construction: provisional `x0 = x[n := 0]` gives `R0`; set `b := R0 ⊕ target`;
+    `y = x[n := b]`. Then L2 gives `R0 ⊕ R_y = 0 ⊕ b = R0 ⊕ target`, and left cancellation
+    yields `R_y = target`. Preservation is L1 for `k ≤ 2n`, and `y` agrees with `x` below `n`. -/
+theorem select_next_output (x : Nat → Bool) (n : Nat) (target : Bool) :
+    ∃ y : Nat → Bool,
+      (∀ i, i ≠ n → y i = x i) ∧
+      (∀ k, k ≤ 2 * n → recon (boundaryOfFree y) k 1 = recon (boundaryOfFree x) k 1) ∧
+      recon (boundaryOfFree y) (2 * n + 1) 1 = target := by
+  let x0 : Nat → Bool := setFree x n false
+  let R0 : Bool := recon (boundaryOfFree x0) (2 * n + 1) 1
+  let b : Bool := xor R0 target
+  let y : Nat → Bool := setFree x n b
+  refine ⟨y, ?_, ?_, ?_⟩
+  · intro i hi
+    exact setFree_of_ne x n b hi
+  · intro k hk
+    exact recon_free_preserved y x n (fun i hi => setFree_of_ne x n b (by omega)) k hk
+  · have hagree : ∀ i, i < n → x0 i = y i := by
+      intro i hi
+      exact (setFree_of_ne x n false (by omega)).trans (setFree_of_ne x n b (by omega)).symm
+    have h := recon_free_cancel x0 y n hagree
+    have hx0n : x0 n = false := setFree_self x n false
+    have hyn : y n = b := setFree_self x n b
+    rw [hx0n, hyn] at h
+    have hfb : xor false b = b := by cases b <;> rfl
+    rw [hfb] at h
+    exact xor_left_cancel R0 _ target h
+
+/-- The zero-cutoff safety invariant. Triple start `j` runs from `1`, matching the original
+    `Occurs010` offset: index `0` is never the start of a checked window. -/
+def Safe (n : Nat) (x : Nat → Bool) : Prop :=
+  ∀ j, 1 ≤ j → j + 2 ≤ 2 * n →
+    (recon (boundaryOfFree x) j 1, recon (boundaryOfFree x) (j + 1) 1,
+      recon (boundaryOfFree x) (j + 2) 1) ≠ (false, true, false)
+
+theorem safe_one (x : Nat → Bool) : Safe 1 x := by
+  intro j hj h2
+  omega
+
 end Rule30FrontierSelectability
 
 #check @Rule30FrontierSelectability.recon_locality
 #check @Rule30FrontierSelectability.recon_newest_cancel
 #check @Rule30FrontierSelectability.recon_free_preserved
 #check @Rule30FrontierSelectability.recon_free_cancel
-#print axioms Rule30FrontierSelectability.recon_locality
-#print axioms Rule30FrontierSelectability.recon_newest_cancel
+#check @Rule30FrontierSelectability.select_next_output
+#check @Rule30FrontierSelectability.safe_one
 #print axioms Rule30FrontierSelectability.recon_free_preserved
 #print axioms Rule30FrontierSelectability.recon_free_cancel
+#print axioms Rule30FrontierSelectability.select_next_output
+#print axioms Rule30FrontierSelectability.safe_one
