@@ -36,13 +36,10 @@ scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:599:6: warning:
 
 Hint: Replace the deprecated name:
   d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-Rule30FrontierSelectability.sigma : (T P : Nat) → 0 < P → Fin (T + P) → Fin (T + P)
-Rule30FrontierSelectability.stepState : (T P : Nat) →
-  0 < P → Rule30FrontierSelectability.ColState T P → Rule30FrontierSelectability.ColState T P
-Rule30FrontierSelectability.T_lt_N : ∀ (T P : Nat), 0 < P → T < T + P
-Rule30FrontierSelectability.sigma_last : ∀ (T P : Nat) (hP : 0 < P) (i : Fin (T + P)),
-  ¬↑i + 1 < T + P → ↑(Rule30FrontierSelectability.sigma T P hP i) = T
-'Rule30FrontierSelectability.N_pos' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.T_lt_N' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.sigma_interior' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.sigma_last' depends on axioms: [propext, Quot.sound]
+Rule30FrontierSelectability.colStateOf : (Nat → Bool) → (T P : Nat) → Nat → Rule30FrontierSelectability.ColState T P
+Rule30FrontierSelectability.stepState_corresponds : ∀ (T P : Nat) (hP : 0 < P) (a : Nat → Bool),
+  (∀ (t : Nat), T ≤ t → a (t + P) = a t) →
+    ∀ (k : Nat),
+      Rule30FrontierSelectability.stepState T P hP (Rule30FrontierSelectability.colStateOf a T P k) =
+        Rule30FrontierSelectability.colStateOf a T P (k + 1)
+'Rule30FrontierSelectability.stepState_corresponds' depends on axioms: [propext, Quot.sound]

@@ -602,13 +602,44 @@ theorem sigma_last (T P : Nat) (hP : 0 < P) (i : Fin (T + P)) (h : ¬ i.val + 1 
 def stepState (T P : Nat) (hP : 0 < P) (S : ColState T P) : ColState T P :=
   (S.2, fun i => xor (S.2 (sigma T P hP i)) (S.2 i || S.1 i))
 
+/-- The sampled state extracted from a real reconstruction orbit. -/
+def colStateOf (a : Nat → Bool) (T P : Nat) (k : Nat) : ColState T P :=
+  (fun i => recon a k i.val, fun i => recon a (k + 1) i.val)
+
+/-- **Sampled correspondence `stepState (S_k) = S_{k+1}`.**
+
+Pointwise on the stored indices; the all-time decoder is NOT needed for this. The first component is
+immediate. The second requires
+
+    R_{k+1} (σ i) ⊕ (R_{k+1} i ∨ R_k i) = R_{k+2} i
+
+* interior index: `sigma_interior` gives `σ i = i+1`, so this is the recurrence `recon_two`;
+* last index: `sigma_last` gives `σ i = T`; from `¬ i+1 < T+P` and `i < T+P` we get `i+1 = T+P`, and
+  the common tail-period hypothesis replaces `R (T+P)` by `R T`, after which the same recurrence applies.
+
+Uses `hP` only through `sigma`; the periodicity hypothesis only in the last case. -/
+theorem stepState_corresponds (T P : Nat) (hP : 0 < P) (a : Nat → Bool)
+    (hper : ∀ t, T ≤ t → a (t + P) = a t) (k : Nat) :
+    stepState T P hP (colStateOf a T P k) = colStateOf a T P (k + 1) := by
+  refine Prod.ext ?_ ?_
+  · rfl
+  · funext i
+    show xor (recon a (k + 1) (sigma T P hP i).val)
+          (recon a (k + 1) i.val || recon a k i.val)
+        = recon a (k + 2) i.val
+    rw [recon_two]
+    by_cases h : i.val + 1 < T + P
+    · rw [sigma_interior T P hP i h]
+    · rw [sigma_last T P hP i h]
+      have hlast : i.val + 1 = T + P := by
+        have hi := i.isLt
+        omega
+      have hT : recon a (k + 1) (T + P) = recon a (k + 1) T :=
+        recon_tail_periodic a T P hper (k + 1) T (by omega)
+      rw [hlast, hT]
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.sigma
-#check @Rule30FrontierSelectability.stepState
-#check @Rule30FrontierSelectability.T_lt_N
-#check @Rule30FrontierSelectability.sigma_last
-#print axioms Rule30FrontierSelectability.N_pos
-#print axioms Rule30FrontierSelectability.T_lt_N
-#print axioms Rule30FrontierSelectability.sigma_interior
-#print axioms Rule30FrontierSelectability.sigma_last
+#check @Rule30FrontierSelectability.colStateOf
+#check @Rule30FrontierSelectability.stepState_corresponds
+#print axioms Rule30FrontierSelectability.stepState_corresponds
