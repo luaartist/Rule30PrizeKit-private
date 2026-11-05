@@ -1,0 +1,41 @@
+audit(connection to CQ01Empty): the AND bridge does not reach the milestone
+
+Commit audited: 9fb6c639500507f7e58d83acae78006b0ae2e3be. Audit only; no new
+recurrence proof, no forest run, no model change.
+
+VERDICT: connection still OPEN, at one named link (D).
+
+1) OBJECTS quoted from source: CQ01Empty := not (FinSupp (Psi empty))
+   (Rule30PeriodTwoSideways:463); Occurs010 a K reads recon a (K+1) 1,
+   (K+2) 1, (K+3) 1 -- DEPTHS at FIXED TIME 1 (Local010Forcing:120). Occ a K
+   in CandidateBridge reads indices K,K+1,K+2 of a time-indexed sequence.
+   Different slices, different predicates.
+
+2) THE IDENTIFICATION IS APART: Occ vs Occurs010 differ on the actual centre
+   column -- aAnd: 9 vs 19 positions, aNand: 0 vs 12. First separator K=7:
+   a[7:10]=[0,1,0] so Occ holds, but recon at time 1 over [8,10] = [1,0,0] so
+   Occurs010 fails. recon a k 1 and recon a 1 t are different sequences.
+
+3) WHAT IS PROVED, NEWLY COMPILED (ConnectionLinks.lean, exit 0, Lean 4.35.0):
+   - Link A lam_driver_eq_psi: lam (fun t => zrow (Psi R) t 1) k = Psi R k
+     for k >= 1. This is the identification the previous report ASSUMED.
+     axioms [propext, Quot.sound]
+   - Link B finSupp_lam_iff: FinSupp (lam a) <-> exists W, RowZeroFinite a W.
+     NO axioms.
+   - Link C cq01Empty_of_unbounded_driver: Unbounded010 of the survivor's own
+     driver implies CQ01Empty. axioms [propext, Quot.sound]. The 010-forcing
+     lemma is a named hypothesis because Local010Forcing lives in scratch with
+     no lake path; it is PROVED there (line 89), not an open obligation.
+
+4) LEDGER: A/B/C proved; D open; D1 proved (other branch); D2 false as an
+   identification (K=7 counterexample); D3 false -- the survivor driver is
+   alt(!u empty) by Psi_col, NOT the ordinary single-seed centre column.
+
+5) WITHDRAWN: "the target is now infinitely many 0110 in the centre column."
+   That re-encodes a different driver's problem. The original open target is
+   unchanged: Unbounded010 (fun t => zrow (Psi empty) t 1).
+
+6) CORRECTED: "NAND has no 010" is true of the driver sequence only, not the
+   reconstruction. "Forest is not capacity-limited" overstated. "Readout
+   transfer refuted" and "unreachable from the kit" were too broad; hypotheses
+   and conclusions of cited barriers now kept attached.
