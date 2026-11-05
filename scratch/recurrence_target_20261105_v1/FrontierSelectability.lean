@@ -166,36 +166,54 @@ theorem setFree_of_ne (x : Nat → Bool) (n : Nat) (b : Bool) {i : Nat} (h : i �
 theorem xor_left_cancel (a b c : Bool) (h : xor a b = xor a c) : b = c := by
   cases a <;> cases b <;> cases c <;> first | rfl | exact absurd h (by decide)
 
-/-- **Selection.** Any desired output at depth `2n+1` (time 1) is realised by changing only free bit
-    `n`, while every output at depth `≤ 2n` is preserved.
+-- (the existential `select_next_output` is now DERIVED from `selectOutput_spec` below, not proved
+--  separately; the earlier standalone proof was removed to avoid a duplicate declaration)
 
-    Construction: provisional `x0 = x[n := 0]` gives `R0`; set `b := R0 ⊕ target`;
-    `y = x[n := b]`. Then L2 gives `R0 ⊕ R_y = 0 ⊕ b = R0 ⊕ target`, and left cancellation
-    yields `R_y = target`. Preservation is L1 for `k ≤ 2n`, and `y` agrees with `x` below `n`. -/
+/-- The canonical selector. Realises `target` at depth `2n+1` (time 1) by CORRECTING the boundary bit
+    with the provisional output `R0`; it does NOT write `target` into the boundary directly. -/
+def selectOutput (x : Nat → Bool) (n : Nat) (target : Bool) : Nat → Bool :=
+  let x0 := setFree x n false
+  let R0 := recon (boundaryOfFree x0) (2 * n + 1) 1
+  setFree x n (xor R0 target)
+
+/-- Specification of the canonical selector: agreement off coordinate `n`, preservation of every
+    depth `≤ 2n`, and realisation of `target` at depth `2n+1`. -/
+theorem selectOutput_spec (x : Nat → Bool) (n : Nat) (target : Bool) :
+    (∀ i, i ≠ n → selectOutput x n target i = x i) ∧
+    (∀ k, k ≤ 2 * n →
+      recon (boundaryOfFree (selectOutput x n target)) k 1 = recon (boundaryOfFree x) k 1) ∧
+    recon (boundaryOfFree (selectOutput x n target)) (2 * n + 1) 1 = target := by
+  let x0 : Nat → Bool := setFree x n false
+  let R0 : Bool := recon (boundaryOfFree x0) (2 * n + 1) 1
+  let b : Bool := xor R0 target
+  have hS : selectOutput x n target = setFree x n b := rfl
+  refine ⟨?_, ?_, ?_⟩
+  · intro i hi
+    rw [hS]
+    exact setFree_of_ne x n b hi
+  · intro k hk
+    rw [hS]
+    exact recon_free_preserved (setFree x n b) x n
+      (fun i hi => setFree_of_ne x n b (by omega)) k hk
+  · have hagree : ∀ i, i < n → x0 i = (setFree x n b) i := by
+      intro i hi
+      exact (setFree_of_ne x n false (by omega)).trans (setFree_of_ne x n b (by omega)).symm
+    have h := recon_free_cancel x0 (setFree x n b) n hagree
+    have hx0n : x0 n = false := setFree_self x n false
+    have hyn : setFree x n b n = b := setFree_self x n b
+    rw [hx0n, hyn] at h
+    have hfb : xor false b = b := by cases b <;> rfl
+    rw [hfb] at h
+    rw [hS]
+    exact xor_left_cancel R0 _ target h
+
+/-- Existential form, derived from the specification rather than proved separately. -/
 theorem select_next_output (x : Nat → Bool) (n : Nat) (target : Bool) :
     ∃ y : Nat → Bool,
       (∀ i, i ≠ n → y i = x i) ∧
       (∀ k, k ≤ 2 * n → recon (boundaryOfFree y) k 1 = recon (boundaryOfFree x) k 1) ∧
-      recon (boundaryOfFree y) (2 * n + 1) 1 = target := by
-  let x0 : Nat → Bool := setFree x n false
-  let R0 : Bool := recon (boundaryOfFree x0) (2 * n + 1) 1
-  let b : Bool := xor R0 target
-  let y : Nat → Bool := setFree x n b
-  refine ⟨y, ?_, ?_, ?_⟩
-  · intro i hi
-    exact setFree_of_ne x n b hi
-  · intro k hk
-    exact recon_free_preserved y x n (fun i hi => setFree_of_ne x n b (by omega)) k hk
-  · have hagree : ∀ i, i < n → x0 i = y i := by
-      intro i hi
-      exact (setFree_of_ne x n false (by omega)).trans (setFree_of_ne x n b (by omega)).symm
-    have h := recon_free_cancel x0 y n hagree
-    have hx0n : x0 n = false := setFree_self x n false
-    have hyn : y n = b := setFree_self x n b
-    rw [hx0n, hyn] at h
-    have hfb : xor false b = b := by cases b <;> rfl
-    rw [hfb] at h
-    exact xor_left_cancel R0 _ target h
+      recon (boundaryOfFree y) (2 * n + 1) 1 = target :=
+  ⟨selectOutput x n target, selectOutput_spec x n target⟩
 
 /-- The zero-cutoff safety invariant. Triple start `j` runs from `1`, matching the original
     `Occurs010` offset: index `0` is never the start of a checked window. -/
@@ -208,15 +226,58 @@ theorem safe_one (x : Nat → Bool) : Safe 1 x := by
   intro j hj h2
   omega
 
+/-- Row-1 `010` at offset `K`, depth `K+1, K+2, K+3` at time 1.
+    Mirrors `ConnectionLinks.lean:45` / `Local010Forcing:120` verbatim. -/
+def Occurs010 (a : Nat → Bool) (K : Nat) : Prop :=
+  recon a (K + 1) 1 = false ∧ recon a (K + 2) 1 = true ∧ recon a (K + 3) 1 = false
+
+/-- The canonical extension: choose the OUTPUT `(¬B) ∧ C`, then realise it via `selectOutput`,
+    which applies the XOR correction. Writing `(¬B) ∧ C` straight into the boundary is WRONG —
+    e.g. `n = 2, x = (1,0)`: preservation gives `B = 0, C = 0`, so the target is `0`, but setting
+    boundary bit `x 2 = 0` yields `r(5) = 1`. The provisional output there is `R0 = 1`, so the
+    corrected bit is `1 ⊕ 0 = 1`, giving `r(5) = 0`. -/
+def step (x : Nat → Bool) (n : Nat) : Nat → Bool :=
+  let B := recon (boundaryOfFree x) (2 * n - 1) 1
+  let C := recon (boundaryOfFree x) (2 * n) 1
+  selectOutput x n ((!B) && C)
+
+/-- From three component equalities to the triple equality. -/
+theorem mk_triple_eq {a b c : Bool} (h1 : a = false) (h2 : b = true) (h3 : c = false) :
+    (a, b, c) = (false, true, false) := by
+  subst h1; subst h2; subst h3; rfl
+
+/-- From the triple equality to the three component equalities. -/
+theorem triple_eq_components {a b c : Bool} (h : (a, b, c) = (false, true, false)) :
+    a = false ∧ b = true ∧ c = false := by
+  injection h with h1 hrest
+  injection hrest with h2 h3
+  exact ⟨h1, h2, h3⟩
+
+/-- **The `Safe`–`Occurs010` correspondence.** Pure index shift `j = K + 1`, plus the triple
+    conversion. No `zrow_lam` or `history_eq_recon` is required for this direction. -/
+theorem safe_iff_no_occurs (n : Nat) (x : Nat → Bool) :
+    Safe n x ↔ ∀ K, K + 3 ≤ 2 * n → ¬ Occurs010 (boundaryOfFree x) K := by
+  constructor
+  · intro hs K hK hocc
+    obtain ⟨h1, h2, h3⟩ := hocc
+    exact hs (K + 1) (by omega) (by omega) (mk_triple_eq h1 h2 h3)
+  · intro h
+    intro j hj h2 htri
+    obtain ⟨h1, h2', h3⟩ := triple_eq_components htri
+    have hj1 : j - 1 + 1 = j := by omega
+    have hj2 : j - 1 + 2 = j + 1 := by omega
+    have hj3 : j - 1 + 3 = j + 2 := by omega
+    refine h (j - 1) (by omega) ?_
+    simp only [Occurs010]
+    rw [hj1, hj2, hj3]
+    exact ⟨h1, h2', h3⟩
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.recon_locality
-#check @Rule30FrontierSelectability.recon_newest_cancel
-#check @Rule30FrontierSelectability.recon_free_preserved
-#check @Rule30FrontierSelectability.recon_free_cancel
+#check @Rule30FrontierSelectability.selectOutput_spec
 #check @Rule30FrontierSelectability.select_next_output
-#check @Rule30FrontierSelectability.safe_one
-#print axioms Rule30FrontierSelectability.recon_free_preserved
-#print axioms Rule30FrontierSelectability.recon_free_cancel
+#check @Rule30FrontierSelectability.safe_iff_no_occurs
+#print axioms Rule30FrontierSelectability.selectOutput_spec
 #print axioms Rule30FrontierSelectability.select_next_output
 #print axioms Rule30FrontierSelectability.safe_one
+#print axioms Rule30FrontierSelectability.safe_iff_no_occurs
