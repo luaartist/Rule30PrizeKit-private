@@ -6,42 +6,18 @@ scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:111:19: warning
 
 Hint: Replace the deprecated name:
   i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
-Rule30FrontierSelectability.selectOutput_spec : ∀ (x : Nat → Bool) (n : Nat) (target : Bool),
-  (∀ (i : Nat), i ≠ n → Rule30FrontierSelectability.selectOutput x n target i = x i) ∧
-    (∀ (k : Nat),
-        k ≤ 2 * n →
-          Ruliology.CellularAutomata.Rule30ZeroBoundary.recon
-              (Rule30FrontierSelectability.boundaryOfFree (Rule30FrontierSelectability.selectOutput x n target)) k 1 =
-            Ruliology.CellularAutomata.Rule30ZeroBoundary.recon (Rule30FrontierSelectability.boundaryOfFree x) k 1) ∧
-      Ruliology.CellularAutomata.Rule30ZeroBoundary.recon
-          (Rule30FrontierSelectability.boundaryOfFree (Rule30FrontierSelectability.selectOutput x n target)) (2 * n + 1)
-          1 =
-        target
-Rule30FrontierSelectability.select_next_output : ∀ (x : Nat → Bool) (n : Nat) (target : Bool),
-  ∃ y,
-    (∀ (i : Nat), i ≠ n → y i = x i) ∧
-      (∀ (k : Nat),
-          k ≤ 2 * n →
-            Ruliology.CellularAutomata.Rule30ZeroBoundary.recon (Rule30FrontierSelectability.boundaryOfFree y) k 1 =
-              Ruliology.CellularAutomata.Rule30ZeroBoundary.recon (Rule30FrontierSelectability.boundaryOfFree x) k 1) ∧
-        Ruliology.CellularAutomata.Rule30ZeroBoundary.recon (Rule30FrontierSelectability.boundaryOfFree y) (2 * n + 1)
-            1 =
-          target
-Rule30FrontierSelectability.safe_iff_no_occurs : ∀ (n : Nat) (x : Nat → Bool),
-  Rule30FrontierSelectability.Safe n x ↔
-    ∀ (K : Nat), K + 3 ≤ 2 * n → ¬Rule30FrontierSelectability.Occurs010 (Rule30FrontierSelectability.boundaryOfFree x) K
-Rule30FrontierSelectability.safe_step : ∀ (n : Nat),
-  1 ≤ n →
-    ∀ (x : Nat → Bool),
-      Rule30FrontierSelectability.Safe n x →
-        (∀ (i : Nat), i ≠ n → Rule30FrontierSelectability.step x n i = x i) ∧
-          Rule30FrontierSelectability.Safe (n + 1) (Rule30FrontierSelectability.step x n)
-Rule30FrontierSelectability.safe_extend : ∀ (n : Nat),
-  1 ≤ n →
-    ∀ (x : Nat → Bool),
-      Rule30FrontierSelectability.Safe n x →
-        ∃ y, (∀ (i : Nat), i < n → y i = x i) ∧ Rule30FrontierSelectability.Safe (n + 1) y
-'Rule30FrontierSelectability.selectOutput_spec' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.safe_iff_no_occurs' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.safe_step' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.safe_extend' depends on axioms: [propext, Quot.sound]
+Rule30FrontierSelectability.stages_safe : ∀ (seed : Nat → Bool) (m : Nat),
+  Rule30FrontierSelectability.Safe (m + 1) (Rule30FrontierSelectability.stages seed m)
+Rule30FrontierSelectability.stages_stable : ∀ (seed : Nat → Bool) (m i : Nat),
+  i ≤ m → Rule30FrontierSelectability.stages seed m i = Rule30FrontierSelectability.stages seed i i
+Rule30FrontierSelectability.limitFree_agrees : ∀ (seed : Nat → Bool) (m i : Nat),
+  i < m + 1 → Rule30FrontierSelectability.limitFree seed i = Rule30FrontierSelectability.stages seed m i
+Rule30FrontierSelectability.limitFree_avoids : ∀ (seed : Nat → Bool) (K : Nat),
+  ¬Rule30FrontierSelectability.Occurs010
+      (Rule30FrontierSelectability.boundaryOfFree (Rule30FrontierSelectability.limitFree seed)) K
+Rule30FrontierSelectability.rigidity_only_avoiding_boundary : ∃ x,
+  ∀ (K : Nat), ¬Rule30FrontierSelectability.Occurs010 (Rule30FrontierSelectability.boundaryOfFree x) K
+'Rule30FrontierSelectability.stages_safe' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.stages_stable' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.limitFree_avoids' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.rigidity_only_avoiding_boundary' depends on axioms: [propext, Quot.sound]

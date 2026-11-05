@@ -358,14 +358,97 @@ theorem safe_extend (n : Nat) (hn : 1 ≤ n) (x : Nat → Bool) (hsafe : Safe n 
   ⟨step x n, fun i hi => (safe_step n hn x hsafe).1 i (by omega),
     (safe_step n hn x hsafe).2⟩
 
+/-- Stages: the first update is at free-bit index `1`; index `0` stays the seed bit.
+    `stages seed (m+1) = step (stages seed m) (m+1)`. -/
+def stages (seed : Nat → Bool) : Nat → Nat → Bool
+  | 0 => seed
+  | m + 1 => step (stages seed m) (m + 1)
+
+/-- Every stage is `Safe`. Base: `Safe 1` is vacuous. Step: `safe_step` at `n = m+1`. -/
+theorem stages_safe (seed : Nat → Bool) : ∀ m, Safe (m + 1) (stages seed m) := by
+  intro m
+  induction m with
+  | zero => exact safe_one seed
+  | succ m ih => exact (safe_step (m + 1) (by omega) (stages seed m) ih).2
+
+/-- One-step stability: stage `m+1` agrees with stage `m` at every coordinate `≤ m`.
+    Immediate from the strong coordinate guarantee of `safe_step`, since `i ≤ m` gives `i ≠ m+1`. -/
+theorem stages_stable_one (seed : Nat → Bool) (m i : Nat) (hi : i ≤ m) :
+    stages seed (m + 1) i = stages seed m i :=
+  (safe_step (m + 1) (by omega) (stages seed m) (stages_safe seed m)).1 i (by omega)
+
+/-- Stability: coordinate `i` is fixed from stage `i` onward. Finite-stage induction. -/
+theorem stages_stable (seed : Nat → Bool) : ∀ m i, i ≤ m → stages seed m i = stages seed i i := by
+  intro m
+  induction m with
+  | zero =>
+    intro i hi
+    have hi0 : i = 0 := by omega
+    subst hi0
+    rfl
+  | succ m ih =>
+    intro i hi
+    by_cases h : i ≤ m
+    · rw [stages_stable_one seed m i h]
+      exact ih i h
+    · have hie : i = m + 1 := by omega
+      subst hie
+      rfl
+
+/-- The limiting free-bit sequence, defined on the stable diagonal. -/
+def limitFree (seed : Nat → Bool) (i : Nat) : Bool := stages seed i i
+
+/-- The limit agrees with stage `m` at every coordinate below `m+1`. -/
+theorem limitFree_agrees (seed : Nat → Bool) (m i : Nat) (hi : i < m + 1) :
+    limitFree seed i = stages seed m i :=
+  (stages_stable seed m i (by omega)).symm
+
+/-- `Occurs010` is invariant under pointwise agreement of the three reconstruction depths it reads. -/
+theorem occurs010_congr (a b : Nat → Bool) (K : Nat)
+    (h1 : recon a (K + 1) 1 = recon b (K + 1) 1)
+    (h2 : recon a (K + 2) 1 = recon b (K + 2) 1)
+    (h3 : recon a (K + 3) 1 = recon b (K + 3) 1) :
+    Occurs010 a K ↔ Occurs010 b K := by
+  unfold Occurs010
+  rw [h1, h2, h3]
+
+/-- **Universal avoidance at the limit.** For each `K`, take stage `m = K+2`. Then
+    `K+3 ≤ 2*(m+1)`, so `Safe (m+1) (stages seed m)` covers offset `K`; L1 at prefix length `m+1`
+    transfers it to the limit, since the limit agrees with stage `m` below `m+1`. -/
+theorem limitFree_avoids (seed : Nat → Bool) (K : Nat) :
+    ¬ Occurs010 (boundaryOfFree (limitFree seed)) K := by
+  have hs : Safe (K + 2 + 1) (stages seed (K + 2)) := stages_safe seed (K + 2)
+  have hno : ¬ Occurs010 (boundaryOfFree (stages seed (K + 2))) K :=
+    ((safe_iff_no_occurs (K + 2 + 1) (stages seed (K + 2))).1 hs) K (by omega)
+  intro hocc
+  apply hno
+  have hpres : ∀ k, k ≤ 2 * (K + 2 + 1) →
+      recon (boundaryOfFree (limitFree seed)) k 1
+        = recon (boundaryOfFree (stages seed (K + 2))) k 1 :=
+    fun k hk => recon_free_preserved (limitFree seed) (stages seed (K + 2)) (K + 2 + 1)
+      (fun i hi => limitFree_agrees seed (K + 2) i hi) k hk
+  exact (occurs010_congr (boundaryOfFree (limitFree seed))
+    (boundaryOfFree (stages seed (K + 2))) K
+    (hpres (K + 1) (by omega)) (hpres (K + 2) (by omega)) (hpres (K + 3) (by omega))).1 hocc
+
+/-- **The rigidity-only counterexample.** There exists a free-bit sequence whose reconstruction
+    column (time 1) contains no `010` at ANY depth.
+
+    SCOPE, stated exactly: this is a member of the rigidity-only class. It exhibits a free-bit
+    sequence avoiding `010` entirely. It does NOT identify that sequence with the actual survivor,
+    and it does NOT settle `CQ01Empty`. -/
+theorem rigidity_only_avoiding_boundary :
+    ∃ x : Nat → Bool, ∀ K, ¬ Occurs010 (boundaryOfFree x) K :=
+  ⟨limitFree (fun _ => false), fun K => limitFree_avoids (fun _ => false) K⟩
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.selectOutput_spec
-#check @Rule30FrontierSelectability.select_next_output
-#check @Rule30FrontierSelectability.safe_iff_no_occurs
-#check @Rule30FrontierSelectability.safe_step
-#check @Rule30FrontierSelectability.safe_extend
-#print axioms Rule30FrontierSelectability.selectOutput_spec
-#print axioms Rule30FrontierSelectability.safe_iff_no_occurs
-#print axioms Rule30FrontierSelectability.safe_step
-#print axioms Rule30FrontierSelectability.safe_extend
+#check @Rule30FrontierSelectability.stages_safe
+#check @Rule30FrontierSelectability.stages_stable
+#check @Rule30FrontierSelectability.limitFree_agrees
+#check @Rule30FrontierSelectability.limitFree_avoids
+#check @Rule30FrontierSelectability.rigidity_only_avoiding_boundary
+#print axioms Rule30FrontierSelectability.stages_safe
+#print axioms Rule30FrontierSelectability.stages_stable
+#print axioms Rule30FrontierSelectability.limitFree_avoids
+#print axioms Rule30FrontierSelectability.rigidity_only_avoiding_boundary
