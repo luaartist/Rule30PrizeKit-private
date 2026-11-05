@@ -130,7 +130,90 @@ must either
 
 The §4 exhaustive result says the second is necessary: `alt_even` alone admits prefix-avoiding `x`.
 
-## 7. Files
+## 8. Correction to §4 — the finite experiment showed a DELAY, not insufficiency
+
+The reviewer is right and §4 overstated. What the earlier exhaustive run established is:
+
+> Some choices of the first 14 free bits produce no `010` within the tested depth interval.
+
+It did **not** establish:
+
+> Some infinite choice of free bits eventually avoids `010`.
+
+Those finite prefixes could all be forced to produce an occurrence later. The withdrawn sentences
+were "a proof cannot rest on the driver's rigidity" and "§4 says `x = !u empty` is necessary".
+
+**Corrected R7:** rigidity alone does not force an occurrence **within the tested horizon**. Whether
+it forces unbounded recurrence remains open. A rigidity-only proof could still show that every
+admissible infinite boundary eventually exits the avoiding language.
+
+## 9. Parity error in the constant-`x` examples — fixed
+
+| `x` | `r` (from `k=0`) | `Occurs010` holds at |
+|---|---|---|
+| `x ≡ 0` | `0,0,1,0,1,0,…` | **even** `K`, including `K = 0` |
+| `x ≡ 1` | `0,1,0,1,0,1,…` | **odd** `K` |
+
+§4 said `x ≡ 0` gives odd `K`. That was wrong. Verified by hand: `r(1) = x₀`, `r(2) = ¬x₀`,
+`r(3) = x₁`, so at `K = 0` the pattern is `(x₀, ¬x₀, x₁)`, which is `010` exactly when
+`x₀ = x₁ = 0`.
+
+## 10. The prefix-closed avoidance tree — the experiment that was actually needed
+
+For fixed cutoff `W`:
+
+```
+T_W = { prefix p of length n : the DETERMINED cells of p contain no Occurs010
+        at any offset K with W ≤ K ≤ 2n-4 }
+```
+
+Determinacy: `r(k)` reads `d` at times `1..k`; odd times `1,3,…,2s+1` need `x₀..x_s`. So `n` free
+bits determine `r(k)` for `k ≤ 2n-1`, and `Occurs010 K` is checkable iff `K ≤ 2n-4`.
+
+Prefix-closed (a prefix has a subset of the determined cells) and finitely branching (2 children).
+By König: `T_W` infinite ⇒ an infinite boundary avoiding `010` at every offset `≥ W`;
+`T_W` finite ⇒ every infinite boundary produces an occurrence at some offset `≥ W`.
+
+### Result: the tree does not die, and it grows
+
+```
+W = 0 :  n=10: 49    n=13: 186    n=16: 696    n=18: 1650   n=20: 3804
+W = 3 :  n=10: 103   n=13: 378    n=16: 1387   n=18: 3300   n=20: 7589
+```
+
+Growth is ≈ 1.5× per added free bit, sustained from `n = 13` to `n = 20`. No death at any `W` in
+`0..6` up to the cap.
+
+**What this establishes:** prefix avoidance is not a rare fluke — it is **abundant**, and the
+survivor count grows rather than decays over 20 free bits. That is far stronger than the earlier
+"338 of 16 384" framing and it is the correct statement of what the experiment shows.
+
+**What it does not establish:** that `T_0` is infinite. Growth to a depth cap is not a proof of an
+infinite branch. The two useful outcomes the reviewer named are exactly:
+
+1. **a proof that `T_W` is finite** → every infinite boundary produces an occurrence beyond `W`, and
+   the rigidity-only recurrence claim would be true; **not found**;
+2. **an explicit infinite avoiding boundary, or a certified infinite path** → the rigidity-only claim
+   is refuted; **not found** — the search reached depth 20 only.
+
+Even a certified infinite branch would concern the **rigidity-only class**, not the actual survivor:
+it would say that `alt_even` is insufficient as a proof principle, not that `x = !u empty` avoids
+`010`.
+
+**Status of R7:** open. No barrier theorem is claimed.
+
+## 11. What the next handoff should be
+
+Bounded task: extend `T_W` deeper and look for either a self-similar structure (which would allow an
+explicit infinite branch to be *written down* and verified symbolically) or a rank function on
+surviving prefixes (which would prove termination). Both are concrete; neither is a survey of more
+random samples.
+
+The forcing-composition question is **not** reopened: `cq01Empty_of_recurrence` carries `hforces`
+because `Local010Forcing` is out of import scope, and `ConnectionLinks_Composed.lean` already
+discharges it. That is interface organisation, not a mathematical gap.
+
+The next discovery feeds `RecurrenceObligation` directly. No further wrapper is needed.
 
 `RecurrenceTarget.lean` (R1–R5, compiled, axiom output at end of file),
 `driver_structure.py` (rigidity + random/structured `x` census),
