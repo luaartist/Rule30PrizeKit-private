@@ -1,0 +1,70 @@
+model grok_400_trees.py  400 trees  imported 0.1s
+rule30: 401 rows, half-width 400
+
+== E1 row window      raw {0,1} ==
+  W1 first 24 outputs:
+     t=  0..  5  +1.435212  +1.417601  +1.391551  +1.433598  +1.448636  +1.411134
+     t=  6.. 11  +1.580466  +1.632733  +1.475203  +1.522288  +1.556314  +1.630208
+     t= 12.. 17  +1.402393  +1.547125  +1.563122  +1.623847  +1.624132  +1.481095
+     t= 18.. 23  +1.649474  +1.579529  +1.629877  +1.504122  +1.565108  +1.563672
+  W2 distinct outputs over 300 steps: 300
+  W3 first repeat: none in 300 steps
+     step-to-step change: max |dv| 0.41709618  mean |dv| 0.13200986
+  W5 corr(output, centre) -0.0557   corr(output, row density) -0.4059
+
+== E1 row window      as {-1,+1} ==
+  W1 first 24 outputs:
+     t=  0..  5  +1.415064  +1.386126  +1.363026  +1.408197  +1.419723  +1.388830
+     t=  6.. 11  +1.533007  +1.599746  +1.461583  +1.487669  +1.519832  +1.597052
+     t= 12.. 17  +1.354746  +1.514221  +1.527624  +1.577219  +1.606567  +1.429586
+     t= 18.. 23  +1.622073  +1.557105  +1.587916  +1.487117  +1.540899  +1.560853
+  W2 distinct outputs over 300 steps: 300
+  W3 first repeat: none in 300 steps
+     step-to-step change: max |dv| 0.38939260  mean |dv| 0.11358888
+  W5 corr(output, centre) -0.0168   corr(output, row density) -0.2520
+
+== E2 centre history  raw {0,1} ==
+  W1 first 24 outputs:
+     t=  0..  5  +1.437029  +1.568846  +1.564276  +1.430715  +1.540515  +1.540657
+     t=  6.. 11  +1.548370  +1.431270  +1.416515  +1.529351  +1.550370  +1.435640
+     t= 12.. 17  +1.422039  +1.414644  +1.567293  +1.434747  +1.555117  +1.548602
+     t= 18.. 23  +1.426649  +1.438838  +1.582951  +1.472836  +1.440886  +1.557314
+  W2 distinct outputs over 300 steps: 300
+  W3 first repeat: none in 300 steps
+     step-to-step change: max |dv| 0.36021872  mean |dv| 0.09958324
+  W5 corr(output, centre) -0.0287   corr(output, row density) -0.2613
+
+== E2 centre history  as {-1,+1} ==
+  W1 first 24 outputs:
+     t=  0..  5  +1.461422  +1.544238  +1.528363  +1.462807  +1.528680  +1.534727
+     t=  6.. 11  +1.506854  +1.399539  +1.448771  +1.515429  +1.517719  +1.404542
+     t= 12.. 17  +1.401881  +1.442635  +1.521182  +1.449120  +1.537539  +1.511565
+     t= 18.. 23  +1.413962  +1.470624  +1.568836  +1.452251  +1.476729  +1.584732
+  W2 distinct outputs over 300 steps: 300
+  W3 first repeat: none in 300 steps
+     step-to-step change: max |dv| 0.34172693  mean |dv| 0.08431692
+  W5 corr(output, centre) +0.1264   corr(output, row density) -0.1781
+
+== E3 sub-diagonal     raw {0,1} ==
+  W1 first 24 outputs:
+     t=  0..  5  +1.469405  +1.469405  +1.452214  +1.471203  +1.439341  +1.439341
+     t=  6.. 11  +1.457845  +1.412215  +1.398069  +1.379731  +1.473479  +1.478491
+     t= 12.. 17  +1.471134  +1.379761  +1.455006  +1.488755  +1.393849  +1.444356
+     t= 18.. 23  +1.391361  +1.424296  +1.381448  +1.315033  +1.453636  +1.527258
+  W2 distinct outputs over 300 steps: 298
+  W3 first repeat: onset 0 period 1
+     step-to-step change: max |dv| 0.41780970  mean |dv| 0.10044445
+  W5 corr(output, centre) -0.1005   corr(output, row density) -0.2032
+
+== E3 sub-diagonal     as {-1,+1} ==
+  W1 first 24 outputs:
+     t=  0..  5  +1.428736  +1.428736  +1.447763  +1.435731  +1.390858  +1.390858
+     t=  6.. 11  +1.447037  +1.372103  +1.396062  +1.404653  +1.414739  +1.476507
+     t= 12.. 17  +1.464279  +1.397475  +1.366359  +1.452403  +1.414441  +1.447177
+     t= 18.. 23  +1.317378  +1.367791  +1.293880  +1.306887  +1.420563  +1.560231
+  W2 distinct outputs over 300 steps: 298
+  W3 first repeat: onset 0 period 1
+     step-to-step change: max |dv| 0.37267721  mean |dv| 0.08992783
+  W5 corr(output, centre) +0.0078   corr(output, row density) -0.0782
+
+== total 0.8s ==

@@ -1,0 +1,41 @@
+rule30 rows 1201, horizon 1200
+leaf matrix built
+
+== S1. how many of the 400 trees change between consecutive rows? ==
+  mean 362.5 of 400 change per step (90.6 %),  min 50  max 398
+  trees that NEVER change over 1200 rows: 0
+  distinct-leaf-count histogram (trees with k distinct values):
+       7 distinct ->   1 trees
+       8 distinct ->   1 trees
+      15 distinct ->   1 trees
+      16 distinct ->   1 trees
+      19 distinct ->   1 trees
+      23 distinct ->   1 trees
+      24 distinct ->   1 trees
+      26 distinct ->   1 trees
+      29 distinct ->   1 trees
+      30 distinct ->   1 trees
+      31 distinct ->   2 trees
+      32 distinct ->   2 trees
+
+== S3. per-tree EVENTUAL period on the Rule 30 stream ==
+  detector: smallest p with v[t+p] == v[t] for ALL t >= onset
+  (a first-repeat detector would report 'period 1' whenever v[0]==v[1],
+   which is 50% of the time by chance -- that is NOT eventual periodicity)
+  trees with a verified eventual period within 1200 rows: 28/400
+  trees with NO verified period: 372
+  onset   min 1194  median 1198.0  max 1198
+  period  min 1  median 1.0  max 2
+  period histogram (top 10): [(1, 26), (2, 2)]
+  how many have period 1 (truly constant tail): 26
+
+== S2. does the density correlation hold over the longer horizon? ==
+  window-by-window corr(ensemble, row density):
+    t    0.. 199: dens -0.4683   centre -0.0459
+    t  200.. 399: dens -0.1747   centre -0.0214
+    t  400.. 599: dens -0.0702   centre -0.0680
+    t  600.. 799: dens -0.2629   centre +0.0815
+    t  800.. 999: dens -0.2589   centre -0.0194
+    t 1000..1199: dens -0.1184   centre -0.0589
+  overall: density -0.2691   centre -0.0188
+  ensemble output range [1.039986, 1.709150]  distinct 1200/1200
