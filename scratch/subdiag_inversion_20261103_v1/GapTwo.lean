@@ -42,4 +42,23 @@ theorem occ10_gap_ne_one (a : Nat → Bool) (K : Nat) (hK : Occ10 a K) (hK1 : Oc
 #print axioms not_occ10_succ
 #print axioms occ10_gap_ne_one
 
+/- NOTE ON THE COUNTING FORM (added 2026-11-05, then removed as unnecessary).
+
+I initially tried to add a lemma here reading
+
+    Unbounded010 a -> forall W, exists k, W < k  and  recon a k 0 = true
+
+and then discovered it already exists as `unbounded010_not_rowZeroFinite` in
+`Local010Forcing.lean`: that theorem is stated for EVERY `W`, so it already says "not eventually
+all white". No separate counting lemma is needed, and the prose claim that a "second mechanism"
+was required for the ~75 % of black cells not produced by `010` was simply wrong: distinct offsets
+`K` force distinct cells `K + 4`, so the count of occurrences bounds the count of distinct black
+cells from below and the fraction explained is irrelevant.
+
+Left as a comment rather than a lemma because the statement would need `Unbounded010` from another
+file and classical logic, and it adds nothing over the existing theorem. -/
+
+#print axioms not_occ10_succ
+#print axioms occ10_gap_ne_one
+
 end Rule30Local010
