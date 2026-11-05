@@ -281,7 +281,119 @@ Candidate certificates, in the order I would try them:
 2. **a state-family extension rule** — the front-loaded attrition in §12.2 is the reason to look;
 3. **a well-founded measure on surviving prefixes** proving `T_W` terminates.
 
-### 12.5 The forest, kept in view
+### 13. Extension-rule search: uniform blocks refuted, and the repo already has the certificate format
+
+### 13.1 The 169-prefix set is literally identical across horizons
+
+Not just equal in count — verified as sets:
+
+```
+|S13| = 186   |anc(16)| = 169   |anc(18)| = 169   |anc(20)| = 169
+anc(16) == anc(18) : True
+anc(18) == anc(20) : True
+anc(20) subset of S13 : True
+```
+
+So the plateau means the **same 169 prefixes**, exactly as the reviewer predicted from nesting.
+
+### 13.2 Full descendant distribution (replaces "branching is even")
+
+```
+total descendants: 3804 (= |T_0(20)|)
+prefixes contributing 0: 0
+min 1   median 21   mean 22.51   max 54
+histogram: 1->3, 2->1, 3->1, 4->2, 7->3, 8->4, 9->3, 10->7, 11->5, 12->5, 13->9, 14->10, ...
+tail: 47->2, 50->1, 52->2, 54->1
+```
+
+The distribution is **broad**, not even: contributions range from 1 to 54 with a long tail. The
+earlier "branching is even" claim rested on mean and max alone and is withdrawn — mean ≈ median ≈ 21
+describes the centre, but the spread is the more informative fact.
+
+### 13.3 No uniform extension block works
+
+Checked every block `b` with `|b| ≤ 3` against **all 169** persistent prefixes:
+
+| `b` | survives | first failing prefix |
+|---|---|---|
+| `0` | 154/169 | `0100000011110` |
+| `1` | 143/169 | `0100001010000` |
+| `01` | 128/169 | `0100000011100` |
+| `00` | 117/169 | `0100000010110` |
+| `10` | 110/169 | `0100000010110` |
+| `11` | 105/169 | `0100000010110` |
+| `011` | 100/169 | `0100000011100` |
+| `000`,`100`,`110`,`001`,`101`,`111` | 77–85/169 | `0100000010110` |
+
+**Blocks that work for every persistent prefix: NONE.**
+
+So certificate type (2) is **refuted at uniform granularity `|e| ≤ 3`**: there is no fixed block
+appended uniformly to the whole persistent set. What remains open is a rule whose block **depends on
+the state** (`e(p)`), or a recursive/morphic rule — exactly as the reviewer allowed ("the extension
+block may depend on the state; it need not be periodic or bounded in length").
+
+First failing prefixes are recorded above as the reviewer asked: they are the more informative
+artifact than another aggregate count.
+
+### 13.4 The repository already ships the certificate format — this is the actionable find
+
+The "4 zero" notes are real and are cycle certificates:
+
+```
+lean/Ruliology/CellularAutomata/Rule30Certificates/ZeroBoundaryStripeCycles0..3.lean
+```
+
+`ZeroBoundaryStripeCycles0.lean` alone proves six kernel-checked front-window cycles:
+
+```lean
+def Cycle (K S W0 p0 lam : Nat) : Prop := ...
+
+theorem seg_0_1_0 : seg 32 31 0 0 1 4096 0 0 1 = true := by decide +kernel
+theorem cyc_0_1 : Cycle 32 31 0 1 4096 :=
+  ⟨by decide, by decide, (seg_sound 32 31 0 0 1 4096 0 0 1 seg_0_1_0)⟩
+-- cyc_1_0, cyc_6_1 (length 4096); cyc_2_1, cyc_3_0, cyc_7_0 (length 16384)
+```
+
+and `Rule30ZeroBoundaryStripeFamily.lean` consumes them to prove a **family death theorem** of
+exactly the shape this task keeps asking for:
+
+```lean
+theorem stripe_prefix_family (m : Nat) (b0 b1 b2 : Bool) :
+    ∃ d, 1 ≤ d ∧ d ≤ m + 5 ∧ (∀ k, 1 ≤ k → k < d → row3 m b0 b1 b2 k = stripe k) ∧
+      row3 m b0 b1 b2 d ≠ stripe d ∧
+      ∃ t, t ≤ d - 1 + 31 ∧ t % 2 = 0 ∧ zrow (row3 m b0 b1 b2) t 1 = false
+```
+
+**This is certificate type (1) already implemented**: an explicit cycle model, `decide +kernel`
+segment checks (`seg … = true`), `seg_sound` to lift a segment into a `Cycle`, `path_append` to
+concatenate, and a per-class orbit chosen by `cases` on `(m mod 2, v)`.
+
+**The consequence for the handoff.** The next step is not to invent a certificate format for
+`T_W` — it is to reuse `Cycle` / `seg` / `seg_sound` on the free-bit ring. A periodic candidate
+`x` becomes a finite ring state; if the induced reconstruction state returns to itself after `lam`
+steps, `seg` certifies it in the kernel, and the cycle gives avoidance at all depths. That is a
+concrete, already-supported path, and it also settles the "periodic candidate is not an invalid
+compression" point: the ring model is legitimate precisely because the cycle is an *exact* state
+identity, not a readout resemblance.
+
+**Caveat, stated so it is not over-read:** the existing certificates cover the stripe-prefix family
+(`S[1..m] · v · 0^∞`, `|v| ≤ 3`) and conclude about **depth 1 at even times**, not about `010` at
+unbounded **depth** on the `T_W` free bits. Reusing the format requires building the matching `seg`
+state for our question. The format transfers; the certificate does not.
+
+### 13.5 Boundaries kept
+
+- A periodic `x` is a legitimate candidate boundary; only the avoidance proof is owed (§13.4 gives
+  the mechanism).
+- The forest stays an instrument. The AND/NAND and depth/time distinctions are fixed by source
+  definitions and recurrence equations — the forest's signature does not certify them.
+- R7 remains **open**; nothing in §13 promotes a finite observation to a certificate.
+
+Progression, unchanged:
+
+```
+finite descendant persistence -> candidate extension rule -> proved invariant and closure
+```
 
 `grok_400_trees.py` was the instrument that made the coordinates legible: it established that
 `aAnd`/`aNand` are different objects, that the driver sits at depth 1 while the target sits at time 1,
@@ -309,3 +421,11 @@ The next discovery feeds `RecurrenceObligation` directly. No further wrapper is 
 cd scratch/placeholder_theoretical_branches_20261101_v1
 lake env lean ../recurrence_target_20261105_v1/RecurrenceTarget.lean     # EXIT=0
 ```
+### 13.6 The forest, kept in view (restored heading)
+
+`grok_400_trees.py` was the instrument that made the coordinates legible: `aAnd` vs `aNand` as
+different objects, driver-at-depth-1 vs target-at-time-1, 99 of 100 positions live. It is not a
+proof source and is not re-run here. It stays in the toolset as a grounding instrument for the case
+described -- when a wall is hit, or a proof needs to be explainable before it is implemented. The
+AND/NAND and depth/time distinctions are certified by source definitions and recurrence equations,
+not by anything the forest renders.
