@@ -272,12 +272,100 @@ theorem safe_iff_no_occurs (n : Nat) (x : Nat → Bool) :
     rw [hj1, hj2, hj3]
     exact ⟨h1, h2', h3⟩
 
+/-- The output-selection rule forbids `010` in the window it closes AND in the next window, whatever
+    the not-yet-determined following bit `e` is.
+
+    Same statement as `FrontierSelection.choose_output_avoids_two_windows`, re-proved here because
+    `FrontierSelection.lean` is not in this file's import graph. If that file is ever imported,
+    delete this copy and use the other. -/
+theorem output_rule_avoids (b c e : Bool) :
+    ¬ (b = false ∧ c = true ∧ ((!b) && c) = false) ∧
+    ¬ (c = false ∧ ((!b) && c) = true ∧ e = false) := by
+  cases b <;> cases c <;> cases e <;> decide
+
+/-- **The canonical extension preserves `Safe`.** Stronger than prefix preservation: `step x n`
+    agrees with `x` at EVERY coordinate except `n`, which is what makes coordinate stability during
+    iteration immediate.
+
+    `hsafe` is needed only for the preserved windows (`j + 2 ≤ 2n`). Both new window starts,
+    `j = 2n-1` and `j = 2n`, are protected UNCONDITIONALLY by the output rule: it gives `(B,C,D) ≠ 010`
+    and `(C,D,E) ≠ 010` for every `E`. Note `E` is NOT rewritten back to an output of `x` — preservation
+    does not reach depth `2n+2`, and the proof does not need it. -/
+theorem safe_step (n : Nat) (hn : 1 ≤ n) (x : Nat → Bool) (hsafe : Safe n x) :
+    (∀ i, i ≠ n → step x n i = x i) ∧ Safe (n + 1) (step x n) := by
+  let B : Bool := recon (boundaryOfFree x) (2 * n - 1) 1
+  let C : Bool := recon (boundaryOfFree x) (2 * n) 1
+  let target : Bool := (!B) && C
+  have hstep : step x n = selectOutput x n target := rfl
+  obtain ⟨hag, hpres, hnew⟩ := selectOutput_spec x n target
+  constructor
+  · intro i hi
+    rw [hstep]
+    exact hag i hi
+  · intro j hj h2
+    by_cases hA : j + 2 ≤ 2 * n
+    · -- preserved window
+      intro htri
+      obtain ⟨e1, e2, e3⟩ := triple_eq_components htri
+      rw [hstep] at e1 e2 e3
+      rw [hpres j (by omega)] at e1
+      rw [hpres (j + 1) (by omega)] at e2
+      rw [hpres (j + 2) hA] at e3
+      exact hsafe j hj hA (mk_triple_eq e1 e2 e3)
+    · have hsplit : j = 2 * n - 1 ∨ j = 2 * n := by omega
+      rcases hsplit with hEq | hEq
+      · -- window (B, C, D)
+        subst hEq
+        intro htri
+        obtain ⟨e1, e2, e3⟩ := triple_eq_components htri
+        rw [hstep] at e1 e2 e3
+        have hix1 : 2 * n - 1 + 1 = 2 * n := by omega
+        have hix2 : 2 * n - 1 + 2 = 2 * n + 1 := by omega
+        rw [hix1] at e2
+        rw [hix2] at e3
+        have hBv : B = false := by
+          show recon (boundaryOfFree x) (2 * n - 1) 1 = false
+          rw [← hpres (2 * n - 1) (by omega)]
+          exact e1
+        have hCv : C = true := by
+          show recon (boundaryOfFree x) (2 * n) 1 = true
+          rw [← hpres (2 * n) (by omega)]
+          exact e2
+        have hDv : target = false := by
+          rw [← hnew]
+          exact e3
+        exact (output_rule_avoids B C
+          (recon (boundaryOfFree (selectOutput x n target)) (2 * n + 2) 1)).1 ⟨hBv, hCv, hDv⟩
+      · -- window (C, D, E)
+        subst hEq
+        intro htri
+        obtain ⟨e1, e2, e3⟩ := triple_eq_components htri
+        rw [hstep] at e1 e2 e3
+        have hCv : C = false := by
+          show recon (boundaryOfFree x) (2 * n) 1 = false
+          rw [← hpres (2 * n) (by omega)]
+          exact e1
+        have hDv : target = true := by
+          rw [← hnew]
+          exact e2
+        have hEv : recon (boundaryOfFree (selectOutput x n target)) (2 * n + 2) 1 = false := e3
+        exact (output_rule_avoids B C
+          (recon (boundaryOfFree (selectOutput x n target)) (2 * n + 2) 1)).2 ⟨hCv, hDv, hEv⟩
+
+/-- Weaker prefix-preserving form, derived from `safe_step`. -/
+theorem safe_extend (n : Nat) (hn : 1 ≤ n) (x : Nat → Bool) (hsafe : Safe n x) :
+    ∃ y : Nat → Bool, (∀ i, i < n → y i = x i) ∧ Safe (n + 1) y :=
+  ⟨step x n, fun i hi => (safe_step n hn x hsafe).1 i (by omega),
+    (safe_step n hn x hsafe).2⟩
+
 end Rule30FrontierSelectability
 
 #check @Rule30FrontierSelectability.selectOutput_spec
 #check @Rule30FrontierSelectability.select_next_output
 #check @Rule30FrontierSelectability.safe_iff_no_occurs
+#check @Rule30FrontierSelectability.safe_step
+#check @Rule30FrontierSelectability.safe_extend
 #print axioms Rule30FrontierSelectability.selectOutput_spec
-#print axioms Rule30FrontierSelectability.select_next_output
-#print axioms Rule30FrontierSelectability.safe_one
 #print axioms Rule30FrontierSelectability.safe_iff_no_occurs
+#print axioms Rule30FrontierSelectability.safe_step
+#print axioms Rule30FrontierSelectability.safe_extend
