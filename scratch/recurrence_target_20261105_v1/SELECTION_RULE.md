@@ -72,7 +72,56 @@ Independent fresh re-check: seed `01000000` extended to 68 bits, full re-scan fi
 The contrast is the point. Fixed bits are what failed in `block_substitution.py`; the selection rule
 succeeds on **every** seed, because it reads the frontier rather than ignoring it.
 
-## 5. Consequence
+## 5. Consequence — CONDITIONAL, not established
+
+**Correction.** An earlier version of this section said "this refutes universal rigidity-only
+recurrence". That is **not** established and the statement is withdrawn. What is compiled is a
+Boolean theorem. `FrontierSelection.lean` does **not** import `reconLeft`, does not define the
+avoidance tree, and does not construct an infinite path. The 21 successful runs are regression tests
+of the *construction's plausibility*, not an all-length proof.
+
+| step | status |
+|---|---|
+| `D = (¬B) ∧ C` protects `BCD` and `CDE` for arbitrary `E` | **compiled Boolean theorem** |
+| realising that `D` by choosing the next boundary bit | **open** — needs the general reconstruction lemma |
+| the selected prefix is still nonterminal | **open** — needs dependency and window bookkeeping |
+| infinite avoiding boundary exists | **construction proposed, not formalised** |
+| refutes universal rigidity-only recurrence | **follows only once the above are established** |
+| recurrence for the actual survivor | **open** |
+
+So the target is: *if* steps 1–3 are formalised, *then* an infinite avoiding path in the rigidity-only
+class exists, and *then* universal rigidity-only recurrence is refuted. Nothing past the first row is
+yet a theorem.
+
+**On scope — the accurate distinction.** An infinite avoiding path would belong to the rigidity-only
+class. The actual survivor boundary belongs to that class too; what is unknown is whether it follows
+an avoiding path. So:
+
+> we can potentially construct an avoiding member of the larger class, but that member has not been
+> identified with the actual survivor.
+
+The equation `x_s = ¬u_empty(s)` already *is* the identification of the actual driver. The remaining
+task is to exploit properties of that specific sequence, not to restate the equation.
+
+## 5a. Alignment with the real `reconLeft` — checked
+
+`recon_align.py` transcribes `CorePredicates.reconLeft` faithfully and compares it with the `go` used
+by every probe in this directory:
+
+| alignment | mismatches over 64 boundaries × k = 0..10 |
+|---|---|
+| `a = x` | 452 |
+| **`a = ¬x`** | **0** |
+
+So `go(k,t) = reconLeft a k t` with `a(j) = ¬x(j)`, which is exactly the session's bridge notation
+`x_s = ¬v_s`. Two caveats recorded rather than glossed:
+
+- the depth-0 base cases genuinely differ — `reconLeft a 0 r = decide (r % 2 = 0)` is true on even
+  rows, while `go(0,t)` is constant false — but this never reaches `k ≥ 1` (rows `t = 1..4`, all
+  `k ≥ 1`, agree exactly).
+- `reconLeft_cone_locality` gives `reconLeft a d r` reads only `a i` with `2i + 2 ≤ d + r`, i.e.
+  `i ≤ (r-1)/2` at `r = 1`, so a prefix of `n` free bits determines `r` on `[0, 2n-1]` — matching the
+  bound the probes use.
 
 ```
 Nonterminal(p)  ⟹  ∃ b, Nonterminal(p·b)

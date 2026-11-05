@@ -15,8 +15,14 @@
   THE LEMMA: selecting D := (not B) && C makes BCD != 010 AND makes CDE != 010 for EVERY E --
   a window whose third bit is not yet known.  That second guarantee is what carries the induction.
 
-  This single choice protects two consecutive windows, so from any surviving nonterminal prefix one
-  can always extend, and iterate to an infinite avoiding path.
+  This single choice protects two consecutive windows.  The hope is that from any surviving
+  nonterminal prefix one can always extend, and iterate to an infinite avoiding path.
+
+  SCOPE OF WHAT IS ACTUALLY COMPILED HERE: only the Boolean lemmas below.  This file does NOT import
+  `reconLeft`, does not define the avoidance tree, and does not construct an infinite path.  Turning
+  the Boolean lemma into the extension theorem needs (i) selectability of the newest boundary bit --
+  `phi_{2n+1}` must not depend on `x_n` -- (ii) the determined-cell bookkeeping, and (iii) composition.
+  Until those are done, "refutes universal rigidity-only recurrence" is NOT established.
 
   NOTE on why a footprint measurement does not obstruct this: the footprint of phi_{2n+1} governs how
   hard D is to COMPUTE.  It says nothing about how hard D is to PROVE SAFE.  The safety proof is a
@@ -39,15 +45,17 @@ theorem selected_never_centre (b c : Bool) :
     ((!b) && c) = true → ¬ (b = false ∧ c = false) := by
   cases b <;> cases c <;> decide
 
-/-- The rule in the form needed for the induction: whichever pair `(b, c)` occurs, the selected `d`
-    excludes `010` on the left, and the pair `(c, d)` excludes `010` on the right. -/
-theorem rule_closes_both_sides (b c : Bool) :
-    (b = false ∧ c = true → ((!b) && c) = true) ∧
-    (((!b) && c) = false → ¬ (c = false ∧ true = false)) := by
-  cases b <;> cases c <;> decide
+/-- The right-hand exclusion, non-vacuously: it genuinely involves the not-yet-determined `e`.
+    NOTE: an earlier `rule_closes_both_sides` in this file stated this as
+    `¬ (c = false ∧ true = false)`, which is automatic because `true = false` is impossible and
+    therefore says nothing. That lemma was vacuous and has been removed. Use
+    `choose_output_avoids_two_windows` (which quantifies over `e` correctly) or this. -/
+theorem right_side_excludes_010 (b c e : Bool) :
+    ¬ (c = false ∧ ((!b) && c) = true ∧ e = false) := by
+  cases b <;> cases c <;> cases e <;> decide
 
 end FrontierSelection
 
 #check @FrontierSelection.choose_output_avoids_two_windows
 #check @FrontierSelection.selected_never_centre
-#check @FrontierSelection.rule_closes_both_sides
+#check @FrontierSelection.right_side_excludes_010
