@@ -179,10 +179,71 @@ theorem recon_two_true_iff (t : Nat) :
     | false => exact absurd ((recon_two_false_iff t).mp hr) h
     | true => rfl
 
-#print axioms survivorDriver_odd
-#print axioms survivorDriver_no_two_false
-#print axioms survivorDriver_or
-#print axioms recon_two_false_iff
-#print axioms recon_two_true_iff
+/-! ## The depth 1–4 identity table, and the interface to the upstream gap law
+
+With `v s := u empty s` and the proved driver identities `d (2s) = true`, `d (2s+1) = !(v s)`:
+
+| depth | at time `2s`   | at time `2s+1`      |
+|------:|----------------|---------------------|
+| 1     | `true`         | `!(v s)`            |
+| 2     | `v s`          | `v s`               |
+| 3     | `!(v s)`       | `!(v (s+1))`        |
+| 4     | `v (s+1)`      | `v s && v (s+1)`    |
+
+These are algebraic consequences of `recon` and the driver identities; nothing else is used.
+The depth-4 odd form is the transfer point: an unconditional gap law on `v` forces it to `false`.
+-/
+
+theorem recon_2_even (s : Nat) : recon survivorDriver 2 (2 * s) = u empty s := by
+  rw [recon_two_eq, survivorDriver_odd, survivorDriver_self_even]
+  cases u empty s <;> rfl
+
+theorem recon_2_odd (s : Nat) : recon survivorDriver 2 (2 * s + 1) = u empty s := by
+  rw [recon_two_eq]
+  have h1 : 2 * s + 1 + 1 = 2 * (s + 1) := by omega
+  rw [h1, survivorDriver_self_even, survivorDriver_odd]
+  cases u empty s <;> rfl
+
+theorem recon_3_even (s : Nat) : recon survivorDriver 3 (2 * s) = !(u empty s) := by
+  show xor (recon survivorDriver 2 (2 * s + 1))
+       (recon survivorDriver 2 (2 * s) || survivorDriver (2 * s)) = !(u empty s)
+  rw [recon_2_odd, recon_2_even, survivorDriver_self_even]
+  cases u empty s <;> rfl
+
+theorem recon_3_odd (s : Nat) : recon survivorDriver 3 (2 * s + 1) = !(u empty (s + 1)) := by
+  have h1 : 2 * s + 1 + 1 = 2 * (s + 1) := by omega
+  show xor (recon survivorDriver 2 (2 * s + 1 + 1))
+       (recon survivorDriver 2 (2 * s + 1) || survivorDriver (2 * s + 1)) = !(u empty (s + 1))
+  rw [h1, recon_2_even, recon_2_odd, survivorDriver_odd]
+  cases u empty s <;> cases u empty (s + 1) <;> rfl
+
+theorem recon_4_odd (s : Nat) :
+    recon survivorDriver 4 (2 * s + 1) = (u empty s && u empty (s + 1)) := by
+  have h1 : 2 * s + 1 + 1 = 2 * (s + 1) := by omega
+  show xor (recon survivorDriver 3 (2 * s + 1 + 1))
+       (recon survivorDriver 3 (2 * s + 1) || recon survivorDriver 2 (2 * s + 1))
+       = (u empty s && u empty (s + 1))
+  rw [h1, recon_3_even, recon_3_odd, recon_2_odd]
+  cases u empty s <;> cases u empty (s + 1) <;> rfl
+
+/-- **The interface to the upstream gap law.** Given the unconditional statement that after index
+    `146` every black cell of `v` is followed immediately by a white one, depth 4 is `false` at every
+    odd time beyond `146`. This is the exact shape `u_empty_gaps` supplies once that module is in
+    scope; the hypothesis is recorded separately rather than assumed. -/
+theorem recon_4_odd_false_of_gaps
+    (hgap : ∀ s : Nat, 146 ≤ s → u empty s = true → u empty (s + 1) = false) :
+    ∀ s : Nat, 146 ≤ s → recon survivorDriver 4 (2 * s + 1) = false := by
+  intro s hs
+  rw [recon_4_odd]
+  cases hv : u empty s with
+  | false => rfl
+  | true => rw [hgap s hs hv]; rfl
+
+#print axioms recon_2_even
+#print axioms recon_2_odd
+#print axioms recon_3_even
+#print axioms recon_3_odd
+#print axioms recon_4_odd
+#print axioms recon_4_odd_false_of_gaps
 
 end Rule30RecurrenceTarget

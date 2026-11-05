@@ -478,3 +478,61 @@ d(2s+1) = !(u empty s)    -- proved
 so the only remaining degree of freedom is `u empty`, i.e. `drv altCol empty (2s+1) 1` — column 1 at odd
 steps of the alternating-driven evolution from the empty right half. **No unconditional fact about
 `u empty` exists in this repository.** That object, not the pool combinatorics, is the next bleed.
+
+## 15. Correction: the inlet is NOT empty, and the depth 1-4 table is now compiled
+
+**Withdrawn:** "no unconditional fact about `u empty` exists anywhere in this repository." The scope
+was the checked local revision, but the summary table read as "anywhere", which is the error this
+project keeps catching in other people.
+
+Verified locally: `Rule30GateTrap.lean` is **absent** from this tree and the WolframInstitute kit is
+**not** a `lakefile.toml` dependency (only `lean` and `equivalents` are, plus Mathlib and toolchain
+packages in `.lake/packages`). So the absence is real but it is an absence from *this* revision.
+
+Upstream reports, for exactly this object and unconditionally: `entry_empty` (trap entry at t = 293),
+`u_empty_146`, `u_empty_gaps` (after 146, every black followed at distance 3 or 5),
+`u_empty_black_within`, `u_empty_window`, `u_empty_spaced`, and `u_empty_transform_not_spaced`.
+Not locally compilable here; not re-verified by me.
+
+### The identity table, compiled
+
+With `v s := u empty s`, `d := survivorDriver`, `d(2s) = true`, `d(2s+1) = !(v s)`:
+
+| depth | plain  | odd   |
+|---|---|---|
+| 2 | `recon_2_even (s) : recon d 2 (2s)   = v s` | `recon_2_odd (s) : recon d 2 (2s+1) = v s` |
+| 3 | `recon_3_even (s) : recon d 3 (2s)   = !(v s)` | `recon_3_odd (s) : recon d 3 (2s+1) = !(v (s+1))` |
+| 4 | — | `recon_4_odd (s) : recon d 4 (2s+1) = (v s && v (s+1))` |
+
+All six `[propext, Quot.sound]`, EXIT=0, no `sorryAx`. These match the table supplied by the
+reviewer exactly; I also checked each by hand from `R_{k+2}(t) = xor (R_{k+1}(t+1)) (R_{k+1}(t) || R_k(t))`.
+
+### The transfer, compiled as an interface
+
+```lean
+theorem recon_4_odd_false_of_gaps
+    (hgap : ∀ s, 146 ≤ s → u empty s = true → u empty (s + 1) = false) :
+    ∀ s, 146 ≤ s → recon survivorDriver 4 (2 * s + 1) = false
+```
+
+`[propext, Quot.sound]`, no `sorryAx`. The hypothesis is exactly the shape `u_empty_gaps` supplies.
+Routed as a hypothesis rather than restated, because the module is not in scope here.
+
+### What this does and does not do
+
+- **Does:** transfers an unconditional temporal property of the real driven right half into an exact
+  reconstruction statement. This is strictly beyond the even-index skeleton, because that skeleton is
+  shared by every arbitrary boundary `x` in the `T_W` class, whereas `u_empty_gaps` is specific to
+  `u empty`.
+- **Does not:** prove recurrence. Depth 4 is a **fixed** depth; the target varies depth at fixed
+time 1 (`K+1, K+2, K+3`).
+- **Does not automatically iterate.** The reviewer's own warning stands: the upstream file proves
+  `u_empty_transform_not_spaced`, so the spacing translation cannot simply be applied twice. Any
+  iteration argument must confront that.
+
+### Next bounded task
+
+1. Pin a kit revision containing `Rule30GateTrap`.
+2. Replace the `hgap` hypothesis with `u_empty_gaps`.
+3. Check whether the resulting even/odd depth-4 form matches the assumptions of the spacing-
+   renormalisation machinery, given `u_empty_transform_not_spaced`.
