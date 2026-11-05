@@ -553,9 +553,62 @@ theorem boundaryOfFree_eventually (v : Nat → Bool) (S p : Nat) (hp : 0 < p)
     rw [hdiv]
     exact congrArg (fun b => !b) (hv (t / 2) (by omega))
 
+/-! ### Implementation-facing state space
+
+`Word T P` is the sampled data of one reconstruction column on `0 … T+P-1`; `State T P` is two adjacent
+columns. The depth transition `stepState` is the map `F` of the specification.
+
+The acceptance statement is exactly `F (S_k) = S_{k+1}`. Its proof has two substantive sample cases: an
+interior index uses the reconstruction recurrence directly; the last sample `i = T+P-1` uses the
+recurrence plus the periodic wrap, replacing `R (T+P)` by `R T`. No pigeonhole, no collision witness, no
+recurrence-of-pattern claim, and no genuine-driver conclusion belongs in that theorem.
+
+Assumption roles are distinct and must not be conflated:
+* `0 < P` — nonempty sample domain and a valid wrap index (`T < T+P`);
+* common temporal periodicity from `T` — justifies replacing `R (T+P)` by `R T`;
+* reconstruction recurrence — identifies the computed second word with `R_{k+2}`.
+-/
+
+/-- Sampled data of one reconstruction column on `0 … T+P-1`. -/
+abbrev Word (T P : Nat) := Fin (T + P) → Bool
+
+/-- Two adjacent sampled columns. Two are necessary: the depth recurrence reads both `R_k` and `R_{k+1}`. -/
+abbrev ColState (T P : Nat) := Word T P × Word T P
+
+/-- Successor on sample indices. The wrap goes to `T`, **not** to `0`, unless `T = 0`.
+    `hP : 0 < P` is what makes the wrap target `T` a valid index. -/
+def sigma (T P : Nat) (hP : 0 < P) (i : Fin (T + P)) : Fin (T + P) :=
+  if h : i.val + 1 < T + P then ⟨i.val + 1, h⟩ else ⟨T, by omega⟩
+
+/-- The sample domain is nonempty when `P > 0`. -/
+theorem N_pos (T P : Nat) (hP : 0 < P) : 0 < T + P := by omega
+
+/-- The wrap target is a valid index when `P > 0`. -/
+theorem T_lt_N (T P : Nat) (hP : 0 < P) : T < T + P := by omega
+
+/-- Interior step. -/
+theorem sigma_interior (T P : Nat) (hP : 0 < P) (i : Fin (T + P)) (h : i.val + 1 < T + P) :
+    (sigma T P hP i).val = i.val + 1 := by
+  unfold sigma
+  rw [dif_pos h]
+
+/-- The last sample wraps to `T`. -/
+theorem sigma_last (T P : Nat) (hP : 0 < P) (i : Fin (T + P)) (h : ¬ i.val + 1 < T + P) :
+    (sigma T P hP i).val = T := by
+  unfold sigma
+  rw [dif_neg h]
+
+/-- The depth transition `F (u, v) = (v, w)` with `w i = v (σ i) ⊕ (v i ∨ u i)`. -/
+def stepState (T P : Nat) (hP : 0 < P) (S : ColState T P) : ColState T P :=
+  (S.2, fun i => xor (S.2 (sigma T P hP i)) (S.2 i || S.1 i))
+
 end Rule30FrontierSelectability
 
-#check @Rule30FrontierSelectability.recon_tail_periodic
-#check @Rule30FrontierSelectability.boundaryOfFree_eventually
-#print axioms Rule30FrontierSelectability.recon_tail_periodic
-#print axioms Rule30FrontierSelectability.boundaryOfFree_eventually
+#check @Rule30FrontierSelectability.sigma
+#check @Rule30FrontierSelectability.stepState
+#check @Rule30FrontierSelectability.T_lt_N
+#check @Rule30FrontierSelectability.sigma_last
+#print axioms Rule30FrontierSelectability.N_pos
+#print axioms Rule30FrontierSelectability.T_lt_N
+#print axioms Rule30FrontierSelectability.sigma_interior
+#print axioms Rule30FrontierSelectability.sigma_last

@@ -28,18 +28,21 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hp
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-Rule30FrontierSelectability.recon_tail_periodic : ∀ (a : Nat → Bool) (T P : Nat),
-  (∀ (t : Nat), T ≤ t → a (t + P) = a t) →
-    ∀ (k t : Nat),
-      T ≤ t →
-        Ruliology.CellularAutomata.Rule30ZeroBoundary.recon a k (t + P) =
-          Ruliology.CellularAutomata.Rule30ZeroBoundary.recon a k t
-Rule30FrontierSelectability.boundaryOfFree_eventually : ∀ (v : Nat → Bool) (S p : Nat),
-  0 < p →
-    (∀ (s : Nat), S ≤ s → v (s + p) = v s) →
-      ∀ (t : Nat),
-        2 * S ≤ t →
-          Rule30FrontierSelectability.boundaryOfFree (fun i => !v i) (t + 2 * p) =
-            Rule30FrontierSelectability.boundaryOfFree (fun i => !v i) t
-'Rule30FrontierSelectability.recon_tail_periodic' depends on axioms: [propext, Quot.sound]
-'Rule30FrontierSelectability.boundaryOfFree_eventually' depends on axioms: [propext, Quot.sound]
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:593:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+scratch/recurrence_target_20261105_v1/FrontierSelectability.lean:599:6: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Rule30FrontierSelectability.sigma : (T P : Nat) → 0 < P → Fin (T + P) → Fin (T + P)
+Rule30FrontierSelectability.stepState : (T P : Nat) →
+  0 < P → Rule30FrontierSelectability.ColState T P → Rule30FrontierSelectability.ColState T P
+Rule30FrontierSelectability.T_lt_N : ∀ (T P : Nat), 0 < P → T < T + P
+Rule30FrontierSelectability.sigma_last : ∀ (T P : Nat) (hP : 0 < P) (i : Fin (T + P)),
+  ¬↑i + 1 < T + P → ↑(Rule30FrontierSelectability.sigma T P hP i) = T
+'Rule30FrontierSelectability.N_pos' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.T_lt_N' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.sigma_interior' depends on axioms: [propext, Quot.sound]
+'Rule30FrontierSelectability.sigma_last' depends on axioms: [propext, Quot.sound]

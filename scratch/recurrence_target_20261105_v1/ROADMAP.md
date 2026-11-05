@@ -187,3 +187,46 @@ search is not a search.** Also present locally: `pigeonhole_fin {M} (a : Nat →
 Consequence: **no Mathlib needed.** The list-indexed form takes an explicit `List` of admissible states,
 which fits the "enumerate Boolean words of length `T+P`" plan better than a `Fintype` instance would. Its
 axiom audit should still be checked — a `Classical.choice` dependency is a record to note, not a gap.
+
+### Provenance wording, corrected
+
+Two of my own formulations were too strong:
+
+- **Push status.** Correct: *present in the local repository but unpushed*, not "only in the working
+  tree" — a local commit exists (`e5ca4b1`) while the remote ref remained at `991ee98`.
+- **Push diagnosis.** Correct, narrowly: *remote ref update rejected twice with
+  `fatal error in commit_refs_rules`; underlying server-side cause not independently established.* The
+  error names the failing remote component; it does not certify the stronger exclusions "not content" and
+  "not auth", which I had asserted.
+- **Inspection vs replay.** `pigeonhole_gen` was independently inspected in public source.
+  `pigeonhole_fin` is **user-reported only** and was not independently inspected. Neither source
+  inspection nor `#print axioms` output substitutes for independent kernel replay.
+
+### Successor layer — compiled
+
+```lean
+abbrev Word (T P : Nat)      := Fin (T + P) → Bool
+abbrev ColState (T P : Nat)  := Word T P × Word T P
+def sigma (T P : Nat) (hP : 0 < P) (i : Fin (T + P)) : Fin (T + P)
+def stepState (T P : Nat) (hP : 0 < P) (S : ColState T P) : ColState T P :=
+  (S.2, fun i => xor (S.2 (sigma T P hP i)) (S.2 i || S.1 i))
+theorem N_pos (hP : 0 < P) : 0 < T + P
+theorem T_lt_N (hP : 0 < P) : T < T + P
+theorem sigma_interior (h : i.val + 1 < T + P) : (sigma T P hP i).val = i.val + 1
+theorem sigma_last (h : ¬ i.val + 1 < T + P) : (sigma T P hP i).val = T
+```
+
+Axioms `[propext, Quot.sound]`, no `sorryAx` (reported compile; not independently replayed).
+
+Using `Fin (T + P)` makes the obligation `σ i < N` automatic — it disappears rather than needing proof.
+The named obligations `N > 0` and `T < N` are discharged by `N_pos` and `T_lt_N`, both needing `hP`, which
+is exactly why `hP` cannot be inherited from `recon_tail_periodic` (which admits `P = 0`).
+
+**Still not done:** the correspondence `stepState S_k = S_{k+1}` itself, which additionally needs the
+decoding lemma (each component recovered at every time from the stored word), the reconstruction
+recurrence, and the common tail-period hypothesis. Interior and last-sample cases remain unproved.
+
+**Concentration rule application:** completing correspondence would close a *conditional infrastructure*
+obligation. It must **not** be credited against 3A or `CQ01Empty` unless a named theorem connects it to —
+and discharges — the genuine-driver requirement.
+
