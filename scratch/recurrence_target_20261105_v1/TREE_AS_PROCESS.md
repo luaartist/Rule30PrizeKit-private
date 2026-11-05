@@ -14,7 +14,7 @@ recorded, not erased.
 
 | what I said | why it was wrong |
 |---|---|
-| "a Markov chain needs fixed transitions; we don't have them" | The tree transition **is** fixed: `p ↦ p.b`, two children. Prefix-closure **is** the Markov property — a node's future depends only on the node. `T_W` is already a Markov-style transition system in tree coordinates. |
+| "a Markov chain needs fixed transitions; we don't have them" | The tree transition **is** fixed: `p ↦ p.b`, two children. Prefix-closure gives the **tree/Markov property** — a node's future depends only on the node. `T_W` is a **deterministic labelled rooted transition system**; a Markov *chain* would additionally need a probability law on legal children, which is optional decoration here and not what the argument needs. |
 | "König cannot apply because the state is an unbounded prefix" | König needs **finite branching** (2, satisfied) and infinitely many nodes. It does not need a finite state space. König applies to `T_W` — **conditionally on `T_W` being proved infinite**, which is the missing lemma. Level ratios `1.50–1.59` at `n = 10..18` make that overwhelmingly likely, not proved. |
 | "the footprint kills the finite-state treatment" | The footprint constrains `F 0 k` as a function of `v`. It says nothing about how much a **tree node** carries about its own extensions. Different question, and I conflated them. |
 
