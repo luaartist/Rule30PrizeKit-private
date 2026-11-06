@@ -1,7 +1,14 @@
 # Consumer audit — which theorem could consume the finite-state branch?
 
+> **RETRACTED IN PART.** This audit was scoped to `scratch/recurrence_target_20261105_v1/` but concluded
+> "neither exists" without qualifying the scope. Searching the **public kit** (586 Lean files) shows 1230
+> occurrences of `EventuallyPeriodic`, including a large equivalence web and conditional producers of
+> non-periodicity. See the correction at the end. The per-candidate analysis below is valid *for the
+> scratch branch*; the "retire" verdict is **not** established.
+
 The pause rule requires a **named consumer** whose conclusion needs the branch's *stronger* product. This
 audit tests each candidate. Result: **none passes**, and the reason is structural rather than accidental.
+
 
 ## What the branch produces, precisely
 
