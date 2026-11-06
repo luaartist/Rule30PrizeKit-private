@@ -83,7 +83,7 @@ much, because the ANF of a Boolean function is unique.
 ```
 TEST 5  ANF over (a,b,c,d) = x_t(-2),x_t(-1),x_t(0),x_t(+1):
           b + ab + ad + bc + bd + abc + acd + bcd
-        degree = 3   (so no polynomial of degree <= 2 represents the label exactly)
+        degree = 3   (algebraic degree over GF(2): no degree<=2 polynomial EQUALS the label)
         ANF re-evaluated on all 16 (a,b,c,d) patterns: 0 disagreements
         parity form (b^d)&(a^b)&~c over all 32 five-cell neighbourhoods: 0 errors
         affine on 3 parities  (b^d)+(a^b)-c > 3/2        : 0 errors
@@ -113,8 +113,8 @@ necessary (affine is provably insufficient, Test 3) and pairwise interactions ar
 That is not in conflict with `degree = 3`. The ANF statement is that no degree-`<=2` polynomial
 *equals the label as a polynomial over GF(2)* — algebraic degree. A real-valued quadratic whose
 **sign** matches the label is a different, richer class, and it can reproduce a degree-3 Boolean
-function on the cube. Both facts hold; the practical one is that a single product term is enough,
-and the cubic ANF terms are not needed once thresholds are allowed.
+function on the cube. Both facts hold; the practical one is that pairwise products are enough, and
+the cubic ANF terms are not needed once thresholds are allowed.
 
 The consequence for the reference pipeline is sharp: every arm applied a **linear** readout, and
 affine is exactly the class that provably cannot express the label — which is why information
