@@ -19,4 +19,62 @@ UEmpty.lean:87:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` ins
 Hint: Replace the deprecated name:
   iÌµfÌµ_ÌµnÌµeÌµgÌµiÌ²tÌ²eÌ²_Ì²eÌ²qÌ²_Ì²rÌ²iÌ²gÌ²hÌ²tÌ²
 UEmpty.lean:285:8: warning: declaration uses `sorry`
-UEmpty.lean:297:8: warning: declaration uses `sorry`
+UEmpty.lean:308:8: warning: declaration uses `sorry`
+'Rule30Driven.rule' does not depend on any axioms
+'Rule30Driven.drv' does not depend on any axioms
+'Rule30Driven.altCol' does not depend on any axioms
+'Rule30Driven.u' does not depend on any axioms
+'Rule30Driven.empty' does not depend on any axioms
+'Rule30Driven.uEmpty' does not depend on any axioms
+'Rule30Driven.drv_empty_of_lt' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.drv_congr_driver' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.u_congr' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.step' depends on axioms: [propext]
+'Rule30Driven.force' does not depend on any axioms
+'Rule30Driven.B' depends on axioms: [propext]
+'Rule30Driven.step_testBit' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.force_testBit_succ' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.force_testBit_zero' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.B_testBit_zero' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.B_testBit_succ' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.B_testBit_of_lt' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.drv_eq_testBit' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.ub' depends on axioms: [propext]
+'Rule30Driven.uEmpty_eq_ub' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.ub_zero' depends on axioms: [propext]
+'Rule30Driven.ub_one' depends on axioms: [propext]
+'Rule30Driven.ub_two' depends on axioms: [propext]
+'Rule30Driven.ub_146' depends on axioms: [propext]
+'Rule30Driven.ub_151' depends on axioms: [propext]
+'Rule30Driven.ub_153' depends on axioms: [propext]
+'Rule30Driven.ub_154' depends on axioms: [propext]
+'Rule30Driven.ub_157' depends on axioms: [propext]
+'Rule30Driven.uEmpty_146' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.uEmpty_151' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.uEmpty_153' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.uEmpty_154' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.uEmpty_157' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.periodCheck' depends on axioms: [propext]
+'Rule30Driven.periodCheck_true' depends on axioms: [propext]
+'Rule30Driven.no_small_period' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.no_small_period_uEmpty' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.distinctFactors' does not depend on any axioms
+'Rule30Driven.ubPrefix' depends on axioms: [propext]
+'Rule30Driven.factor_growth_witness_20' depends on axioms: [propext]
+'Rule30Driven.unbounded_factor_growth' depends on axioms: [propext, sorryAx]
+'Rule30Driven.periodic_bounds_factors' depends on axioms: [propext, sorryAx]
+'Rule30Driven.not_eventuallyPeriodic_of_unbounded' depends on axioms: [propext, sorryAx, Quot.sound]
+'Rule30Driven.not_eventuallyPeriodic_ub' depends on axioms: [propext, sorryAx, Quot.sound]
+'Rule30Driven.prefix154' does not depend on any axioms
+'Rule30Driven.ubPrefix_154' depends on axioms: [propext]
+'Rule30Driven.prefix154_length' does not depend on any axioms
+'Rule30Driven.first_gap3' depends on axioms: [propext]
+'Rule30Driven.blacks' depends on axioms: [propext]
+'Rule30Driven.blacks401' does not depend on any axioms
+'Rule30Driven.blacks_401' depends on axioms: [propext]
+'Rule30Driven.gaps_are_3_or_5' does not depend on any axioms
+'Rule30Driven.gap_count_3' does not depend on any axioms
+'Rule30Driven.gap_count_5' does not depend on any axioms
+'Rule30Driven.periodCheck_128_500' depends on axioms: [propext]
+'Rule30Driven.no_small_period_128' depends on axioms: [propext, Quot.sound]
+'Rule30Driven.no_period_from_zero' depends on axioms: [propext, Quot.sound]

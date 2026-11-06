@@ -35,9 +35,14 @@ def main():
     ok &= py.returncode == 0
 
     print()
-    print("proved declarations:", len(re.findall(r"^theorem ", (HERE / "UEmpty.lean")
-                                                .read_text(encoding="utf-8"), re.M)))
-    print("sorry count:", len(sorries))
+    log = (HERE / "check_out.txt").read_text(encoding="utf-8", errors="replace")
+    clean = len(re.findall(r"depends on axioms: \[(?!.*sorryAx)[^\]]*\]", log)) + \
+            len(re.findall(r"does not depend on any axioms", log))
+    dirty = len(re.findall(r"depends on axioms: \[[^\]]*sorryAx[^\]]*\]", log))
+    bearers = len(re.findall(r"declaration uses `sorry`", log))
+    print(f"axiom closures: {clean} clean; {bearers} sorry-bearing; "
+          f"{dirty - bearers} completed reductions downstream of the sorryAx")
+    print("  see AXIOM_LEDGER.md for the three-way split")
     print("RESULT:", "OK" if ok else "FAILED")
     sys.exit(0 if ok else 1)
 

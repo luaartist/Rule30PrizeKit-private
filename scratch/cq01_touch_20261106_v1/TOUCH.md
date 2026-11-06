@@ -48,16 +48,26 @@ supported right half.
 | `cq01Empty_of_R2empty` | `¬FinSupp (Psi (R2 empty)) → CQ01Empty` — the R2 door with `R = ∅` |
 | `R2_empty_word` | `R2 empty 1 = true ∧ R2 empty 2 = true ∧ R2 empty 3 = false` — the "11" of the docstring, computed |
 | `not_periodic_of_finsupp` | `FinSupp (Psi empty) → ¬ EventuallyPeriodic (u empty)` — **proved**, by contraposing `free_not_eventuallyPeriodic` through `Psi_free` |
-| `not_both` | the two branches cannot both hold |
+| `not_both` | `EventuallyPeriodic (u empty) → ¬ FinSupp (Psi empty)` |
 
-`not_periodic_of_finsupp` is the interesting one. It shows the D1 lemma is **not independent content**:
-it is the contrapositive of `free_not_eventuallyPeriodic` once you substitute
-`zrow (Psi R) (2s+1) 1 = !u R s`. So the whole D1 door is a single dichotomy —
+`not_periodic_of_finsupp` is the interesting one: it shows the D1 lemma is **not independent content**
+but the contrapositive of `free_not_eventuallyPeriodic` once you substitute
+`zrow (Psi R) (2s+1) 1 = !u R s`.
 
-> either `EventuallyPeriodic (u empty)` and `CQ01Empty` holds, or `FinSupp (Psi empty)` and periodicity is refuted. Nothing in between.
+**Correction — an earlier version of this file claimed a "dichotomy" and that the two branches were
+"exclusive". Both are wrong.** With `E := EventuallyPeriodic (u empty)` and `F := FinSupp (Psi empty)`
+the two theorems are `E → ¬F` and `F → ¬E`: contraposed forms of one incompatibility. They exclude
+`E ∧ F` and nothing else. Three cases remain open:
 
-That is why "prove the premise" and "refute the premise" are the only two options, and why an
-ever-widening finite deficit settles neither.
+| E | F | consistent with both implications? |
+|---|---|---|
+| true | false | yes — this is D1 firing |
+| false | true | yes |
+| **false** | **false** | **yes, and it gives `CQ01Empty` without using D1 at all** |
+
+So the premise `E` *implies* the conclusion `¬F`; `E` and `¬F` are not exclusive — `E` and `F` are.
+The third line is the case the D1 route cannot reach, and it is the one the growth target aims at.
+
 
 ## `CQ_Attempts.lean` — what it feels like to push
 
@@ -94,8 +104,8 @@ hR : Rule30ZeroBoundary.FinSupp R
 ⊢ ¬ Rule30ZeroBoundary.FinSupp (Psi R)
 ```
 
-**A5 — the door that is not there.** Trying to get `CQ01` out of `CQ01Empty` fails as a type error,
-and the message *is* the explanation:
+**A5 — the direct application that does not typecheck.** Trying `exact h` fails, and the message
+locates the mismatch precisely:
 
 ```
 error: Type mismatch
@@ -103,30 +113,49 @@ error: Type mismatch
   but is expected to have type  ¬ Rule30ZeroBoundary.FinSupp (Psi R)
 ```
 
-`CQ01Empty` is the instance `R = ∅`; `CQ01` needs every finitely supported `R`. One instance does not
-give the family.
+**What this does and does not show.** It shows that this *particular* direct application does not
+supply the arbitrary-`R` result; `CQ01Empty` is the instance `R = ∅` and `CQ01` is the family. It
+does **not** show `CQ01Empty ↛ CQ01`. An argument using more of the library might conceivably give
+the implication, and nothing in this log is a counterexample. Corrected reading: *the instance does
+not syntactically give the family*.
 
-**A6 — `decide` on the hypothesis.** Fails, and the failure is the point:
+**A6 — no decision instance was found.** Fails with:
 
 ```
 error: failed to synthesize  Decidable (EventuallyPeriodic (u empty))
 ```
 
-An unbounded `∃` over `Nat` has no decision procedure. This is the mechanised version of "the
-quantifier is the wall".
+That means Lean found no `Decidable` instance in this environment. It does **not** say the
+proposition is undecidable, and an unbounded existential is not inherently undecidable. Supplying
+`Classical.propDecidable` would make the *type* go through, but `decide` would then be stuck on a
+non-computable term rather than producing a verdict — so the honest statement is "no computable
+decision procedure is available here", not "no algorithm can decide it".
 
-**A7 — supply what the data actually gives.** With the period bound in context:
+**A7 — the quantifier that is missing.** The old `A7` goal was
 
 ```
-P : Nat
-hP : 1 ≤ P
-hP128 : P ≤ 128
-⊢ ∃ s, u empty s ≠ u empty (s + P)
+∀ P, 1 ≤ P → P ≤ 128 → ∃ s, u empty s ≠ u empty (s + P)
 ```
 
-The `s` is still existentially quantified and not bounded, so this is where the certificate from
-`UEmpty.lean` stops: it produces a *specific* `s ≤ 500` for each `P`, but the CQ line needs the
-statement for all `P`, and nothing here bridges "for `P ≤ 128`" to "for every `P`".
+which excludes those periods **from onset zero only**. Even for every positive `P`, a sequence that is
+eventually periodic can break each period early and then settle: a short transient followed by a
+constant tail mismatches early for every `P`. The target that actually matches eventual periodicity is
+
+```
+∀ T P, 0 < P → ∃ s, T ≤ s ∧ u empty (s + P) ≠ u empty s
+```
+
+with the onset explicit. `CQ_Bridged.lean` now proves the finite version of exactly this, per period:
+
+```lean
+theorem refutes_transients_CQ {P T : Nat} (hP : 1 ≤ P) (hP64 : P ≤ 64)
+    (hT : T ≤ lastMismatch P 500) : ¬ ∀ s, T ≤ s → u empty s = u empty (s + P)
+```
+
+where `lastMismatch P 500` is the **last** break index below 500, computed by the packed recurrence
+and checked to be a genuine break for every `P ≤ 64`. So the transient is quantified as far as the
+horizon reaches, per period — not silently dropped.
+
 
 **A8 — the `R2` orbit, computed.**
 
@@ -158,11 +187,45 @@ first handful of symbols — which is exactly the gap `UEmpty.lean`'s packed rec
 
 1. **D1 is one line to use.** `not_finSupp_Psi_of_eventuallyPeriodic empty` and you are done. The
    cost is entirely in the premise.
-2. **`CQ01Empty ↛ CQ01`**, shown as a type mismatch rather than argued.
-3. **No finite procedure can decide the premise** — `Decidable` fails to synthesise.
-4. **D1 is a dichotomy, not a route:** `not_periodic_of_finsupp` and `cq01Empty_of_periodic_u`
-   together say the premise and the conclusion are exclusive, so the door is either open or shut and
-   a widening deficit is evidence about neither.
+2. **The instance does not syntactically give the family** (A5). Whether `CQ01Empty → CQ01` *holds*
+   using more structure is untouched here — no proof, no counterexample.
+3. **No computable decision procedure is available here** (A6) — not a claim of undecidability.
+4. **`E := EventuallyPeriodic (u empty)` and `F := FinSupp (Psi empty)` are incompatible** — that is
+   all. Three of the four truth-assignments survive, including `¬E ∧ ¬F`, which would give
+   `CQ01Empty` with D1 unused.
+
+## `CQ_Bridged.lean` — the packed evaluator, proved about the library's own `drv`
+
+This is the integration that `PROOFS.md` had recorded as outstanding, now done: the file imports
+`Rule30PeriodTwoSideways` and re-proves the bridge against `Rule30Ether.drv` itself.
+
+| theorem | statement |
+|---|---|
+| `drv_eq_testBit` | `Rule30Ether.drv altCol empty t p = (B t).testBit p` |
+| `u_eq` | `u empty s = (B (2*s+1)).testBit 1` |
+| `u_146, u_151, u_153, u_154, u_157` | the checkpoints, now about `u empty` |
+| `u_prefix_154` | the 154-symbol prefix of `u empty` equals the packed trace |
+| `no_small_period_CQ` | every `P ≤ 64` broken at some `s` with `s+P ≤ 401`, for `u empty` |
+| `refutes_transients` / `_CQ` | **no period-`P` tail from any onset `T ≤ lastMismatch P 500`** |
+
+**Axiom audit, from the file's own `#print axioms` block:**
+
+```
+'CQBridge.drv_eq_testBit'       depends on axioms: [propext, Quot.sound]
+'CQBridge.u_eq'                 depends on axioms: [propext, Quot.sound]
+'CQBridge.u_146'                depends on axioms: [propext, Quot.sound]
+'CQBridge.u_prefix_154'         depends on axioms: [propext, Quot.sound]
+'CQBridge.periodCheck_true'     depends on axioms: [propext]
+'CQBridge.no_small_period_CQ'   depends on axioms: [propext, Quot.sound]
+'CQBridge.lastMismatch_check'   depends on axioms: [propext]
+'CQBridge.refutes_transients'   depends on axioms: [propext, Quot.sound]
+'CQBridge.refutes_transients_CQ' depends on axioms: [propext, Quot.sound]
+```
+
+**No `sorryAx` in any closure.** These are completed finite theorems about the official object, and
+they are the ones to quote — not the ones in `UEmpty.lean`, whose closure is contaminated wherever the
+growth statement or the counting lemma is upstream.
+
 
 ## What is still missing to connect `UEmpty.lean`
 

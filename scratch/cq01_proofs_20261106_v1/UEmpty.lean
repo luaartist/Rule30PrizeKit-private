@@ -286,14 +286,25 @@ theorem unbounded_factor_growth : ∀ N : Nat, ∃ S n, N < distinctFactors (ubP
   sorry
 
 /-- **SCOPED `sorry` — the Morse–Hedlund counting step.** An eventually periodic tail with onset `T`
-and period `P` bounds the number of distinct length-`n` factors of *any* prefix by `P + T`: factors
-starting at or after `T` are determined by their index modulo `P` (at most `P` of them), and at most
-`T` starts lie before `T`.
+and period `P` bounds the number of distinct length-`n` factors of *any* prefix by `P + T`.
+
+**Proof route (spelled out; no Rule 30 content in it).** Assign each start `j` the representative
+```
+ρ j = if j < T then j else T + ((j - T) % P)
+```
+1. `ρ j < T + P`.
+2. Periodicity makes the whole length-`n` window at `j` equal the window at `ρ j`.
+3. So every distinct observed factor is among the at most `T + P` representative windows.
+
+**The one core-Lean gap.** Step 3 needs a cardinality fact that core Lean does not package:
+a `Nodup` list all of whose elements lie in `s` has length at most `s.eraseDups.length`. With that
+lemma the proof is: show `factor j = factor (ρ j)` (from 2), hence every entry of the factor list lies
+in `(List.range (T + P)).map factor`, then apply the cardinality fact to `factors.eraseDups`. Mathlib
+has the ingredients (`List.Nodup.length_le_card`, `Finset`); the `Ruliology` tree is Mathlib-free,
+which is the only reason this is not already closed.
 
 Combinatorial and finite in character — it says nothing about Rule 30 — so it is the piece a second
-researcher should be able to close without touching the dynamics. A proof needs
-`ub a = ub (T + (a - T) % P)` for `a ≥ T` (induction on `a - T`, then mod arithmetic) and a
-cardinality bound on `eraseDups` of a list taking at most `P + T` values. -/
+researcher should be able to close without touching the dynamics. -/
 theorem periodic_bounds_factors {T P : Nat} (h : ∀ s, T ≤ s → ub (s + P) = ub s) (S n : Nat) :
     distinctFactors (ubPrefix S) n ≤ P + T := by
   sorry
@@ -403,7 +414,63 @@ theorem no_period_from_zero {P : Nat} (hP : 1 ≤ P) (hP128 : P ≤ 128) :
 
 end Rule30Driven
 
+/-! ## Axiom audit, in-file so the artifact checks itself -/
 
-
-
-
+#print axioms Rule30Driven.rule
+#print axioms Rule30Driven.drv
+#print axioms Rule30Driven.altCol
+#print axioms Rule30Driven.u
+#print axioms Rule30Driven.empty
+#print axioms Rule30Driven.uEmpty
+#print axioms Rule30Driven.drv_empty_of_lt
+#print axioms Rule30Driven.drv_congr_driver
+#print axioms Rule30Driven.u_congr
+#print axioms Rule30Driven.step
+#print axioms Rule30Driven.force
+#print axioms Rule30Driven.B
+#print axioms Rule30Driven.step_testBit
+#print axioms Rule30Driven.force_testBit_succ
+#print axioms Rule30Driven.force_testBit_zero
+#print axioms Rule30Driven.B_testBit_zero
+#print axioms Rule30Driven.B_testBit_succ
+#print axioms Rule30Driven.B_testBit_of_lt
+#print axioms Rule30Driven.drv_eq_testBit
+#print axioms Rule30Driven.ub
+#print axioms Rule30Driven.uEmpty_eq_ub
+#print axioms Rule30Driven.ub_zero
+#print axioms Rule30Driven.ub_one
+#print axioms Rule30Driven.ub_two
+#print axioms Rule30Driven.ub_146
+#print axioms Rule30Driven.ub_151
+#print axioms Rule30Driven.ub_153
+#print axioms Rule30Driven.ub_154
+#print axioms Rule30Driven.ub_157
+#print axioms Rule30Driven.uEmpty_146
+#print axioms Rule30Driven.uEmpty_151
+#print axioms Rule30Driven.uEmpty_153
+#print axioms Rule30Driven.uEmpty_154
+#print axioms Rule30Driven.uEmpty_157
+#print axioms Rule30Driven.periodCheck
+#print axioms Rule30Driven.periodCheck_true
+#print axioms Rule30Driven.no_small_period
+#print axioms Rule30Driven.no_small_period_uEmpty
+#print axioms Rule30Driven.distinctFactors
+#print axioms Rule30Driven.ubPrefix
+#print axioms Rule30Driven.factor_growth_witness_20
+#print axioms Rule30Driven.unbounded_factor_growth
+#print axioms Rule30Driven.periodic_bounds_factors
+#print axioms Rule30Driven.not_eventuallyPeriodic_of_unbounded
+#print axioms Rule30Driven.not_eventuallyPeriodic_ub
+#print axioms Rule30Driven.prefix154
+#print axioms Rule30Driven.ubPrefix_154
+#print axioms Rule30Driven.prefix154_length
+#print axioms Rule30Driven.first_gap3
+#print axioms Rule30Driven.blacks
+#print axioms Rule30Driven.blacks401
+#print axioms Rule30Driven.blacks_401
+#print axioms Rule30Driven.gaps_are_3_or_5
+#print axioms Rule30Driven.gap_count_3
+#print axioms Rule30Driven.gap_count_5
+#print axioms Rule30Driven.periodCheck_128_500
+#print axioms Rule30Driven.no_small_period_128
+#print axioms Rule30Driven.no_period_from_zero

@@ -1,21 +1,39 @@
-# `UEmpty.lean` — 42 theorems about `u_empty`, 2 scoped `sorry`s
+# `UEmpty.lean` — 54 declarations with clean closures, 2 contaminated reductions, 2 `sorry`s
 
 Self-contained (core Lean 4.35, **no imports, no Mathlib**). Check it with
 
 ```
-python run_proofs.py
+python run_proofs.py          # lean + statement re-derivation
+python audit_axioms.py        # the transitive axiom ledger -> AXIOM_LEDGER.md
 ```
-
-which runs `lean UEmpty.lean` and then re-derives the *content* of every theorem from an independent
-Python simulation (`verify_statements.py`, including parsing the two literals out of the Lean file).
 
 ```
 lean UEmpty.lean           exit=0  errors=0  sorries=2
 verify_statements.py       exit=0
-proved declarations: 42     sorry count: 2     RESULT: OK
+proved declarations: 58     sorry count: 2     RESULT: OK
 ```
 
-`s = 146` is reachable because of brick 2; the whole file checks in ~10 s.
+**The headline is not "42 proved, 2 sorry".** Lean's audit is *transitive*, and `AXIOM_LEDGER.md`
+(regenerated from the file's own `#print axioms` block) splits it three ways:
+
+| class | count | meaning |
+|---|---:|---|
+| CLEAN | 54 | no `sorryAx` anywhere in the dependency closure |
+| ADMITTED | 2 | completed proof terms whose closure contains `sorryAx` |
+| SORRY | 2 | the admitted statements themselves |
+
+The two ADMITTED terms are `not_eventuallyPeriodic_of_unbounded` and `not_eventuallyPeriodic_ub`:
+
+```
+'Rule30Driven.not_eventuallyPeriodic_of_unbounded' depends on axioms: [propext, sorryAx, Quot.sound]
+'Rule30Driven.not_eventuallyPeriodic_ub'           depends on axioms: [propext, sorryAx, Quot.sound]
+```
+
+They are correct *as reductions* and worthless as claims. Quoting them without `sorryAx` attached is
+the error this ledger exists to prevent.
+
+`s = 146` is reachable because of brick 2; the whole file checks in ~7 s.
+
 
 ## Brick 1 — the object, its support, and the triangularity hook
 
@@ -109,15 +127,39 @@ So D1's premise is refuted by proving **one** growth statement plus one finite c
 the structural result of this file: the logic around the wall is complete, and exactly one mathematical
 gap remains.
 
-## The bridge obligation (not a `sorry`, but recorded)
+## The bridge: done, in `../cq01_touch_20261106_v1/CQ_Bridged.lean`
 
-This file does not import `Ruliology`: the library has no prebuilt oleans here and building
-`Rule30PeriodTwoSideways` pulls in the whole `CellularAutomata` tree. The definitions are therefore
-*textually* identical rather than *defeq-linked*. `definition_audit.py` checks the source text and the
-numerics; a formal link is a five-line file once `lake build Ruliology` exists. An integration step,
-not a gap in the mathematics.
+This section used to record an obligation. It is now discharged: the library builds in 1.8 s, so
+`CQ_Bridged.lean` imports `Rule30PeriodTwoSideways` and re-proves the packed bridge against
+`Rule30Ether.drv` itself:
+
+```lean
+theorem drv_eq_testBit : ∀ t p, Rule30Ether.drv altCol empty t p = (B t).testBit p
+theorem u_eq (s)       : u empty s = (B (2 * s + 1)).testBit 1
+```
+
+with the checkpoints, the 154-symbol prefix, `no_small_period_CQ` and `refutes_transients_CQ`
+transported to `u empty`. **Its whole axiom closure is `[propext, Quot.sound]` — no `sorryAx`.**
+
+So the *quotable* finite theorems about the official object live there, and this file keeps its
+standalone copies (so it still checks with no library) as the cross-check. `definition_audit.py`
+covers the textual agreement; `CQ_Bridged.lean` supplies the `defeq` link.
+
+## What did *not* change
+
+`no_small_period` and its relatives quantify the onset at `0`, which does not match eventual
+periodicity. The correct target has the transient explicit,
+
+```lean
+∀ T P, 0 < P → ∃ s, T ≤ s ∧ u empty (s + P) ≠ u empty s
+```
+
+and `CQ_Bridged.lean`'s `refutes_transients_CQ` gives the per-period finite version, driven by
+`lastMismatch P 500`. It is still per-period and horizon-bounded, so it is a certificate, not the
+universal statement.
 
 ## Attempt log — what failed on the way
+
 
 | # | attempt | outcome |
 |---|---|---|
