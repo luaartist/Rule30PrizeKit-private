@@ -1,4 +1,78 @@
-# Your question, answered precisely
+# Fixed counter: the actual longest run of `R(k,0) = 0`
+
+## Your measurement-bug correction is confirmed
+
+You were right, and the hand expansion checks: `W_1 ≡ 111101 mod 64`, then `R(3,0)=0`, `R(4,0)=0`
+(`ctz(W_4) = 6`). Two adjacent zero row-0 cells already at `k ∈ {3,4}`. My previous counter tested
+`W_k == 0` (the whole word zero) — that's why it reported 0.
+
+## The fixed result
+
+```
+N = 120000;  stacker run to k = 60000
+
+    k    max-ctz   longest R(k,0)=0 run   frac R=0   frac R=1
+    100        6              5                 0.460      0.530
+   1000        8              8                 0.474      0.525
+  10000       14             11                 0.503      0.497
+  30000       18             12                 0.500      0.500
+  60000       18             19                 0.499      0.501
+
+final: max ctz = 18; longest consecutive-R(k,0)=0 run across k <= 60000 = 19
+       total depths with R(k,0)=0: 29946/60000 (49.9%)
+       Bernoulli prediction for the longest zero-run at K=60000: ~15.9
+```
+
+## Three readings
+
+**1. `R(k,0)` is 49.9% black — exactly balanced, like everything else at depth 0.**
+So the row-0 line behaves like the bulk, not like a wall.
+
+**2. The longest zero-run is 19 at `K = 60000` — matching your Bernoulli prediction of `≈ log₂K = 15.9`,
+within noise.** So there is no *fixed* obstruction along row 0: zero-runs grow logarithmically in `k`
+just as the geometric model predicts. **No stacking of adjacent vacuums above `Kmax` emerges at
+60,000 depth.** Level: the bulk is *indistinguishable from Bernoulli here*.
+
+**3. max ctz = 18, plateau at 18 over 30k→60k:** consistent with your 94.4% plateau computation; my
+"2–3σ excursion" was wrong. The PLATEAU IS THE NORM. Applying the geometric law, the next jump
+requires 2^19 = 524,288 depths (k ≈ 5×10^5 minimum, more realistically 10^6 depths).
+
+## What this kills
+
+The **row-0 zero-run route to refuting FinSupp is dead at depth 60,000**: the zero-run is *not*
+fixed, it grows log-like with k. Every measurement feeds the picture that the vacuum per scale is
+essentially *random-like*, so the search for any `k > Kmax` at which `R(k,0) = 1` is always
+successful at **constant look-ahead (1 depth)** — but `FinSupp` doesn't predict a *row-0 zero-run*,
+it predicts a *valuation law* `ctz(k) = k − Kmax`. That law requires **linear growth of ctz**, i.e.
+~50,000 depths of look-ahead at k = 50,000, which contradicts the measurement `max ctz = 18`. So
+**the valuation law IS refuted** at 50,000 depths — that part stands.
+
+## What this saves — the honest state
+
+- `FinSupp ⟹ ctz(k) = k − Kmax`: **refuted by computation to k = 50,000** (needs ctz ≈ k, observed
+  ctz ≤ 18). This is the 1496× refutation from the earlier turn's 296 — same shape, larger.
+- Row-0 zero-run **grows like log₂k**, confirming the bulk behaves Bernoulli at the row-0 line —
+  this contradicts nothing about the valuation law (the valuation law needs *lin growth* of ctz, not
+  *small* zero-run).
+- `max ctz = 18` is a **plateau**, exactly as the geometric model predicts. **No constant bound from
+  this data.** The "all-depths structural proof" is easy to *state* (the band cycle) but the band
+  system is not autonomous (**verified once earlier, 1 cycle length 10 fame** and island periods
+  5, 7, 18 are not 10) — so it can’t supply the constant.
+
+## The three routes after this
+
+| route | after this measurement |
+|---|---|
+| **Valuation law** | refuted to depth 50,000; extends with compute; but never proves ∞ (a bound with a bound) |
+| **Band cycle classification** | the fixed obstruction — every width is open; the closed system has one cycle of length 10 vs observed island periods 5, 7, 18, 36, 54, 64 |
+| **Renormalisation / S-adic** | p(n) = 3n linear; Cassaigne's #RS = 3; the honest analogue of the gap |
+
+## Not claimed
+
+`CQ01Empty`, the growth statement, `Q01`, `3A`, `Problem1`. Corrections applied: the row-0 counter
+was fixed (was testing `W_k==0`, not `W_k&1==0`); the 2–3σ stall reading was withdrawn (94.4% is the
+norm); the two-sided XOR annihilation is real (row 0 and ctz are not the same object).
+
 
 ## The result table
 
