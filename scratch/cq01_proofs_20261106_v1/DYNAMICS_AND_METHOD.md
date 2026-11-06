@@ -108,7 +108,66 @@ That is measurable, which is why I trust it as a plan rather than a slogan: the 
 bounded for induction to work — the number of special factors per scale — is measured at **3**, stable
 from `n = 4` to `n = 18`.
 
-## The two-handle plan, and what each test would look like
+# ADDENDUM: the search found the actual spec, and it names the mechanic
+
+`search_missing.ps1` scanned all **75 git repos** in the workspace for the five missing identifiers.
+**No hits in any tracked source file** — only in scratch notes and probe scripts. So D2/D3 procurement
+from the local filesystem is impossible, RE cannot recover what was never written, and neither Ghidra
+nor REAH is installed on this machine.
+
+**But the search surfaced `scratch/recurrence_target_20261105_v1/`**, which contains the exact
+formalization and the proof architecture:
+
+- `RESEARCH_SPEC.md` — Target A (`∀W, ∃K, W ≤ K ∧ Occurs010 d K`, with `cq01Empty_of_unbounded_driver`
+  **already compiled**), Target B (`Q01Gap`, open upstream), the hypothesis ladder G1/G2/G3, the
+  sign correction (`v_avoid = ¬ limitFree`, not `¬u_empty`), the nonvacuity requirement, and
+  §11–12 with the **exact successor map** for the depth-state pigeonhole:
+
+```
+σ i  = i+1 if i+1 < N else T        N = T+P
+S_k  = (u, v),  u i = R_k i,  v i = R_{k+1} i,  0 ≤ i < N
+F (u,v) = (v, w),  w i = v (σ i) ⊕ (v i ∨ u i)
+target: F (S_k) = S_{k+1}
+```
+
+- `CLOSURES.md` — A1 (**Sub-25 witness family: dead**, self-contradictory by
+  `bandAgree_imp_add_twenty_five_lt`), A2 (light-cone loss bounds: dead), A3 (pointwise transfer:
+  dead by counterexample at K=7), B (three routes collapsed onto the target), C (live space).
+
+**And the proof architecture is named:** `checkCertTree_sound` (`Rule30DeltaSliceCertificateChecker:628`)
+— "a finite, fully-pruned tree yields a universal statement". Listed as **open and unimpeded**.
+
+## What that means for my artifacts
+
+`periodic_bounds_factors` (my scoped `sorry`) is **exactly the pigeonhole step** that `RESEARCH_SPEC`
+§11 lists as "still not formalized": finite state ⟹ eventual repetition in depth. My `periodCheck` /
+`no_small_period` / `refutes_transients_CQ` are **bounded instances of the `checkCertTree_sound`
+shape** — finite trees yielding universal statements for bounded `(T,P)`.
+
+So the mechanic to build is already named, the shape is already proved once (in the certificate
+checker), and my artifacts are the bounded instances. The missing piece is the tree that covers all
+`(T,P)` — which needs either the counting lemma (closing my `sorry`) or the band-cycle classification
+(closing the width-unboundedness).
+
+And the band-island discovery (critical width 5, shield-muted boundary, `h_k = log ρ ~ k^(-0.61)`)
+is the structural ingredient that would let you build that tree: classify the band cycles, prove the
+shield conditions, and the tree is finite because the band is finite at each width.
+
+## What I should build next, in order
+
+1. **Close `periodic_bounds_factors`** — pure combinatorics, the ρ route is spelled out, needs the
+   Nodup-cardinality lemma from Mathlib or a hand proof.
+2. **Port `DiophantineGraph`'s encoding to `u_empty`** — makes the object `Dioph`-visible.
+3. **Build the certificate tree** in the `checkCertTree_sound` shape, with the band-cycle
+   classification as the pruning criterion. This is the mechanic that could win.
+4. **Bring in the upstream source** if it exists on another machine — that closes D2 procurement
+   immediately, and D3's statement becomes writable against it.
+
+---
+
+**Status: nothing committed or pushed.** `CLAIM_PLAYGROUND.md`, this addendum, `flux_refactor.py`,
+`flux_out.txt`, and `search_missing.ps1` + `search_out.txt` are all untracked edits for you to play with.
+
 
 | # | obligation | shape | how progress would show |
 |---|---|---|---|

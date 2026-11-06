@@ -1,0 +1,68 @@
+﻿git repos found: 75
+  ...15 repos scanned
+  ...30 repos scanned
+  ...45 repos scanned
+  ...60 repos scanned
+  ...75 repos scanned
+scanned 75 repos
+HITS:
+  Rule30PrizeKit-private/scratch/PROBLEM1_CLOSURE_SKETCH_AND_WALL_GATE_20261105.md
+  Rule30PrizeKit-private/scratch/connection_audit_20261105_v1/AUDIT.md
+  Rule30PrizeKit-private/scratch/connection_audit_20261105_v1/CQ01EmptyCorollaries_FIXED.append.lean
+  Rule30PrizeKit-private/scratch/connection_audit_20261105_v1/ConnectionLinks.lean
+  Rule30PrizeKit-private/scratch/connection_audit_20261105_v1/ConnectionLinks_Composed.lean
+  Rule30PrizeKit-private/scratch/connection_audit_20261105_v1/audit_connection.py
+  Rule30PrizeKit-private/scratch/cq01_doors_20261106_v1/DOORS.md
+  Rule30PrizeKit-private/scratch/cq01_doors_20261106_v1/definition_audit.py
+  Rule30PrizeKit-private/scratch/cq01_proofs_20261106_v1/PROOFS.md
+  Rule30PrizeKit-private/scratch/cq01_touch_20261106_v1/TEST_REPORT.md
+  Rule30PrizeKit-private/scratch/cq01_touch_20261106_v1/TOUCH.md
+  Rule30PrizeKit-private/scratch/cq_error_probes_20261106_v1/CQ_PROBES.md
+  Rule30PrizeKit-private/scratch/cq_error_probes_20261106_v1/PLAN.md
+  Rule30PrizeKit-private/scratch/cq_error_probes_20261106_v1/cq_probes.py
+  Rule30PrizeKit-private/scratch/edge_occurrence_20261106_v1/EDGE_OCCURRENCE.md
+  Rule30PrizeKit-private/scratch/edge_occurrence_20261106_v1/edge_occurrence.py
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/BARE_RESULTS.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/CLONE_PROBE.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/CQ01_NEEDS.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/FRAME_BOUND.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/GAP_LANGUAGE.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/KNOWNTBIT_CONTROL.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/PARITY_VERIFIED.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/RESERVOIR_BLEED.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/RESIDUAL_VERIFIED.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/UEMPTY_RECONSTRUCTION.md
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/baremetal.py
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/gapseq.py
+  Rule30PrizeKit-private/scratch/forest_baremetal_20261105_v1/uempty.py
+  Rule30PrizeKit-private/scratch/quotient_check.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/CERTIFICATE.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/CONSUMER_AUDIT.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/FOREST_AS_TOOL.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/FOREST_IS_FOREIGN.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/FrontierSelectability.lean
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/REPORT.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/RESEARCH_SPEC.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/ROADMAP.md
+  Rule30PrizeKit-private/scratch/recurrence_target_20261105_v1/TARGET_ATTEMPTS.md
+  Rule30PrizeKit-private/scratch/roadmap/Rule30-Proof-Roadmap.md
+  Rule30PrizeKit-private/scratch/strategy_tests_20261105_v1/README.md
+  Rule30PrizeKit-private/scratch/strategy_tests_20261105_v1/StrategyTests.lean
+  Rule30PrizeKit-private/scratch/subdiag_inversion_20261103_v1/EmptyRightClockWindow274.lean
+  Rule30PrizeKit-private/scratch/subdiag_inversion_20261103_v1/EmptyRightDefectControl599.lean
+  Rule30PrizeKit-private/scratch/subdiag_inversion_20261103_v1/GapTwo.lean
+  Rule30PrizeKit-private/scratch/survivor_counting_20261105_v1/CORRECTION_010_OVERLAP.md
+  Rule30PrizeKit-private/scratch/survivor_counting_20261105_v1/SURVIVOR_COUNTING_CORRECTED.md
+  Rule30PrizeKit-private/scratch/survivor_counting_20261105_v1/SURVIVOR_COUNTING_RESULTS.md
+  Rule30PrizeKit-private/scratch/survivor_counting_20261105_v1/THE_010_DOOR.md
+  Rule30PrizeKit-private/scratch/survivor_counting_20261105_v1/probe_010_door.py
+  Rule30PrizeKit-private/scratch/u_empty_export_20261106_v1/U_EMPTY_EXPORT.md
+  Rule30PrizeKit-private/scratch/u_empty_export_20261106_v1/u_empty_export.py
+  Rule30PrizeKit-private/scratch/vessel_kills_20261105_v1/README.md
+  Rule30PrizeKit-private/scratch/vessel_kills_20261105_v1/VESSEL_KILL_RESULTS.md
+  Rule30PrizeKit-private/scratch/vessel_kills_20261105_v1/probe_vessel_kills.py
+  Rule30PrizeKit-private/scratch/workspace_survey_20261106_v1/SURVEY.md
+  Wolfram-30-Notes/notes/recon-row1-010-source-and-occurrence-bridge.md
+  Wolfram-30-Notes/notes/strategy-comparison.md
+  Wolfram-30-Notes/notes/strategy-tests/README.md
+  Wolfram-30-Notes/notes/strategy-tests/strategy_tests.py

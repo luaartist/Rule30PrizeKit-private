@@ -1,0 +1,5 @@
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\goalpost_20261106_v1\GOALPOST.lean:116:8: warning: declaration uses `sorry`
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\goalpost_20261106_v1\GOALPOST.lean:124:8: warning: declaration uses `sorry`
+'Goalpost.stationary_target' depends on axioms: [propext, sorryAx]
+'Goalpost.reverse_test' depends on axioms: [propext, sorryAx]
+'Goalpost.drv_eq_testBit' depends on axioms: [propext, Quot.sound]
