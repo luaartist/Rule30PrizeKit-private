@@ -1,0 +1,22 @@
+UEmpty.lean:60:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  iÌµfÌµ_ÌµnÌµeÌµgÌµiÌ²tÌ²eÌ²_Ì²eÌ²qÌ²_Ì²rÌ²iÌ²gÌ²hÌ²tÌ²
+UEmpty.lean:83:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  iÌµfÌµ_ÌµpÌµoÌµsÌµiÌ²tÌ²eÌ²_Ì²eÌ²qÌ²_Ì²lÌ²eÌ²fÌ²tÌ²
+UEmpty.lean:83:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  iÌµfÌµ_ÌµpÌµoÌµsÌµiÌ²tÌ²eÌ²_Ì²eÌ²qÌ²_Ì²lÌ²eÌ²fÌ²tÌ²
+UEmpty.lean:87:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  iÌµfÌµ_ÌµnÌµeÌµgÌµiÌ²tÌ²eÌ²_Ì²eÌ²qÌ²_Ì²rÌ²iÌ²gÌ²hÌ²tÌ²
+UEmpty.lean:87:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  iÌµfÌµ_ÌµnÌµeÌµgÌµiÌ²tÌ²eÌ²_Ì²eÌ²qÌ²_Ì²rÌ²iÌ²gÌ²hÌ²tÌ²
+UEmpty.lean:285:8: warning: declaration uses `sorry`
+UEmpty.lean:297:8: warning: declaration uses `sorry`

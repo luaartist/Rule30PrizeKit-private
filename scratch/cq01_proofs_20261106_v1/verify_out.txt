@@ -1,0 +1,44 @@
+==============================================================================
+A. the exported literals in the Lean file are the dynamics
+==============================================================================
+  ok    prefix154 length: 154
+  ok    prefix154 == simulation: [True, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, True, False, False, False, False, True, False, False]
+  ok    blacks401 == simulation: [0, 4, 6, 11, 13, 18, 20, 25, 27, 32, 34, 39, 41, 46, 48, 53, 55, 60, 62, 67, 69, 74, 76, 81, 83, 88, 90, 95, 97, 102, 104, 109, 111, 116, 118, 123, 125, 130, 132, 137, 139, 144, 146, 151, 154, 157, 162, 167, 172, 175, 180, 185, 190, 193, 198, 203, 208, 211, 216, 221, 226, 229, 234, 239, 244, 249, 254, 257, 262, 267, 272, 277, 282, 287, 292, 297, 302, 307, 310, 315, 320, 325, 328, 333, 338, 343, 346, 351, 356, 361, 366, 371, 376, 381, 384, 389, 394, 399]
+
+==============================================================================
+B. every checkpoint theorem
+==============================================================================
+  ok    ub 0: 1
+  ok    ub 1: 0
+  ok    ub 2: 0
+  ok    ub 146: 1
+  ok    ub 151: 1
+  ok    ub 153: 0
+  ok    ub 154: 1
+  ok    ub 157: 1
+  ok    first_gap3 (151,152,153,154): [1, 0, 0, 1]
+
+==============================================================================
+C. the finite certificates
+==============================================================================
+  ok    post-146 pairs below 401: 55
+  ok    gap 3 count: 11
+  ok    gap 5 count: 44
+  ok    all gaps in {3,5}: [3, 5]
+  ok    distinct factors of length 19 in 200 symbols: 43
+  ok    factor_growth_witness_20 (43 > 20): True
+
+==============================================================================
+D. periodCheck 64 401 and 128 500
+==============================================================================
+  ok    every P <= 64 broken within 401: []
+  ok    every P <= 128 broken within 500: []
+
+==============================================================================
+E. the structural lemmas (spot check)
+==============================================================================
+  ok    drv_empty_of_lt: p > t is white: []
+  ok    drv_congr_driver: no change with t - p < 5: []
+  ok    drv_congr_driver: the perturbation is visible somewhere: True
+
+all statements verified against an independent simulation
