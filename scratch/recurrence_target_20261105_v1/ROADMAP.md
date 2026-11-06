@@ -278,7 +278,69 @@ propagates; decoding transfers to complete temporal columns.
 reason to extend it. Its next justification must be a named consumer addressing the actual-driver bridge
 or another live obligation. Nothing in the decoder update changes `CQ01Empty` or connects this branch to 3A.
 
-### Compiled status at `da3a060` (reported; not independently replayed)
+### PAUSED — final ledger entry
+
+**Status: paused** — not failed, not nearly solved. Useful conditional lemmas exist; the obligation capable
+of changing L1 remains open.
+
+> Conditional infrastructure partially implemented; reconstruction-specific integration, collision existence,
+> and assembly remain unproved. No applicability theorem for the genuine driver is established. Work paused
+> pending a named mathematical consumer.
+
+(Replaces my earlier "four-fifths built and zero-fifths applicable", which assigned a percentage to
+remaining mathematics with no defined denominator.)
+
+**Wording correction.** Say *the eventual periodicity of `u_empty` remains on the roadmap* — **not** "its
+decidability remains where it was". A decision procedure is a separate claim and none has been established
+anywhere in this record.
+
+### The missing premise, at the correct type
+
+The applicability obligation for this model is about a **boundary sequence**:
+
+```lean
+∃ T P : Nat, 0 < P ∧ ∀ t, T ≤ t → a (t + P) = a t
+```
+
+It is **not** a premise about the whole two-variable evolution `zrow (Ψ empty)` with no column specified.
+The bridge must first identify the exact boundary supplied to `recon`, then prove this property for *that*
+sequence.
+
+In the sideways construction the boundary is built from the complemented gate sequence, with fixed values
+at the alternating time positions. **Complementing does not evade the obligation**: equality of
+complemented Boolean values is pointwise equivalent to equality of the originals. That equivalence
+establishes no eventual periodicity of `u_empty`. Naming this bridge exposes the unresolved mathematics; it
+does not discharge it.
+
+### Consumer test — results BEFORE resuming
+
+The ledger already contains the conditional support interface:
+
+```
+EventuallyPeriodic (u empty)  →  ¬ FinSupp (Psi empty)
+```
+
+So **if the proposed bridge is simply eventual periodicity of `u_empty`, that support route is already its
+named consumer, and completing the finite-state assembly is not necessary for that implication.**
+
+To justify resuming the assembly, two things are required, in this order:
+
+1. a conclusion the assembly supplies that the support route does **not**; and
+2. the next theorem that actually consumes that conclusion.
+
+Absent both, the branch stays paused. The two live alternatives are the driver-specific mathematics and 3A
+directly — neither of which the finite-state branch touches.
+
+### What would reopen this branch
+
+| trigger | why it reopens |
+|---|---|
+| a consumer needing **full-column** depth periodicity, not merely support | the decoder + assembly become load-bearing |
+| a proof that `u_empty` is *not* eventually periodic, combined with a need for depth structure | the support route is then unavailable |
+| obtaining `Rule30GateTrap` in the build | class G2 becomes statable; trap-path facts may reach further than the gap language |
+
+Otherwise: paused.
+
 
 | result | axiom status |
 |---|---|
