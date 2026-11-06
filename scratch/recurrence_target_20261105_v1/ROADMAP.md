@@ -361,6 +361,18 @@ it, and are its premises available? Making a class statable is useful; it is not
 
 Otherwise: paused.
 
+### Precision on "no consumer"
+
+"**No established consumer for the intended application**" is the claim — **not** "these lemmas can never
+be useful." The generic results (`collision_propagates` in particular, axiom-free) are reusable
+independently of this branch's fate; possible reuse is simply not a justification for *completing* the
+branch now.
+
+Pausing asserts a fact about the present ledger, not a claim about future applicability. Resumption
+requires the combination already recorded — a named conclusion, a theorem needing it, and a viable route
+to the hypotheses — and **mere tractability of the next implementation step is insufficient.**
+
+
 ### What the negative theorem earns — and its exact scope
 
 The session is not just unused lemmas. The skeleton counterexample identifies an **information deficit**:
