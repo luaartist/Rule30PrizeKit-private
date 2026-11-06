@@ -280,6 +280,16 @@ or another live obligation. Nothing in the decoder update changes `CQ01Empty` or
 
 ### PAUSED — final ledger entry
 
+**Why this is paused, before what is unfinished.** If the missing bridge establishes eventual periodicity of
+`u_empty`, the existing support theorem already consumes that premise and yields the required
+non-finite-support conclusion. Completing the finite-state assembly would therefore be **unnecessary for
+that implication**. Resume only when a named consumer requires its **stronger** conclusion *and* there is a
+viable route to its hypotheses.
+
+That distinction is the point of this entry: the branch is not paused because it is unfinished, but because
+its completion is currently *unjustified*. An incomplete implementation is a reason to keep working; an
+unjustified one is a reason to stop until the justification appears.
+
 **Status: paused** — not failed, not nearly solved. Useful conditional lemmas exist; the obligation capable
 of changing L1 remains open.
 
