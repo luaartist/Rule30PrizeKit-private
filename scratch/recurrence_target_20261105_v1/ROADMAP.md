@@ -331,15 +331,51 @@ To justify resuming the assembly, two things are required, in this order:
 Absent both, the branch stays paused. The two live alternatives are the driver-specific mathematics and 3A
 directly — neither of which the finite-state branch touches.
 
-### What would reopen this branch
+### What would reopen this branch — corrected trigger statuses
 
-| trigger | why it reopens |
+These three events have **different** status and must not be flattened into "reasons to resume".
+
+| event | what it warrants |
 |---|---|
-| a consumer needing **full-column** depth periodicity, not merely support | the decoder + assembly become load-bearing |
-| a proof that `u_empty` is *not* eventually periodic, combined with a need for depth structure | the support route is then unavailable |
-| obtaining `Rule30GateTrap` in the build | class G2 becomes statable; trap-path facts may reach further than the gap language |
+| a named theorem needs **full-column** depth periodicity, **and** there is a viable route to this branch's hypotheses | potential justification for resuming the assembly |
+| `u_empty` is proved **not** eventually periodic | **reassessment of the periodicity route** — not automatic resumption |
+| `Rule30GateTrap` becomes available and G2 can be stated | formulating and checking G2 — **not** yet justification for this assembly |
+
+**Why nonperiodicity is not a resumption trigger.** It would make
+
+```
+EventuallyPeriodic (u empty)  →  ¬ FinSupp (Psi empty)
+```
+
+*unavailable* for establishing its conclusion on this input. It would not refute the implication, and it
+would establish neither finite nor non-finite support. `EP → Support` together with `¬ EP` is compatible
+with **either** truth value of `Support` — denying the antecedent proves nothing.
+
+More decisively: this branch requires a **periodic-boundary premise** of its own. Nonperiodicity is a
+reason to reassess or retire the branch's intended application, not to finish its enumeration. And for the
+alternating/complemented encoding, the recorded periodicity transfer must be considered in **both**
+directions before treating nonperiodicity as a reopening condition.
+
+**The same consumer test still applies to any trigger**: what conclusion is needed, which theorem consumes
+it, and are its premises available? Making a class statable is useful; it is not yet work on this assembly.
 
 Otherwise: paused.
+
+### What the negative theorem earns — and its exact scope
+
+The session is not just unused lemmas. The skeleton counterexample identifies an **information deficit**:
+
+> a recurrence argument of that form must exploit something **beyond** `d(even) = true` and the
+> reconstruction recursion — genuine-driver constraints, or another stronger premise.
+
+Keep that conclusion tied to **the exact counterexample theorem and its quantified recurrence target**.
+It excludes that sufficient-premise route. It does **not** exclude every recurrence argument, and it says
+nothing against an argument using additional information about the actual sequence.
+
+Likewise, keep *"the survivor forces `K = 3`"* **separate** from 3A unless a compiled theorem actually
+connects them. It is an every/eventual distinction, and merging them would be the same conflation this
+record has already had to retract once.
+
 
 
 | result | axiom status |
