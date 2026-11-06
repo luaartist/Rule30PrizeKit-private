@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\forest_baremetal_20261105_v1\run_cp.py", line 6, in <module>
+    runpy.run_path(str(here / "clone_probe.py"), run_name="__main__")
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\forest_baremetal_20261105_v1\clone_probe.py", line 90, in <module>
+    Xte = build(TEST);  yte = [lab(t) for t in TEST]
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\forest_baremetal_20261105_v1\clone_probe.py", line 90, in <listcomp>
+    Xte = build(TEST);  yte = [lab(t) for t in TEST]
+                               ^^^^^^
+  File "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\forest_baremetal_20261105_v1\clone_probe.py", line 31, in <lambda>
+    lab = lambda t: bool(centre[t] == 0 and centre[t+1] == 1 and centre[t+2] == 0)
+                                            ~~~~~~^^^^^
+IndexError: list index out of range
