@@ -1,0 +1,24 @@
+{
+ "definitions": {
+  "drv": "def drv (c x : Nat \u2192 Bool) : Nat \u2192 Nat \u2192 Bool\n  | 0, p => if p = 0 then c 0 else x p\n  | t + 1, 0 => c (t + 1)\n  | t + 1, p + 1 => rule (drv c x t p) (drv c x t (p + 1)) (drv c x t (p + 2))",
+  "u": "def u (R : Nat \u2192 Bool) (s : Nat) : Bool := drv altCol R (2 * s + 1) 1",
+  "Psi": "def Psi (R : Nat \u2192 Bool) : Nat \u2192 Bool := Theta fun s => !u R s"
+ },
+ "definition_checks": {
+  "driver is index 0 of drv": true,
+  "cell p+1 at t+1 reads (p, p+1, p+2) - left, self, right": true,
+  "u is drv altCol R at time 2*s+1, index 1": true,
+  "altCol is black at even times": true,
+  "altCol is white at odd times": true,
+  "Psi's free bits are the complement of u": true
+ },
+ "python_matches": true,
+ "checkpoints": {
+  "horizon": 1198,
+  "ok": true,
+  "post_alphabet": [
+   3,
+   5
+  ]
+ }
+}

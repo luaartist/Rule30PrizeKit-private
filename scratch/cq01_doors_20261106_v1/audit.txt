@@ -1,0 +1,44 @@
+﻿
+==============================================================================
+S0  THE DEFINITIONS, READ OUT OF THE SOURCE
+==============================================================================
+  Rule30Ether.lean:
+    def drv (c x : Nat → Bool) : Nat → Nat → Bool
+      | 0, p => if p = 0 then c 0 else x p
+      | t + 1, 0 => c (t + 1)
+      | t + 1, p + 1 => rule (drv c x t p) (drv c x t (p + 1)) (drv c x t (p + 2))
+  Rule30PeriodTwoSideways.lean:
+    def u (R : Nat → Bool) (s : Nat) : Bool := drv altCol R (2 * s + 1) 1
+    def Psi (R : Nat → Bool) : Nat → Bool := Theta fun s => !u R s
+    theorem altCol_even (s : Nat) : altCol (2 * s) = true := by
+      unfold altCol; rw [show 2 * s % 2 = 0 by omega]; rfl
+    
+    theorem altCol_odd (s : Nat) : altCol (2 * s + 1) = false := by
+      unfold altCol; rw [show (2 * s + 1) % 2 = 1 by omega]; rfl
+    
+
+  ok    driver is index 0 of drv
+  ok    cell p+1 at t+1 reads (p, p+1, p+2) - left, self, right
+  ok    u is drv altCol R at time 2*s+1, index 1
+  ok    altCol is black at even times
+  ok    altCol is white at odd times
+  ok    Psi's free bits are the complement of u
+
+==============================================================================
+S1  DOES THE EXPORTER IMPLEMENT EXACTLY THAT?
+==============================================================================
+  exporter driver(t) = 1 if t % 2 == 0 else 0
+  driver vs altCol (even black) on t < 60 : 0 mismatches
+  exporter update      : nxt[p] = rule(A[p-1], A[p], A[p+1]) with A[0] the driver
+  exporter observable  : index 1;  sample times: 2s+1
+  => the same four parameters as `def u`, so `u empty` is this sequence by definition,
+     not by inference from prose. The checkpoint agreement below is then expected.
+
+==============================================================================
+S2  CHECKPOINTS, NOW AGAINST THE DEFINITIONAL OBJECT
+==============================================================================
+  horizon s <= 1198 (1199 symbols); checkpoints {0: 1, 1: 0, 2: 0, 146: 1, 151: 1, 153: 0, 154: 1, 157: 1}
+  all match : True
+  post-onset gaps: 225 total, alphabet [3, 5]
+
+  wrote definition_audit.json
