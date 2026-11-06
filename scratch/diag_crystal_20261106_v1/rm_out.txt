@@ -1,0 +1,11 @@
+﻿N=120000; W_1 even-time bits all 1: OK
+
+     k    running-max-ctz   longest R(k,0)=0 gap   log2(k)+0.83
+     100                6                    0         7.47
+    1000                8                    0        10.80
+   10000               14                    0        14.12
+   30000               18                    0        15.70
+   60000               18                    0        16.70
+
+final: max ctz = 18, longest R(k,0)=0 gap = 0
+both tracking log2(k)+0.83 => bulk is Bernoulli-chaotic; ctz stalls => row 0 carries the signal

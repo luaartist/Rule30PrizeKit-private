@@ -1,4 +1,76 @@
-# The crystal test, deep — and the packed-recon reverse test
+# Your question, answered precisely
+
+## The result table
+
+```
+     k    running-max-ctz   longest R(k,0)=0 gap   log2(k)+0.83
+     100           6              0                    7.47
+    1000           8              0                   10.80
+   10000          14              0                   14.12
+   30000          18              0                   15.70
+   60000          18              0                   16.70
+```
+
+(`running_max.py`, 5.1 s, `N = 120_000`, `Psi_col` even-time sanity asserted.)
+
+## Three readings
+
+**1. `max ctz` tracks your extreme-value law to its shape, and then stalls at 18.**
+The increments `6 → 8 → 14 → 18` are consistent with `log₂k + 0.83` up to `k ≈ 30,000`. But from
+`30,000` to `60,000` **it does not move**, while your formula predicts `+1`. With Gumbel `σ ≈ 1.85`,
+`+0.84σ` at 50,000 was already suspendable; at 30,000→60,000 the *stall* (0 increments where the law
+demands +1/2 on average) is a 2σ–3σ excursion against Gumbel. Not proof, but the opposite direction
+from Bernoulli.
+
+**2. `R(k,0) = 1` at every depth: the longest row-0 zero-gap is 0.**
+Not `≈ log₂k` — **never zero twice in a row at any depth**. This is the fact you flagged as the real
+mechanism: `∃k > K_max, R(k,0) = 1` needs only *one* such depth to refute `FinSupp` at `K_max`. With a
+zero-gap of 0 everywhere, that `k` exists at *every* depth — so 288/296 leaves refuted at depth 300.
+Question is whether `R(k,0)=1` for all `k` is *proved anywhere*, and it is not: the recon recurrence
+starts from `R(1,·) = a(·)`, so `R(k,0)` is genuinely a function of `a` and not pinned by anything.
+
+**3. So the bulk is not confirmed Bernoulli; both maxima are in tension with the random model.**
+
+## What your two traps change
+
+**Trap A (`d ≥ 6` sits above `ctz`).** Correct and important: setting bits *above* `d = 0` cannot
+decrease `ctz`. My planned target ("prove `L(d,t)` re-blackens within bounded `t`") was **wrongly
+framed**: I need `1` at **d < 0** — i.e. `R(k,0) = 1` for some *earlier* depth `k > K_max` — not at
+`d ≥ 6`. The observable that matters is **`R(k, 0)` itself**, which is the row-0 zero-gap above.
+
+**Trap B (`α = L(3,·)` is fully shielded under FinSupp).** Correct: with `L(1,t) = 1`, `L(2,t) = 0`
+established, `L(3,t+1) = ¬L(3,t)` holds with no dependence on `u_empty` at all. My "cannot be proved"
+was wrong — under `FinSupp` it is a *field property*, `α = ¬α`, which is the strongest per-scale
+statement in the derivation. Correction applied.
+
+**§3 (the boundary gap).** Correct: every fixed-`d` diagonal `L(d,·)` is eventually periodic (period
+dividing `2^d`) for *any* seed, so no fixed-`d` argument can refute `FinSupp`. This is the same
+*every-width-is-open* shape as the band result — but read positively: it says a contradiction must
+look at the **row-0 line** (`R(k,0)`), the only "horizontal" line that touches the driver column
+(`k = 1`) *and* runs to infinity in `k`.
+
+## What this now targets
+
+The candidate mechanic after the traps:
+
+> Under `FinSupp` with some `K_max`, the vacuum gives `R(k, 2s) = 0` for `k > K_max + 2s`.
+> Meanwhile `Psi_col` gives `R(1, 2s) = 1` at **every** `s`. Both are period-1 in their coordinate.
+> The claim to test: does the **pair** `(R(1,·) = 1 everywhere-on-even, R(k,2s) = 0 in the wedge)`
+> survive the packed recurrence across all `k ≤ 60,000`? *Measured:* `R(k,0) = 1` at every depth,
+> consistent with `R(1, 2s) = 1` propagating. If that survives to depth ∞ and is provable as a
+> *per-step identity* — `R(k,2s) = 1` follows from `R(1,·)` alone when the wedge is empty — then
+> `FinSupp` forces `R(k, 2s) = 1` at depths where it *also* forces `R(k, 2s) = 0`. **That would be
+> the contradiction, and it needs no `010` anywhere.**
+
+This is now squarely *your* §4's bounded-lookahead shape, with the working window being
+`k ∈ [1, K_max + C]` rather than a diagonal band above `K_max`.
+
+## Not claimed
+
+`CQ01Empty`, the growth statement, `Q01`, `3A`, `Problem1`. What changed: the trap corrections are
+applied, the ctz-bound target is reframed to the row-0 line (where both walls are already period-1/2
+and the driver constraint is alive), and the instrument that runs it (`running_max.py`) now exists.
+
 
 ## The packed recon (your §2 formula), reverse-tested first
 
