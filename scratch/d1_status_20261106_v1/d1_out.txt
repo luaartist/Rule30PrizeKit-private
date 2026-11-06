@@ -1,0 +1,54 @@
+﻿
+==============================================================================
+S0  the observed post-onset gap word
+==============================================================================
+  horizon s <= 1198   post-onset gaps 225   alphabet [3, 5]
+  counts    {3: 38, 5: 187}
+  pair counts 33:1? 1   35:37  53:37  55:149
+  first six gaps [5, 3, 3, 5, 5, 5]
+
+==============================================================================
+S1  the periodic continuation
+==============================================================================
+  continuation = observed 225-gap word repeated; length 9000
+  agrees with all 225 observed gaps : True
+  uses only [3, 5]          : True
+  gap period 225 (a period, not necessarily least)
+  binary tail period = sum of one gap period = 1049 = 38*3 + 187*5 = 1049
+  => a periodic sequence with gap period 225 and bit period 1049 is
+     consistent with every observation.
+
+==============================================================================
+S2  does the continuation reproduce the finite factor table?
+==============================================================================
+  n      observed p_hat     continuation p     observed <= continuation
+   1              2              2        yes
+   2              4              4        yes
+   3              6              6        yes
+   4              7              9        yes
+   5              9             12        yes
+   6             12             16        yes
+   7             16             21        yes
+   8             20             26        yes
+   9             26             33        yes
+  10             33             41        yes
+  11             42             51        yes
+  12             52             62        yes
+  13             63             74        yes
+  14             74             86        yes
+  15             87            100        yes
+  16            101            115        yes
+  17            117            132        yes
+  18            131            147        yes
+  19            144            161        yes
+  20            157            175        yes
+
+  every observed factor is a factor of the continuation : True
+  max factor count of the continuation over n <= 20 : 175
+  and it is bounded by the gap period 225 for every n (periodicity): True
+
+  CONSEQUENCE. The finite table, including the 157 distinct length-20 factors, is
+  reproduced by a periodic continuation. Growth of p_hat over a finite range is
+  therefore compatible with eventual periodicity, and cannot refute D1.
+  What the data does give is the standard bound: any eventual periodicity of this gap
+  sequence has onset T_g + period P_g >= 157.
