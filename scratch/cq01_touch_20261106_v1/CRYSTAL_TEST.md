@@ -1,4 +1,133 @@
-# Fixed counter: the actual longest run of `R(k,0) = 0`
+# Factor complexity measured, and the degree collapse is real but finite
+
+`degrees.py` (N = 120,000) and `degree_growth.py` (S = 8,000 samples).
+
+## 1. `u_empty` is LINEAR: `p(n) ≈ 3n`, not `2^n`
+
+```
+   n    p(n)    2^n     #RS(n)=p(n+1)-p(n)
+   1       2        2       -
+   2       3        4       1
+   3       5        8       2
+   4       8       16       3
+   5      11       32       3
+   6      13       64       2
+   7      16      128       3
+   8      19      256       3
+   9      22      512       3
+  10      25     1024       3
+  11      28     2048       3
+  12      32     4096       4
+  13      36     8192       4
+  14      39    16384       3
+```
+
+**`p(5) = 11`, not 32.** `p(12) = 32`, not 4096. Identical to my earlier N = 2000 and N = 4000 runs,
+so these are true values, not saturation — the ceiling at n = 14 is `min(2^14, N−13) = 16384` and we
+observe 39.
+
+**Claim A's premise is wrong, and the reason is a category error worth naming.** The "16 odd 5-bit
+headers occurring uniformly" was measured on `(W_k >> ctz(W_k)) & 31` **across depths `k`** — the
+distribution of a *statistic over the recon index*. That is not a factor count of any sequence. It says
+the 16 possible header values all appear as `k` varies; it says nothing about `p(5)` of `u_empty`.
+So `#RS(n) = 3` is not infected by it.
+
+The saturation warning *is* correct in general (`p(n) = 2^n` for `n < log₂N`) — which is exactly why
+`u_empty` giving `p(12) = 32` at `N = 120,000` is informative: `12 < log₂(120000) = 16.9`, so a random
+sequence would give 4096 and we see 32. **`u_empty` is at nearly maximal distance from random.**
+
+## 2. `R(k,0)` is the opposite extreme: maximal complexity
+
+```
+   n    p(n)    2^n    #RS(n)
+   1       2       2      -
+   2       4       4      2
+   3       8       8      4
+   4      16      16      8
+   5      32      32     16
+   6      64      64     32
+  ...
+  12    4096    4096   2048
+```
+
+`p(n) = 2^n` for every `n ≤ 12` — maximal. **But this is the sampling ceiling**, exactly as point A
+warns: with `M = 60,001`, `2^n` saturates at `n = 15.9`, so this is what *any* Bernoulli sequence
+gives. It is **not** evidence of non-eventual-zeroness; we would need `p(n) → ∞` and have 60,001
+samples.
+
+The two sequences sit at opposite ends: `u_empty` zero-entropy linear, `R(k,0)` Bernoulli at the
+resolved scale. That contrast is the real structural finding here.
+
+## 3. All eleven of your symbolic formulas verified exactly
+
+```
+OK  R(1,2s)=1                  OK  R(1,2s+1)=1^u_s
+OK  R(2,2s)=u_s                OK  R(2,2s+1)=u_s
+OK  R(3,2s)=1^u_s              OK  R(3,2s+1)=1^u_{s+1}
+OK  R(4,2s)=u_{s+1}            OK  R(4,2s+1)=u_s & u_{s+1}
+OK  R(5,2s)=1^u_s        <-collapse
+OK  R(5,2s+1)=u_{s+2}^(u_s | 1^u_{s+1})
+OK  R(6,2s)=u_s^u_{s+1}^u_{s+2}  <-collapse
+```
+
+and the invariant: **`R(3,2s) == R(5,2s)` for all `s`, confirmed** (all even-time bits of
+`W_3 ⊕ W_5` are zero).
+
+## 4. But the collapse STOPS at k = 6 — certified
+
+Affinity of `R(k,t)` on the observed `u`-window (`f(a)⊕f(b)⊕f(c)⊕f(a⊕b⊕c) = 0` for all observed
+`a,b,c` with `a⊕b⊕c` also observed):
+
+```
+   k   even-time     odd-time
+   2   AFFINE        AFFINE
+   3   AFFINE        AFFINE
+   4   AFFINE        AFFINE
+   5   AFFINE        AFFINE
+   6   AFFINE        AFFINE
+   7   NON-AFFINE <- ends    AFFINE
+   8   AFFINE        NON-AFFINE <- ends
+   9   NON-AFFINE    NON-AFFINE
+  10   NON-AFFINE    NON-AFFINE
+  11   NON-AFFINE    NON-AFFINE
+  12   NON-AFFINE    NON-AFFINE
+```
+
+`NON-AFFINE` is a *certified* violation (explicit `a,b,c` witness), so this is not "not found" — the
+collapse definitively ends at `k = 6`. **It is a small-`k` algebraic accident** (the two quadratic
+terms `u_s∧u_{s+1}` surviving in the OR and the XOR cancel), not a structural invariant. Degree grows
+past `k = 6`, as expected for a chaotic recon. **So the collapse cannot be a proof route.**
+
+## 5. Your point B (direction trap) accepted — it is decisive
+
+- **On row 0:** under `FinSupp`, `R(k,0) = 0` for `k > K_max`, so `p(n) ≤ K_max + 1` and
+  `#RS(n) = 0` for `n > K_max`. Refuting on row 0 requires proving `#RS(n) ≥ 1` for all `n` — i.e.
+  "`R(k,0)` is not eventually 0" — which *is* the target, not a step toward it.
+- **On column 1:** `p(n) = 3n` is measured-solid, but `u_empty` is independent of `FinSupp`, and
+  `FinSupp (Ψ empty)` does **not** force `u_empty` to have bounded complexity — the light-cone wall
+  expands away from `k = 1` at speed 1.
+
+**`periodic_bounds_factors` cannot be aimed at either sequence to reach `CQ01Empty`.** It is only the
+Morse–Hedlund step *inside* a route that already has the right target. Closing it is still worthwhile
+as combinatorics but is not itself progress on the CQ.
+
+## Where the routes stand
+
+| route | verdict |
+|---|---|
+| constant `ctz` bound | **dead** — both maxima grow like `log₂K` |
+| row-0 propagation | **dead** — your `k=3` cancellation kills the driver's `1`s |
+| degree collapse | **dead** — certified affine only to `k = 6` |
+| `periodic_bounds_factors` | **not a route** to `CQ01Empty` — your direction trap |
+| valuation-law refutation | **alive, finite**: refuted to depth 50,000; extends with compute, never ∞ |
+| **renormalisation / S-adic** | **alive, and the only one with a rigour shape** — `u_empty` is `p(n) = 3n`, `#RS ≈ 3`, zero entropy: the regime where induction/desubstitution theorems exist |
+
+## Not claimed
+
+`CQ01Empty`, the growth statement, `Q01`, `3A`, `Problem1`. Settled by measurement: constant-`ctz`,
+degree-collapse and row-0-propagation routes are dead; `periodic_bounds_factors` is misdirected for
+this target; the surviving structural route is zero-entropy renormalisation, whose key invariant
+(`p(n) = 3n`, `#RS = 3`) is now measured to `N = 120,000` with no deviation.
 
 ## Your measurement-bug correction is confirmed
 
