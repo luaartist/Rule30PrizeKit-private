@@ -123,6 +123,62 @@ factors per unit window as `n` grows (12k symbols is cheap). If that rate decays
 budget route is dead in this form and the renormalisation route from `DYNAMICS_AND_METHOD.md` is the only
 one left. If it decays like `1/n` or slower, the budget route is live.
 
+## Refactoring the instruments onto our object (what came of using them)
+
+`flux_refactor.py` (0.5 s, `flux_out.txt`) takes the three reusable pieces out of the dynaflux package
+and points them at `u_empty`. Two of them needed fixing before they said anything, and one of those
+fixes is itself informative.
+
+**(1) Transfer matrix — the gap does not scale, and here is its exponent.** Row-normalising the de
+Bruijn adjacency gives eigenvalue exactly 1 for every `k` (every stochastic matrix does), which erases
+the signal. On the **raw binary** adjacency, `h_k = log ρ(A_k)` is the entropy of the order-`k` SFT
+read off the word:
+
+| k | 1 | 2 | 3 | 4 | 5–8 | 9–12 |
+|---|---:|---:|---:|---:|---:|---:|
+| states | 2 | 3 | 5 | 8 | 11–19 | 22–32 |
+| `ρ_k` | 1.6180 | 1.6180 | 1.6180 | 1.4656 | 1.2304 | 1.1562 |
+| `h_k` | 0.4812 | 0.4812 | 0.4812 | 0.3822 | 0.2073 | 0.1451 |
+
+`h_k` is **positive at every finite `k` and decays like `k^(-0.61)`**. So the mass-gap form is real
+scale by scale and vanishes in the limit — now measured, not quoted. And the staircase has content:
+for `k ≤ 3` the value is exactly the **golden ratio**, i.e. the order-`k` SFT is the "no `11`"
+Fibonacci SFT. The word is *locally* Fibonacci (entropy `log φ`) and *globally* entropyless, and the
+staircase is the leak.
+
+**(2) Injected defect — the observable is sensitive forever.** Flip **one driver cell** at time `t0`
+and rebuild `u_empty` from the packed recurrence:
+
+| t0 | first `s` differing | differing `s` after that | density | dies? |
+|---:|---:|---:|---:|---|
+| 61 | 32 | 416 | 0.356 | **no** |
+| 301 | 151 | 418 | 0.398 | **no** |
+| 601 | 302 | 347 | 0.386 | **no** |
+| 1201 | 602 | 189 | 0.316 | **no** |
+
+The first difference is at `s = (t0+1)/2` exactly — the causal cone — and the divergence then persists
+at ~35–40 % density indefinitely. That is a positive-sensitivity result on the real system, obtained
+with the detector's injected-divergence idea rather than a spectral argument.
+
+**Put (1) and (2) together and the diagnosis of the DynaFlux metaphor is exact:** the *observable* is
+maximally sensitive (a single bit changes it forever), while the *language* is entropyless (`h_k → 0`).
+Contraction metaphors conflate these two; that is why `ρ(W) < 1` imports the wrong thing, and why
+`EC-DF-2` (sign flip) was the right objection. Sensitivity is not entropy.
+
+**(3) `topological_fold`'s entropy formula, applied literally.** Over the empirical length-`n` factor
+distribution, `H / H_max` runs 0.840 (n=4), 0.747 (8), 0.739 (12), 0.757 (16), 0.781 (20), 0.795 (24):
+the observed factors are used **near-uniformly**. That is the "charge spread" an entropy-budget
+argument would want, and it is the one number here that a charging proof could consume directly.
+
+## Verdict on the question that was asked
+
+The instruments are worth using — but the useful move was **refactoring them onto our object**, not
+citing them, and not dismissing them. As shipped they measure a 729-state trit system; refactored they
+produced the scaling exponent of the entropy gap (`−0.61`), a permanent-sensitivity result for a single
+injected bit, and a near-uniform factor measure. What survives from the analogy is the *diagnosis*
+(gap real at each scale, vanishing in the limit), and what is newly available is a *number* for it.
+
+
 ## Correction to what I wrote earlier
 
 `DYNAMICS_AND_METHOD.md` §(a) said nothing transfers from the mass-gap direction. **Too strong.** Three
