@@ -70,15 +70,53 @@ those results shaped this development sequence. Correct split of claims:
 A genuinely fresh confirmation block must lie beyond `[800]` with its cone certificate extended accordingly
 (`W ≥ T + r` grows with `T`).
 
-## Implementation defects still present
+## Implementation defects: both fixed
 
-- `auc()` returns `0.5` when a class is absent, which **hides an invalid evaluation**. Constant score with
-  both classes present correctly gives 0.5; a single-class evaluation should return unavailable or raise.
-- The docstring claims Boolean-flip sensitivity is implemented; **there is no sensitivity function in this
-  file**. The report lists it as outstanding; the docstring must agree.
+- `auc()` now returns **`None`** when a class is absent, so an invalid evaluation can no longer look
+  like 0.5. A constant score with both classes present still returns exactly 0.5, which is correct
+  and is what A0 restricted to `c_t = 0` produces.
+- `reference.py` now contains **`sensitivity_flip`**, which complements one cell (`0 <-> 1`, a genuine
+  Boolean perturbation) and reports which indices move the tree output, alongside
+  `sensitivity_midpoint`, the original probe, kept under its own name. The docstring matches the code.
+  Re-running produced **bit-identical predictions** in `reference_predictions.json` (`val`, `config`
+  and `selected_trees` all unchanged; one additive `sensitivity` block). Example:
+
+  ```
+  tree122 row  5: boolean flip moves  14/100 [1, 4, 6, 7, 11, 18, 22, 29]  | midpoint moves 13/100
+  tree303 row 60: boolean flip moves   5/100 [5, 14, 42, 70, 77]           | midpoint moves  4/100
+  ```
+
+  The two probes are genuinely different, and neither is a property of Rule 30: a flip can only move
+  a tree if the cell lies on its decision path.
+
+## The item-3 hypothesis, resolved — and the probe as specified cannot test it
+
+`A4_DECOMPOSED.md` proposed: refit with `alpha_j = 0` for `j >= 1` and see whether the `c_t = 0`
+conditional AUC moves. **It cannot move.** With `alpha_j = 0` for all `j >= 1`,
+`z_t = b + alpha_0 c_t` is constant on `c_t = 0`, so the conditional AUC is *identically* 0.5. The
+constraint is satisfiable — a witness `w*` with `alpha_0 = +3.854416` and
+`max|alpha_j| = 1.55e-10` for `1 <= j <= 63` was constructed, and `max|w*^T s_t - alpha_0 c_t| =
+4.66e-10` — so this is a vacuous *test*, not a vacuous restriction.
+
+Replaced by three informative probes with free coefficients, scored on VAL / DEV / FRESH
+(`holdout.py`, `FRESH_HOLDOUT.md` §4): current-only P0 (0.5000 on all blocks, exactly), history-only
+P1 on `s_{t-1}` (0.5570 / 0.3403 / 0.5228), and free taps P4 (0.4542 / 0.3516 / 0.5287). History has
+no stable future-pair signal even when its coefficients are free — so hypothesis 3 is supported in
+the weak form (history earns weight for the *current* fit) and not in the strong form (history would
+have predicted the pair).
+
+## The decay is also bounded, not merely observed
+
+`|alpha_j| <= ||w|| ||B|| rho(W)^j` with `||w|| = 1.092363`, `||B|| = 7.194027`, `rho = 0.825`
+(actual `|alpha_0| = 6.314029` against a bound of 7.858490). This is a valid bound on a *linear
+readout of this reservoir*, and it is the only rigorous thing in this note. It is not a statement
+about Rule 30's own memory: the pole `33/40` is a design choice, so the decay certifies the
+instrument's horizon (~47 steps to `1e-3`), not the object's.
 
 ## Status
 
 A4 characterised: a current-bit-dominated linear history filter (72/28), whose history share earns no
-future-pair discrimination. That is a mechanism statement about this fitted model, not a claim that memory
-is useless, not a claim that trees are worthless, and not an impossibility result.
+future-pair discrimination that transfers to a fresh block. That is a mechanism statement about this
+fitted model, not a claim that memory is useless, not a claim that trees are worthless, and not an
+impossibility result.
+

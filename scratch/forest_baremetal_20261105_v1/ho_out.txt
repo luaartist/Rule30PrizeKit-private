@@ -1,0 +1,82 @@
+﻿LEDGER  T=1300  W=1360 (cone guard W >= T+r = 1350)  reservoir D=64 pole=33/40
+        train=201 rows (18 pos)   optimizer: 1200 iters, lr 0.08, identical for every arm
+
+  VAL  [300,500]   n=201  pos= 25  c_t=0:104  (used in development)
+  DEV  [650,800]   n=151  pos= 18  c_t=0: 82  (previously exposed)
+  FRESH[900,1200]  n=301  pos= 38  c_t=0:157  (NEVER READ before)
+
+=== arms (A0-A4 exactly as in knownbit.py/reference.py, refitted only on TRAIN) ===
+ A0 known bit       
+  VAL  [300,500]         AUC=0.7756  AUC|c=0=0.5000  q+(1-q)cond=0.7756  sep=True   p=1.0000
+  DEV  [650,800]         AUC=0.7594  AUC|c=0=0.5000  q+(1-q)cond=0.7594  sep=True   p=1.0000
+  FRESH[900,1200]        AUC=0.7738  AUC|c=0=0.5000  q+(1-q)cond=0.7738  sep=True   p=1.0000
+ A1 7 trees frozen  
+  VAL  [300,500]         AUC=0.5341  AUC|c=0=0.5195  q+(1-q)cond=0.7843  sep=False  p=0.7746
+  DEV  [650,800]         AUC=0.5418  AUC|c=0=0.5243  q+(1-q)cond=0.7711  sep=False  p=0.7541
+  FRESH[900,1200]        AUC=0.5221  AUC|c=0=0.5290  q+(1-q)cond=0.7869  sep=False  p=0.5867
+ A1L 7 trees legacy 
+  VAL  [300,500]         AUC=0.5698  AUC|c=0=0.5641  q+(1-q)cond=0.8043  sep=False  p=0.3268
+  DEV  [650,800]         AUC=0.4691  AUC|c=0=0.4705  q+(1-q)cond=0.7452  sep=False  p=0.7126
+  FRESH[900,1200]        AUC=0.5578  AUC|c=0=0.5641  q+(1-q)cond=0.8028  sep=False  p=0.2349
+ A2 res + 7 trees   
+  VAL  [300,500]         AUC=0.7798  AUC|c=0=0.5296  q+(1-q)cond=0.7889  sep=False  p=0.6722
+  DEV  [650,800]         AUC=0.7197  AUC|c=0=0.4514  q+(1-q)cond=0.7360  sep=False  p=0.5337
+  FRESH[900,1200]        AUC=0.7642  AUC|c=0=0.5223  q+(1-q)cond=0.7839  sep=False  p=0.6842
+ A3 A2 + reset      
+  VAL  [300,500]         AUC=0.7823  AUC|c=0=0.5175  q+(1-q)cond=0.7834  sep=False  p=0.8051
+  DEV  [650,800]         AUC=0.7644  AUC|c=0=0.5217  q+(1-q)cond=0.7698  sep=False  p=0.7896
+  FRESH[900,1200]        AUC=0.7820  AUC|c=0=0.5345  q+(1-q)cond=0.7894  sep=False  p=0.5067
+ A4 res only        
+  VAL  [300,500]         AUC=0.7825  AUC|c=0=0.5154  q+(1-q)cond=0.7825  sep=True   p=0.8156
+  DEV  [650,800]         AUC=0.6959  AUC|c=0=0.3681  q+(1-q)cond=0.6959  sep=True   p=0.0870
+  FRESH[900,1200]        AUC=0.7723  AUC|c=0=0.4967  q+(1-q)cond=0.7723  sep=True   p=0.9505
+
+=== positive controls: is the FRESH block valid, and is the information still there? ===
+ C1 4-cell oracle   
+  VAL  [300,500]         AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=False  p=0.0005
+  DEV  [650,800]         AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=False  p=0.0005
+  FRESH[900,1200]        AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=False  p=0.0005
+ C2 exact cubic ANF 
+  VAL  [300,500]         AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=False  p=0.0005
+  DEV  [650,800]         AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=False  p=0.0005
+  FRESH[900,1200]        AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=False  p=0.0005
+ C3 quadratic lift  
+  VAL  [300,500]         AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=True   p=0.0005
+  DEV  [650,800]         AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=True   p=0.0005
+  FRESH[900,1200]        AUC=1.0000  AUC|c=0=1.0000  q+(1-q)cond=1.0000  sep=True   p=0.0005
+ C4 linear 100 cells
+  VAL  [300,500]         AUC=0.5518  AUC|c=0=0.4122  q+(1-q)cond=0.7361  sep=False  p=0.1834
+  DEV  [650,800]         AUC=0.6332  AUC|c=0=0.4609  q+(1-q)cond=0.7406  sep=False  p=0.6257
+  FRESH[900,1200]        AUC=0.6203  AUC|c=0=0.4708  q+(1-q)cond=0.7606  sep=False  p=0.5827
+
+=== the alpha probe, done two ways ===
+  DERIVATION: the literal constraint alpha_j = 0 for j >= 1 leaves z_t = b + alpha_0*c_t,
+  which is CONSTANT on every c_t = 0 row.  So its conditional AUC is identically 0.5 --
+  the probe cannot move, empirically or otherwise.  What carries information is a
+  history-only readout with FREE coefficients, which is what P1/P4 measure.
+
+ P0 current c_t only  
+  VAL  [300,500]         AUC=0.7756  AUC|c=0=0.5000  q+(1-q)cond=0.7756  sep=True   p=1.0000
+  DEV  [650,800]         AUC=0.7594  AUC|c=0=0.5000  q+(1-q)cond=0.7594  sep=True   p=1.0000
+  FRESH[900,1200]        AUC=0.7738  AUC|c=0=0.5000  q+(1-q)cond=0.7738  sep=True   p=1.0000
+ P1 history s_{t-1}   
+  VAL  [300,500]         AUC=0.4523  AUC|c=0=0.5570  q+(1-q)cond=0.8011  sep=False  p=0.3863
+  DEV  [650,800]         AUC=0.3066  AUC|c=0=0.3403  q+(1-q)cond=0.6825  sep=False  p=0.0385
+  FRESH[900,1200]        AUC=0.5068  AUC|c=0=0.5228  q+(1-q)cond=0.7841  sep=False  p=0.6727
+ P3 taps c_t..c_t-15  
+  VAL  [300,500]         AUC=0.7516  AUC|c=0=0.4552  q+(1-q)cond=0.7555  sep=False  p=0.4973
+  DEV  [650,800]         AUC=0.6934  AUC|c=0=0.3707  q+(1-q)cond=0.6972  sep=False  p=0.0890
+  FRESH[900,1200]        AUC=0.7886  AUC|c=0=0.5336  q+(1-q)cond=0.7890  sep=False  p=0.5337
+ P4 taps c_t-1..c_t-15
+  VAL  [300,500]         AUC=0.3775  AUC|c=0=0.4542  q+(1-q)cond=0.7550  sep=False  p=0.4953
+  DEV  [650,800]         AUC=0.3304  AUC|c=0=0.3516  q+(1-q)cond=0.6880  sep=False  p=0.0505
+  FRESH[900,1200]        AUC=0.5281  AUC|c=0=0.5287  q+(1-q)cond=0.7868  sep=False  p=0.6007
+ P2 both s_t          = A4, see the arm table above
+
+ constrained witness w*: ||w*||=1, alpha_0=+3.854416, max|alpha_j| for 1 <= j <= 63 = 1.55e-10, rank{W^j B, 1<=j<=63} = 38 of 64
+ max |w*^T s_t - alpha_0 c_t| over all blocks = 4.66e-10
+ => w*^T s_t IS the known bit up to 1.6e-10: the literal
+    constraint alpha_j = 0 is satisfiable, and any score that obeys it is constant on
+    c_t = 0, so its conditional AUC is identically 0.5.  P0/P1/P4 replace that probe.
+
+saved holdout_predictions.json (653 rows, blocks ['VAL', 'DEV', 'FRESH'])

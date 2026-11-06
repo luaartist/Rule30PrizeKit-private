@@ -16,9 +16,10 @@ x_{t+2}(0) = x_{t+1}(-1) ^ (x_{t+1}(0) | x_{t+1}(1))
 => label <=> c=0 AND b=1-a AND d=a  <=>  (a,b,c,d) in {0100, 1001}.   e cancels, as reported.
 
 TESTS: 1 oracle vs every label (alignment) | 2 oracle AUC on val | 3 learn from 4 bits only
-       4 do the selected 7 tree outputs merge opposite labels
+       4 do the selected 7 tree outputs merge opposite labels | 5 EXACT Boolean degree of the label,
+       and the least interaction order a readout needs to express it
 """
-import importlib.util, math, random
+import importlib.util, itertools, math, random
 from pathlib import Path
 
 T, R, Wd = 802, 50, 862
@@ -90,3 +91,66 @@ print(f"TEST 4  7-tree vectors on val: {len(g)} distinct / {len(VA)} rows; "
       f"{len(merged)} merge BOTH labels")
 print(f"        => the compressed representation {'OBSCURES' if merged else 'preserves'} the local rule"
       f" on this sample")
+
+# ---- TEST 5: the exact Boolean degree, and the least lift that can express it --------------
+# Test 3's separability failure is necessary but it does not say HOW MUCH nonlinearity is needed.
+# The algebraic normal form answers that exactly, because the ANF of a Boolean function is unique.
+print()
+mono = [m for k in range(5) for m in itertools.combinations(range(4), k)]      # (a,b,c,d) = 0..3
+tab = {bits: int(bits[2] == 0 and bits[1] == 1 - bits[0] and bits[3] == bits[0])
+       for bits in itertools.product((0, 1), repeat=4)}
+anf = {}
+for m in mono:                                     # Moebius inversion: a_m = XOR_{x subset m} f(x)
+    s = 0
+    for bits, v in tab.items():
+        if all(bits[i] == 0 for i in range(4) if i not in m): s ^= v
+    if s: anf[m] = 1
+nm = {0: "a", 1: "b", 2: "c", 3: "d"}
+form = " + ".join("".join(nm[i] for i in m) or "1" for m in anf)
+deg = max(len(m) for m in anf)
+print(f"TEST 5  ANF over (a,b,c,d) = x_t(-2),x_t(-1),x_t(0),x_t(+1):")
+print(f"          {form}")
+print(f"        degree = {deg}   (so no polynomial of degree <= {deg-1} represents the label exactly)")
+rerun = {bits: (sum(anf[m] for m in anf if all(bits[i] == 1 for i in m)) & 1) for bits in tab}
+print(f"        ANF re-evaluated on all 16 (a,b,c,d) patterns: "
+      f"{sum(rerun[b] != tab[b] for b in tab)} disagreements")
+
+# the same function as one product of three parities, and as an AFFINE separator on those parities
+bad_par = bad_aff = 0
+for a, b, c, d, e in itertools.product((0, 1), repeat=5):
+    nl = a ^ (b or c); n0 = b ^ (c or d); nr = c ^ (d or e)
+    lab5 = int(c == 0 and n0 == 1 and (nl ^ (n0 or nr)) == 0)
+    par = int((b ^ d) and (a ^ b) and c == 0)
+    aff = int(((b ^ d) + (a ^ b) - c) > 1.5)      # x1 + x2 - x3 > 3/2
+    bad_par += (par != lab5); bad_aff += (aff != lab5)
+print(f"        parity form (b^d)&(a^b)&~c over all 32 five-cell neighbourhoods: {bad_par} errors")
+print(f"        affine on 3 parities  (b^d)+(a^b)-c > 3/2        : {bad_aff} errors")
+print(f"        => the label IS affine in 3 PARITY features; the parities are the nonlinearity")
+
+# degree ladder: a logistic readout on the monomial lift of order k
+def lift(bits, k):
+    f = []
+    for o in range(k+1):
+        for m in itertools.combinations(range(4), o):
+            p = 1
+            for i in m: p *= bits[i]
+            f.append(float(p))
+    return f
+bits_of = lambda t: tuple(int(v) for v in four(t))
+print()
+for k in (1, 2, 3):
+    fk = logi([lift(bits_of(t), k) for t in TR], [lab(t) for t in TR])
+    sk = {t: fk(lift(bits_of(t), k)) for t in VA}
+    # AUC 1.0 is a RANKING statement on 201 observed rows. Exact representation is stronger:
+    # check the sign on all 16 (a,b,c,d) patterns, which is what "the rule was learned" means.
+    wrong = sum(1 for bits in tab if (fk(lift(bits, k)) > 0) != bool(tab[bits]))
+    print(f"        logistic on monomial lift, order {k} ({len(lift(bits_of(TR[0]), k)):2d} features): "
+          f"val={auc(sk,VA):.4f}  val|c_t=0={auc(sk,sub):.4f}   "
+          f"exact on 16 patterns: {16-wrong}/16")
+exact = {t: float(sum(anf[m] for m in anf if all(bits_of(t)[i] == 1 for i in m)) & 1) for t in VA}
+ex_wrong = sum(1 for bits in tab
+               if ((sum(anf[m] for m in anf if all(bits[i] == 1 for i in m)) & 1) != tab[bits]))
+print(f"        exact ANF score (no learning at all)                 : "
+      f"val={auc(exact,VA):.4f}  val|c_t=0={auc(exact,sub):.4f}   exact on 16 patterns: {16-ex_wrong}/16")
+print(f"        => AUC 1.0 on 201 rows is NOT the same as representing the rule: an order-2 lift can")
+print(f"           rank this sample perfectly while still being wrong on patterns it never saw.")
