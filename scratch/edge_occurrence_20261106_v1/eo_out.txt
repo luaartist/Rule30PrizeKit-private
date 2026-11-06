@@ -1,0 +1,181 @@
+﻿
+==============================================================================
+S0  the object: D_t(d) = cell t (d - t)
+==============================================================================
+  Rule30Jen: cell 0 p = (p = 0); cell (t+1) p = rule (cell t (p-1)) (cell t p) (cell t (p+1))
+  the frame is anchored at the left edge, which moves left one cell per step
+
+==============================================================================
+S0  CONNECTOR - edge-anchored recursion vs the full lattice
+==============================================================================
+  compared 400 x 301 cells of  D_t(d) = cell t (d - t)
+  disagreements                        : 0
+  D_t(0) = cell t (-t) is 1 for all t  : True   (Rule30Jen.cell_left_edge)
+  D_t(d) = 0 for d < 0                 : by construction   (Rule30Jen.cell_eq_false_of_lt)
+  row t = 0..12, offsets d = 0..20:
+    t= 0  100000000000000000000
+    t= 1  111000000000000000000
+    t= 2  110010000000000000000
+    t= 3  110111100000000000000
+    t= 4  110010001000000000000
+    t= 5  110111101110000000000
+    t= 6  110010000100100000000
+    t= 7  110111100111111000000
+    t= 8  110010001110000010000
+    t= 9  110111101100100011100
+    t=10  110010000101111011001
+    t=11  110111100110100001011
+    t=12  110010001110011001101
+
+==============================================================================
+S1  THEOREM - the edge window is eventually periodic in t
+==============================================================================
+  s_t = (D_t(0),...,D_t(D)) satisfies s_{t+1} = F(s_t) with F autonomous, so the orbit
+  is eventually periodic inside a finite set. Computed (T_D, P_D):
+       D    T_D (preperiod)    P_D (period)    T_D + P_D
+       1             1                1               2
+       2             2                1               3
+       3             2                2               4
+       4             2                2               4
+       5             2                2               4
+       6             2                2               4
+       8             2                4               6
+      10             6                4              10
+      12             8                4              12
+      16            16                4              20
+      20            23                4              27
+      24            27                4              31
+      32            36                8              44
+      40            55                8              63
+      48            71                8              79
+      64            91                8              99
+      96           130                8             138
+     128           171                8             179
+     512           654               16             670
+  cycle equation D_(t+16)(d) = D_t(d) for t in [654,702] and d <= 512: 0 violations
+
+==============================================================================
+S2  COROLLARY - which four-cell words occur infinitely often in rows
+==============================================================================
+  One full-width cycle serves every offset: if s_{t+P*} = s_t for all t >= T* (width dmax),
+  then any projection is also periodic with period P* for t >= T*, so each offset below
+  is certified by the same computation. A word in an offset's cycle occurs in
+  infinitely many rows AT THAT OFFSET from the left edge.
+  full-width cycle: T* = 654, P* = 16 (width 512)
+
+    0000   offsets with infinite occurrences: [5, 22, 26, 31, 32, 33, 37, 42, 43, 44] ...   (n=199)
+    0001   offsets with infinite occurrences: [5, 6, 15, 17, 23, 26, 27, 31, 32, 34] ...   (n=189)
+    0010   offsets with infinite occurrences: [2, 7, 14, 16, 20, 28, 31, 32, 33, 39] ...   (n=225)
+    0011   offsets with infinite occurrences: [6, 7, 10, 11, 13, 18, 24, 27, 28, 35] ...   (n=192)
+    0100   offsets with infinite occurrences: [3, 11, 18, 22, 24, 29, 31, 34, 35, 36] ...   (n=238)   <- the local identity's word
+    0101   offsets with infinite occurrences: [8, 15, 17, 20, 21, 29, 32, 33, 45, 51] ...   (n=250)
+    0110   offsets with infinite occurrences: [7, 8, 17, 19, 25, 28, 32, 33, 36, 37] ...   (n=202)
+    0111   offsets with infinite occurrences: [2, 7, 10, 11, 12, 14, 19, 23, 28, 29] ...   (n=231)
+    1000   offsets with infinite occurrences: [4, 14, 16, 21, 25, 30, 31, 32, 36, 37] ...   (n=233)
+    1001   offsets with infinite occurrences: [1, 6, 9, 10, 12, 13, 19, 23, 27, 30] ...   (n=233)   <- the local identity's word
+    1010   offsets with infinite occurrences: [10, 17, 19, 21, 23, 30, 34, 35, 42, 47] ...   (n=252)
+    1011   offsets with infinite occurrences: [1, 6, 9, 16, 18, 22, 27, 31, 32, 33] ...   (n=240)
+    1100   offsets with infinite occurrences: [0, 5, 8, 9, 12, 13, 15, 20, 26, 29] ...   (n=230)
+    1101   offsets with infinite occurrences: [0, 5, 9, 16, 18, 22, 26, 30, 31, 33] ...   (n=231)
+    1110   offsets with infinite occurrences: [4, 8, 11, 12, 14, 15, 21, 25, 29, 30] ...   (n=226)
+    1111   offsets with infinite occurrences: [3, 13, 20, 24, 29, 30, 31, 35, 36, 40] ...   (n=251)
+
+  Read against ORACLE.md: Y_t at the CENTRE is this same four-cell word, but the
+  centre sits at offset d = t, which grows. Fixed-offset periodicity says nothing
+  about it. Established here: 0100/1001 occur in infinitely many ROWS near the left
+  edge, periodically. NOT established: Y_t = 1 infinitely often.
+  Note the occurrences MARCH LEFT: offset d is position d - t, so a repeat one period
+  later sits P* cells further left. The supply is a wave leaving the centre, not
+  approaching it, which is exactly why it cannot bear on the centre column.
+
+==============================================================================
+S3  ERROR PROBE - how far into the row does the argument reach?
+==============================================================================
+  The centre sits at offset d = t. The edge argument certifies offset D only once the
+  width-D window has reached its cycle, i.e. once t >= T_D + P_D. So compare T_D with D:
+       D    T_D + P_D    (T_D+P_D)/D     centre at that cost sits at offset t = T_D+P_D
+       1          2         2.000             2
+       2          3         1.500             3
+       3          4         1.333             4
+       4          4         1.000             4
+       5          4         0.800             4
+       6          4         0.667             4
+       8          6         0.750             6
+      10         10         1.000            10
+      12         12         1.000            12
+      16         20         1.250            20
+      20         27         1.350            27
+      24         31         1.292            31
+      32         44         1.375            44
+      40         63         1.575            63
+      48         79         1.646            79
+      64         99         1.547            99
+      96        138         1.438           138
+     128        179         1.398           179
+     512        670         1.309           670
+
+  deepest D computed = 512; beyond it nothing is claimed (censored, not infinite).
+  measured cost ratio at D = 512: 1.309. If that ratio stays >= r for all D, then
+  certifying offset D costs ~1.31*D time, while the centre at time t needs offset D = t,
+  i.e. cost ~1.31*t > t. The budget is t, so the requirement is never met: the fixed-D
+  argument cannot be diagonalised to the centre column at this measured growth.
+  The ratio is measured, not proved monotone; that is the remaining gap in this step.
+
+==============================================================================
+S4  VERIFICATION - does the corollary show up in actual rows? (0100)
+==============================================================================
+  minimal offset d = 3; using the full-width cycle T* = 654, P* = 16
+  the occurrence marches LEFT: offset d means position d - t, so each repeat sits one
+  cell further left in the next row. Checked against lattice rows, not the recursion:
+    t= 654  position   -651  block 0100  ok
+    t= 670  position   -667  block 0100  ok
+    t= 686  position   -683  block 0100  ok
+    t= 702  position   -699  block 0100  ok
+    t= 718  position   -715  block 0100  ok
+    t= 734  position   -731  block 0100  ok
+    t= 750  position   -747  block 0100  ok
+    t= 766  position   -763  block 0100  ok
+    t= 782  position   -779  block 0100  ok
+  every predicted repeat holds : True
+  (a MISMATCH would falsify the corollary, not just the arithmetic)
+
+==============================================================================
+S5  CERTIFICATE
+==============================================================================
+THEOREM (edge windows are eventually periodic).
+  Let D_t(d) = cell t (d - t) for d >= 0, and 0 for d < 0.  Then
+    (i)  D_t(d) = 0 for d < 0                                [Rule30Jen.cell_eq_false_of_lt]
+    (ii) D_{t+1}(d) = rule (D_t(d-2)) (D_t(d-1)) (D_t(d))    [Rule30Jen.rule, reindexed]
+  so for every D the sequence t -> (D_t(0),...,D_t(D)) is an orbit of one fixed map on the finite
+  set {0,1}^(D+1) and is therefore eventually periodic: there are T_D, P_D with P_D > 0 and
+    D_{t+P_D}(d) = D_t(d)   for all t >= T_D and all d <= D.
+  (The finite-state step is the same one Rule30Jen.pigeonhole / between_periodic use.)
+
+COROLLARY (unbounded occurrence).
+  Let W be a word of length L and d >= 0.  If for some t0 >= T_(d+L-1) the block
+  (D_t0(d),...,D_t0(d+L-1)) equals W, then {t : that block equals W} is infinite.
+  In particular the four-cell words 0100 and 1001 -- the words of the local identity -- occur in
+  infinitely many rows.
+
+WHAT THIS DOES NOT SAY.
+  It does not say Y_t = 1 infinitely often.  Y_t is the same four-cell word read at the CENTRE,
+  at offset d = t, and a fixed-D argument never reaches a moving offset.  Passing from
+  "infinitely many rows contain the word" to "infinitely many rows contain it at the centre" is
+  precisely the density statement about the centre column, and it is not obtained here.
+
+  measured:
+    connector disagreements          : 0 over 400x301 cells
+    D = 64  : T_D =     91, P_D = 8
+    D = 96  : T_D =    130, P_D = 8
+    D = 128 : T_D =    171, P_D = 8
+    D = 512 : T_D =    654, P_D = 16
+    0100 offsets (infinite occurrences): [3, 11, 18, 22, 24, 29, 31, 34] ...  (n=238)
+    1001 offsets (infinite occurrences): [1, 6, 9, 10, 12, 13, 19, 23] ...  (n=233)
+    end-to-end repeats in lattice rows: True
+  NOT ESTABLISHED:
+    - Y_t = 1 infinitely often (the centre is at offset t; unreachable by fixed D)
+    - bounded gaps in the centre column, 3A, CQ01Empty, Q01Gap
+    - Problem1 - nothing here bears on eventual periodicity of the centre column
+    - any claim about how often these occurrences are: only that they are infinite
+
+  wrote eo_certificate.json (35844 bytes)
