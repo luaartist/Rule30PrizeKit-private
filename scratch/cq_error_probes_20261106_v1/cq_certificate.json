@@ -1,0 +1,377 @@
+{
+ "kernel_identity": {
+  "equal": true,
+  "span": 16384,
+  "popcount_kernel": 8277,
+  "popcount_mine": 8277
+ },
+ "witness_window": {
+  "windowN": 16384,
+  "broken": 4096,
+  "quarter": 4096,
+  "worst_offset": 17,
+  "worst_P": 3372
+ },
+ "pipeline_identity": {
+  "rows": 201,
+  "pos": 25,
+  "zero": 104,
+  "neg_with_one": 97,
+  "q": 0.5511363636363636,
+  "auc": 0.7755681818181819,
+  "matches_wolfram": true
+ },
+ "frontier": {
+  "N": 100000,
+  "Pmax": 10000,
+  "T0": 89998,
+  "joint_statement": "no period P <= 10000 has transient T <= 89998",
+  "weakest": [
+   [
+    9999,
+    89998
+   ],
+   [
+    10000,
+    89999
+   ],
+   [
+    9998,
+    90000
+   ],
+   [
+    9996,
+    90001
+   ],
+   [
+    9997,
+    90002
+   ],
+   [
+    9995,
+    90003
+   ],
+   [
+    9994,
+    90004
+   ],
+   [
+    9992,
+    90005
+   ]
+  ],
+  "no_mismatch_periods": []
+ },
+ "multi_column": {
+  "N": 100000,
+  "Pmax": 2000,
+  "T0": {
+   "0": 97994,
+   "1": 97994,
+   "-1": 97994,
+   "2": 97986,
+   "-2": 97993
+  },
+  "no_mismatch": {
+   "0": [],
+   "1": [],
+   "-1": [],
+   "2": [],
+   "-2": []
+  }
+ },
+ "factor_complexity": {
+  "N": 100000,
+  "table": [
+   [
+    1,
+    2,
+    2
+   ],
+   [
+    2,
+    4,
+    4
+   ],
+   [
+    3,
+    8,
+    8
+   ],
+   [
+    4,
+    16,
+    16
+   ],
+   [
+    5,
+    32,
+    32
+   ],
+   [
+    6,
+    64,
+    64
+   ],
+   [
+    7,
+    128,
+    128
+   ],
+   [
+    8,
+    256,
+    256
+   ],
+   [
+    9,
+    512,
+    512
+   ],
+   [
+    10,
+    1024,
+    1024
+   ],
+   [
+    11,
+    2048,
+    2048
+   ],
+   [
+    12,
+    4096,
+    4096
+   ],
+   [
+    13,
+    8192,
+    8192
+   ],
+   [
+    14,
+    16350,
+    16384
+   ],
+   [
+    15,
+    31167,
+    32768
+   ],
+   [
+    16,
+    51114,
+    65536
+   ],
+   [
+    17,
+    69726,
+    99984
+   ],
+   [
+    18,
+    82988,
+    99983
+   ],
+   [
+    19,
+    90920,
+    99982
+   ],
+   [
+    20,
+    95252,
+    99981
+   ],
+   [
+    21,
+    97561,
+    99980
+   ],
+   [
+    22,
+    98747,
+    99979
+   ]
+  ],
+  "bound_P_plus_T": 98747,
+  "at_n": 22
+ },
+ "decoy_runs": {
+  "worst_P": 1,
+  "worst_run": 20,
+  "table": {
+   "1": 20,
+   "2": 19,
+   "3": 18,
+   "4": 17,
+   "5": 16,
+   "6": 15,
+   "7": 18,
+   "8": 18,
+   "9": 14,
+   "10": 15,
+   "11": 15,
+   "12": 14,
+   "13": 14,
+   "14": 15,
+   "15": 14,
+   "16": 14,
+   "17": 17,
+   "18": 18,
+   "19": 17,
+   "20": 14,
+   "21": 17,
+   "22": 17,
+   "23": 15,
+   "24": 18,
+   "25": 14,
+   "26": 15,
+   "27": 14,
+   "28": 15,
+   "29": 17,
+   "30": 15,
+   "31": 14,
+   "32": 14,
+   "33": 17,
+   "34": 14,
+   "35": 18,
+   "36": 19,
+   "37": 16,
+   "38": 15,
+   "39": 18,
+   "40": 16,
+   "41": 18,
+   "42": 17,
+   "43": 16,
+   "44": 14,
+   "45": 15,
+   "46": 14,
+   "47": 16,
+   "48": 15,
+   "49": 17,
+   "50": 18,
+   "51": 18,
+   "52": 19,
+   "53": 16,
+   "54": 17,
+   "55": 14,
+   "56": 16,
+   "57": 17,
+   "58": 14,
+   "59": 18,
+   "60": 17,
+   "61": 16,
+   "62": 16,
+   "63": 14,
+   "64": 18,
+   "96": 19,
+   "128": 15,
+   "192": 15,
+   "256": 16,
+   "384": 17,
+   "512": 15,
+   "768": 18,
+   "1024": 16
+  }
+ },
+ "nonlinearity": {
+  "identity_violations": 0,
+  "product_density": 0.25301265063253164,
+  "rule150_first_divergence": 2,
+  "rule150_agreement": 0.506
+ },
+ "gaps_centre": {
+  "1": {
+   "count": 50098,
+   "max_gap": 20
+  },
+  "11": {
+   "count": 25081,
+   "max_gap": 55
+  },
+  "111": {
+   "count": 12590,
+   "max_gap": 103
+  },
+  "101": {
+   "count": 12559,
+   "max_gap": 64
+  },
+  "0101": {
+   "count": 6303,
+   "max_gap": 159
+  }
+ },
+ "gaps_rows": {
+  "101": {
+   "rows_with_pattern": 3994,
+   "rate": 0.9985,
+   "max_gap_t": 2
+  },
+  "111": {
+   "rows_with_pattern": 3996,
+   "rate": 0.999,
+   "max_gap_t": 2
+  },
+  "010": {
+   "rows_with_pattern": 3995,
+   "rate": 0.99875,
+   "max_gap_t": 2
+  },
+  "_selfcheck_failures": 0
+ },
+ "adapted": {
+  "centre column first 5000 symbols": {
+   "n": 5000,
+   "Pmax": 300,
+   "T0": 4697,
+   "no_mismatch_periods": [],
+   "bound_P_plus_T": 2899,
+   "factors": {
+    "1": 2,
+    "2": 4,
+    "3": 8,
+    "4": 16,
+    "5": 32,
+    "6": 64,
+    "7": 128,
+    "8": 256,
+    "9": 512,
+    "10": 1022,
+    "11": 1896,
+    "12": 2899
+   }
+  }
+ },
+ "adaptor_selfcheck": {
+  "agree": true,
+  "T0_symbols": 4697,
+  "T0_bits": 4697
+ },
+ "finite_statements": [
+  "CONNECTOR kernel: this generator equals the kernel-checked literal Rule30Window.centerBits on every compared bit (True), and reproduces witnessCheck = true for P <= 4096, T <= 8192.",
+  "CONNECTOR pipeline: the same object reproduces the Wolfram-verified [300,500] statistics (201 rows, 25 positives, 104 zeros, q = 0.55113636, AUC = 0.77556818).",
+  "FRONTIER (finite, witness per period): for every P <= 10000 the single witness t = L(P) refutes every transient T <= L(P); jointly, no period P <= 10000 has any transient T <= 89998. Each refuted hypothesis comes with its index.",
+  "COUNTING (finite, no search): any eventually periodic tail has period + preperiod >= 98747, because p(n) <= P + T and 98747 distinct length-22 factors occur.",
+  "COLUMNS (finite, combined with Jen): the same frontier on columns ['-2', '-1', '0', '1', '2'] gives T0 values [97993, 97994, 97994, 97994, 97986] at Pmax = 2000; since at most one column can be eventually periodic, none of these columns is a shallow witness of periodicity.",
+  "ADAPTOR: the symbol-based probe agrees with the bit-based probe on a shared object (True, T0 = 4697 vs 4697), so it can be pointed at an exported trace such as the column-1 gap trace behind CQ01Empty / Q01Gap.",
+  "DECOY: period P = 1 is locally consistent for 20 consecutive steps, so no window shorter than 21 can refute that period locally.",
+  "NONLINEAR RESIDUAL: the centre recursion's only nonlinearity is the product c_t & x_t(1); a purely linear (Rule 150) recursion mispredicts c(t+1) with frequency 0.253013 over the tested range."
+ ],
+ "not_established": [
+  "Problem1 itself: nothing here rules out every (T,P). A prefix refutes hypotheses; it cannot establish a negative over all pairs.",
+  "Bounded gaps / infinitely many returns, 3A, CQ01Empty, Q01Gap: occurrence rates with intervals are not certificates of any unbounded property.",
+  "Problem2 (density 1/2): the measured rate is a point estimate with a confidence interval, not a limit.",
+  "Any statement about the reservoir / tree instrumentation: those are different objects and their null results do not transfer to this one."
+ ],
+ "config": {
+  "n": 100000,
+  "pmax": 10000,
+  "nmax": 22,
+  "out": "cq_certificate.json",
+  "cols": "0,1,-1,2,-2",
+  "trace": null
+ },
+ "seconds": 7.56
+}

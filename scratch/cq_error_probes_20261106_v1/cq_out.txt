@@ -1,0 +1,187 @@
+﻿
+==============================================================================
+S0  the object
+==============================================================================
+  probed:  Rule30Prize.center,  Problem1 := not EventuallyPeriodic center
+           EventuallyPeriodic f := exists T P, 0 < P and for all t >= T, f (t+P) = f t
+  no proof attempted; each probe refutes a finite family and reports the survivors
+  N = 100000    Pmax = 10000    factor lengths <= 22
+  centre column computed to t < 100000 (seed bit K=100000, popcount 50098, density 0.500980)
+  generation took 1.95 s
+
+==============================================================================
+S1  CONNECTOR - is this the kernel-checked object?
+==============================================================================
+  windowN in the Lean source          : 16384
+  centerBits literal, decimal digits  : 4932
+  compared over t <                   : 16384   (full literal)
+  popcount(kernel) / popcount(mine)   : 8277 / 8277
+  bit-for-bit equal over t < 16384    : TRUE
+  first 40 bits of the centre column  : 1101110011000101100100111010111001110101
+  witnessCheck (P <= 4096, T <= 8192, window 32) : true
+  periods broken in that window        : 4096/4096
+  worst (latest) first witness offset  : k=17 at P=3372  (so 32 is generous)
+
+==============================================================================
+S2  CONNECTOR - same object as the earlier instrumentation?
+==============================================================================
+  rows 201   positives 25   c_t=0 rows 104   negatives with c_t=1 97
+  q = 97/176 = 0.55113636      known-bit AUC = 0.77556818
+  matches the Wolfram-verified values  : True
+
+==============================================================================
+S3  PROBE - period-falsification frontier
+==============================================================================
+  per period P: L(P) = last mismatch index; every transient T <= L(P) is refuted,
+  and no transient T > L(P) is refuted. One witness t=L(P) covers all of them.
+  periods scanned                      : 1..10000
+  periods with NO mismatch in prefix   : none
+  joint statement, single T0 = min L(P): T0 = 89998
+    => no period P <= 10000 has any transient T <= 89998
+  mismatches per period (min/med/max)  : 44639/47491/50384
+  weakest periods (smallest L -> survivors need most extra data):
+    P= 9999  L(P)= 89998  headroom N-P-L = 3
+    P=10000  L(P)= 89999  headroom N-P-L = 1
+    P= 9998  L(P)= 90000  headroom N-P-L = 2
+    P= 9996  L(P)= 90001  headroom N-P-L = 3
+    P= 9997  L(P)= 90002  headroom N-P-L = 1
+    P= 9995  L(P)= 90003  headroom N-P-L = 2
+    P= 9994  L(P)= 90004  headroom N-P-L = 2
+    P= 9992  L(P)= 90005  headroom N-P-L = 3
+  strongest (largest L): (1, 99998)
+
+==============================================================================
+S3b PROBE - the frontier on several columns (where could a periodic tail live?)
+==============================================================================
+  N = 100000   Pmax = 2000   columns j in [0, 1, -1, 2, -2]
+    j      T0(j) = min_P last-mismatch    periods matching throughout
+    +0       97994                     0   <- centre column
+    +1       97994                     0
+    -1       97994                     0
+    +2       97986                     0
+    -2       97993                     0
+  columns with any period P <= 2000 matching throughout: none
+  Read with Jen: a periodic tail can live in at most ONE column, so a column with a
+  large T0 cannot be that one at this depth. This bounds where the tail could hide;
+  it does not show that no column is eventually periodic.
+
+==============================================================================
+S4  PROBE - certified lower bound on period + preperiod (counting, not search)
+==============================================================================
+      n   distinct factors seen        ceiling min(2^n, N-n+1)
+      1              2                           2
+      2              4                           4
+      3              8                           8
+      4             16                          16
+      5             32                          32
+      6             64                          64
+      7            128                         128
+      8            256                         256
+      9            512                         512
+     10           1024                        1024
+     11           2048                        2048
+     12           4096                        4096
+     13           8192                        8192
+     14          16350                       16384
+     15          31167                       32768
+     16          51114                       65536
+     17          69726                       99984
+     18          82988                       99983
+     19          90920                       99982
+     20          95252                       99981
+     21          97561                       99980
+     22          98747                       99979   <- bound
+
+  CERTIFIED: any eventual periodicity of the centre column has period + preperiod
+             >= 98747   (attained at n = 22; valid for every P and every T)
+  The existing Lean window bounds P and T separately (4096 and 8192); this bounds
+  their SUM for unrestricted P, which a fixed-window witness search cannot do.
+
+==============================================================================
+S5  PROBE - longest locally-consistent run per period (the decoy length)
+==============================================================================
+  L(P) = longest run of consecutive t with c(t) = c(t+P).  A local argument that
+  inspects a window shorter than L(P)+1 cannot refute period P from that window.
+  periods scanned                      : 72
+  consistent-run length  min/median/max : 14/16/20
+  longest eight (period, run):
+    P=    1  run=20
+    P=    2  run=19
+    P=   36  run=19
+    P=   52  run=19
+    P=   96  run=19
+    P=    3  run=18
+    P=    7  run=18
+    P=    8  run=18
+  worst decoy: P=1 stays consistent for 20 consecutive steps
+  => a window of length <= 20 cannot distinguish period 1 from none
+     every period tested is refuted by some window of at most 21 steps,
+     so no period here needs a long-range argument to kill it locally
+
+==============================================================================
+S6  PROBE - exact nonlinear residual of the centre recursion
+==============================================================================
+  identity  c(t+1) = x_t(-1) ^ c_t ^ x_t(1) ^ (c_t & x_t(1))
+    violations over t < 19999          : 0
+  P(c_t & x_t(1) = 1) = 5060/19999 = 0.253013
+  => a purely linear (Rule 150) recursion mispredicts the next centre bit
+     25.30% of the time. That is the residual, not a small perturbation.
+  Rule 150 from the same seed: first divergence at t = 2
+  agreement over t < 20000               : 10120/20000 = 0.506000
+  (independent of N once past the transient: the linear surrogate is wrong at rate 1/2)
+
+==============================================================================
+S7  PROBE - occurrence gaps (centre column vs row patterns)
+==============================================================================
+  centre column, as a word:
+    1     count=  50098  rate=0.500980 [0.49788,0.50408]  maxgap=    20  meangap=2.00
+    11    count=  25081  rate=0.250810 [0.24813,0.25351]  maxgap=    55  meangap=3.99
+    111   count=  12590  rate=0.125900 [0.12386,0.12797]  maxgap=   103  meangap=7.94
+    101   count=  12559  rate=0.125590 [0.12355,0.12766]  maxgap=    64  meangap=7.96
+    0101  count=   6303  rate=0.063030 [0.06154,0.06455]  maxgap=   159  meangap=15.86
+  rows t < 4000, pattern anywhere in the row:
+    101 present in  3994/4000 rows  rate=0.9985 [0.9967,0.9993]  maxgap in t=2
+    111 present in  3996/4000 rows  rate=0.9990 [0.9974,0.9996]  maxgap in t=2
+    010 present in  3995/4000 rows  rate=0.9988 [0.9971,0.9995]  maxgap in t=2
+  CAVEAT, and it is the whole point: a finite maximum gap is not a bounded gap,
+  and no prefix can certify 'infinitely many occurrences'. These are rates with
+  intervals, not certificates; they constrain no quantifier of Problem1.
+  self-check (mask vs substring on 5 rows x 3 patterns): OK
+
+==============================================================================
+S9  ADAPTOR - probes applied to 'centre column first 5000 symbols' (5000 symbols)
+==============================================================================
+  periods scanned 1..300   symbols 5000   alphabet 2
+  periods matching throughout        : none
+  joint frontier T0 = min L(P)       : 4697
+    => no period P <= 300 has any transient T <= 4697
+  distinct factors by length         : 1:2, 2:4, 3:8, 4:16, 5:32, 6:64, 7:128, 8:256, 9:512, 10:1022, 11:1896, 12:2899
+  CERTIFIED: any eventual periodicity of this sequence has P + T >= 2899
+  NOTE: with only 5000 symbols, P + T <= 5000 anyway, so the bound is informative
+        only relative to 5000: it grows with the trace, exactly like S4.
+  NOT ESTABLISHED: anything about infinitely many returns; a finite trace refutes
+  finite hypotheses and nothing more.
+  ADAPTOR SELF-CHECK: T0 via symbols = 4697   T0 via bits = 4697   AGREE
+
+  (no --trace given, so the CQ01Empty/Q01Gap adaptor was not run on an exported
+   trace. It was cross-checked against the bit-based probe immediately above, so
+   it is ready for the column-1 gap trace when that trace is exportable.)
+
+==============================================================================
+S8  CERTIFICATE - exactly what is established, and exactly what is not
+==============================================================================
+  1. CONNECTOR kernel: this generator equals the kernel-checked literal Rule30Window.centerBits on every compared bit (True), and reproduces witnessCheck = true for P <= 4096, T <= 8192.
+  2. CONNECTOR pipeline: the same object reproduces the Wolfram-verified [300,500] statistics (201 rows, 25 positives, 104 zeros, q = 0.55113636, AUC = 0.77556818).
+  3. FRONTIER (finite, witness per period): for every P <= 10000 the single witness t = L(P) refutes every transient T <= L(P); jointly, no period P <= 10000 has any transient T <= 89998. Each refuted hypothesis comes with its index.
+  4. COUNTING (finite, no search): any eventually periodic tail has period + preperiod >= 98747, because p(n) <= P + T and 98747 distinct length-22 factors occur.
+  5. COLUMNS (finite, combined with Jen): the same frontier on columns ['-2', '-1', '0', '1', '2'] gives T0 values [97993, 97994, 97994, 97994, 97986] at Pmax = 2000; since at most one column can be eventually periodic, none of these columns is a shallow witness of periodicity.
+  6. ADAPTOR: the symbol-based probe agrees with the bit-based probe on a shared object (True, T0 = 4697 vs 4697), so it can be pointed at an exported trace such as the column-1 gap trace behind CQ01Empty / Q01Gap.
+  7. DECOY: period P = 1 is locally consistent for 20 consecutive steps, so no window shorter than 21 can refute that period locally.
+  8. NONLINEAR RESIDUAL: the centre recursion's only nonlinearity is the product c_t & x_t(1); a purely linear (Rule 150) recursion mispredicts c(t+1) with frequency 0.253013 over the tested range.
+  NOT ESTABLISHED:
+    - Problem1 itself: nothing here rules out every (T,P). A prefix refutes hypotheses; it cannot establish a negative over all pairs.
+    - Bounded gaps / infinitely many returns, 3A, CQ01Empty, Q01Gap: occurrence rates with intervals are not certificates of any unbounded property.
+    - Problem2 (density 1/2): the measured rate is a point estimate with a confidence interval, not a limit.
+    - Any statement about the reservoir / tree instrumentation: those are different objects and their null results do not transfer to this one.
+
+  wrote cq_certificate.json (6842 bytes)
