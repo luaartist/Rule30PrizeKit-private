@@ -1,0 +1,23 @@
+﻿recon : (Nat → Bool) → Nat → Nat → Bool
+FinSupp : (Nat → Bool) → Prop
+InX : (Nat → Bool) → Prop
+u : (Nat → Bool) → Nat → Bool
+Psi : (Nat → Bool) → Nat → Bool
+Psi_free : ∀ (R : Nat → Bool) (s : Nat),
+  zrow (Psi R) (2 * s + 1) 1 = !Rule30Ether.drv Rule30PeriodTwoCoupled.altCol R (2 * s + 1) 1
+Psi_col : ∀ (R : Nat → Bool) (t : Nat), zrow (Psi R) t 1 = alt (fun s => !u R s) t
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:18:8: error(lean.unknownIdentifier): Unknown identifier `Occurs010`
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:19:8: error(lean.unknownIdentifier): Unknown identifier `Unbounded010`
+CQ01Empty : Prop
+CQ01Empty_iff : CQ01Empty ↔
+  ¬∃ x,
+      FinConfig x ∧
+        (∀ (p : Int), 0 < p → x p = false) ∧ ∀ (t : Nat), Rule30Realization.evol x t 0 = Rule30PeriodTwoCoupled.altCol t
+CQ01Empty_of_CQ01 : Rule30PeriodTwoCoupled.CQ01 → CQ01Empty
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:23:8: error(lean.unknownIdentifier): Unknown identifier `cq01Empty_of_unbounded010_closed`
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:24:8: error(lean.unknownIdentifier): Unknown identifier `cq01Empty_of_eventual_occurrence`
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:25:8: error(lean.unknownIdentifier): Unknown identifier `cq01Empty_of_no_avoiding_tail`
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:26:8: error(lean.unknownIdentifier): Unknown identifier `recon_row1_010_forces_closed`
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:27:8: error(lean.unknownIdentifier): Unknown identifier `survivorDriver`
+..\scratch\cq01_touch_20261106_v1\CQ_SIGNATURES.lean:28:8: error(lean.unknownIdentifier): Unknown identifier `lam_driver_eq_psi`
+zrow : (Nat → Bool) → Nat → Nat → Bool
