@@ -1,0 +1,30 @@
+⊢ ∃ T P, 0 < P ∧ ∀ (t : Nat), T ≤ t → u empty (t + P) = u empty t
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:15:0: warning: declaration uses `sorry`
+h : ∃ T P, 0 < P ∧ ∀ (t : Nat), T ≤ t → u empty (t + P) = u empty t
+⊢ False
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:21:0: warning: declaration uses `sorry`
+⊢ ¬Rule30ZeroBoundary.FinSupp (Psi empty)
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:28:0: warning: declaration uses `sorry`
+R : Nat → Bool
+hR : Rule30ZeroBoundary.FinSupp R
+⊢ ¬Rule30ZeroBoundary.FinSupp (Psi R)
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:34:0: warning: declaration uses `sorry`
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:44:2: error: Type mismatch
+  h
+has type
+  CQ01Empty
+but is expected to have type
+  ¬Rule30ZeroBoundary.FinSupp (Psi R)
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:47:45: error: failed to synthesize
+  Decidable (EventuallyPeriodic (u empty))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+P : Nat
+hP : 1 ≤ P
+hP128 : P ≤ 128
+⊢ ∃ s, u empty s ≠ u empty (s + P)
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\cq01_touch_20261106_v1\CQ_Attempts.lean:50:0: warning: declaration uses `sorry`
+[true, true, true, false, false, false]
+[true, false, true, true, true, false, false, false]
+[true, true, true, true, true, true, true, false, false, false]
+[true, false, false, false, true, false]

@@ -1,0 +1,32 @@
+CQ01Empty : Prop
+CQ01Empty_iff : CQ01Empty ↔
+  ¬∃ x,
+      FinConfig x ∧
+        (∀ (p : Int), 0 < p → x p = false) ∧ ∀ (t : Nat), Rule30Realization.evol x t 0 = Rule30PeriodTwoCoupled.altCol t
+CQ01Empty_of_CQ01 : Rule30PeriodTwoCoupled.CQ01 → CQ01Empty
+CQ01_iff_Psi : Rule30PeriodTwoCoupled.CQ01 ↔
+  ∀ (R : Nat → Bool), Rule30ZeroBoundary.FinSupp R → ¬Rule30ZeroBoundary.FinSupp (Psi R)
+not_finSupp_Psi_of_eventuallyPeriodic : ∀ (R : Nat → Bool),
+  EventuallyPeriodic (u R) → ¬Rule30ZeroBoundary.FinSupp (Psi R)
+not_finSupp_Psi_of_R2 : ∀ (R : Nat → Bool),
+  ¬Rule30ZeroBoundary.FinSupp (Psi (R2 R)) → ¬Rule30ZeroBoundary.FinSupp (Psi R)
+u : (Nat → Bool) → Nat → Bool
+Psi : (Nat → Bool) → Nat → Bool
+Meets : (Nat → Bool) → (Nat → Bool) → Nat → Prop
+R2 : (Nat → Bool) → Nat → Bool
+u_R2 : ∀ (R : Nat → Bool) (s : Nat), u (R2 R) s = u R (s + 1)
+@Rule30ZeroBoundary.free_not_eventuallyPeriodic : ∀ {L : Nat → Bool},
+  Rule30ZeroBoundary.FinSupp L →
+    Rule30ZeroBoundary.InX L → ¬EventuallyPeriodic fun s => Rule30ZeroBoundary.zrow L (2 * s + 1) 1
+empty : Nat → Bool
+Rule30ZeroBoundary.FinSupp : (Nat → Bool) → Prop
+Rule30ZeroBoundary.InX : (Nat → Bool) → Prop
+Rule30ZeroBoundary.zrow : (Nat → Bool) → Nat → Nat → Bool
+FinConfig : (Int → Bool) → Prop
+Rule30PeriodTwoCoupled.CQ01 : Prop
+Rule30PeriodTwo.Q01 : Prop
+Psi_inX : ∀ (R : Nat → Bool), Rule30ZeroBoundary.InX (Psi R)
+Psi_free : ∀ (R : Nat → Bool) (s : Nat),
+  Rule30ZeroBoundary.zrow (Psi R) (2 * s + 1) 1 = !Rule30Ether.drv Rule30PeriodTwoCoupled.altCol R (2 * s + 1) 1
+Psi_col : ∀ (R : Nat → Bool) (t : Nat), Rule30ZeroBoundary.zrow (Psi R) t 1 = Rule30ZeroBoundary.alt (fun s => !u R s) t
+Rule30PeriodTwoCoupled.altCol : Nat → Bool
