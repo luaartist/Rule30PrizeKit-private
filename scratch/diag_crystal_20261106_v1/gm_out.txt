@@ -1,0 +1,12 @@
+﻿n=3: |GM|=5  |factors(u_empty)|=5  missing=0  extra=0
+
+n=4: |GM|=8  |factors(u_empty)|=8  missing=0  extra=0
+
+n=5: |GM|=13  |factors(u_empty)|=11  missing=2  extra=0
+     MISSING  00000
+     MISSING  10101
+
+verify the universal invariant u_s & u_{s+1} == 0 over the full prefix:
+   positions with '11' in u_empty: 0
+
+so p(5)=11 is 13 GM words minus the 2 missing above.
