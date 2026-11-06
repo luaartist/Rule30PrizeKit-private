@@ -36,6 +36,7 @@ def main():
         ("CQ_Read.lean", "read_out.txt", True),
         ("CQ_Wired.lean", "wired_out.txt", True),
         ("CQ_Bridged.lean", "bridged_out.txt", True),
+        ("CQ_Tests.lean", "tests_out.txt", True),
         ("CQ_Attempts.lean", "attempts_out.txt", False),
     ):
         rc = run(["lake", "env", "lean", str(HERE / f)], LEAN, out)
@@ -43,14 +44,19 @@ def main():
         verdict = "as expected" if (rc == 0) == expect_zero else "UNEXPECTED"
         print(f"{f:18s} exit={rc}   {verdict}")
 
+    # T6..T10
+    rc = run([sys.executable, "tests.py"], HERE, "python_tests_out.txt")
+    print(f"{'tests.py':18s} exit={rc}   {'as expected' if rc == 0 else 'UNEXPECTED'}")
+    results["tests.py"] = rc
+
     # a sorry-free file must be sorry-free by Lean's own transitive audit
     bridged = (HERE / "bridged_out.txt").read_text(encoding="utf-8", errors="replace")
     dirty = [l for l in bridged.splitlines() if "sorryAx" in l]
     print(f"bridged sorryAx mentions: {len(dirty)}" + ("" if not dirty else f"   {dirty[:2]}"))
 
-    ok = (results["CQ_Read.lean"] == 0 and results["CQ_Wired.lean"] == 0
-          and results["CQ_Bridged.lean"] == 0 and results["CQ_Attempts.lean"] != 0
-          and not dirty)
+    ok = (all(results[f] == 0 for f in ("CQ_Read.lean", "CQ_Wired.lean", "CQ_Bridged.lean",
+                                        "CQ_Tests.lean", "tests.py"))
+          and results["CQ_Attempts.lean"] != 0 and not dirty)
     print()
     print("RESULT:", "OK" if ok else "CHECK THE LOGS")
     return 0 if ok else 1

@@ -1,0 +1,23 @@
+T6  cross-language prefix check
+  PASS  T6  Lean prefix (154 symbols) == Python exporter
+
+T7  falsification attempt: {3,5} gap law at a 3x horizon
+  PASS  T7  all 225 post-146 gaps below 1200 are 3 or 5   alphabet [3, 5]
+
+T8  onset: WHAT the two conventions actually give
+  PASS  T8  minimal onset by FIRST POSITION is 145, not 146   got 145
+  PASS  T8b  last gap outside {3,5} is (144, 146, size 2)   got (144, 146, 2)
+  PASS  T8c  every gap STARTING at or after 146 is 3 or 5 (the cut the Lean theorem uses)
+  PASS  T8d  minimal start-position cut is 145 (146 is sound but not minimal)   '146' = starts at >=146; the true minimum is 145
+  PASS  T8e  an ENDPOINT cut must be 147, because the offending gap ends at 146
+
+T9  frontier sharpness for lastMismatch P 500
+  PASS  T9  for every P <= 64, lastMismatch is genuine, maximal, and L+1 survives   64/64
+
+T10 axiom ledger consistency
+  PASS  T10  ledger splits 54/2/2   54/2/2
+  PASS  T10b  sorryAx mentions == bearers + downstream reductions   4 = 2 + 2
+  PASS  T10c  bridged file has zero sorryAx
+  PASS  T10d  Lean test file has zero sorryAx
+
+all 10 tests pass

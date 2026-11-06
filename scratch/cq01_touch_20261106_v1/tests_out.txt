@@ -1,0 +1,17 @@
+[true, false, false, false, true, false, true, false, false, false, false, true, false, true, false, false, false,
+ false, true, false, true, false, false, false, false, true, false, true, false, false, false, false, true, false, true,
+ false, false, false, false, true, false, true, false, false, false, false, true, false, true, false, false, false,
+ false, true, false, true, false, false, false, false, true, false, true, false, false, false, false, true, false, true,
+ false, false, false, false, true, false, true, false, false, false, false, true, false, true, false, false, false,
+ false, true, false, true, false, false, false, false, true, false, true, false, false, false, false, true, false, true,
+ false, false, false, false, true, false, true, false, false, false, false, true, false, true, false, false, false,
+ false, true, false, true, false, false, false, false, true, false, true, false, false, false, false, true, false, true,
+ false, false, false, false, true, false, true, false, false, false, false, true, false, false]
+'CQTests.t1_bridge_grid' depends on axioms: [propext]
+'CQTests.t1b_bridge_depth' depends on axioms: [propext]
+'CQTests.t2_no_leak' depends on axioms: [propext]
+'CQTests.t2b_support' depends on axioms: [propext]
+'CQTests.t3_prefix' depends on axioms: [propext, Quot.sound]
+'CQTests.t4_R2_library' does not depend on any axioms
+'CQTests.t5_bounded_decidable' depends on axioms: [propext]
+'CQTests.t5b_bounded_decidable' depends on axioms: [propext]
