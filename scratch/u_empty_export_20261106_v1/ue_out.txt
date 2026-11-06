@@ -1,0 +1,117 @@
+﻿
+==============================================================================
+S0  the object
+==============================================================================
+  u(s) = cell at index 1 at physical time 2s+1, driven half (index 0 = altCol,
+  black at even times), indices >= 1 initially white, shrinking window.
+
+==============================================================================
+S0  two implementations of the reported recurrence
+==============================================================================
+  shrinking window (N = 308) vs white padding, s <= 153: 0 disagreements
+  u(0),u(1),u(2) = 1,0,0
+  first 64 symbols: 1000101000010100001010000101000010100001010000101000010100001010
+  longer export: s <= 340 from a width of 684 (index 1 valid to time 681)
+
+==============================================================================
+S1  width independence - is the prefix an artefact of the window?
+==============================================================================
+  Two widths, compared only where each has a complete dependency cone:
+    N=310 vs N=700, s <= 153: 0 disagreements
+    (N=310 supports index 1 up to physical time 309, i.e. s <= 154;
+     u(157) is OUTSIDE that window, which is why the checkpoints need a wider run)
+
+==============================================================================
+S2  CHECKPOINTS - the independent Wolfram values
+==============================================================================
+     s     Wolfram    this exporter    verdict
+       0      1            1          ok
+       1      0            0          ok
+       2      0            0          ok
+     146      1            1          ok
+     151      1            1          ok
+     153      0            0          ok
+     154      1            1          ok
+     157      1            1          ok
+  all checkpoints reproduced : True
+
+==============================================================================
+S3  FACTOR COUNTS - the plateau, and what it does not support
+==============================================================================
+  p_hat on u(0..153), n = 1..12 : [2, 3, 5, 7, 9, 9, 9, 9, 9, 9, 9, 9]
+  reported by Wolfram           : [2, 3, 5, 7, 9, 9, 9, 9, 9, 9, 9, 9]
+  identical                     : True
+
+  The plateau is real FOR THE PREFIX. It does not licence p_u(9) = 9, the number of
+  length-9 factors anywhere in the infinite sequence, and Morse-Hedlund consumes that
+  infinite-sequence quantity, not the prefix one. The prefix number is a LOWER bound.
+  same measurement on the longer export u(0..340) : [2, 3, 5, 8, 11, 13, 16, 19, 22, 25, 28, 31]
+  so the counts keep rising with the horizon: [2, 3, 5, 7, 9, 9, 9, 9, 9, 9, 9, 9] -> [2, 3, 5, 8, 11, 13, 16, 19, 22, 25, 28, 31]
+
+==============================================================================
+S4  GAPS - where the period-7 appearance breaks
+==============================================================================
+  black positions (first 20)   : [0, 4, 6, 11, 13, 18, 20, 25, 27, 32, 34, 39, 41, 46, 48, 53, 55, 60, 62, 67]
+  gaps, first 15               : [4, 2, 5, 2, 5, 2, 5, 2, 5, 2, 5, 2, 5, 2, 5]
+  first gap of 3               : (151, 154)
+  the 154-symbol prefix ends at s = 153, so it ends one symbol before u(154)
+  => the first visible 3-gap needs u(154); a horizon of 154 stops exactly there
+  gaps with first position >= 146 and second <= 300 : 33 total
+    of size 5: 26    of size 3: 7    other: 0 []
+  (Wolfram reported 26 fives and 7 threes with no violations)
+
+==============================================================================
+S5  PERIOD 7 - first mismatch when comparisons start at s = 6
+==============================================================================
+  comparisons start at s = 6, period 7
+  first mismatch              : s = 146   u(146) = 1 vs u(153) = 0
+  total mismatches in range   : 83
+  (Wolfram: first mismatch at s = 146, u(146)=1 against u(153)=0)
+  matches the reported location: True
+
+==============================================================================
+S7  LONGER HORIZON - same recurrence to s = 10000
+==============================================================================
+  bitset vs array on s < 341: 0 disagreements
+  p_hat(n) for n = 1..40 on 10001 symbols:
+    n=1:2  n=2:3  n=3:5  n=4:8  n=5:11  n=6:13  n=7:16  n=8:19  n=9:22  n=10:25
+    n=11:28  n=12:32  n=13:36  n=14:39  n=15:42  n=16:45  n=17:48  n=18:51  n=19:54  n=20:57
+    n=21:60  n=22:64  n=23:68  n=24:72  n=25:76  n=26:80  n=27:85  n=28:90  n=29:95  n=30:101
+    n=31:107  n=32:114  n=33:121  n=34:128  n=35:135  n=36:142  n=37:150  n=38:158  n=39:166  n=40:175
+  p_hat(n)/n at n = 12, 20, 30, 40 : 2.67, 2.85, 3.37, 4.38
+  n with p_hat(n) > n (Morse-Hedlund not met): 40/40
+  => the plateau at 9 was a 154-horizon artefact; at this horizon p_hat(9) = 22
+
+==============================================================================
+S8  ONSET - where the gap alphabet changes from {2,4,5} to {3,5}
+==============================================================================
+  last gap outside {3,5}        : (144, 146, 2)
+  first position after which every gap is 3 or 5 : 146
+  that is physical time           : 293
+  pre-onset gap alphabet          : [2, 4, 5]  counts {2: 21, 4: 1, 5: 20}
+  post-onset sample size          : 2106
+  (the closure note puts trap entry at t = 293, i.e. s = 146)
+
+==============================================================================
+S6  EXPORT AND CERTIFICATE
+==============================================================================
+  wrote u_empty_154.txt (154 symbols) and u_empty_341.txt (341 symbols)
+  -> both are consumable by cq_probes.py --trace, which runs the certified frontier
+     and counting probes on the object itself.
+
+  reproduced independently:
+    u(0),u(1),u(2) = 1,0,0                              : [1, 0, 0]
+    all 8 checkpoints                                   : True
+    N=310 vs N=700 agreement on s <= 154                : 0 disagreements
+    p_hat on the 154-prefix equals the reported plateau : True
+    first period-7 mismatch at s=146, u(146)=1,u(153)=0 : True
+    gaps >=146 / <=300 : 26 fives, 7 threes, 0 others
+
+  NOT ESTABLISHED, and this is where the retraction should land:
+    - p_u(9) = 9, or any equality of prefix factor counts with infinite-sequence counts
+    - eventual periodicity / non-periodicity of u: a finite prefix decides neither
+    - CQ01Empty, Q01Gap, 3A
+    - that the upstream `emptyCol1Trace308` literal equals this export - the exporter is
+    - absent from the tree, so this is an independent reconstruction, not a certificate
+
+  wrote ue_certificate.json (2216 bytes)

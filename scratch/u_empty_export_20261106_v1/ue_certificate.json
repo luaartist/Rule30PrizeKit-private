@@ -1,0 +1,169 @@
+{
+ "implementations": {
+  "disagreements": 0,
+  "S": 153
+ },
+ "width": {
+  "N310_vs_N700": 0,
+  "smax": 153
+ },
+ "checkpoints": {
+  "expected": {
+   "0": 1,
+   "1": 0,
+   "2": 0,
+   "146": 1,
+   "151": 1,
+   "153": 0,
+   "154": 1,
+   "157": 1
+  },
+  "got": {
+   "0": 1,
+   "1": 0,
+   "2": 0,
+   "146": 1,
+   "151": 1,
+   "153": 0,
+   "154": 1,
+   "157": 1
+  },
+  "all_ok": true
+ },
+ "factors": {
+  "prefix_154": [
+   2,
+   3,
+   5,
+   7,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "wolfram": [
+   2,
+   3,
+   5,
+   7,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "match": true,
+  "long": [
+   2,
+   3,
+   5,
+   8,
+   11,
+   13,
+   16,
+   19,
+   22,
+   25,
+   28,
+   31
+  ],
+  "note": "p_hat is a lower bound on p_u; a plateau in p_hat is not a plateau in p_u"
+ },
+ "gaps": {
+  "first_gap3": [
+   151,
+   154
+  ],
+  "n5": 26,
+  "n3": 7,
+  "other": [],
+  "n_gaps_sel": 33,
+  "black_count": 85
+ },
+ "period7": {
+  "first_mismatch": 146,
+  "u_at": [
+   1,
+   0
+  ],
+  "matches_wolfram": true
+ },
+ "long_horizon": {
+  "S": 10000,
+  "bitset_vs_array_disagreements": 0,
+  "p_hat": [
+   2,
+   3,
+   5,
+   8,
+   11,
+   13,
+   16,
+   19,
+   22,
+   25,
+   28,
+   32,
+   36,
+   39,
+   42,
+   45,
+   48,
+   51,
+   54,
+   57,
+   60,
+   64,
+   68,
+   72,
+   76,
+   80,
+   85,
+   90,
+   95,
+   101,
+   107,
+   114,
+   121,
+   128,
+   135,
+   142,
+   150,
+   158,
+   166,
+   175
+  ],
+  "n_max": 40,
+  "n_above_n": 40
+ },
+ "onset": {
+  "first_s_with_only_3_5": 146,
+  "physical_time": 293,
+  "pre_alphabet": [
+   2,
+   4,
+   5
+  ]
+ },
+ "not_established": [
+  "p_u(9) = 9, or any equality of prefix factor counts with infinite-sequence counts",
+  "eventual periodicity / non-periodicity of u: a finite prefix decides neither",
+  "CQ01Empty, Q01Gap, 3A",
+  "that the upstream `emptyCol1Trace308` literal equals this export - the exporter is",
+  "absent from the tree, so this is an independent reconstruction, not a certificate"
+ ],
+ "seconds": 0.27,
+ "config": {
+  "prefix": 154,
+  "long": 341,
+  "deep": 10000,
+  "out": "ue_certificate.json"
+ }
+}
