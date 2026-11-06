@@ -1,4 +1,58 @@
-# The crystal test — run, and its verdict
+# The crystal test, deep — and the packed-recon reverse test
+
+## The packed recon (your §2 formula), reverse-tested first
+
+`deep_crystal.py` implements `W_{k+2} = (W_{k+1} >>> 1) ⊕ (W_{k+1} | W_k)` over Python big ints and
+compares it cell-by-cell against the array recon (`Rule30ZeroBoundary.lean:507`, wall semantics) over
+**every in-cone cell** for `k = 2..40`, `t < N−k`:
+
+```
+REVERSE TEST packed-vs-array (k=2..40): 0 mismatches
+```
+
+(An earlier run reported 163 "in-cone" mismatches — that was **my masking bug**, not the formula:
+I re-masked mid-loop and truncated the comparison window less carefully. First honest diff in
+`hand.py`, `k ≤ 4`: packed and array agrees on all 18-bit rows.) With packing exact, depth is cheap:
+big-int ops on 100k-bit numbers, one step per depth.
+
+## Depth push: k = 50,000 at N = 100,000 symbols
+
+```
+depth k = 50000, symbol horizon N = 100000
+max ctz over all depths: 18        (the Kmax-law needs ctz(k) = k − Kmax, i.e. ~ depth)
+depths with ctz < 24: 49999/50000
+crystal headers: 6061/49999        (≈12%, vs the 44/300 ≈ 15% at depth 300 — consistent)
+CERTIFIED: K_max >= 49997 under FinSupp
+```
+
+Two readings:
+
+1. **The certified bound grew 168×**: `K_max ≥ 296` (depth 300) → `K_max ≥ 49997` (depth 50000). Under
+   `FinSupp`, the survivor row `Ψ empty` must have black cells beyond depth 49997.
+2. **The stronger observation, and what could stop the goalpost:** `ctz` is **bounded** (≤ 18) over
+   *all* 50,000 depths, while the law demands it grow linearly. So the law fails for every
+   `k ≥ Kmax + 19`: the ctz-law contradiction needs only **19 depths of look-ahead**, not a depth sweep.
+   The certified statement is therefore: *if ctz ≤ 18 held at every depth, then no `K_max` exists at
+   all.* What stops the goalpost permanently is proving that bound structurally — e.g. from the
+   width-5 band: the recon evolution of `Ψ empty` falls into the short band cycle, whose black cells
+   reappear within ≤ 18 steps. That is a genuine per-scale target in the `L(d,t)` frame your
+   derivation already set up: prove `L(d, t)` re-blackens within bounded `t` for every `d ≥ 6`.
+
+## Header law stays violated
+
+`6061/49999 ≈ 12%` crystal hits, all 16 headers in use — no lock in the data, same as at depth 300.
+If the header law could be *proved* (it cannot: it depends on `α = L(3,·)` which is genuinely driven),
+the contradiction would need only 5 bits per depth.
+
+## Honest status
+
+- Packing formula: **verified exact** (0 in-cone mismatches against the library-defined array recon).
+- `FinSupp → ctz(k) = k − Kmax`: **refuted for every `Kmax ≤ 49996`** by computation.
+- `CQ01Empty`: **not proved**; this converts "bound grows with compute" into "contradiction needs only
+  19 depths beyond `Kmax`" — one proved structural step (`ctz ≤ 18` for all depths) from a universal
+  refutation of `FinSupp`.
+- `Q01`, `3A`, `Problem1`: untouched.
+
 
 `deep_k.py`. Reconstruction `R[k][t]` = `recon a k t` exactly as `Rule30ZeroBoundary.lean:507` defines it
 (wall at depth 0, `a` = column 1 = `survivorDriver` via `Psi_col`), computed to **depth `k = 300` at

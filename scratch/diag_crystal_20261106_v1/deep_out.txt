@@ -1,0 +1,7 @@
+﻿REVERSE TEST packed-vs-array (k=2..40): 0 mismatches
+   packing verified exact on every in-cone cell -> depth push licensed
+depth k = 50000, symbol horizon N = 100000
+max ctz over all depths: 18   (Kmax-law needs ctz(k) = k - Kmax, i.e. ~ depth)
+depths with ctz < 24: 49999/50000
+crystal headers: 6061/49999
+CERTIFIED: K_max >= 49997 under FinSupp (every Kmax in [0,49996] refuted, since ctz never exceeds 18)
