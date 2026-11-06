@@ -230,3 +230,65 @@ recurrence, and the common tail-period hypothesis. Interior and last-sample case
 obligation. It must **not** be credited against 3A or `CQ01Empty` unless a named theorem connects it to —
 and discharges — the genuine-driver requirement.
 
+### Ledger correction — what is inside the finite-state branch
+
+I previously placed collision existence *outside* the finite-state argument alongside the driver bridge.
+**That was wrong.** Corrected split:
+
+| obligation | position |
+|---|---|
+| instantiate decoding for reconstructed columns; sampled equality ⟹ full-column equality | integration **within** the conditional argument |
+| enumerate states, prove membership, apply `pigeonhole_gen` | collision existence **within** the finite-state argument |
+| combine collision + propagation + decoding into a full-column depth-tail theorem | final conditional assembly |
+| establish applicability to the actual driver | **separate** mathematical bridge |
+| discharge 3A's recurrent depth-pattern obligation | **separate**, no established connection |
+
+Axiom-free propagation and the generic decoder are *ingredients*; neither is a compiled
+reconstruction-specific wrapper.
+
+### Collision existence — interface, and what it does NOT need
+
+```lean
+theorem colStateOf_collision (a : Nat → Bool) (T P : Nat) :
+    ∃ μ ν, μ < ν ∧ ν ≤ 2 ^ (2 * (T + P)) ∧
+      colStateOf a T P μ = colStateOf a T P ν
+```
+
+This needs **no `hper`**, **no correspondence**, **no decoder**, and **no `P > 0`**: when `T + P = 0` the
+sampled state space has a single element, so a collision exists trivially. Positivity is required by the
+successor and decoding layers, not by existence among finite samples. Enumeration target: all pairs of
+Boolean words of length `N = T + P`, giving `M = (2^N)^2 = 2^(2N)`.
+
+**Not implemented.** Enumeration completeness, membership (`∀ m, f m ∈ L`), and the Lean pigeonhole
+application are all unproved. The cardinality simplification is arithmetic support only.
+
+### Stopping point for the conditional branch
+
+The branch is complete only when assembled into
+
+```
+∃ μ d,  0 < d  ∧  ∀ k ≥ μ,  ∀ t,  recon a (k + d) t = recon a k t
+```
+
+under the explicit positive-period boundary hypothesis. Assumptions are attributable: finiteness supplies
+the sampled collision; `hP` and `hper` make the transition faithful and the decoder valid; correspondence
+propagates; decoding transfers to complete temporal columns.
+
+**Concentration rule now binding.** The finite-state infrastructure compiles cleanly and that is not a
+reason to extend it. Its next justification must be a named consumer addressing the actual-driver bridge
+or another live obligation. Nothing in the decoder update changes `CQ01Empty` or connects this branch to 3A.
+
+### Compiled status at `da3a060` (reported; not independently replayed)
+
+| result | axiom status |
+|---|---|
+| `recon_tail_periodic`, `boundaryOfFree_eventually` | `[propext, Quot.sound]` |
+| `stepState_corresponds` | `[propext, Quot.sound]` |
+| `collision_propagates` (generic) | **no axioms** |
+| `stepState_collision_propagates`, `stepState_periodic_tail` | `[propext, Quot.sound]` |
+| `tail_shift`, `tail_periodic_decode` (generic) | `[propext, Quot.sound]` |
+| reconstruction-specific decoder wrapper | **not compiled** |
+| `colStateOf_collision` | **not implemented** |
+| full-column depth-tail assembly | **not implemented** |
+
+
