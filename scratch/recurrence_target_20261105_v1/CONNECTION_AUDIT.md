@@ -48,7 +48,81 @@ theorem eventuallyPeriodic_of_tail_shift (s : Nat → Bool) (T_tail : Nat)
 periodicity. Its content is *tail ⟹ global*, not *bound ⟹ periodicity*. Migrating from
 `htail` to the conclusion buys nothing.
 
-## Not yet inspected — declared, not audited
+## Inspected signatures, continued
+
+### 3. `Reservoir729ComplexityBound` — the premise, made concrete
+
+```lean
+def spiralTotalModes : Nat := 3 ^ 6            -- = 729
+def Reservoir729ComplexityBound (s : Nat → Bool) : Prop :=
+  ∀ n : Nat, (ShiftOrbit.factors s n).ncard ≤ spiralTotalModes
+```
+
+So the remaining premise of the genuine producer is: **for every length `n`, `s` has at most 729 distinct
+factors of length `n`.** Infinite in `n`, but a single uniform constant — not a finite sample.
+
+### 4. `eventuallyPeriodic_of_eventual_tail_complexity_bound` — producer, not transfer
+
+```lean
+theorem eventuallyPeriodic_of_eventual_tail_complexity_bound (s : Nat → Bool) (T_tail C : Nat)
+    (h : EventualTailComplexityBound s T_tail C) : EventuallyPeriodic s
+```
+
+**Correction to my own flag.** I had recorded this as "suspected same shape as §2, possibly inherits the
+assumption." Having opened it: it does **not** inherit. It applies Morse–Hedlund to the tail sequence
+`fun t => s (T_tail + t)` and derives `EventuallyPeriodic` of that tail from the complexity bound `C`, then
+transfers. Its premise is a **factor-complexity bound**, not an assumed periodicity. It is a genuine
+producer.
+
+So the classification is:
+
+| declaration | class | premise |
+|---|---|---|
+| `eventuallyPeriodic_of_reservoir729_bound` | **producer** | uniform factor bound 729 |
+| `eventuallyPeriodic_of_eventual_tail_complexity_bound` | **producer** | tail factor bound `C` |
+| `eventuallyPeriodic_of_tail_shift` | **transfer** | assumes tail periodicity |
+
+## The decisive point — the premise is not independent of the target
+
+Morse–Hedlund (`ShiftOrbit.eventuallyPeriodic_iff_exists_ncard_factors_le`) reads
+
+```lean
+EventuallyPeriodic b ↔ ∃ n, (factors b n).ncard ≤ n
+```
+
+So **bounded factor complexity ⟺ eventual periodicity**. Consequently the branch's premise,
+
+```
+∃ T P, 0 < P ∧ ∀ t ≥ T, a (t+P) = a t
+```
+
+is not an independent hypothesis about the boundary. It is *equivalent, via Morse–Hedlund*, to a statement
+that the boundary has bounded subword complexity — and the uniform-729 form is strictly stronger still.
+
+**Therefore: proving the branch's premise proves — by an independent route — a statement of the same
+strength as eventual periodicity of the boundary.** With `not_finSupp_Psi_of_eventuallyPeriodic` it gives
+`CQ01Empty` directly.
+
+This closes the consumer question without needing to audit the remaining twenty-odd equivalences. No
+consumer can make this assembly necessary, because **the assembly consumes a premise whose proof would
+already settle the goal.** The branch is not waiting for a consumer; it is waiting for a fact that would
+make it redundant.
+
+## Status
+
+**Paused. Audit complete on the decisive question.**
+
+- The temporal axis is reachable in principle (generic producers exist). ✓
+- `tail_shift` is transfer, not production. ✓
+- Two genuine producers found; both need an infinite factor-complexity bound. ✓
+- **The premise is equivalent-in-strength to the target's conclusion**, so no consumer can justify
+  completing the assembly. ✓
+
+Remaining unaudited items (`left_neighbor_not_eventuallyPeriodic_of_fGate_periodic`,
+`column_not_eventuallyPeriodic_of_conjecture`, the algebraic/automaticity/irrationality/recurrence
+equivalences) **cannot change this verdict** unless one of them provides a premise of *strictly weaker*
+strength than eventual periodicity. That is the only remaining question worth asking of them.
+
 
 `eventuallyPeriodic_of_eventual_tail_complexity_bound` (suspected same shape as §1 via
 `eventuallyPeriodic_of_tail_shift`, so possibly inherits the assumption — must be checked, not assumed),
