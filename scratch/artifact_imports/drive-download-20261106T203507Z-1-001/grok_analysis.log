@@ -1,0 +1,21 @@
+Whisper me your key... [2026-04-08 22:33:26 UTC] Analyzing content with Grok-4 
+📁 Analyzing file: /root/workspace/vessel-production/Prologue/05_Scripts/governance_tokens/iter_006/hypervisor_envelope_loader.py (6.35 KB)
+❌ GROK_API_KEY not found in environment variables
+
+🔑 API Key Setup Required:
+==========================
+
+1. Get your xAI API key from: https://console.x.ai/
+2. Set the environment variable:
+
+   Windows (PowerShell):
+   $env:GROK_API_KEY="your-api-key-here"
+
+   Linux/Mac (Bash):
+   export GROK_API_KEY="your-api-key-here"
+
+3. Re-run the command
+
+💡 Tip: Add the export command to your ~/.bashrc or ~/.zshrc
+   to make it permanent across terminal sessions.
+❌ Analysis failed: API key required for Grok API access

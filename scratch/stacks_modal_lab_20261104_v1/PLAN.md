@@ -17,3 +17,4 @@ $env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"; $env:PYTHONUNBUFFERED="1"
   Rule30PrizeKit-private/scratch/stacks_modal_lab_20261104_v1/modal_stacks_runner.py `
   --target "Rule30StacksLabSmoke.lean"
 ```
+

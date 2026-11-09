@@ -158,3 +158,4 @@ def main(
     sys.stdout.flush()
     if res["exit_code"] != 0:
         raise SystemExit(1)
+

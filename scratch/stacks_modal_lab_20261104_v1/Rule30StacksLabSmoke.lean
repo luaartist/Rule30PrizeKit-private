@@ -20,3 +20,4 @@ theorem zmod2_sideways_step_at_black (u x0 : ZMod 2) :
 #print axioms zmod2_sideways_step_at_black
 
 end Rule30StacksLab
+
