@@ -1,8 +1,9 @@
-import Ruliology.CellularAutomata.Rule30ZeroBoundary
+import Ruliology.CellularAutomata.Rule30PeriodTwoSideways
 
 /-!
 Avoid010SurvivorObstruction — Lean 4.35.0 formalization of eventual `010`-avoidance
-structural obstructions and counterexamples for Rule 30 sideways reconstruction (`recon`).
+structural obstructions, counterexamples, and the explicit `survivorDriver` / `Psi` /
+`CQ01Empty` bridge for Rule 30 sideways reconstruction (`recon`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero `bv_decide`,
 zero custom `axiom`, and zero `Classical.choice`.
@@ -12,6 +13,7 @@ namespace MutagenPyramidRecon
 
 open Ruliology.CellularAutomata
 open Ruliology.CellularAutomata.Rule30ZeroBoundary
+open Ruliology.CellularAutomata.Rule30PeriodTwoSideways
 
 /-- Row `t + 1` exhibits `010` at depths `K + 1, K + 2, K + 3`. -/
 def Occurs010AtRow (a : Nat → Bool) (t K : Nat) : Prop :=
@@ -393,5 +395,227 @@ theorem subfrontier_true_of_last_row0_true (a : Nat → Bool) (W : Nat) (hW : 1 
 #print axioms finSupp_row0_fixed_W1_counterexample
 #print axioms frontier_true_of_last_row0_true
 #print axioms subfrontier_true_of_last_row0_true
+
+/-! ## Survivor-Specific Connection (`survivorDriver`, `Psi`, `lam_driver_eq_psi`, `CQ01Empty`) -/
+
+/-- Any row-0 finite-support driver (`1 ≤ W`) automatically satisfies `Avoids010From a W`
+    because `zero_row0_tail_propagates_to_all_rows` forces `recon a (K + 2) 1 = false` for
+    all `K ≥ W`. Hence generic `(∀ k, W ≤ k → recon a k 0 = false) ∧ Avoids010From a N`
+    holds for EVERY finite-support configuration (not just the all-zero driver), proving
+    that any contradiction with finite support must invoke an additional survivor property. -/
+theorem finSupp_row0_implies_avoids010From (a : Nat → Bool) (W : Nat) (hW : 1 ≤ W)
+    (hfin : ∀ k : Nat, W ≤ k → recon a k 0 = false) :
+    Avoids010From a W := by
+  intro K hK hocc
+  have hmid : recon a (K + 2) 1 = false :=
+    zero_row0_tail_propagates_to_all_rows a W hW hfin 1 (K + 2) (by omega)
+  rw [hocc.2.1] at hmid
+  exact Bool.noConfusion hmid
+
+/-- The survivor's reconstruction driver: column `1` of `Psi empty`, across time. -/
+abbrev survivorDriver : Nat → Bool := fun t => zrow (Psi empty) t 1
+
+/-- Reconstruction from column `1` of `Psi R` recovers `Psi R` at row `0` for all `k ≥ 1`. -/
+theorem lam_driver_eq_psi (R : Nat → Bool) :
+    ∀ k : Nat, 1 ≤ k → recon (fun t => zrow (Psi R) t 1) k 0 = Psi R k := by
+  intro k hk
+  have hreal := (realization (fun t => zrow (Psi R) t 1)).2 (Psi R) (fun _ => rfl)
+  change lam (fun t => zrow (Psi R) t 1) k = Psi R k
+  rw [← hreal]
+  exact zrow_zero_of_pos (Psi R) hk
+
+/-- Every even index of `survivorDriver` is `true` (unconditional). -/
+theorem survivorDriver_self_even (s : Nat) : survivorDriver (2 * s) = true := by
+  show zrow (Psi empty) (2 * s) 1 = true
+  rw [Psi_col]
+  exact alt_even _ s
+
+/-- Odd indices of `survivorDriver` equal `!(u empty s)`. -/
+theorem survivorDriver_odd (s : Nat) : survivorDriver (2 * s + 1) = !(u empty s) := by
+  show zrow (Psi empty) (2 * s + 1) 1 = !(u empty s)
+  rw [Psi_col]
+  exact alt_odd _ s
+
+/-- Unconditional rigidity: `survivorDriver` has no two consecutive `false` cells. -/
+theorem survivorDriver_no_two_false (t : Nat) :
+    ¬ (survivorDriver t = false ∧ survivorDriver (t + 1) = false) := by
+  rintro ⟨h0, h1⟩
+  rcases Nat.mod_two_eq_zero_or_one t with h | h
+  · have ht : t = 2 * (t / 2) := by omega
+    rw [ht, survivorDriver_self_even] at h0
+    exact Bool.noConfusion h0
+  · have ht : t + 1 = 2 * ((t + 1) / 2) := by omega
+    rw [ht, survivorDriver_self_even] at h1
+    exact Bool.noConfusion h1
+
+/-- The `W = 1` (all-zero) finite-support case is unconditionally excluded for `survivorDriver`. -/
+theorem survivorDriver_not_finSupp_W1 :
+    ¬ (∀ k : Nat, 1 ≤ k → recon survivorDriver k 0 = false) := by
+  intro hfin
+  have hfalse : survivorDriver 0 = false :=
+    finSupp_W1_forces_driver_false survivorDriver hfin 0
+  have htrue : survivorDriver 0 = true := survivorDriver_self_even 0
+  rw [hfalse] at htrue
+  exact Bool.noConfusion htrue
+
+/-- Helper: under `FinSupp (Psi empty)`, convert `FinSupp` cutoff to row-0 `recon` cutoff. -/
+private theorem survivor_row0_tail_of_finSupp {W0 : Nat}
+    (hW0 : ∀ k : Nat, W0 < k → Psi empty k = false) :
+    ∀ k : Nat, W0 + 1 ≤ k → recon survivorDriver k 0 = false := by
+  intro k hk
+  rw [lam_driver_eq_psi empty k (by omega)]
+  exact hW0 k (by omega)
+
+/-- **Additional Hypothesis 1 (`SurvivorMultiRow010Hypothesis`)**:
+    For every candidate cutoff `W ≥ 1`, there exists some row `t` and depth `K` in the
+    causal cone `W + t ≤ K + 4` exhibiting `010`. -/
+def SurvivorMultiRow010Hypothesis : Prop :=
+  ∀ W : Nat, 1 ≤ W → ∃ t K : Nat, W + t ≤ K + 4 ∧ Occurs010AtRow survivorDriver t K
+
+theorem cq01Empty_of_survivorMultiRow010 (h : SurvivorMultiRow010Hypothesis) :
+    CQ01Empty := by
+  unfold CQ01Empty
+  rintro ⟨W0, hW0⟩
+  have htail := survivor_row0_tail_of_finSupp hW0
+  exact unbounded010_at_any_row_refutes_finSupp survivorDriver (W0 + 1) (by omega) htail
+    (h (W0 + 1) (by omega))
+
+theorem cq01Empty_of_survivorRow1Unbounded010
+    (h : ∀ N : Nat, ∃ K : Nat, N ≤ K ∧ Occurs010AtRow survivorDriver 0 K) :
+    CQ01Empty := by
+  refine cq01Empty_of_survivorMultiRow010 (fun W _ => ?_)
+  obtain ⟨K, hK, hocc⟩ := h W
+  exact ⟨0, K, by omega, hocc⟩
+
+/-- **Additional Hypothesis 2 (`SurvivorBeyondFrontierBlackHypothesis`)**:
+    For every candidate row-0 cutoff `W ≥ 1`, some cell `(k, t)` at or beyond the moving
+    zero frontier `W + t ≤ k` is black (`true`). -/
+def SurvivorBeyondFrontierBlackHypothesis : Prop :=
+  ∀ W : Nat, 1 ≤ W → ∃ t k : Nat, W + t ≤ k ∧ recon survivorDriver k t = true
+
+theorem cq01Empty_of_survivorBeyondFrontierBlack
+    (h : SurvivorBeyondFrontierBlackHypothesis) : CQ01Empty := by
+  unfold CQ01Empty
+  rintro ⟨W0, hW0⟩
+  have htail := survivor_row0_tail_of_finSupp hW0
+  obtain ⟨t, k, hle, hblack⟩ := h (W0 + 1) (by omega)
+  have hwhite : recon survivorDriver k t = false :=
+    zero_row0_tail_propagates_to_all_rows survivorDriver (W0 + 1) (by omega) htail t k hle
+  rw [hwhite] at hblack
+  exact Bool.noConfusion hblack
+
+/-- Computable witness for the largest index `≤ n` where `f` is `true` (zero `Classical.choice`). -/
+private def lastTrueIdx (f : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n + 1 => match f (n + 1) with | true => n + 1 | false => lastTrueIdx f n
+
+private theorem lastTrueIdx_le (f : Nat → Bool) (n : Nat) : lastTrueIdx f n ≤ n := by
+  induction n with
+  | zero => exact Nat.le_refl 0
+  | succ n ih =>
+    unfold lastTrueIdx
+    cases f (n + 1) with
+    | false => exact Nat.le_succ_of_le ih
+    | true => exact Nat.le_refl (n + 1)
+
+private theorem lastTrueIdx_eq_true (f : Nat → Bool) :
+    ∀ n j : Nat, j ≤ n → f j = true → f (lastTrueIdx f n) = true
+  | 0, j, hj, hfj => by
+    have hj0 : j = 0 := Nat.le_zero.mp hj
+    subst hj0
+    exact hfj
+  | n + 1, j, hj, hfj => by
+    unfold lastTrueIdx
+    cases htop : f (n + 1) with
+    | true => exact htop
+    | false =>
+      rcases Nat.lt_or_eq_of_le hj with hjlt | rfl
+      · exact lastTrueIdx_eq_true f n j (Nat.lt_succ_iff.mp hjlt) hfj
+      · rw [htop] at hfj; exact Bool.noConfusion hfj
+
+private theorem lastTrueIdx_tail_false (f : Nat → Bool) :
+    ∀ n k : Nat, lastTrueIdx f n < k → k ≤ n → f k = false
+  | 0, k, h1, h2 => by omega
+  | n + 1, k, h1, h2 => by
+    unfold lastTrueIdx at h1
+    cases htop : f (n + 1) with
+    | true =>
+      rw [htop] at h1
+      dsimp at h1
+      omega
+    | false =>
+      rw [htop] at h1
+      dsimp at h1
+      rcases Nat.lt_or_eq_of_le h2 with hklt | rfl
+      · exact lastTrueIdx_tail_false f n k h1 (Nat.lt_succ_iff.mp hklt)
+      · exact htop
+
+/-- Under finite support of `Psi empty` with tight cutoff `W ≥ 1` (`recon (W - 1) 0 = true` and
+    `∀ k ≥ W, Psi empty k = false`), the frontier (`1`) and subfrontier (`1`) propagate along
+    every row `t` ahead of the `0, 0, ...` diagonal tail. -/
+theorem survivor_finSupp_forces_moving_frontier (W : Nat) (hW : 1 ≤ W)
+    (hlast : recon survivorDriver (W - 1) 0 = true)
+    (hfin : ∀ k : Nat, W ≤ k → Psi empty k = false) :
+    (∀ t : Nat, recon survivorDriver (W - 1 + t) t = true) ∧
+    (∀ t : Nat, recon survivorDriver (W - 1 + t) (t + 1) = true) ∧
+    (∀ t k : Nat, W + t ≤ k → recon survivorDriver k t = false) := by
+  have htail : ∀ k : Nat, W ≤ k → recon survivorDriver k 0 = false := by
+    intro k hk
+    rw [lam_driver_eq_psi empty k (by omega)]
+    exact hfin k hk
+  exact ⟨frontier_true_of_last_row0_true survivorDriver W hW hlast htail,
+         subfrontier_true_of_last_row0_true survivorDriver W hW hlast htail,
+         zero_row0_tail_propagates_to_all_rows survivorDriver W hW htail⟩
+
+/-- **Additional Hypothesis 3 (`SurvivorFrontierBreakHypothesis`)**:
+    For every candidate last black cell `W - 1` (`W ≥ 2`) on row 0, some later row `t` breaks the
+    `(1, 1, 0, 0, ...)` moving frontier or subfrontier invariant. -/
+def SurvivorFrontierBreakHypothesis : Prop :=
+  ∀ W : Nat, 2 ≤ W → recon survivorDriver (W - 1) 0 = true →
+    ∃ t : Nat, recon survivorDriver (W - 1 + t) t = false ∨
+      recon survivorDriver (W - 1 + t) (t + 1) = false
+
+theorem cq01Empty_of_frontierBreak (hbreak : SurvivorFrontierBreakHypothesis) :
+    CQ01Empty := by
+  unfold CQ01Empty
+  rintro ⟨W0, hW0⟩
+  have h1 : recon survivorDriver 1 0 = true := survivorDriver_self_even 0
+  let f : Nat → Bool := fun k => recon survivorDriver k 0
+  let m : Nat := lastTrueIdx f (W0 + 1)
+  have hmtrue : f m = true := lastTrueIdx_eq_true f (W0 + 1) 1 (by omega) h1
+  have hm_ge_1 : 1 ≤ m := by
+    rcases Nat.eq_zero_or_pos m with h0 | hpos
+    · have hf : f 0 = false := rfl
+      change f m = true at hmtrue
+      rw [h0, hf] at hmtrue
+      exact Bool.noConfusion hmtrue
+    · exact hpos
+  let W : Nat := m + 1
+  have hW2 : 2 ≤ W := by omega
+  have htail : ∀ k : Nat, W ≤ k → recon survivorDriver k 0 = false := by
+    intro k hk
+    match Nat.decLe k (W0 + 1) with
+    | isTrue hle => exact lastTrueIdx_tail_false f (W0 + 1) k (by omega) hle
+    | isFalse hgt =>
+      rw [lam_driver_eq_psi empty k (by omega)]
+      exact hW0 k (by omega)
+  have hfront := frontier_true_of_last_row0_true survivorDriver W (by omega) hmtrue htail
+  have hsub := subfrontier_true_of_last_row0_true survivorDriver W (by omega) hmtrue htail
+  obtain ⟨t, hfalse⟩ := hbreak W hW2 hmtrue
+  rcases hfalse with hft | hst
+  · have hft' := hfront t; rw [hft] at hft'; exact Bool.noConfusion hft'
+  · have hst' := hsub t; rw [hst] at hst'; exact Bool.noConfusion hst'
+
+#print axioms finSupp_row0_implies_avoids010From
+#print axioms lam_driver_eq_psi
+#print axioms survivorDriver_self_even
+#print axioms survivorDriver_odd
+#print axioms survivorDriver_no_two_false
+#print axioms survivorDriver_not_finSupp_W1
+#print axioms cq01Empty_of_survivorMultiRow010
+#print axioms cq01Empty_of_survivorRow1Unbounded010
+#print axioms cq01Empty_of_survivorBeyondFrontierBlack
+#print axioms survivor_finSupp_forces_moving_frontier
+#print axioms cq01Empty_of_frontierBreak
 
 end MutagenPyramidRecon
