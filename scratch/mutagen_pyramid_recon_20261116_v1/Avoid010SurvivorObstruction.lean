@@ -239,11 +239,144 @@ theorem finSupp_W1_forces_driver_false (a : Nat → Bool)
   intro t
   exact hall t 1
 
+/-! ## Separating Property Theorems (Row-0 `FinSupp` vs Single-Pulse `t = 1` Counterexample) -/
+
+/-- **Separating Property 1**: Exact mod-3 periodicity on row 0 of the single-pulse
+    counterexample `a t := decide (t = 1)`: `0, 0, 1, 0, 0, 1, ...`. -/
+theorem single_pulse_t1_row0_mod3 (m : Nat) :
+    let a : Nat → Bool := fun t => decide (t = 1)
+    recon a (3 * m) 0 = false ∧
+    recon a (3 * m + 1) 0 = false ∧
+    recon a (3 * m + 2) 0 = true := by
+  intro a
+  have hr1 : ∀ k : Nat, recon a (k + 1) 1 = true := single_pulse_t1_row1_all_true
+  induction m with
+  | zero =>
+    refine ⟨rfl, rfl, ?_⟩
+    show recon a 2 0 = true
+    rw [recon_two, hr1 0]
+    rfl
+  | succ m ih =>
+    rcases ih with ⟨ih0, ih1, ih2⟩
+    have s0 : recon a (3 * (m + 1)) 0 = false := by
+      have hidx : 3 * (m + 1) = (3 * m + 1) + 2 := by omega
+      rw [hidx, recon_two, show 3 * m + 1 + 1 = (3 * m + 1) + 1 by omega, hr1 (3 * m + 1),
+          ih2, ih1]
+      rfl
+    have s1 : recon a (3 * (m + 1) + 1) 0 = false := by
+      have hidx : 3 * (m + 1) + 1 = (3 * m + 2) + 2 := by omega
+      rw [hidx, recon_two, show 3 * m + 2 + 1 = 3 * (m + 1) by omega,
+          show 3 * (m + 1) = (3 * m + 2) + 1 by omega, hr1 (3 * m + 2),
+          show (3 * m + 2) + 1 = 3 * (m + 1) by omega, s0, ih2]
+      rfl
+    have s2 : recon a (3 * (m + 1) + 2) 0 = true := by
+      have hidx : 3 * (m + 1) + 2 = (3 * (m + 1)) + 2 := by omega
+      rw [hidx, recon_two, hr1 (3 * (m + 1)), s1, s0]
+      rfl
+    exact ⟨s0, s1, s2⟩
+
+/-- **Separating Property 2**: The single-pulse driver `a t := decide (t = 1)` violates row-0
+    finite support (`∀ W, ∃ k ≥ W, recon a k 0 = true`). -/
+theorem single_pulse_t1_not_finSupp_row0 :
+    ∀ W : Nat, ∃ k : Nat, W ≤ k ∧ recon (fun t => decide (t = 1)) k 0 = true := by
+  intro W
+  exact ⟨3 * W + 2, by omega, (single_pulse_t1_row0_mod3 W).2.2⟩
+
+/-- **Separating Property 3**: Under row-0 finite support `∀ k, W ≤ k → recon a k 0 = false`
+    (`1 ≤ W`), the diagonal zero tail gives `∀ t, recon a (W + t + 1) (t + 1) = false` (note
+    that fixed-depth `recon a (W + 1) (t + 1) = false` fails in general once the `1,1` edge
+    moves outward, e.g. at `W = 2, t = 1`), and refutes any eventually-`true` tail on row 1. -/
+theorem finSupp_row0_excludes_eventually_true_row1 (a : Nat → Bool) (W : Nat) (hW : 1 ≤ W)
+    (hfin : ∀ k : Nat, W ≤ k → recon a k 0 = false) :
+    (∀ t : Nat, recon a (W + t + 1) (t + 1) = false) ∧
+    ¬ (∃ K0 : Nat, ∀ k : Nat, K0 ≤ k → recon a k 1 = true) := by
+  have hdiag : ∀ t : Nat, recon a (W + t + 1) (t + 1) = false := by
+    intro t
+    exact zero_row0_tail_propagates_to_all_rows a W hW hfin (t + 1) (W + t + 1) (by omega)
+  refine ⟨hdiag, ?_⟩
+  rintro ⟨K0, hK0⟩
+  let k : Nat := max K0 (W + 1)
+  have hfalse : recon a k 1 = false :=
+    zero_row0_tail_propagates_to_all_rows a W hW hfin 1 k (by omega)
+  have htrue : recon a k 1 = true := hK0 k (Nat.le_max_left K0 (W + 1))
+  rw [hfalse] at htrue
+  exact Bool.noConfusion htrue
+
+/-- Concrete counterexample showing `recon a (W + 1) (t + 1) = false` at fixed depth `W + 1`
+    does NOT hold for all `t` (`W = 2`, `t = 1`, with row 0 = `[0, 1, 0, 0, ...]`, i.e.
+    `L k := decide (k = 1)` and `a t := zrow L t 1`, giving `∀ k ≥ 2, recon a k 0 = false`
+    yet `recon a (2 + 1) (1 + 1) = true`). -/
+theorem finSupp_row0_fixed_W1_counterexample :
+    ∃ a : Nat → Bool,
+      (∀ k : Nat, 2 ≤ k → recon a k 0 = false) ∧ recon a 3 2 = true := by
+  let L : Nat → Bool := fun k => decide (k = 1)
+  let a : Nat → Bool := fun t => zrow L t 1
+  refine ⟨a, ?_, ?_⟩
+  · intro k hk
+    rw [← history_eq_recon L k 0]
+    rw [zrow_zero_of_pos L (by omega)]
+    exact decide_eq_false (by omega)
+  · rw [← history_eq_recon L 3 2]
+    decide
+
+/-- **Separating Property 4a (Outer Frontier)**: If `1 ≤ W`, `recon a (W - 1) 0 = true` is the
+    last black cell on row 0, and `∀ k, W ≤ k → recon a k 0 = false`, then every row `t` has
+    `recon a (W - 1 + t) t = true`. -/
+theorem frontier_true_of_last_row0_true (a : Nat → Bool) (W : Nat) (hW : 1 ≤ W)
+    (hlast : recon a (W - 1) 0 = true)
+    (hfin : ∀ k : Nat, W ≤ k → recon a k 0 = false) :
+    ∀ t : Nat, recon a (W - 1 + t) t = true := by
+  intro t
+  induction t with
+  | zero => simpa using hlast
+  | succ t ih =>
+    have hW1 : recon a (W + t) t = false :=
+      zero_row0_tail_propagates_to_all_rows a W hW hfin t (W + t) (by omega)
+    have hW2 : recon a (W + t + 1) t = false :=
+      zero_row0_tail_propagates_to_all_rows a W hW hfin t (W + t + 1) (by omega)
+    have hr := recon_two a (W - 1 + t) t
+    have hk2 : (W - 1 + t) + 2 = W + t + 1 := by omega
+    have hk1 : (W - 1 + t) + 1 = W + t := by omega
+    have hknext : W - 1 + (t + 1) = W + t := by omega
+    rw [hk2, hk1, hW2, hW1, ih] at hr
+    rw [hknext]
+    cases hval : recon a (W + t) (t + 1)
+    · rw [hval] at hr
+      cases hr
+    · rfl
+
+/-- **Separating Property 4b (Subfrontier)**: Under the same hypotheses, every row `t + 1` also
+    has `recon a (W - 1 + t) (t + 1) = true` (so every row `t + 1` ends with `1, 1, 0, 0, ...`). -/
+theorem subfrontier_true_of_last_row0_true (a : Nat → Bool) (W : Nat) (hW : 1 ≤ W)
+    (hlast : recon a (W - 1) 0 = true)
+    (hfin : ∀ k : Nat, W ≤ k → recon a k 0 = false) :
+    ∀ t : Nat, recon a (W - 1 + t) (t + 1) = true := by
+  have hW2 : 2 ≤ W := by
+    by_cases h1 : W = 1
+    · subst h1
+      have hf : recon a 0 0 = false := rfl
+      rw [hf] at hlast
+      exact False.elim (Bool.noConfusion hlast)
+    · omega
+  intro t
+  have hfront := frontier_true_of_last_row0_true a W hW hlast hfin t
+  have hzero : recon a (W + t) t = false :=
+    zero_row0_tail_propagates_to_all_rows a W hW hfin t (W + t) (by omega)
+  have hr := recon_two a (W - 2 + t) t
+  have hk2 : (W - 2 + t) + 2 = W + t := by omega
+  have hk1 : (W - 2 + t) + 1 = W - 1 + t := by omega
+  rw [hk2, hk1, hzero, hfront] at hr
+  cases hval : recon a (W - 1 + t) (t + 1)
+  · rw [hval] at hr
+    cases hr
+  · rfl
+
 /-! ## Axiom Audit -/
 
 #print axioms const_true_recon_eq
 #print axioms const_true_hits_010
 #print axioms const_true_not_avoids010
+#print axioms recon_tail_false_of_driver_ge_two
 #print axioms single_pulse_t1_row1_all_true
 #print axioms single_pulse_t1_avoids010
 #print axioms avoids010From_const_true_counterexample
@@ -254,5 +387,11 @@ theorem finSupp_W1_forces_driver_false (a : Nat → Bool)
 #print axioms unbounded010_at_any_row_refutes_finSupp
 #print axioms unbounded010_fixed_row_refutes_finSupp
 #print axioms finSupp_W1_forces_driver_false
+#print axioms single_pulse_t1_row0_mod3
+#print axioms single_pulse_t1_not_finSupp_row0
+#print axioms finSupp_row0_excludes_eventually_true_row1
+#print axioms finSupp_row0_fixed_W1_counterexample
+#print axioms frontier_true_of_last_row0_true
+#print axioms subfrontier_true_of_last_row0_true
 
 end MutagenPyramidRecon
