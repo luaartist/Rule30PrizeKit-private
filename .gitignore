@@ -11,4 +11,8 @@ __pycache__/
 *.py[cod]
 *.pyc
 .serena/
+*.dll
+*.olean
+*.ilean
+scratch/artifact_imports/drive-download-20261106T203507Z-1-001*
 

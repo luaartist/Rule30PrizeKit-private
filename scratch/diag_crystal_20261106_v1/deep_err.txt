@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\diag_crystal_20261106_v1\run_trap.py", line 3, in <module>
+    exec(compile(open("deep_crystal.py", encoding="utf-8").read(), "deep_crystal.py", "exec"))
+  File "deep_crystal.py", line 95, in <module>
+    main()
+  File "deep_crystal.py", line 47, in main
+    W1 = pack_a(N, u_list)
+                   ^^^^^^
+UnboundLocalError: cannot access local variable 'u_list' where it is not associated with a value
