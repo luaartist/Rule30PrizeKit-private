@@ -1,5 +1,16 @@
-import Rule30Equivalents.LinearRelations
-import Mathlib.RingTheory.LaurentSeries
+module
+
+public import Rule30Equivalents.LinearRelations
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Transcendence of the generating function: sufficient conditions
@@ -23,6 +34,8 @@ G. Christol, *Ensembles presque périodiques k-reconnaissables*, Theoret. Comput
 141–145.
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.Transcendence
 
 open Ruliology.CellularAutomata Polynomial
@@ -35,7 +48,8 @@ theorem isAlgebraic_of_eventuallyPeriodic {K : Type*} [Field K] {b : ℕ → Boo
   obtain ⟨P, Q, hQ, hPQ⟩ := (LinearRelations.eventuallyPeriodic_iff_rational (K := K) b).1 h
   refine ⟨C (Q : RatFunc K) * X - C (P : RatFunc K), fun h0 => ?_, ?_⟩
   · have h1 := congrArg (fun p : (RatFunc K)[X] => p.coeff 1) h0
-    simp only [coeff_sub, coeff_C_mul_X, coeff_C, coeff_zero, if_neg one_ne_zero, sub_zero] at h1
+    simp only [coeff_sub, coeff_C_mul_X, coeff_C, coeff_zero, ite_eq_right one_ne_zero,
+        sub_zero] at h1
     exact hQ ((RatFunc.algebraMap_injective K).eq_iff.1 (by simpa using h1))
   · simp only [map_sub, map_mul, aeval_C, aeval_X]
     rw [show algebraMap (RatFunc K) K⸨X⸩ (Q : RatFunc K) = ((Q : PowerSeries K) : K⸨X⸩) from

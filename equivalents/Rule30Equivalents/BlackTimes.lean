@@ -1,5 +1,16 @@
-import Rule30Equivalents.ProblemTwo
-import Rule30Equivalents.WordForms
+module
+
+public import Rule30Equivalents.ProblemTwo
+public import Rule30Equivalents.WordForms
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Problem 2 through the times of the black cells
@@ -17,6 +28,8 @@ of black cells is the same as `τ k / k → 1 / L`:
 * `problem2_iff_mean_gap`: equivalently, the mean gap between consecutive black cells tends to `2`.
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.BlackTimes
 
 open Filter Topology Finset Ruliology.CellularAutomata
@@ -32,7 +45,7 @@ theorem length_filter_eq_count (b : ℕ → Bool) (n : ℕ) :
 
 /-- **Density through the times of the black cells**: if `p` holds infinitely often, the density
 of `p` is `L > 0` iff its `k`-th occurrence is at time `k / L + o(k)`. -/
-theorem tendsto_count_div_iff {p : ℕ → Prop} [DecidablePred p] (hinf : (setOf p).Infinite)
+theorem tendsto_count_div_iff {p : ℕ → Prop} [DecidablePred p] (hinf : (Set.ofPred p).Infinite)
     {L : ℝ} (hL : 0 < L) :
     Tendsto (fun n : ℕ => (Nat.count p n : ℝ) / n) atTop (𝓝 L) ↔
       Tendsto (fun k : ℕ => (Nat.nth p k : ℝ) / k) atTop (𝓝 L⁻¹) := by

@@ -1,7 +1,9 @@
-import Rule30Equivalents.BinaryIrrational
-import Ruliology.CellularAutomata.Rule30Realization
-import Mathlib.Analysis.Real.OfDigits
-import Mathlib.Analysis.Real.Cardinality
+module
+
+public import Rule30Equivalents.BinaryIrrational
+public import Ruliology.CellularAutomata.Rule30Realization
+public import Mathlib.Analysis.Real.OfDigits
+public import Mathlib.Analysis.Real.Cardinality
 
 /-!
 # The inverse problem, other columns, and `Real.ofDigits`
@@ -20,6 +22,8 @@ import Mathlib.Analysis.Real.Cardinality
 * `problem1_iff_irrational_cantorFunction`: the same with Mathlib's `Cardinal.cantorFunction` at
   `1/b`, which is `b` times the base-`b` value.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.Realization
 
@@ -107,7 +111,7 @@ theorem cantorFunction_eq (b : ℕ) (hb : 2 ≤ b) :
   unfold Cardinal.cantorFunctionAux
   rcases Bool.eq_false_or_eq_true (c t) with h | h
   · rw [h]
-    simp only [cond_true, if_true, one_div, inv_pow]
+    simp only [Bool.cond_true, ite_true, one_div, inv_pow]
     rw [pow_succ]
     field_simp
   · rw [h]; simp

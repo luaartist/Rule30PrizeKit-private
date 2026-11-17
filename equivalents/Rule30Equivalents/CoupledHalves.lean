@@ -1,6 +1,17 @@
-import Rule30Equivalents.Basic
-import Ruliology.CellularAutomata.Rule30DrivenLeft
-import Ruliology.CellularAutomata.Rule30PeriodTwoSideways
+module
+
+public import Rule30Equivalents.Basic
+public import Ruliology.CellularAutomata.Rule30DrivenLeft
+public import Ruliology.CellularAutomata.Rule30PeriodTwoSideways
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Problem 1 as a causal fixed point of the two driven halves
@@ -18,6 +29,8 @@ and the center is updated from its two neighbours. So the center column solves t
   eventually periodic.
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.CoupledHalves
 
 open Ruliology.CellularAutomata Rule30Jen
@@ -34,8 +47,8 @@ theorem L_congr_start {c : Nat → Bool} {s s' : Int → Bool} (h : ∀ p, p < 0
   | 0, p => by
     show (if p < 0 then s p else c 0) = (if p < 0 then s' p else c 0)
     by_cases hp : p < 0
-    · rw [if_pos hp, if_pos hp, h p hp]
-    · rw [if_neg hp, if_neg hp]
+    · rw [ite_eq_left hp, ite_eq_left hp, h p hp]
+    · rw [ite_eq_right hp, ite_eq_right hp]
   | t + 1, p => by
     show (if p < 0 then rule (L c s t (p - 1)) (L c s t p) (L c s t (p + 1)) else c (t + 1)) =
       (if p < 0 then rule (L c s' t (p - 1)) (L c s' t p) (L c s' t (p + 1)) else c (t + 1))

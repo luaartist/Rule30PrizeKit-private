@@ -1,4 +1,15 @@
-import Rule30Equivalents.WordForms
+module
+
+public import Rule30Equivalents.WordForms
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Problem 1 ⟺ the Lempel–Ziv complexity of the prefixes is unbounded
@@ -26,6 +37,8 @@ The argument avoids extracting subsequences, and it needs no optimality theorem 
 Sources: A. Lempel and J. Ziv, *On the complexity of finite sequences*, IEEE Trans. Inform. Theory
 22 (1976) 75–81.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.LempelZiv
 
@@ -182,7 +195,7 @@ theorem eventuallyPeriodic_of_lz_bounded {b : ℕ → Bool} {K : ℕ}
     have hle : J s hs + 1 ≤ L := by
       have h1 : (if hs' : s < p then J s hs' + 1 else 0) ≤ L :=
         Finset.le_sup (f := fun s => if hs : s < p then J s hs + 1 else 0) (Finset.mem_range.2 hs)
-      rw [dif_pos hs] at h1
+      rw [dite_eq_left hs] at h1
       exact h1
     exact hJ s hs (hagree (J s hs) (by omega))
   refine ⟨s, p - s, by omega, fun t ht => ?_⟩

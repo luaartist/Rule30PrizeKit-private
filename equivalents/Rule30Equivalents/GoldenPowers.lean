@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.Real.GoldenRatio
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.Linarith
 
 /-!
 # The Mignosi–Restivo–Salemi theorem: prefixes ending in `φ²`-repetitions
@@ -26,6 +28,8 @@ the Fibonacci word has, for each `ε > 0`, every long prefix ending in a `(φ² 
 Source: F. Mignosi, A. Restivo, S. Salemi, *Periodicity and the golden ratio*, Theoret. Comput.
 Sci. 204 (1998) 153–167 (Lemmas 1–4, Theorems 1 and 2). The conjecture is J. Shallit's.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.GoldenPowers
 
@@ -151,13 +155,13 @@ noncomputable def pmin (b : ℕ → α) (n : ℕ) : ℕ := if h : ∃ d, GP b n 
 theorem gp_pmin {n : ℕ} (h : ∃ d, GP b n d) : GP b n (pmin b n) := by
   classical
   unfold pmin
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Nat.find_spec h
 
 theorem pmin_le {n d : ℕ} (h : GP b n d) : pmin b n ≤ d := by
   classical
   unfold pmin
-  rw [dif_pos ⟨d, h⟩]
+  rw [dite_eq_left ⟨d, h⟩]
   exact Nat.find_min' _ h
 
 /-! ### Theorem 1 -/

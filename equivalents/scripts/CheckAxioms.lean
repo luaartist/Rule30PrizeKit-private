@@ -9,6 +9,8 @@ Regenerate with `python3 equivalents/scripts/gen_check_axioms.py`. -/
 #print axioms Rule30Equivalents.problem1_iff_not_eventuallyPeriodic
 #print axioms Rule30Equivalents.AlgebraicDFinite.problem1_iff_transcendental
 #print axioms Rule30Equivalents.AlgebraicDegree.problem1_iff_no_feedback_degreeLE
+#print axioms Rule30Equivalents.ApproximateRecurrence.problem1_iff_no_approx_recurrence
+#print axioms Rule30Equivalents.ApproximateRecurrence.problem1_iff_not_tendsto_zero
 #print axioms Rule30Equivalents.Automatic.problem1_of_not_automatic
 #print axioms Rule30Equivalents.Automatic.problem1_of_not_two_three_automatic
 #print axioms Rule30Equivalents.Automatic.problem1_of_automaticComplexity_tendsto_top
@@ -107,12 +109,14 @@ Regenerate with `python3 equivalents/scripts/gen_check_axioms.py`. -/
 #print axioms Rule30Equivalents.PresburgerExpansion.problem1_of_mul_definable
 #print axioms Rule30Equivalents.ProblemThree.problem1_of_problem3Verbal
 #print axioms Rule30Equivalents.ProblemThree.problem1_of_problem3
+#print axioms Rule30Equivalents.ProblemThree.problem1_of_problem3Robust
 #print axioms Rule30Equivalents.ProblemTwo.problem2_iff_tendsto
 #print axioms Rule30Equivalents.ProblemTwo.problem2_iff_abel
 #print axioms Rule30Equivalents.ProblemTwo.problem2_iff_simplyNormal
 #print axioms Rule30Equivalents.ProblemTwo.problem2_of_isNormal
 #print axioms Rule30Equivalents.ProblemTwo.problem1_of_density_on_progressions
 #print axioms Rule30Equivalents.ProfiniteIntegers.problem1_iff_no_continuous_extension
+#print axioms Rule30Equivalents.RandomNaturalBoundary.problem1_of_circleIsNaturalBoundary
 #print axioms Rule30Equivalents.Realization.problem1_iff_realization
 #print axioms Rule30Equivalents.Realization.problem1_iff_column_iff_both
 #print axioms Rule30Equivalents.Realization.problem1_iff_irrational_ofDigits
@@ -150,6 +154,8 @@ Regenerate with `python3 equivalents/scripts/gen_check_axioms.py`. -/
 #print axioms Rule30Equivalents.StrongerStatements.problem1_of_not_isMorphic
 #print axioms Rule30Equivalents.StrongerStatements.problem1_of_recurrent_not_purelyPeriodic
 #print axioms Rule30Equivalents.StrongerStatements.problem1_iff_not_purelyPeriodic_of_recurrent
+#print axioms Rule30Equivalents.Substitutive.problem1_of_not_substitutive
+#print axioms Rule30Equivalents.Substitutive.problem1_of_not_substitutive_two_three
 #print axioms Rule30Equivalents.Symmetry.problem1_iff_complement
 #print axioms Rule30Equivalents.Symmetry.problem1_iff_of_eq
 #print axioms Rule30Equivalents.Symmetry.problem1_iff_of_eq_not
@@ -161,6 +167,7 @@ Regenerate with `python3 equivalents/scripts/gen_check_axioms.py`. -/
 #print axioms Rule30Equivalents.Symmetry.problem2_iff_rule86
 #print axioms Rule30Equivalents.Symmetry.problem2_iff_rule135
 #print axioms Rule30Equivalents.Symmetry.problem2_iff_rule149
+#print axioms Rule30Equivalents.Szego.problem1_iff_natural_boundary
 #print axioms Rule30Equivalents.TFunction.problem1_iff_orbit
 #print axioms Rule30Equivalents.TailLanguage.problem1_iff_tail_strictMono
 #print axioms Rule30Equivalents.TailLanguage.problem1_iff_tailSubshift_infinite

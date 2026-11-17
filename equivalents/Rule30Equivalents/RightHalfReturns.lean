@@ -1,6 +1,8 @@
-import Rule30Equivalents.ShiftOrbit
-import Rule30Equivalents.LimitPoints
-import Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers
+module
+
+public import Rule30Equivalents.ShiftOrbit
+public import Rule30Equivalents.LimitPoints
+public import Ruliology.CellularAutomata.Rule30ZeroBoundaryBarriers
 
 /-!
 # The right half returns to its start only finitely often
@@ -23,6 +25,8 @@ this is `LimitPoints.half_cell_eq_zero_iff`.
   there repeat with the period of a return. Two adjacent periodic columns contradict Jen's theorem
   for configurations with a leftmost black cell (`Rule30FiniteConfigs.not_adjacent`).
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.RightHalfReturns
 
@@ -146,7 +150,7 @@ theorem finite_returns {lo : ℤ} (hlo : x lo = true) (hzero : ∀ p, p < lo →
   have hset : {t | LimitPoints.half (evol x) t = LimitPoints.half (evol x) 0} =
       {t : ℕ | ∀ p : ℤ, 0 ≤ p → evol x t p = x p} := by
     ext t
-    simp only [Set.mem_setOf_eq]
+    simp only [Set.mem_ofPred_eq]
     constructor
     · intro h p hp
       have : evol x t (p.toNat : ℤ) = evol x 0 (p.toNat : ℤ) := congrFun h p.toNat

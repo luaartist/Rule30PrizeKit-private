@@ -1,4 +1,15 @@
-import Rule30Equivalents.AlgebraicDegree
+module
+
+public import Rule30Equivalents.AlgebraicDegree
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Query complexity of rule 30's `t`-step map
@@ -21,6 +32,8 @@ This is a linear lower bound for computing `Φ_t` from an arbitrary initial row.
 directly about Prize Problem 3, where the initial row is the single black cell and the only input
 is `t`.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.QueryComplexity
 
@@ -148,8 +161,8 @@ theorem eval_full (f : (ℤ → Bool) → Bool) : ∀ (l : List ℤ) (ρ x : ℤ
           simp [hj, hb]
         · simp [hj, hji]
     cases hx : x i
-    · rw [if_neg (by simp), eval_full f l, key false hx]
-    · rw [if_pos rfl, eval_full f l, key true hx]
+    · rw [ite_eq_right (by simp), eval_full f l, key false hx]
+    · rw [ite_eq_left rfl, eval_full f l, key true hx]
 
 /-- **The matching upper bound**: querying the `2t + 1` cells of the light cone computes the
 center cell after `t` steps, so its query complexity lies between `2t − 1` and `2t + 1`. -/

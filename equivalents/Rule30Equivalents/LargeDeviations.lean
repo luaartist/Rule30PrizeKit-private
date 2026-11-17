@@ -1,5 +1,16 @@
-import Rule30Equivalents.LongestRuns
-import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+module
+
+public import Rule30Equivalents.LongestRuns
+public import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Large deviations of the density of the center column
@@ -19,9 +30,18 @@ probability at most `e^(-n I(a))`, for every `n`. For the lower bound, with `k =
 probability at least `e^(-n I(p))/(n + 1)` (`log_measureReal_ge`), and `I` is continuous.
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.LargeDeviations
 
 open MeasureTheory Filter Topology Genericity RandomConfigurations
+
+/-- The binary entropy, written out. -/
+theorem binEntropy_eq (p : ℝ) :
+    Real.binEntropy p = p * Real.log p⁻¹ + (1 - p) * Real.log (1 - p)⁻¹ := by
+  rw [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub, Real.log_inv, Real.log_inv]
+  simp only [Real.negMulLog_def]
+  ring
 
 /-- The first `n` coins of a fair-coin sequence form a fair word. -/
 theorem map_prefix (n : ℕ) : (coins ℕ).map (fun v (j : Fin n) => v j) = coins (Fin n) :=
@@ -74,7 +94,7 @@ theorem measureReal_le_exp (n : ℕ) {a : ℝ} (ha : 1 / 2 ≤ a) (ha1 : a < 1) 
     have h2 : (2 : ℝ)⁻¹ = Real.exp (-Real.log 2) := by rw [Real.exp_neg, Real.exp_log two_pos]
     rw [h1, h2, ← Real.exp_add, ← Real.exp_add]
     congr 1
-    rw [htdef, Real.log_div ha0.ne' h1a.ne', Real.binEntropy, Real.log_inv, Real.log_inv]
+    rw [htdef, Real.log_div ha0.ne' h1a.ne', binEntropy_eq, Real.log_inv, Real.log_inv]
     ring
   have hS : ({w | a * n ≤ ∑ j, black (w j)} : Set (Fin n → Bool)) =
       ↑(Finset.univ.filter fun w : Fin n → Bool => a * n ≤ ∑ j, black (w j)) := by
@@ -187,7 +207,7 @@ theorem measureReal_pos (n : ℕ) {a : ℝ} (ha1 : a ≤ 1) :
     0 < (coins (Fin n)).real {w | a * n ≤ ∑ j, black (w j)} := by
   have hsub : ({fun _ => true} : Set (Fin n → Bool)) ⊆ {w | a * n ≤ ∑ j, black (w j)} := by
     rintro w rfl
-    simp only [Set.mem_setOf_eq, black, if_true, Finset.sum_const, Finset.card_univ,
+    simp only [Set.mem_ofPred_eq, black, ite_true, Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, nsmul_eq_mul, mul_one]
     nlinarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   refine lt_of_lt_of_le ?_ (measureReal_mono hsub)
@@ -211,7 +231,7 @@ theorem log_measureReal_ge {n : ℕ} (hn : 0 < n) {a : ℝ} (ha1 : a ≤ 1) :
     (Finset.univ.filter fun j => w j = true).card = k with hS
   have hSsub : (S : Set (Fin n → Bool)) ⊆ {w | a * n ≤ ∑ j, black (w j)} := by
     intro w hw
-    simp only [hS, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hw ⊢
+    simp only [hS, Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hw ⊢
     have : ∑ j, black (w j) = (k : ℝ) := by
       rw [← hw]
       simp [black, Finset.sum_boole]
@@ -242,7 +262,7 @@ theorem log_measureReal_ge {n : ℕ} (hn : 0 < n) {a : ℝ} (ha1 : a ≤ 1) :
     Real.log_pow] at hmode
   have hH : (n : ℝ) * Real.binEntropy p =
       -((k : ℝ) * Real.log p + ((n - k : ℕ) : ℝ) * Real.log (1 - p)) := by
-    rw [Real.binEntropy, Real.log_inv, Real.log_inv, Nat.cast_sub hk, ← hnp]
+    rw [binEntropy_eq, Real.log_inv, Real.log_inv, Nat.cast_sub hk, ← hnp]
     ring
   have e : (n : ℝ) * (Real.binEntropy p - Real.log 2) =
       (n : ℝ) * Real.binEntropy p - n * Real.log 2 := mul_sub _ _ _
@@ -314,7 +334,7 @@ theorem tendsto_log_measureReal_trace {a : ℝ} (ha : 1 / 2 ≤ a) (ha1 : a < 1)
     rw [← map_prefix n, measureReal_def, Measure.map_apply hm hS, measureReal_def]
     congr 2
     ext v
-    simp only [Set.mem_preimage, Set.mem_setOf_eq]
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
     rw [Fin.sum_univ_eq_sum_range (fun t => black (v t)) n]
   have h2 : (coins ℕ).real {v | a * n ≤ ∑ t ∈ Finset.range n, black (v t)} =
       (coins ℤ).real {x | a * n ≤ ∑ t ∈ Finset.range n, black (trace x t)} := by

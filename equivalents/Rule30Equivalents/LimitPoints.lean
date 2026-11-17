@@ -1,11 +1,13 @@
-import Rule30Equivalents.Basic
-import Ruliology.CellularAutomata.Rule30FiniteConfigs
-import Ruliology.CellularAutomata.Rule30Diagonals
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Constructions
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Rule30Equivalents.Basic
+public import Ruliology.CellularAutomata.Rule30FiniteConfigs
+public import Ruliology.CellularAutomata.Rule30Diagonals
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Constructions
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # The right halves of rule 30 have infinitely many limit points
@@ -36,6 +38,8 @@ Pisot and Vijayaraghavan that `(p/q)ⁿ mod 1` has infinitely many limit points.
 nor follows from Problem 1.
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.LimitPoints
 
 open Filter Topology Ruliology.CellularAutomata
@@ -61,12 +65,12 @@ theorem W_nonempty (i n : ℕ) : (W X i n).Nonempty := by
 /-- A word that occurs infinitely often extends to a limit point. -/
 theorem exists_limitPoint {i n : ℕ} {u : Fin n → Bool} (hu : u ∈ W X i n) :
     ∃ y ∈ limitPoints X, ∀ m : Fin n, y (i + m) = u m := by
-  haveI : NeBot (atTop ⊓ 𝓟 {t | win X t i n = u}) := frequently_iff_neBot.1 hu
+  have : NeBot (atTop ⊓ 𝓟 {t | win X t i n = u}) := frequently_iff_neBot.1 hu
   obtain ⟨y, hy⟩ := exists_clusterPt_of_compactSpace
     (map (half X) (atTop ⊓ 𝓟 {t | win X t i n = u}))
   refine ⟨y, hy.mono (map_mono inf_le_left), ?_⟩
   have hC : IsClosed {z : ℕ → Bool | ∀ m : Fin n, z (i + m) = u m} := by
-    simp only [Set.setOf_forall]
+    simp only [Set.ofPred_forall]
     exact isClosed_iInter fun m => isClosed_eq (continuous_apply _) continuous_const
   have hmem : {z : ℕ → Bool | ∀ m : Fin n, z (i + m) = u m} ∈
       map (half X) (atTop ⊓ 𝓟 {t | win X t i n = u}) := by

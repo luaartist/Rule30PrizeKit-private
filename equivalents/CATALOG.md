@@ -174,7 +174,7 @@ files. The rows follow the order of Section 3.
 | 31 | p-recursive | algebra | no polynomial-coefficient recurrence holds; Σ c(t)Xᵗ is not D-finite | Proved (library), both forms | `Holonomic.problem1_iff_not_pRecursive`, `DFinite.problem1_iff_not_dFinite` |
 | 38 | fatou | algebra | Σ c(t)zᵗ is transcendental over ℚ(z) | Proved (library) | `AlgebraicDFinite.problem1_iff_transcendental`, `AlgebraicDFinite.exists_dfinite_of_isAlgebraic` |
 | 28 | nlfsr | coding theory | no nonlinear feedback shift register generates c; maximum-order complexity is unbounded | Proved (library) | `WordsAutomata.problem1_iff_no_feedback_shift_register`, `WordsAutomata.problem1_iff_maxOrderComplexity_tendsto`, `WordsAutomata.problem1_iff_no_feedback_from_zero` |
-| 41 | natural-boundary | complex analysis | Σ c(t)zᵗ has the unit circle as natural boundary | Stated; sufficient direction and disk form proved (library) | `problem1_iff_natural_boundary`; `NaturalBoundary.problem1_of_natural_boundary`, `MeromorphicExtension.problem1_iff_no_meromorphic_extension`, `MeromorphicExtension.problem1_iff_no_meromorphicOn` |
+| 41 | natural-boundary | complex analysis | Σ c(t)zᵗ has the unit circle as natural boundary | Proved (library), through Szegő's theorem | `Szego.problem1_iff_natural_boundary`, `Szego.eventuallyPeriodic_iff_continuation`, `SzegoContour.exists_approx_recurrence`, `SzegoPolynomial.exists_notch_poly`, `NaturalBoundary.problem1_of_natural_boundary`, `MeromorphicExtension.problem1_iff_no_meromorphic_extension`, `MeromorphicExtension.problem1_iff_no_meromorphicOn`, `RandomNaturalBoundary.ae_circleIsNaturalBoundary_trace`, `ApproximateRecurrence.problem1_iff_no_approx_recurrence` |
 | 3 | shift-orbit | symbolic dynamics | the shifts of c are pairwise distinct; c is not a preperiodic point of the shift | Proved (library) | `ShiftOrbit.problem1_iff_infinite_shifts`, `ShiftOrbit.problem1_iff_injective_shifts`, `ShiftOrbit.problem1_iff_not_preperiodic` |
 | 4 | morse-hedlund | words | c has at least n + 1 distinct factors of each length n | Proved (library) | `ShiftOrbit.problem1_iff_ncard_factors` and three more |
 | 13 | orbit-closure | topological dynamics | the orbit closure of c in {0,1}^ℕ is infinite | Proved (library) | `WordsAutomata.problem1_iff_orbit_closure_infinite` |
@@ -199,11 +199,11 @@ files. The rows follow the order of Section 3.
 | 37 | lz76 | information theory | the Lempel–Ziv complexity of the prefixes is unbounded | Proved (library) | `LempelZiv.problem1_iff_lz_unbounded` |
 | 52 | automatic-complexity | automata | the automatic complexity of the prefixes tends to ∞ | Proved (library) | `Automatic.problem1_iff_automaticComplexity_tendsto_top` |
 | 42 | cobham-christol | automata, algebra | c is not both 2- and 3-automatic; Σ c(t)Xᵗ is transcendental over F₂(X) or over F₃(X); S is not definable in both (ℕ, +, V₂) and (ℕ, +, V₃); c is not both 2- and 3-regular | Proved (library), all forms | `Cobham.problem1_iff_not_two_three_automatic`, `Cobham.problem1_iff_exists_not_automatic`, `Christol.problem1_iff_transcendental_F2_or_F3`, `BuchiArithmetic.problem1_iff_not_buchi_definable`, `Cobham.eventuallyPeriodic_of_isAutomatic`, `Christol.isAutomatic_of_isAlgebraic`, `RegularSequences.problem1_iff_not_regularSeq_two_three` |
-| 46 | durand-cobham | automata | c is not both α- and β-substitutive, for multiplicatively independent Perron numbers α, β | Sketch; uniform case (integer bases) proved (library) | `UniformMorphic.problem1_iff_not_uniformMorphic_two_three`, `UniformMorphic.problem1_iff_not_uniformMorphic` |
+| 46 | durand-cobham | automata | c is not both α- and β-substitutive, for multiplicatively independent Perron numbers α, β | Stated; sufficient direction for integer bases and uniform case proved (library) | `problem1_iff_not_substitutive`; `Substitutive.problem1_of_not_substitutive`, `Substitutive.problem1_of_not_substitutive_two_three`, `UniformMorphic.problem1_iff_not_uniformMorphic_two_three`, `UniformMorphic.problem1_iff_not_uniformMorphic`, `PerronFrobenius.tendsto_pow_div`, `LinearRecurrence.isLinearlyRecurrent_of_isPrimitive` |
 | 43 | gap-theorems | complexity theory | no one-tape TM decides {1ⁿ : c(n) = 1} in time o(n log n); no TM does it in space o(log log n) | Proved (library), all forms, also for digit input | `OneTapeGap.problem1_iff_no_fast_one_tape_decider`, `OneTapeRegular.problem1_iff_no_fast_digit_deciders`, `OfflineGap.problem1_iff_no_small_space_decider`, `OfflineGap.problem1_iff_no_small_space_digit_deciders` |
 
-**Summary.** Of the 54 equivalent forms, 51 are proved in the library: 6 in batch 1, 21 in
-batch 2, and 24 later: [25] and [26] in [IntegerRows](Rule30Equivalents/IntegerRows.lean), [9] and
+**Summary.** Of the 54 equivalent forms, 52 are proved in the library: 6 in batch 1, 21 in
+batch 2, and 25 later: [25] and [26] in [IntegerRows](Rule30Equivalents/IntegerRows.lean), [9] and
 [18] in [LogicAutomata](Rule30Equivalents/LogicAutomata.lean), [22] in
 [Realization](Rule30Equivalents/Realization.lean), [24], [29], [47] and [51] in
 [WordForms](Rule30Equivalents/WordForms.lean), [50] (Engel and Sylvester) in
@@ -219,7 +219,8 @@ batch 2, and 24 later: [25] and [26] in [IntegerRows](Rule30Equivalents/IntegerR
 [ContextFree](Rule30Equivalents/ContextFree.lean), [38] in
 [AlgebraicDFinite](Rule30Equivalents/AlgebraicDFinite.lean), [45] in
 [SkolemMahlerLech](Rule30Equivalents/SkolemMahlerLech.lean), [42] in
-[Cobham](Rule30Equivalents/Cobham.lean), and [43] in [OneTapeGap](Rule30Equivalents/OneTapeGap.lean)
+[Cobham](Rule30Equivalents/Cobham.lean), [41] in [Szego](Rule30Equivalents/Szego.lean), and [43] in
+[OneTapeGap](Rule30Equivalents/OneTapeGap.lean)
 (time) and [OfflineGap](Rule30Equivalents/OfflineGap.lean) (space). One more, [7], is proved in the core catalog and
 also has a library proof. All three parts of [14] are proved, the Diophantine graph included
 ([DiophantineGraph](Rule30Equivalents/DiophantineGraph.lean)). The MSO form of [36] is proved by the composition method,
@@ -240,10 +241,12 @@ theorem: a one-tape machine that runs in time o(n log n) on unary input has boun
 sequences, so it decides an eventually periodic language
 ([OneTapeGap](Rule30Equivalents/OneTapeGap.lean)); its space form through the theorem of Stearns,
 Hartmanis and Lewis, with the same splicing on the input tape of an offline machine
-([OfflineGap](Rule30Equivalents/OfflineGap.lean)). 1 form is stated,
-[41], and its direction "the form implies Problem 1" is proved, as is its disk form (no
-meromorphic extension to a disk of radius > 1). 1 form is a sketch, [46]; its
-uniform case (integer bases, uniform substitutions) is proved.
+([OfflineGap](Rule30Equivalents/OfflineGap.lean)). [41] is proved through Szegő's theorem for
+0/1 sequences: Cauchy's theorem on an annular sector writes a recurrence combination of the
+coefficients as a contour integral, and an explicit monic polynomial, small on a notched disk,
+takes the place of logarithmic capacity ([Szego](Rule30Equivalents/Szego.lean)). 1 form is
+stated, [46] ([Substitutive](Rule30Equivalents/Substitutive.lean)); its sufficient direction for
+integer bases and its uniform case (uniform substitutions) are proved.
 
 **Next targets after batch 2.** The critic's suggestions that batch 2 does not cover:
 
@@ -1190,7 +1193,15 @@ with `open Ruliology.CellularAutomata` and `import Rule30Equivalents`.
   length n have equal successors (consistency is upward closed, `PrefixConsistent.mono`). The
   k-th order version, for every k ≥ 1, is `AlgebraicDegree.problem1_iff_no_feedback_degreeLE`:
   an EP column is generated from position 0 by the linear feedback c(i + T + P) = c(i + T), whose
-  algebraic normal form has degree 1 (`DegreeLE`, through the ANF coefficients `coef`).
+  algebraic normal form has degree 1 (`DegreeLE`, through the ANF coefficients `coef`). For almost
+  every configuration the center column has M_n = 2 log₂ n (1 + o(1)), the growth the data above
+  show for the seed ([MaxOrderComplexity](Rule30Equivalents/MaxOrderComplexity.lean),
+  `ae_tendsto_maxOrderComplexity_trace`; along every line too). From above, M_n > L needs two equal
+  windows of length L among the n² pairs, each pair equal with probability 2^−L even when the
+  windows overlap. From below, the birthday paradox: of the K² pairs of a block among the first K
+  blocks of length B and a block among the next K, each agrees in its first B − 1 letters and
+  differs in the last with probability 2^−B, any two such events are independent, and the
+  second-moment method bounds the chance that none occurs by 2^B/K².
 
   ```lean
   theorem problem1_iff_no_nlfsr : Rule30Prize.Problem1 ↔
@@ -1198,7 +1209,7 @@ with `open Ruliology.CellularAutomata` and `import Rule30Equivalents`.
         ∀ i, Rule30Prize.center (i + m) = F (fun k => Rule30Prize.center (i + k))
   ```
 
-- *Sources.* [JB89]; [Li24].
+- *Sources.* [JB89]; [Li24]; [AW85].
 
 ### 3.5 Complex analysis
 
@@ -1210,33 +1221,70 @@ with `open Ruliology.CellularAutomata` and `import Rule30Equivalents`.
   coefficients and radius 1 is either rational or has the unit circle as natural boundary.
   Conversely, an EP sequence gives P(z)/(1 − z^P), which is meromorphic with poles only at roots of
   unity. Then apply [17] over ℂ.
-- *Difficulty.* Hard: it needs Szegő's theorem or Pólya–Carlson.
-- *Lean.* Stated. The sufficient direction is proved in
-  [NaturalBoundary](Rule30Equivalents/NaturalBoundary.lean): `problem1_of_natural_boundary`. If c has
-  period P from time T, then on the unit disk (1 − z^P)·f(z) is a polynomial (`mul_genFun_eq`), so f
-  continues as a rational function across the circle at z₀ = e^(iπ/P), where 1 − z₀^P = 2
-  (`exists_continuation`). The disk form, the easy case of Szegő's theorem, is proved in
-  [MeromorphicExtension](Rule30Equivalents/MeromorphicExtension.lean):
-  `problem1_iff_no_meromorphic_extension`, Problem 1 ⟺ for no R > 1 and no polynomial Q ≠ 0 does
-  Q·f extend holomorphically to abs(z) < R. The coefficients β(n) of Q·C take finitely many
-  values (one per window of c), Cauchy's estimate on a circle of radius ρ ∈ (1, R) gives
-  β(n) = O(ρ⁻ⁿ), so β is eventually 0 and C is rational ([17]). With Mathlib's `MeromorphicOn`:
-  `problem1_iff_no_meromorphicOn`, Problem 1 ⟺ f agrees on the unit disk with no function
-  meromorphic on a disk of radius R > 1; at each point x of a closed disk of radius ρ ∈ (1, R),
-  some (z − x)ⁿ·g is analytic on a ball around x, finitely many balls cover the closed disk, and
-  Q = ∏ (X − x)ⁿ clears the poles (`hasMeromorphicExtension_of_meromorphicOn`).
+- *Difficulty.* Hard: it needs Szegő's theorem or Pólya–Carlson, which Mathlib lacks (Szegő's
+  theorem for 0/1 coefficients is proved here).
+- *Lean.* Proved in the library ([Szego](Rule30Equivalents/Szego.lean)), through Szegő's theorem
+  for 0/1 sequences, `Szego.eventuallyPeriodic_iff_continuation`.
 
   ```lean
-  noncomputable def genFun (z : ℂ) : ℂ := ∑' t, (if Rule30Prize.center t then (1 : ℂ) else 0) * z ^ t
   theorem problem1_iff_natural_boundary : Rule30Prize.Problem1 ↔
       ∀ z₀ : ℂ, ‖z₀‖ = 1 → ∀ r : ℝ, 0 < r → ¬ ∃ g : ℂ → ℂ,
         AnalyticOnNhd ℂ g (Metric.ball z₀ r) ∧
-          ∀ z ∈ Metric.ball z₀ r, ‖z‖ < 1 → g z = genFun z
+          ∀ z ∈ Metric.ball z₀ r, ‖z‖ < 1 → g z = NaturalBoundary.genFun c z
   ```
 
-- *Mathlib.* `AnalyticOnNhd`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq` and
-  `FormalMultilinearSeries.radius`. Missing: natural boundaries, Szegő's theorem and Pólya–Carlson.
-- *Sources.* [Sze22]; [Car21]; [Pol16]; [BC17] (its Theorem 1.1 states Szegő's theorem in this form).
+  - The sufficient direction ([NaturalBoundary](Rule30Equivalents/NaturalBoundary.lean),
+    `problem1_of_natural_boundary`): if c has period P from time T, then on the unit disk
+    (1 − z^P)·f(z) is a polynomial (`mul_genFun_eq`), so f continues as a rational function across
+    the circle at z₀ = e^(iπ/P), where 1 − z₀^P = 2 (`exists_continuation`).
+  - The coefficient identity ([SzegoContour](Rule30Equivalents/SzegoContour.lean)): rotate the arc
+    to 1, so that a(n) = c(n)z₀ⁿ. For a monic W = Σ wⱼXʲ, Σⱼ wⱼ a(n + j) is (2πi)⁻¹ times the
+    integral of the tail Tₙ(z) = Σₘ a(n + m)zᵐ against W(1/z)/z over a circle of radius ρ < 1
+    (`circleIntegral_tail_mul`).
+  - The contour: Cauchy's theorem on an annular sector, a rectangle in logarithmic coordinates
+    (`sector_integral_eq`), moves the arc abs(arg z) ≤ τ out to a radius R > 1. There the tails
+    continue as (g(z) − Σ_{j<n} aⱼzʲ)/zⁿ, at most abs(g(z)) + 1/(abs(z) − 1) (`norm_contTail_le`).
+  - The polynomial: W(w) = W₀(w)(w − e^(iτ))(w − e^(−iτ)). The last two factors cancel the growth of
+    the tails where the contour crosses the circle (`norm_contTail_mul_le`). W₀ is monic and at most
+    2qᴰ, q < 1, on the reflected contour: the circle of radius 1/R and the part of the annulus
+    1/R ≤ abs(w) ≤ 1/ρ where Re w ≤ abs(w) cos τ
+    ([SzegoPolynomial](Rule30Equivalents/SzegoPolynomial.lean), `exists_notch_poly`). The classical
+    proof gets W₀ from the logarithmic capacity of the notched disk, which is below 1. Mathlib has
+    no capacity theory, so W₀ is explicit: wᴷᴰ · wᴰ T_D(ℓ(w)) up to a constant, with T_D the
+    Chebyshev polynomial and ℓ(w) = (w² + (1 − κ)w + 1)/((1 + κ)w), κ = cos(τ/2), which maps the arc
+    cos θ ≤ κ of the unit circle onto [−1, 1]. On the circle of radius 1/R the factor wᴷᴰ wins, and
+    near the notch abs(ℓ(w) − 1) + abs(ℓ(w) + 1) ≤ 2 + O((abs(w) − 1)²).
+  - The recurrence: so abs(Σⱼ wⱼ a(n + j)) ≤ C·qᴰ < 1/2 for every n
+    (`SzegoContour.exists_approx_recurrence`), Q(X) = W(z₀X)/z₀ᵈ is a monic recurrence that c
+    satisfies within 1/2, and c is eventually periodic
+    ([ApproximateRecurrence](Rule30Equivalents/ApproximateRecurrence.lean),
+    `eventuallyPeriodic_iff_approx_recurrence`): the candidates 0 and 1 for c(n + d) are 1 apart, so
+    the window determines the next cell.
+  - The disk form, the easy case of Szegő's theorem, is proved in
+    [MeromorphicExtension](Rule30Equivalents/MeromorphicExtension.lean):
+    `problem1_iff_no_meromorphic_extension`, Problem 1 ⟺ for no R > 1 and no polynomial Q ≠ 0 does
+    Q·f extend holomorphically to abs(z) < R. The coefficients β(n) of Q·C take finitely many values
+    (one per window of c), Cauchy's estimate on a circle of radius ρ ∈ (1, R) gives β(n) = O(ρ⁻ⁿ),
+    so β is eventually 0 and C is rational ([17]). With Mathlib's `MeromorphicOn`:
+    `problem1_iff_no_meromorphicOn`, Problem 1 ⟺ f agrees on the unit disk with no function
+    meromorphic on a disk of radius R > 1; at each point x of a closed disk of radius ρ ∈ (1, R),
+    some (z − x)ⁿ·g is analytic on a ball around x, finitely many balls cover the closed disk, and
+    Q = ∏ (X − x)ⁿ clears the poles (`hasMeromorphicExtension_of_meromorphicOn`).
+  - For almost every configuration the center column has the unit circle as natural boundary
+    ([RandomNaturalBoundary](Rule30Equivalents/RandomNaturalBoundary.lean),
+    `ae_circleIsNaturalBoundary_trace`; Steinhaus, Paley–Zygmund): along the radius to
+    w = e^(iπ(2p+1)/(N+1)) the real part of 2f(tw) − 1/(1 − tw) is a weighted sum Σ tᵏ Re(wᵏ)(±1) of
+    independent signs, with variance at least 1/(1 − t^(2N+2)) and fourth moment at most three times
+    the squared variance, so by the Paley–Zygmund inequality it exceeds any bound near t = 1 with
+    probability at least 1/6, and almost surely by Kolmogorov's zero-one law. These directions are
+    dense, and a continuation across the circle at one of them would make the sum converge.
+- *Mathlib.* `AnalyticOnNhd`, `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`,
+  `FormalMultilinearSeries.radius`, `Complex.integral_boundary_rect_eq_zero_of_differentiableOn`
+  and `Polynomial.Chebyshev.T`. Missing: natural boundaries, logarithmic capacity, Szegő's theorem
+  and Pólya–Carlson.
+- *Sources.* [Sze22]; [Die57] (ch. X); [BEL08] (section 3); [Car21]; [Pol16]; [BC17] (its
+  Theorem 1.1 states Szegő's theorem in this form);
+  for random coefficients [Ste30]; [PZ32]; [Kah85].
   One survey cited Carlson's different 1921 paper, *Über ganzwertige Funktionen*; the correct one
   is [Car21].
 
@@ -2079,14 +2127,58 @@ with `open Ruliology.CellularAutomata` and `import Rule30Equivalents`.
   and β. The critic checked on arXiv that the abstract states "if and only if". k-automatic
   sequences are k-substitutive, so the 2-and-3 form of [42] is a special case.
 - *Difficulty.* Hard: it needs Durand's theorem.
-- *Lean.* The uniform case is proved in [UniformMorphic](Rule30Equivalents/UniformMorphic.lean):
-  Cobham's "little" theorem `isAutomatic_iff_isUniformMorphic` (k-automatic ⟺ a coding of a
-  fixed point of a k-uniform morphism; the alphabet is kernel → Bool, the letter at n the column
-  g ↦ g(n) of the kernel), so with Cobham's theorem
-  `problem1_iff_not_uniformMorphic_two_three`: Problem 1 ⟺ c is not both 2- and 3-uniformly
-  morphic, and `problem1_iff_not_uniformMorphic` for any multiplicatively independent a, b ≥ 2. The general form stays a sketch: Mathlib has no Perron numbers, and it needs Durand's
-  theorem (and, for the easy direction, Lind's theorem that every Perron number is the dominant
-  eigenvalue of a primitive substitution).
+- *Lean.* Stated against the library's definitions in
+  [Substitutive](Rule30Equivalents/Substitutive.lean) (the statement below typechecks with
+  `sorry`), with the sufficient direction proved for integer bases.
+
+  ```lean
+  theorem problem1_iff_not_substitutive {α β : ℝ} (hα : IsPerron α) (hβ : IsPerron β)
+      (hαβ : ∀ p q : ℕ, 0 < p → 0 < q → α ^ p ≠ β ^ q) :
+      Rule30Prize.Problem1 ↔
+        ¬ (IsSubstitutive α Rule30Prize.center ∧ IsSubstitutive β Rule30Prize.center)
+  ```
+
+  - The definitions: `IsSubstitutive α f` says f = φ ∘ x for a coding φ and a fixed point x of a
+    substitution σ : B → List B with nonempty images (σ(x 0) σ(x 1) ⋯ = x, `IsFixedPoint`),
+    prolongable on x 0 (abs(σ(x 0)) > 1), with every letter of B occurring in x, and α the dominant
+    eigenvalue of the incidence matrix M b c = abs(σ(b))_c: an eigenvalue at least the modulus of
+    every complex eigenvalue (`IsDominantEigenvalue`). `IsPerron α` says α > 1 is a real algebraic
+    integer exceeding the modulus of each of its other conjugates; the integers k ≥ 2 are Perron
+    numbers (`isPerron_natCast`).
+  - The sufficient direction for integer bases, `problem1_of_not_substitutive` for any a, b ≥ 2 and
+    `problem1_of_not_substitutive_two_three`: an eventually periodic sequence is k-automatic, hence
+    k-uniformly morphic, hence k-substitutive (`isSubstitutive_of_eventuallyPeriodic`), since a
+    k-uniform substitution has incidence row sums k and so dominant eigenvalue k
+    (`isDominantEigenvalue_of_sum_eq`). For other Perron numbers this direction needs Lind's theorem
+    that every Perron number is the dominant eigenvalue of a primitive integer matrix.
+  - The uniform case is proved in [UniformMorphic](Rule30Equivalents/UniformMorphic.lean): Cobham's
+    "little" theorem `isAutomatic_iff_isUniformMorphic` (k-automatic ⟺ a coding of a fixed point of
+    a k-uniform morphism; the alphabet is kernel → Bool, the letter at n the column g ↦ g(n) of the
+    kernel), so with Cobham's theorem `problem1_iff_not_uniformMorphic_two_three`: Problem 1 ⟺ c is
+    not both 2- and 3-uniformly morphic, and `problem1_iff_not_uniformMorphic` for any
+    multiplicatively independent a, b ≥ 2.
+  - The Perron–Frobenius theorem for primitive matrices, which Mathlib lacks, is proved in
+    [PerronFrobenius](Rule30Equivalents/PerronFrobenius.lean) (`tendsto_pow_div`: Aʲ/rʲ → v wᵀ). A
+    primitive incidence matrix has its Perron root as dominant eigenvalue
+    (`Substitutive.isDominantEigenvalue_of_isPrimitive`), and the lengths abs(σʲ(a)), the row sums
+    of Mʲ, grow like c_a rʲ.
+  - Integer bases do not reduce to Cobham's theorem: a substitution whose dominant eigenvalue is an
+    integer k need not generate a k-automatic sequence. Numerically the k-kernel does not stabilize
+    for a → aab, b → bc, c → c (k = 2), nor for the primitive a → ac, b → bbc, c → aabb (k = 3,
+    other eigenvalues ±√2).
+  - Primitive substitutive sequences are linearly recurrent, proved in
+    [LinearRecurrence](Rule30Equivalents/LinearRecurrence.lean)
+    (`isLinearlyRecurrent_of_isPrimitive`, also for codings): every word u occurs in every interval
+    of L·abs(u) positions. Some σᵏ(b) contains every letter, so the blocks σⁿ(b) of each level have
+    comparable lengths, and a word shorter than every block of level n lies in two adjacent blocks,
+    hence in every block of level n + m. With it the Durand–Host–Skau bound
+    (`length_lt_of_occursAt`): if such a sequence is not eventually periodic, two occurrences
+    p < p + d of u have abs(u) < L d, by Morse–Hedlund.
+  - What is missing is Durand's theorem itself. His proof [Dur11] uses the theorem of Durand and
+    Rigo that the words occurring infinitely often in a sequence that is both α- and β-substitutive
+    occur with bounded gaps, his 2002 theorem for "good" substitutions (growing, with a primitive
+    sub-substitution of the same dominant eigenvalue), and a counting argument on concatenations of
+    return words for the others.
 - *Known.* No data exist for non-integer Perron bases; the kernel bounds of [42] cover only the
   integer case.
 - *Sources.* [Dur11]; [Cob69].
@@ -2331,7 +2423,11 @@ countably many, `ae_not_zero_set_countable_trace`), Prize Problem 3 in both read
 computes the column at all: a machine computes at most one sequence, and machines are countably
 many up to relabeling, `countable_setOf_decidesBin`), and x_β ∉ ℚ(β) for every real β > 2
 (`ae_value_not_mem_adjoin_trace`). So all three Prize problems hold for almost every configuration
-(`TypicalConditions.ae_prizeProblems_trace`). The circuit relative of Problem 3 holds too: for all
+(`TypicalConditions.ae_prizeProblems_trace`). The generating function has the unit circle as
+natural boundary, the condition of [41]
+([RandomNaturalBoundary](Rule30Equivalents/RandomNaturalBoundary.lean),
+`ae_circleIsNaturalBoundary_trace`, by the Paley–Zygmund inequality and Kolmogorov's zero-one law).
+The circuit relative of Problem 3 holds too: for all
 large k no circuit with at most 2ᵏ/(8k) binary gates computes t ↦ c(t), t < 2ᵏ, from the binary
 digits of t, since there are at most (16(k + s)²)^s circuits with s gates and each computes the
 random function with probability 2^(−2ᵏ) ([Circuits](Rule30Equivalents/Circuits.lean),
@@ -2569,7 +2665,13 @@ with Turing machines reading n. Notes:
   (verbal: none in time o(n)), with `problem3Verbal_of_problem3`. A machine whose states are the
   2-kernel computes every 2-automatic sequence in |bin n| + 1 = O(log n) steps
   (`decidesBinInTime_kernelTM`), so `not_isAutomatic_of_problem3Verbal`, `problem1_of_problem3Verbal` and
-  `problem1_of_problem3` hold: the chain above, formally.
+  `problem1_of_problem3` hold: the chain above, formally. The kit's own statements, in
+  [Rule30Problem3](../lean/Ruliology/CellularAutomata/Rule30Problem3.lean), use a machine with
+  numbered states and symbols that halts by a transition, and add `Problem3Robust`, no machine in
+  time n^o(1), the version that does not depend on the model. `OfTM.ofTM` runs a machine of
+  OneTapeGap there one step slower (`OfTM.computes_ofTM`), so the kit's statements imply the ones
+  here (`problem3_of_kit`, `problem3Verbal_of_kit`), and `Problem3Robust` implies Problem 1
+  (`problem1_of_problem3Robust`).
 - Its circuit-complexity strengthenings are beyond current lower-bound techniques [LY22], [FGHK16],
   and natural proofs are a barrier [RR97].
 - In the query model the t-step map is provably linear. A decision tree that reads cells of the
@@ -2848,7 +2950,18 @@ with Turing machines reading n. Notes:
     rare at Cramér's rate: for 1/2 ≤ a < 1, (1/n) log P(N(n) ≥ an) → H(a) − log 2, H the binary
     entropy ([LargeDeviations](Rule30Equivalents/LargeDeviations.lean),
     `tendsto_log_measureReal_trace`; Chernoff's bound from above, the mode of the binomial
-    distribution from below). The configurations with an eventually
+    distribution from below). Locally the count is Gaussian, by the theorem of de Moivre and Laplace:
+if (kₙ − n/2)/√n → x, then √n P(N(n) = kₙ) → √(2/π) e^(−2x²)
+([LocalLimit](Rule30Equivalents/LocalLimit.lean), `tendsto_sqrt_mul_measureReal_trace`, from
+Stirling's formula), so the first 2n cells are exactly half black with probability
+(1 + o(1))/√(πn) (`tendsto_sqrt_mul_measureReal_balanced_trace`). The densest windows follow the
+Erdős–Rényi law: for 1/2 < α < 1 the
+    windows of length L(n) = ⌊log n/(log 2 − H(α))⌋ inside the first n cells are at most a fraction
+    α + o(1) black, and some of them reach it ([ErdosRenyi](Rule30Equivalents/ErdosRenyi.lean),
+    `ae_tendsto_maxWindow_trace`; the longest runs are the case α = 1). Its maximum-order complexity
+is 2 log₂ n (1 + o(1)) ([MaxOrderComplexity](Rule30Equivalents/MaxOrderComplexity.lean),
+`ae_tendsto_maxOrderComplexity_trace`, by the birthday paradox). The configurations with an
+    eventually
     periodic trace are dense, meager and null (`dense_isMeagre_null_eventuallyPeriodic_trace`). The
     same flips show that rule 30 is a mixing measure-preserving system
     ([Mixing](Rule30Equivalents/Mixing.lean)): every iterate preserves μ (`measurePreserving_evol`,
@@ -2890,7 +3003,10 @@ with Turing machines reading n. Notes:
     `measurePreserving_cells`): so are the cells along any path that never moves right
     (p(t + 1) ≤ p(t): columns, the left edge of the light cone; `measurePreserving_path`,
     `ae_isNormal_path`) and along every line of velocity other than 1 (`measurePreserving_line`,
-    `ae_isNormal_lines`), while along a right diagonal they are not: the cells (t, a) and
+    `ae_isNormal_lines`). So every almost-sure law of fair coins holds along all these lines at
+    once (`ae_lines_of_ae`): normality, the law of the iterated logarithm with its limit points, the
+    longest runs, the return times, the linear complexity and the Erdős–Rényi law
+    ([Lines](Rule30Equivalents/Lines.lean)). Along a right diagonal they are not: the cells (t, a) and
     (t + 1, a + 1) agree with probability 1/4 (`measure_diag_eq`). Topologically the picture is reversed (critic, own reasoning from standard
     facts):
     - Tr₀ is continuous, surjective and open: by left-permutivity, the image of the cylinder fixing
@@ -2979,9 +3095,12 @@ with Turing machines reading n. Notes:
       directions), automatic and k-regular sequences, Büchi automata and the MSO composition method,
       the context-free pumping lemma, the time and space gap theorems (Hennie–Trakhtenbrot and
       Stearns–Hartmanis–Lewis), meromorphic continuation of finite-valued power series (the disk
-      form of Fatou–Szegő), the Hardy–Littlewood–Karamata and Hardy Tauberian theorems, Borel's
-      normal number theorem for fair coins, and, for rule 30, Hedlund's measure preservation,
-      mixing and ergodicity. Szegő's and Pólya–Carlson's theorems are still missing.
+      form of Fatou–Szegő), Szegő's theorem for 0/1 coefficients (a continuation across any arc
+      of the unit circle makes the sequence eventually periodic), the Perron–Frobenius theorem
+      for primitive matrices, the Hardy–Littlewood–Karamata
+      and Hardy Tauberian theorems, Borel's normal number theorem for fair coins, and, for rule 30,
+      Hedlund's measure preservation, mixing and ergodicity. Pólya–Carlson's theorem is still
+      missing.
 
 ---
 
@@ -3103,11 +3222,20 @@ Algebra, power series and coding theory
 - [Fat06] P. Fatou, Séries trigonométriques et séries de Taylor, Acta Math. 30 (1906) 335–400.
 - [Sze22] G. Szegő, Über Potenzreihen mit endlich vielen verschiedenen Koeffizienten, Sitzungsber.
   Preuss. Akad. Wiss. (1922) 88–91.
+- [Die57] P. Dienes, The Taylor Series, Dover (1957), reprint of the Oxford edition (1931).
+- [BEL08] P. Borwein, T. Erdélyi, F. Littmann, Polynomials with coefficients from a finite set,
+  Trans. Amer. Math. Soc. 360 (2008) 5145–5154.
 - [Car21] F. Carlson, Über Potenzreihen mit ganzzahligen Koeffizienten, Math. Z. 9 (1921) 1–13.
 - [Pol16] G. Pólya, Über Potenzreihen mit ganzzahligen Koeffizienten, Math. Ann. 77 (1916) 497–513.
+- [Ste30] H. Steinhaus, Über die Wahrscheinlichkeit dafür, daß der Konvergenzkreis einer Potenzreihe
+  ihre natürliche Grenze ist, Math. Z. 31 (1930) 408–416.
+- [PZ32] R. E. A. C. Paley, A. Zygmund, On some series of functions (3), Proc. Cambridge Philos.
+  Soc. 28 (1932) 190–205.
+- [Kah85] J.-P. Kahane, Some Random Series of Functions, 2nd ed., Cambridge Univ. Press (1985).
 - [JB89] C. J. A. Jansen, D. E. Boekee, The shortest feedback shift register that can generate a
   given sequence, CRYPTO '89, LNCS 435 (1990) 90–99.
 - [Li24] C. Li, A survey on complexity measures of pseudo-random sequences, arXiv:2405.08479 (2024).
+- [AW85] R. Arratia, M. S. Waterman, An Erdős–Rényi law with shifts, Adv. Math. 55 (1985) 13–23.
 - [Sko34] T. Skolem, Ein Verfahren zur Behandlung gewisser exponentialer Gleichungen und
   diophantischer Gleichungen, Comptes Rendus 8e Congrès des Mathématiciens Scandinaves, Stockholm
   (1934).

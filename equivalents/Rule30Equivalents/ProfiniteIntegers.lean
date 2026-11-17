@@ -1,9 +1,11 @@
-import Rule30Equivalents.ShiftOrbit
-import Mathlib.Data.Nat.Factorial.Basic
-import Mathlib.Data.Nat.Periodic
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Constructions
+module
+
+public import Rule30Equivalents.ShiftOrbit
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Data.Nat.Periodic
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Constructions
 
 /-!
 # The profinite integers
@@ -25,6 +27,8 @@ natural numbers embed by `n ↦ (n mod (k+1)!)ₖ` (`Zhat.ofNat`).
   (`problem1_iff_no_continuous_extension`).
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.ProfiniteIntegers
 
 open Ruliology.CellularAutomata Topology
@@ -44,7 +48,7 @@ theorem mod_eq {x : (k : ℕ) → Fin (k + 1).factorial} (hx : x ∈ Zhat) {j k 
     rw [← ih, ← hx k, Nat.mod_mod_of_dvd _ (Nat.factorial_dvd_factorial (by omega))]
 
 theorem isClosed : IsClosed Zhat := by
-  rw [Zhat, Set.setOf_forall]
+  rw [Zhat, Set.ofPred_forall]
   refine isClosed_iInter fun k => isClosed_eq
     (f := fun x : (k : ℕ) → Fin (k + 1).factorial => (x (k + 1) : ℕ) % (k + 1).factorial)
     (g := fun x => (x k : ℕ)) ?_ ?_

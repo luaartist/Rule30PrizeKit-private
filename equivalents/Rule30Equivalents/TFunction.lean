@@ -1,5 +1,16 @@
-import Rule30Equivalents.IntegerRows
-import Ruliology.CellularAutomata.Rule30FiniteDiagonals
+module
+
+public import Rule30Equivalents.IntegerRows
+public import Ruliology.CellularAutomata.Rule30FiniteDiagonals
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # The integer step of rule 30 is a T-function
@@ -41,6 +52,8 @@ Sources: A. Klimov, A. Shamir, *A new class of invertible mappings*, CHES 2002, 
 (T-functions); V. Anashin, A. Khrennikov, *Applied Algebraic Dynamics*, de Gruyter (2009),
 compatible maps of `ℤ_p`; OEIS A110240 and A269160.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.TFunction
 
@@ -136,14 +149,14 @@ def row (a : Nat) (p : Int) : Bool := if p ≤ 0 then a.testBit (-p).toNat else 
 theorem row_white (a : Nat) : ∀ p, (0 : Int) < p → row a p = false := by
   intro p hp
   unfold row
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- **Row `t` of the evolution of `row a`, read leftwards from position `t`, is `Φ^t(a)`.** -/
 theorem testBit_orbit (a : Nat) : ∀ t j, (orbit a t).testBit j = evol (row a) t ((t : Int) - j)
   | 0, j => by
     show a.testBit j = row a (((0 : Nat) : Int) - (j : Int))
     unfold row
-    rw [if_pos (by omega)]
+    rw [ite_eq_left (by omega)]
     congr 1; omega
   | t + 1, j => by
     have hw := evol_eq_false_of_gt (row_white a)

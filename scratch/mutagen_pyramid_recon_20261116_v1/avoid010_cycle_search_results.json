@@ -1,0 +1,251 @@
+{
+  "schema_version": "sia.rule30.avoid010_cycle.v1",
+  "executed_at_utc": "2026-11-16T21:24:28.402225+00:00",
+  "local_counterexample_and_propagation_search": {
+    "candidate_conjecture_A": "Avoids010From(a, 0) alone forces row-1 bits to vanish -> REFUTED",
+    "const_true_driver": {
+      "driver_prefix_8": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "row1_prefix_16": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "hits_010_at_row1_k0_28": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27
+      ],
+      "avoids_010_on_row1_k0_28": false
+    },
+    "smallest_non_const_periodic_counterexample": {
+      "period": 4,
+      "pattern": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "row1_prefix_16": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "row0_prefix_16": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "hits_010_at_row1": []
+    },
+    "window_extension_combinatorics": {
+      "max_len": 10,
+      "avoiding_010_word_counts": {
+        "3": 7,
+        "4": 12,
+        "5": 21,
+        "6": 37,
+        "7": 65,
+        "8": 114,
+        "9": 200,
+        "10": 351
+      },
+      "forced_step_after_01": [
+        "011"
+      ],
+      "growth_note": "If K=0 -> 1 occurs at row 1 under Avoids010From, next bit is uniquely forced to 1."
+    },
+    "candidate_lemma_B": "FinSupp row-0 tail (k >= W => recon a k 0 = false) implies all rows t have recon a k t = false for k >= W + t -> PROVED",
+    "quadrant_propagation_verified_zero_tail": true
+  },
+  "modal_gemma4_h100_swarm": {
+    "mode": "modal_gemma4_live",
+    "agent_count": 24,
+    "gpu": "H100",
+    "tier": "H100",
+    "remote_elapsed_seconds": 7.274,
+    "client_wall_seconds": 219.299,
+    "estimated_gpu_cost_usd": 0.007981,
+    "responses": [
+      {
+        "agent_index": 1,
+        "role": "Right-shift invariant hunter",
+        "response": "To bridge the gap between the unconstrained row 0 and the reconstruction stability, we propose a **local density decay lemma**. Given the constraint that row 0 lacks the `010` pattern, the propagation of \"active\" cells in `recon` is strictly bounded by the sparsity of the initial state.\n\n**Lemma (Local Sparsity Propagation):**\nLet $S(t, K) = \\sum_{k=0}^{K} \\text{recon}(a, k, t)$ be the Hamming weight of row $t$ up to index $K$. Under the hypothesis $\\forall K, \\neg \\text{Occurs010AtRow}(a, 0, K)$, there exists a constant $C$ such that for all $t \\geq 1$:\n$$\\frac{S(t+1, K)}{K} \\leq C \\cdot \\frac{S(t, K)}{K}$$\nwhere $C$ is determined by the maximum density of non-`010` configurations in row $t$.\n\n"
+      },
+      {
+        "agent_index": 2,
+        "role": "OR-clamp density bounder",
+        "response": "Given the recurrence $R(k+2, t) = R(k+1, t+1) \\oplus (R(k+1, t) \\lor R(k, t))$, and the constraint that row 0 contains no `010` patterns and row $k \\ge W$ is zeroed, the propagation of \"density\" is inhibited by the $\\lor$ term acting as a non-linear dampener.\n\n**Lemma (Density Decay Bound):**\nLet $D(t) = \\sum_{k=0}^{W} \\text{recon}(a, k, t)$. Under the condition $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$, there exists a constant $C < 1$ such that for sufficiently large $t$:\n$$\\mathbb{E}[D(t+1) \\mid D(t)] \\le C \\cdot D(t) + \\epsilon$$\nSpecifically, the $\\text{xor}$ operation against the"
+      },
+      {
+        "agent_index": 3,
+        "role": "Forced 01->1 transition analyst",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing boundary $\\forall k \\ge W, \\text{recon}(a, k, 0) = 0$, the system is forced into a \"quiescent\" regime where local entropy cannot propagate.\n\n**Lemma (Local Stability of Quiescence):**\n$\\exists T, W' \\text{ s.t. } \\forall t \\ge T, \\forall k \\ge W', \\text{recon}(a, k, t) = 0$.\n\n**Formalization Strategy:**\nDefine a Lyapunov-like energy function $E(t) = \\sum_{k=W}^{W+L} \\text{recon}(a, k, t)$. Under the $010$-absence constraint, the transition $\\text{recon}(a, k, t+1)$ is restricted to a subset of the Rule 30 neighborhood that lacks the \"trigger\" pattern. Prove $"
+      },
+      {
+        "agent_index": 4,
+        "role": "Boundary-corrected windowWeight designer",
+        "response": "Given the constraints, the most promising candidate for formalization is a **monotonicity-of-entropy-loss** lemma. Since `recon a k 0 = false` for $k \\ge W$ implies a \"dead zone\" of information propagation, and the absence of `010` patterns in row 0 prevents the activation of the `OR` term in the recurrence, the density of `true` values must decay.\n\n**Lemma (Information Decay):**\nLet $D(t) = \\sum_{k=0}^{M} \\text{recon}(a, k, t)$ be the Hamming weight of row $t$. Under the hypothesis $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$ and $\\forall k, \\neg \\text{Occurs010AtRow}(a, 0, k)$, there exists a constant $C < 1$ such that for $t \\ge 1$:\n$$D(t+1) \\le C \\cdot"
+      },
+      {
+        "agent_index": 5,
+        "role": "BitVec word-level Lyapunov hunter",
+        "response": "Given the constraints, the most promising candidate for a Lyapunov-style decay or stability lemma is the **Local Propagation Sparsity Invariant**. \n\nSince `recon a k 0 = false` for all $k \\ge W$ implies a \"dead\" initial state, and `Occurs010AtRow a 0 K` is forbidden, the evolution is constrained by the lack of seed patterns.\n\n**Lemma (Sparsity Decay):**\nLet $S(t) = \\sum_{k=0}^{M} \\text{recon}(a, k, t)$ be the Hamming weight of row $t$. Under the given constraints:\n$$\\forall t \\ge 1, \\quad S(t+1) \\le \\Phi(S(t), \\text{dist}(010, t))$$\nSpecifically, if $\\text{recon}(a, k, 0) = 0$ for $k \\ge W$, then for $t=1$, the density $\\rho(1) \\le \\rho("
+      },
+      {
+        "agent_index": 6,
+        "role": "Zero-row upward propagation prover",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing reconstruction $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the system is forced into a \"low-entropy\" regime where row 1 cannot generate the necessary local configurations to sustain non-zero reconstruction.\n\n**Lemma (Reconstruction Decay):**\nLet $S_t = \\{k \\mid \\text{recon}(a, k, t) = \\text{true}\\}$. Under the given hypothesis, there exists a threshold $T(N, W)$ such that for all $t \\ge T$, $S_t = \\emptyset$. Specifically, the density $\\rho_t = \\frac{1}{L} \\sum_k \\text{recon}(a, k, t)$ satisfies a monotonic decay $\\rho_{t+1} \\le \\Phi(\\rho_t)$ where $\\Phi$ is a contraction mapping for configurations"
+      },
+      {
+        "agent_index": 7,
+        "role": "Counterexample minimizer",
+        "response": "To bridge the gap between the unconstrained row 0 and the stability of row 1, we propose the **Local Entropy Decay Lemma**. \n\nGiven the constraint $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the influence of row 0 is strictly localized. Define the influence weight $\\omega(k, t)$ as the sensitivity of $\\text{recon}(a, k, t)$ to the bit $a(0, t-k)$.\n\n**Lemma (Influence Decay):**\n$\\forall t \\ge 1, \\forall k \\ge W, \\text{recon}(a, k, t) \\implies \\exists \\delta \\in [0, k] \\text{ s.t. } \\text{Occurs010AtRow}(a, 1, t-\\delta)$.\n\nSpecifically, for $k \\gg W$, the predicate $\\text{recon}(a, k, t)$ is a Boolean function of the window $a(1, t-k"
+      },
+      {
+        "agent_index": 8,
+        "role": "De Bruijn 010-free automaton theorist",
+        "response": "Given the constraint $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$ (the \"vacuum\" condition) and the absence of $010$ patterns in row $0$, the reconstruction process is suppressed by the logical OR term in the recurrence.\n\n**Lemma (Decay of Reconstruction Density):**\nLet $S_t = \\{k \\in \\mathbb{N} \\mid \\text{recon}(a, k, t) = \\text{true}\\}$. If $\\text{Occurs010AtRow}(a, 0, K) = \\text{false}$ for all $K$, then for $t \\ge 1$:\n$$\\text{card}(S_{t+1} \\cap [W, \\infty)) \\le \\text{card}(S_t \\cap [W, \\infty))$$\nSpecifically, if $k \\ge W$ and $\\text{recon}(a, k, t) = \\text{false}$, then $\\text{"
+      },
+      {
+        "agent_index": 9,
+        "role": "Right-shift invariant hunter",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing boundary $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the system is forced into a \"quiescent propagation\" regime.\n\n**Lemma (Decay of Local Complexity):**\nLet $\\sigma_t(k) = \\text{recon}(a, k, t)$. If $\\text{Occurs010AtRow}(a, t, \\cdot) = \\emptyset$, then for all $k \\ge W$, the sequence $\\sigma_{t+1}(k)$ satisfies a bounded-entropy constraint:\n$$\\exists C, \\forall k \\ge W, \\text{popcount}(\\sigma_{t+1}(k \\dots k+C)) \\le \\text{popcount}(\\sigma_t(k \\dots k+C))$$\nSpecifically, the absence of the $010$ pattern prevents"
+      },
+      {
+        "agent_index": 10,
+        "role": "OR-clamp density bounder",
+        "response": "Given the constraints, the most promising candidate for formalization is a **monotonicity-decay lemma** regarding the density of \"active\" cells. Since `recon a k 0 = false` for $k \\ge W$ implies a local vacuum in the initial state, and `Occurs010AtRow` is suppressed at $t=0$, the propagation of `true` values is constrained by the logical OR in the recurrence.\n\n**Lemma (Density Decay Bound):**\nLet $\\rho(t) = \\frac{1}{K} \\sum_{k=0}^{K-1} \\text{recon}(a, k, t)$. For $t \\ge 1$ and $K \\gg W$, if $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, then:\n$$\\rho(t+1) \\le \\rho(t) + \\epsilon(t)$$\nwhere $\\epsilon(t)$ is bounded by the density of the `xor` term's"
+      },
+      {
+        "agent_index": 11,
+        "role": "Forced 01->1 transition analyst",
+        "response": "Given the constraints, the most promising candidate for formalization is a **monotonicity lemma on the propagation of \"active\" cells** (cells where `recon a k t = true`).\n\n**Lemma (Density Decay/Propagation Bound):**\nLet $S_t = \\{k \\mid \\text{recon } a\\ k\\ t = \\text{true}\\}$. Under the hypothesis $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$, there exists a constant $C$ such that for all $t \\ge 1$:\n$$\\text{card}(S_{t+1}) \\le \\text{card}(S_t) + \\text{card}(\\text{Boundary}(S_t))$$\nwhere $\\text{Boundary}(S_t)$ represents the indices $k$ where the Rule 30 transition $0 \\to 1$ is triggered by the $k+1$ shift.\n\nSpecifically, test the invariant: $\\forall t \\ge 1, \\forall"
+      },
+      {
+        "agent_index": 12,
+        "role": "Boundary-corrected windowWeight designer",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing boundary $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the system is forced into a state of \"local extinction\" where the non-linearity of Rule 30 cannot propagate structure.\n\n**Lemma (Local Propagation Decay):**\nLet $S_t = \\{k \\mid \\text{recon}(a, k, t) = \\text{true}\\}$. If $\\text{Occurs010AtRow}(a, 0, t) = \\text{false}$ for all $t < T$, then for $k \\in [W, W+N]$, the density $\\rho(t) = \\frac{1}{k} \\sum_{i=0}^k \\text{recon}(a, i, t)$ satisfies:\n$$\\rho(t+1) \\le \\rho(t) \\cdot"
+      },
+      {
+        "agent_index": 13,
+        "role": "BitVec word-level Lyapunov hunter",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing boundary condition $\\forall k \\ge W, \\text{recon}(a, k, 0) = 0$, the system is forced into a \"quiescent propagation\" regime.\n\n**Lemma (Local Decay of Reconstruction Density):**\nLet $\\rho(t) = \\sum_{k=0}^{W} \\text{recon}(a, k, t)$ be the Hamming weight of the reconstruction window at row $t$. Under the non-occurrence of the $010$ trigger in row $0$, there exists a threshold $T$ such that for all $t > T$:\n$$\\rho(t+1) \\le \\rho(t) + \\text{deg}(\\text{xor-or-cascade})$$\nSpecifically, if $\\text{recon}(a, k, t)$ lacks the $010$ pattern, the non-linear term $\\text{"
+      },
+      {
+        "agent_index": 14,
+        "role": "Zero-row upward propagation prover",
+        "response": "Given the constraints, the most promising candidate for a formal Lean 4 lemma is a **monotonicity-of-influence** bound. Since `recon a k 0 = false` for all $k \\ge W$ implies the \"seed\" row is effectively nullified by the XOR-cascade, we propose the following invariant:\n\n**Lemma (Decay of Reconstruction Density):**\nLet $\\rho(t) = \\sum_{k=0}^{M} \\text{recon}(a, k, t)$ be the Hamming weight of row $t$. Under the condition $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, there exists a constant $C$ such that for $t \\ge 1$:\n$$\\rho(t+1) \\le \\rho(t) + \\text{count}(\\text{Occurs010AtRow}(a, t))$$\nThis suggests that row $t+1$ can only gain \"active\" bits through the specific $010"
+      },
+      {
+        "agent_index": 15,
+        "role": "Counterexample minimizer",
+        "response": "Given the recurrence $R_{k+2} = R_{k+1}^{(t+1)} \\oplus (R_{k+1}^{(t)} \\lor R_k^{(t)})$, the constraint $\\forall k \\ge W, R_k^{(0)} = 0$ implies that for $t \\ge 1$, the state $R^{(t)}$ is driven purely by the propagation of \"active\" bits from $R^{(0)}$.\n\n**Lemma (Decay of Influence):**\nLet $S_t = \\{k \\mid R_k^{(t)} = 1\\}$. If $\\forall k \\ge W, R_k^{(0)} = 0$, then there exists a boundary $B(t)$ such that for all $k > B(t)$, $R_k^{(t)} = 0$. Specifically, if $R^{(0)}$ has finite support $\\text{supp}(R^{(0)}) \\subseteq [0, W]$, then $\\text{supp}(R^{(t)}) \\subseteq [0, W + "
+      },
+      {
+        "agent_index": 16,
+        "role": "De Bruijn 010-free automaton theorist",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing of the reconstruction for large $k$, the system is forced into a \"quiescent\" state where the local density of $1$s cannot sustain the non-linear growth required by the Rule 30 recurrence.\n\n**Lemma (Density Decay Invariant):**\nLet $S_t = \\{k \\mid \\text{recon}(a, k, t) = 1\\}$. If $\\forall K \\ge N, \\text{Occurs010AtRow}(a, 0, K) = \\text{false}$, then there exists a threshold $T(N)$ such that for all $t > T(N)$, the cardinality $|S_t|$ is bounded by a constant $C(N)$, implying:\n$$\\forall t > T(N), \\exists k_0, \\forall k > k_0, \\text{recon}(a, k, t)"
+      },
+      {
+        "agent_index": 17,
+        "role": "Right-shift invariant hunter",
+        "response": "Given the constraints, the most promising direction is a **decaying influence lemma** regarding the propagation of \"010\" patterns. Since `recon a k 0 = false` for large $k$ implies the row is locally \"stable\" or \"quiescent,\" we propose a lemma bounding the density of active cells.\n\n**Lemma (Local Stability Decay):**\nLet $S(t, k)$ be the indicator function $\\text{recon}(a, k, t)$. Under the assumption $\\forall k \\ge W, S(t, k) = 0$, there exists a strictly decreasing function $f(t)$ such that for $t \\ge 1$:\n$$\\sum_{k=0}^{L} S(t+1, k) \\le \\Phi\\left(\\sum_{k=0}^{L} S(t, k)\\right)$$\nwhere $\\Phi$ is a contraction mapping on the density of $1$s. Specifically, if row $t$ lacks the $010$ trigger, the \"effective window"
+      },
+      {
+        "agent_index": 18,
+        "role": "OR-clamp density bounder",
+        "response": "Given the constraints, the most promising candidate for formalization is a **monotonicity-decay lemma** regarding the density of active cells. Since `recon a k 0 = false` for $k \\ge W$ implies a \"dead zone\" in the initial state, and `Occurs010AtRow` is suppressed, the propagation of `true` values is strictly constrained by the logical OR in the recurrence.\n\n**Lemma (Density Decay Bound):**\nLet $S_k = \\{t \\mid \\text{recon } a \\ k \\ t = \\text{true}\\}$. Under the given hypotheses, there exists a constant $C \\in \\mathbb{N}$ such that for all $k \\ge W$:\n$$\\text{card}(S_{k+1} \\cap [0, T]) \\le \\text{card}(S_k \\cap [0, T]) + \\text{card}(\\text{XOR\\_diff}(k))$$\nSpecifically, if $a(0)$ lacks $010$ patterns, the"
+      },
+      {
+        "agent_index": 19,
+        "role": "Forced 01->1 transition analyst",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing boundary $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the system is forced into a \"quiescent propagation\" regime.\n\n**Lemma (Local Density Decay):**\nLet $S(t) = \\sum_{k=0}^{W} \\text{recon}(a, k, t)$ be the Hamming weight of the active window at row $t$. For $t \\ge 1$, if the row $t-1$ contains no $010$ patterns, then:\n$$\\text{recon}(a, k, t) \\le \\text{recon}(a, k, t-1) \\lor \\text{recon}(a, k+1, t-1)$$\nSpecifically, $\\forall t \\ge 1, S(t) \\le 2 \\cdot S(t-1"
+      },
+      {
+        "agent_index": 20,
+        "role": "Boundary-corrected windowWeight designer",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing boundary condition $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the system is forced into a state of \"local extinction\" for the $010$ pattern.\n\n**Lemma (Pattern Decay Invariant):**\nLet $\\mathcal{S}_t = \\{k \\mid \\text{recon}(a, k, t) = \\text{true}\\}$. If $\\forall k \\in \\mathcal{S}_0, k < N$ and $\\forall k \\ge W, k \\notin \\mathcal{S}_0$, then there exists a monotonic decay in the density of $010$ patterns such that:\n$$\\forall t \\ge 1, \\text{Occurs010AtRow}(a, t, K) \\implies K < \\max(\\mathcal{S}_0) + \\Delta(t)$$"
+      },
+      {
+        "agent_index": 21,
+        "role": "BitVec word-level Lyapunov hunter",
+        "response": "Given the recurrence $R_{k+2, t} = R_{k+1, t+1} \\oplus (R_{k+1, t} \\lor R_{k, t})$, the constraint $\\forall k \\ge W, R_{k, 0} = 0$ implies that for $t \\ge 1$, the state $R_{k, t}$ is driven purely by the propagation of non-zero values from the boundary $k < W$.\n\n**Lemma (Decay of Local Influence):**\nLet $S_t = \\{k \\mid R_{k, t} = 1\\}$. If $\\forall k \\ge W, R_{k, 0} = 0$, then there exists a critical index $k^*(t)$ such that for all $k > k^*(t)$, $R_{k, t} = 0$. Specifically, if $R_{k, 1}$ is sparse, the \"active\" support of row $t$ satisfies:\n$$\\text{supp}(R_{k,"
+      },
+      {
+        "agent_index": 22,
+        "role": "Zero-row upward propagation prover",
+        "response": "**Lemma: Row-Decay Monotonicity of Local Density**\n\nLet $\\rho(t, k)$ be the density of $1$s in the window of size $W$ at row $t$, index $k$. Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, define the \"active frontier\" $k^*(t) = \\max \\{k \\mid \\text{recon}(a, k, t) = \\text{true}\\}$.\n\n**Claim:** For $t \\ge 1$, the propagation of $1$s is bounded by a strictly decreasing potential function $\\Phi(t) = \\sum_{k=0}^{k^*(t)} 2^{-k}$. Specifically, if $\\text{recon}(a, k, 0)$ is sparse, then $\\exists T$ such that $\\forall t > T$, the"
+      },
+      {
+        "agent_index": 23,
+        "role": "Counterexample minimizer",
+        "response": "Given the constraints, the most promising direction for a formal Lean 4 proof is a **monotonicity-of-influence** lemma. Since `recon a k 0 = false` for $k \\ge W$ implies a \"dead zone\" of influence, we propose the following invariant:\n\n**Lemma (Decaying Influence Boundary):**\nLet $a$ satisfy $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$. There exists a threshold $k^*(N, W)$ such that for all $k > k^*$, the state $\\text{recon}(a, k, t)$ is functionally independent of the configuration of row $0$ at indices $j > N$. \n\nSpecifically, define the **influence radius** $\\rho(k, t) = \\max \\{ j \\mid \\frac{\\partial \\text{recon}(a, k, t)}{\\partial a(0, j)} = 1 \\}$. \n**Claim:** $\\forall k \\ge W, \\rho("
+      },
+      {
+        "agent_index": 24,
+        "role": "De Bruijn 010-free automaton theorist",
+        "response": "Given the constraints $\\forall K \\ge N, \\neg \\text{Occurs010AtRow}(a, 0, K)$ and the vanishing reconstruction $\\forall k \\ge W, \\text{recon}(a, k, 0) = \\text{false}$, the system is forced into a \"low-entropy\" regime where the local rule $x_{t+1, i} = x_{t, i-1} \\oplus (x_{t, i} \\lor x_{t, i+1})$ cannot sustain the $010$ pattern required for non-trivial reconstruction.\n\n**Lemma (Reconstruction Decay):**\nLet $S_t = \\{k \\mid \\text{recon}(a, k, t) = \\text{true}\\}$. If $\\forall k \\ge W, k \\notin S_0$, then there exists a $T > 0$ such that for all $t \\ge T$, $S_t = \\emptyset$.\n\n**Invariant:**\n$\\forall t, \\text{"
+      }
+    ]
+  },
+  "report_sha256": "7a8681dc5e664bd17da42e4123e47835bd2945952150ea83583429c29f2552c2"
+}

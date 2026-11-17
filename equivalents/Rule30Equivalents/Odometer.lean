@@ -1,8 +1,10 @@
-import Rule30Equivalents.TFunctionCycles
-import Ruliology.CellularAutomata.Rule30RightPeriods
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.NumberTheory.Padics.ProperSpace
+module
+
+public import Rule30Equivalents.TFunctionCycles
+public import Ruliology.CellularAutomata.Rule30RightPeriods
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.NumberTheory.Padics.ProperSpace
 
 /-!
 # The right edge of rule 30 is a 2-adic odometer
@@ -32,6 +34,8 @@ expansion of `Φ^t(a)` (`TFunction.testBit_orbit`).
 The finite levels are in `TFunctionCycles` (`seed_rows_return_iff`, `per_unbounded`). None of this
 reaches the center column, which reads the moving coordinate `row t t`.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.Odometer
 
@@ -273,7 +277,7 @@ theorem bits_orbit_one (t : ℕ) : bits (TFunction.orbit 1 t) = row t := by
     funext p
     simp only [TFunction.row, Rule30Realization.seed]
     by_cases hp : p ≤ 0
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       by_cases hp0 : p = 0
       · subst hp0
         rfl
@@ -281,7 +285,7 @@ theorem bits_orbit_one (t : ℕ) : bits (TFunction.orbit 1 t) = row t := by
         obtain ⟨n, hn⟩ : ∃ n, (-p).toNat = n + 1 := ⟨(-p).toNat - 1, by omega⟩
         rw [hn, Nat.testBit_succ]
         simp
-    · rw [if_neg hp, decide_eq_false (by omega)]
+    · rw [ite_eq_right hp, decide_eq_false (by omega)]
   funext j
   simp only [bits, row, TFunction.testBit_orbit, hseed, Rule30Realization.evol_seed,
     Rule30Diagonals.R]

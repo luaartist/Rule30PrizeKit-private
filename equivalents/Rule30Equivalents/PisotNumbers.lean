@@ -1,8 +1,19 @@
-import Rule30Equivalents.BinaryIrrational
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+module
+
+public import Rule30Equivalents.BinaryIrrational
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.RingTheory.DedekindDomain.IntegralClosure
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Problem 1 in every Pisot base `β > 2`
@@ -34,6 +45,8 @@ Sources: K. Schmidt, *On periodic expansions of Pisot numbers and Salem numbers*
 Math. Soc. 12 (1980) 269–278; A. Bertrand, *Développements en base de Pisot et répartition
 modulo 1*, C. R. Acad. Sci. Paris 285 (1977) 419–421.
 -/
+
+@[expose] public section
 
 namespace Rule30Equivalents.PisotNumbers
 
@@ -92,8 +105,8 @@ theorem eventuallyPeriodic_of_mem_adjoin (hP : IsPisot β) (hβ : 2 < β) {b : �
     (h : value β b ∈ IntermediateField.adjoin ℚ ({β} : Set ℝ)) : EventuallyPeriodic b := by
   classical
   set K := IntermediateField.adjoin ℚ ({β} : Set ℝ)
-  haveI : FiniteDimensional ℚ K := IntermediateField.adjoin.finiteDimensional hP.1.tower_top
-  haveI : NumberField K := ⟨⟩
+  have : FiniteDimensional ℚ K := IntermediateField.adjoin.finiteDimensional hP.1.tower_top
+  have : NumberField K := ⟨⟩
   set βK : K := IntermediateField.AdjoinSimple.gen ℚ β
   set xK : K := ⟨value β b, h⟩
   have hval : ∀ y : K, (K.val : K →+* ℝ) y = y := fun _ => rfl
@@ -170,7 +183,7 @@ theorem eventuallyPeriodic_of_mem_adjoin (hP : IsPisot β) (hβ : 2 < β) {b : �
         abs_of_nonneg (value_nonneg (one_lt hβ) _)]
       have := value_lt_one hβ (tail b t)
       linarith [hterm φ]
-    · rw [if_pos hb] at hsum
+    · rw [ite_eq_left hb] at hsum
       -- `φ(x_t) = γᵗ φ(x_β) - lead γ`
       have e : φ (xt t) = φ βK ^ t * φ xK - lead (φ βK) b t := by
         simp only [xt, map_sub, map_mul, map_pow, map_lead]

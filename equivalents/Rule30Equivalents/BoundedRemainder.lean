@@ -1,6 +1,17 @@
-import Rule30Equivalents.Genericity
-import Rule30Equivalents.BlackTimes
-import Rule30Equivalents.RandomConfigurations
+module
+
+public import Rule30Equivalents.Genericity
+public import Rule30Equivalents.BlackTimes
+public import Rule30Equivalents.RandomConfigurations
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Bound
 
 /-!
 # Bounded remainder
@@ -34,6 +45,8 @@ sequence. An eventually periodic sequence has a *bounded remainder*: `N(n) = α 
   are countably many up to relabeling the states.
 -/
 
+@[expose] public section
+
 namespace Rule30Equivalents.BoundedRemainder
 
 open Filter Topology Ruliology.CellularAutomata Genericity
@@ -51,13 +64,13 @@ theorem ones_of_forall_true {g : ℕ → Bool} : ∀ {m : ℕ}, (∀ j < m, g j 
   | 0, _ => by simp [ones]
   | m + 1, h => by
     rw [ones, Nat.count_succ, ← ones, ones_of_forall_true fun j hj => h j (by omega),
-      if_pos (h m (by omega))]
+      ite_eq_left (h m (by omega))]
 
 theorem ones_of_forall_false {g : ℕ → Bool} : ∀ {m : ℕ}, (∀ j < m, g j = false) → ones g m = 0
   | 0, _ => by simp [ones]
   | m + 1, h => by
     rw [ones, Nat.count_succ, ← ones, ones_of_forall_false fun j hj => h j (by omega),
-      if_neg (by simp [h m (by omega)])]
+      ite_eq_right (by simp [h m (by omega)])]
 
 /-- Along a sequence that is periodic from the start, `q` full periods contribute `q` times the
 black cells of one period. -/
@@ -329,7 +342,7 @@ theorem measurable_errors {σ : Type} (s₀ : σ) (δ : σ → Bool → σ) (g :
     show xor (g (WordsAutomata.readState (trace x) s₀ δ n)) (trace x n) =
       xor (g (WordsAutomata.readState (fun i => if h : i < n + 1 then trace x i else false) s₀ δ n))
         (if h : n < n + 1 then trace x n else false)
-    rw [dif_pos (Nat.lt_succ_self n),
+    rw [dite_eq_left (Nat.lt_succ_self n),
       readState_congr (b' := fun i => if h : i < n + 1 then trace x i else false)
         fun i hi => by simp [show i < n + 1 by omega]]
   rw [h]
