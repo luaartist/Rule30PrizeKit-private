@@ -1,0 +1,312 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "module": "Rule30SurvivorCampaign.UTrapForbiddenWords",
+      "exit_code": 0,
+      "verdict": "pass",
+      "replay_ok": true,
+      "headlines": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Rule30UTrapForbiddenWords.u_empty_no_33",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Rule30UTrapForbiddenWords.u_empty_no_3553",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Rule30UTrapForbiddenWords.gate31_excluded_from_u_empty",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        }
+      ],
+      "reasons": [],
+      "declared_count": 93,
+      "new_axioms": [],
+      "stderr": ""
+    },
+    {
+      "module": "Rule30SurvivorCampaign.Sink1570RenormBridge",
+      "exit_code": 0,
+      "verdict": "pass",
+      "replay_ok": true,
+      "headlines": [
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unboundedRow1Black_sinkGate",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unboundedRow1Black_transform_sinkGate",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        }
+      ],
+      "reasons": [],
+      "declared_count": 119,
+      "new_axioms": [],
+      "stderr": ""
+    },
+    {
+      "module": "Rule30SurvivorCampaign.SidewaysIslands",
+      "exit_code": 0,
+      "verdict": "pass",
+      "replay_ok": true,
+      "headlines": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Rule30SidewaysIslands.w4_exact_universal",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.Rule30SidewaysIslands.syzygy_q_adj_vanishes_of_no33",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        }
+      ],
+      "reasons": [],
+      "declared_count": 10,
+      "new_axioms": [],
+      "stderr": ""
+    },
+    {
+      "module": "Rule30SurvivorCampaign.SoficTransfer",
+      "exit_code": 0,
+      "verdict": "pass",
+      "replay_ok": true,
+      "headlines": [
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.SoficTransfer.f1000_all_shifts_avoid_010_from_9",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Ruliology.CellularAutomata.SoficTransfer.theta_shifts_collapse_Z_odd",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        }
+      ],
+      "reasons": [],
+      "declared_count": 86,
+      "new_axioms": [],
+      "stderr": ""
+    },
+    {
+      "module": "Rule30SurvivorCampaign.Avoid010Obstruction",
+      "exit_code": 0,
+      "verdict": "pass",
+      "replay_ok": true,
+      "headlines": [
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "MutagenPyramidRecon.cq01Empty_of_frontierBreak",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        }
+      ],
+      "reasons": [],
+      "declared_count": 38,
+      "new_axioms": [],
+      "stderr": ""
+    },
+    {
+      "module": "Rule30SurvivorCampaign",
+      "exit_code": 0,
+      "verdict": "pass",
+      "replay_ok": true,
+      "headlines": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.u_empty_no_33",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.u_empty_no_3553",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.gate31_excluded_from_u_empty",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.CQ01Empty_of_unboundedRow1Black_sinkGate",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.CQ01Empty_of_unboundedRow1Black_transform_sinkGate",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.w4_exact_universal",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.f1000_all_shifts_avoid_010_from_9",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.theta_shifts_collapse_Z_odd",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "found": true,
+          "kind": "theorem",
+          "name": "Rule30SurvivorCampaign.cq01Empty_of_frontierBreak",
+          "ok": true,
+          "problems": [],
+          "typeMatches": true
+        }
+      ],
+      "reasons": [],
+      "declared_count": 9,
+      "new_axioms": [],
+      "stderr": ""
+    }
+  ]
+}

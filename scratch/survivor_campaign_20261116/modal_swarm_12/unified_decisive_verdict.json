@@ -1,0 +1,667 @@
+{
+  "generated_at_utc": "2026-11-17T02:09:50Z",
+  "worker1_row1_white_scaling": {
+    "worker": "test_row1_white_horizon_scaling",
+    "m0_311": 38682,
+    "par0_masks": 760,
+    "D0_list": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64
+    ],
+    "results": {
+      "Generic_35": {
+        "row1_white": [
+          {
+            "D0": 0,
+            "status": "UNSAT",
+            "max_sat_N": 5,
+            "first_unsat_N": 6,
+            "unsat_K": 10
+          },
+          {
+            "D0": 8,
+            "status": "UNSAT",
+            "max_sat_N": 7,
+            "first_unsat_N": 8,
+            "unsat_K": 14
+          },
+          {
+            "D0": 16,
+            "status": "UNSAT",
+            "max_sat_N": 11,
+            "first_unsat_N": 12,
+            "unsat_K": 22
+          },
+          {
+            "D0": 24,
+            "status": "UNSAT",
+            "max_sat_N": 18,
+            "first_unsat_N": 19,
+            "unsat_K": 36
+          },
+          {
+            "D0": 32,
+            "status": "UNSAT",
+            "max_sat_N": 19,
+            "first_unsat_N": 20,
+            "unsat_K": 38
+          },
+          {
+            "D0": 40,
+            "status": "UNSAT",
+            "max_sat_N": 23,
+            "first_unsat_N": 24,
+            "unsat_K": 46
+          },
+          {
+            "D0": 48,
+            "status": "UNSAT",
+            "max_sat_N": 27,
+            "first_unsat_N": 28,
+            "unsat_K": 54
+          },
+          {
+            "D0": 56,
+            "status": "UNSAT",
+            "max_sat_N": 34,
+            "first_unsat_N": 35,
+            "unsat_K": 68
+          },
+          {
+            "D0": 64,
+            "status": "UNSAT",
+            "max_sat_N": 36,
+            "first_unsat_N": 37,
+            "unsat_K": 72
+          }
+        ],
+        "row0_white": [
+          {
+            "D0": 0,
+            "status": "UNSAT",
+            "max_sat_N": 5,
+            "first_unsat_N": 6,
+            "unsat_K": 10
+          },
+          {
+            "D0": 8,
+            "status": "UNSAT",
+            "max_sat_N": 7,
+            "first_unsat_N": 8,
+            "unsat_K": 14
+          },
+          {
+            "D0": 16,
+            "status": "UNSAT",
+            "max_sat_N": 11,
+            "first_unsat_N": 12,
+            "unsat_K": 22
+          },
+          {
+            "D0": 24,
+            "status": "UNSAT",
+            "max_sat_N": 17,
+            "first_unsat_N": 18,
+            "unsat_K": 34
+          },
+          {
+            "D0": 32,
+            "status": "UNSAT",
+            "max_sat_N": 19,
+            "first_unsat_N": 20,
+            "unsat_K": 38
+          },
+          {
+            "D0": 40,
+            "status": "UNSAT",
+            "max_sat_N": 24,
+            "first_unsat_N": 25,
+            "unsat_K": 48
+          },
+          {
+            "D0": 48,
+            "status": "UNSAT",
+            "max_sat_N": 27,
+            "first_unsat_N": 28,
+            "unsat_K": 54
+          },
+          {
+            "D0": 56,
+            "status": "UNSAT",
+            "max_sat_N": 33,
+            "first_unsat_N": 34,
+            "unsat_K": 66
+          },
+          {
+            "D0": 64,
+            "status": "UNSAT",
+            "max_sat_N": 38,
+            "first_unsat_N": 39,
+            "unsat_K": 76
+          }
+        ]
+      },
+      "L_sink": {
+        "row1_white": [
+          {
+            "D0": 0,
+            "status": "UNSAT",
+            "max_sat_N": 5,
+            "first_unsat_N": 6,
+            "unsat_K": 10
+          },
+          {
+            "D0": 8,
+            "status": "UNSAT",
+            "max_sat_N": 7,
+            "first_unsat_N": 8,
+            "unsat_K": 14
+          },
+          {
+            "D0": 16,
+            "status": "UNSAT",
+            "max_sat_N": 11,
+            "first_unsat_N": 12,
+            "unsat_K": 22
+          },
+          {
+            "D0": 24,
+            "status": "UNSAT",
+            "max_sat_N": 15,
+            "first_unsat_N": 16,
+            "unsat_K": 30
+          },
+          {
+            "D0": 32,
+            "status": "UNSAT",
+            "max_sat_N": 19,
+            "first_unsat_N": 20,
+            "unsat_K": 38
+          },
+          {
+            "D0": 40,
+            "status": "UNSAT",
+            "max_sat_N": 23,
+            "first_unsat_N": 24,
+            "unsat_K": 46
+          },
+          {
+            "D0": 48,
+            "status": "UNSAT",
+            "max_sat_N": 27,
+            "first_unsat_N": 28,
+            "unsat_K": 54
+          },
+          {
+            "D0": 56,
+            "status": "UNSAT",
+            "max_sat_N": 31,
+            "first_unsat_N": 32,
+            "unsat_K": 62
+          },
+          {
+            "D0": 64,
+            "status": "UNSAT",
+            "max_sat_N": 35,
+            "first_unsat_N": 36,
+            "unsat_K": 70
+          }
+        ],
+        "row0_white": [
+          {
+            "D0": 0,
+            "status": "UNSAT",
+            "max_sat_N": 5,
+            "first_unsat_N": 6,
+            "unsat_K": 10
+          },
+          {
+            "D0": 8,
+            "status": "UNSAT",
+            "max_sat_N": 7,
+            "first_unsat_N": 8,
+            "unsat_K": 14
+          },
+          {
+            "D0": 16,
+            "status": "UNSAT",
+            "max_sat_N": 11,
+            "first_unsat_N": 12,
+            "unsat_K": 22
+          },
+          {
+            "D0": 24,
+            "status": "UNSAT",
+            "max_sat_N": 15,
+            "first_unsat_N": 16,
+            "unsat_K": 30
+          },
+          {
+            "D0": 32,
+            "status": "UNSAT",
+            "max_sat_N": 19,
+            "first_unsat_N": 20,
+            "unsat_K": 38
+          },
+          {
+            "D0": 40,
+            "status": "UNSAT",
+            "max_sat_N": 23,
+            "first_unsat_N": 24,
+            "unsat_K": 46
+          },
+          {
+            "D0": 48,
+            "status": "UNSAT",
+            "max_sat_N": 27,
+            "first_unsat_N": 28,
+            "unsat_K": 54
+          },
+          {
+            "D0": 56,
+            "status": "UNSAT",
+            "max_sat_N": 31,
+            "first_unsat_N": 32,
+            "unsat_K": 62
+          },
+          {
+            "D0": 64,
+            "status": "UNSAT",
+            "max_sat_N": 35,
+            "first_unsat_N": 36,
+            "unsat_K": 70
+          }
+        ]
+      },
+      "Exact_Sink1570": {
+        "row1_white": [
+          {
+            "D0": 0,
+            "status": "UNSAT",
+            "max_sat_N": 5,
+            "first_unsat_N": 6,
+            "unsat_K": 10
+          },
+          {
+            "D0": 8,
+            "status": "UNSAT",
+            "max_sat_N": 7,
+            "first_unsat_N": 8,
+            "unsat_K": 14
+          },
+          {
+            "D0": 16,
+            "status": "UNSAT",
+            "max_sat_N": 11,
+            "first_unsat_N": 12,
+            "unsat_K": 22
+          },
+          {
+            "D0": 24,
+            "status": "UNSAT",
+            "max_sat_N": 15,
+            "first_unsat_N": 16,
+            "unsat_K": 30
+          },
+          {
+            "D0": 32,
+            "status": "UNSAT",
+            "max_sat_N": 19,
+            "first_unsat_N": 20,
+            "unsat_K": 38
+          },
+          {
+            "D0": 40,
+            "status": "UNSAT",
+            "max_sat_N": 23,
+            "first_unsat_N": 24,
+            "unsat_K": 46
+          },
+          {
+            "D0": 48,
+            "status": "UNSAT",
+            "max_sat_N": 27,
+            "first_unsat_N": 28,
+            "unsat_K": 54
+          },
+          {
+            "D0": 56,
+            "status": "UNSAT",
+            "max_sat_N": 31,
+            "first_unsat_N": 32,
+            "unsat_K": 62
+          },
+          {
+            "D0": 64,
+            "status": "UNSAT",
+            "max_sat_N": 35,
+            "first_unsat_N": 36,
+            "unsat_K": 70
+          }
+        ],
+        "row0_white": [
+          {
+            "D0": 0,
+            "status": "UNSAT",
+            "max_sat_N": 5,
+            "first_unsat_N": 6,
+            "unsat_K": 10
+          },
+          {
+            "D0": 8,
+            "status": "UNSAT",
+            "max_sat_N": 7,
+            "first_unsat_N": 8,
+            "unsat_K": 14
+          },
+          {
+            "D0": 16,
+            "status": "UNSAT",
+            "max_sat_N": 11,
+            "first_unsat_N": 12,
+            "unsat_K": 22
+          },
+          {
+            "D0": 24,
+            "status": "UNSAT",
+            "max_sat_N": 15,
+            "first_unsat_N": 16,
+            "unsat_K": 30
+          },
+          {
+            "D0": 32,
+            "status": "UNSAT",
+            "max_sat_N": 19,
+            "first_unsat_N": 20,
+            "unsat_K": 38
+          },
+          {
+            "D0": 40,
+            "status": "UNSAT",
+            "max_sat_N": 23,
+            "first_unsat_N": 24,
+            "unsat_K": 46
+          },
+          {
+            "D0": 48,
+            "status": "UNSAT",
+            "max_sat_N": 27,
+            "first_unsat_N": 28,
+            "unsat_K": 54
+          },
+          {
+            "D0": 56,
+            "status": "UNSAT",
+            "max_sat_N": 31,
+            "first_unsat_N": 32,
+            "unsat_K": 62
+          },
+          {
+            "D0": 64,
+            "status": "UNSAT",
+            "max_sat_N": 35,
+            "first_unsat_N": 36,
+            "unsat_K": 70
+          }
+        ]
+      }
+    },
+    "verdict": "LINEAR_GROWTH_WALL_B1_CONFIRMED",
+    "exact_sink1570_row1_unsat_N_seq": [
+      6,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36
+    ],
+    "elapsed_sec": 21.15
+  },
+  "worker2_zodd_attractors": {
+    "worker": "test_zodd_nonzero_attractors_vs_lsink",
+    "elapsed_sec": 10.36,
+    "attractor_results_under_Exact_Sink1570": {
+      "Attractor1_0inf": [
+        {
+          "D0": 0,
+          "first_unsat_S": 1,
+          "max_sat_S": 0
+        },
+        {
+          "D0": 8,
+          "first_unsat_S": 5,
+          "max_sat_S": 4
+        },
+        {
+          "D0": 16,
+          "first_unsat_S": 11,
+          "max_sat_S": 10
+        },
+        {
+          "D0": 24,
+          "first_unsat_S": 15,
+          "max_sat_S": 14
+        },
+        {
+          "D0": 32,
+          "first_unsat_S": 19,
+          "max_sat_S": 18
+        }
+      ],
+      "Attractor2_00111": [
+        {
+          "D0": 0,
+          "first_unsat_S": 3,
+          "max_sat_S": 2
+        },
+        {
+          "D0": 8,
+          "first_unsat_S": 7,
+          "max_sat_S": 6
+        },
+        {
+          "D0": 16,
+          "first_unsat_S": 11,
+          "max_sat_S": 10
+        },
+        {
+          "D0": 24,
+          "first_unsat_S": 17,
+          "max_sat_S": 16
+        },
+        {
+          "D0": 32,
+          "first_unsat_S": 20,
+          "max_sat_S": 19
+        }
+      ],
+      "Attractor3_0001": [
+        {
+          "D0": 0,
+          "first_unsat_S": 1,
+          "max_sat_S": 0
+        },
+        {
+          "D0": 8,
+          "first_unsat_S": 6,
+          "max_sat_S": 5
+        },
+        {
+          "D0": 16,
+          "first_unsat_S": 11,
+          "max_sat_S": 10
+        },
+        {
+          "D0": 24,
+          "first_unsat_S": 16,
+          "max_sat_S": 15
+        },
+        {
+          "D0": 32,
+          "first_unsat_S": 19,
+          "max_sat_S": 18
+        }
+      ],
+      "Attractor4_Ether_0000001": [
+        {
+          "D0": 0,
+          "first_unsat_S": 1,
+          "max_sat_S": 0
+        },
+        {
+          "D0": 8,
+          "first_unsat_S": 6,
+          "max_sat_S": 5
+        },
+        {
+          "D0": 16,
+          "first_unsat_S": 12,
+          "max_sat_S": 11
+        },
+        {
+          "D0": 24,
+          "first_unsat_S": 17,
+          "max_sat_S": 16
+        },
+        {
+          "D0": 32,
+          "first_unsat_S": 20,
+          "max_sat_S": 19
+        }
+      ]
+    }
+  },
+  "worker3_transform_and_entropy": {
+    "worker": "test_product_transducer_entropy_and_escape",
+    "elapsed_sec": 1.95,
+    "lsink_20state_spectral_radius_per_s_step": 1.096164,
+    "lsink_y_truncated_window_audit": [
+      {
+        "W_trunc": 6,
+        "no010_lsink_counts": {
+          "5": 3,
+          "7": 4,
+          "9": 4
+        }
+      },
+      {
+        "W_trunc": 8,
+        "no010_lsink_counts": {
+          "6": 2,
+          "8": 2,
+          "10": 2
+        }
+      },
+      {
+        "W_trunc": 10,
+        "no010_lsink_counts": {
+          "7": 2,
+          "9": 2,
+          "11": 2
+        }
+      },
+      {
+        "W_trunc": 12,
+        "no010_lsink_counts": {
+          "8": 2,
+          "10": 2,
+          "12": 2
+        }
+      },
+      {
+        "W_trunc": 14,
+        "no010_lsink_counts": {
+          "9": 2,
+          "11": 2,
+          "13": 3
+        }
+      }
+    ],
+    "transform_sinkGate_row1_white": [
+      {
+        "D0": 0,
+        "status": "UNSAT",
+        "first_unsat_N": 6,
+        "last_sat_N": 5
+      },
+      {
+        "D0": 8,
+        "status": "UNSAT",
+        "first_unsat_N": 8,
+        "last_sat_N": 7
+      },
+      {
+        "D0": 16,
+        "status": "UNSAT",
+        "first_unsat_N": 12,
+        "last_sat_N": 11
+      },
+      {
+        "D0": 24,
+        "status": "UNSAT",
+        "first_unsat_N": 16,
+        "last_sat_N": 15
+      },
+      {
+        "D0": 32,
+        "status": "UNSAT",
+        "first_unsat_N": 20,
+        "last_sat_N": 19
+      },
+      {
+        "D0": 40,
+        "status": "UNSAT",
+        "first_unsat_N": 24,
+        "last_sat_N": 23
+      }
+    ],
+    "transform_sinkGate_no_010_r1": [
+      {
+        "D0": 0,
+        "status": "UNSAT",
+        "first_unsat_N": 10,
+        "last_sat_N": 8
+      },
+      {
+        "D0": 8,
+        "status": "UNSAT",
+        "first_unsat_N": 15,
+        "last_sat_N": 14
+      },
+      {
+        "D0": 16,
+        "status": "UNSAT",
+        "first_unsat_N": 31,
+        "last_sat_N": 30
+      },
+      {
+        "D0": 24,
+        "status": "UNSAT",
+        "first_unsat_N": 31,
+        "last_sat_N": 30
+      },
+      {
+        "D0": 32,
+        "status": "UNSAT",
+        "first_unsat_N": 40,
+        "last_sat_N": 38
+      },
+      {
+        "D0": 40,
+        "status": "UNSAT",
+        "first_unsat_N": 40,
+        "last_sat_N": 38
+      }
+    ]
+  }
+}

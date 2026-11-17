@@ -94,6 +94,10 @@ name = "Rule30DiagonalComposition"
 [[lean_lib]]
 name = "Rule30SingleColumnAudit"
 
+# Unified Survivor Campaign Library (Trap-1570, RenormBridge, SidewaysIslands, SoficTransfer, Avoid010Obstruction).
+[[lean_lib]]
+name = "Rule30SurvivorCampaign"
+
 # The official targets with `sorry`, for maintainers running Lean's comparator. Never import it.
 [[lean_lib]]
 name = "Rule30Challenge"
