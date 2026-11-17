@@ -1,0 +1,22 @@
+u_no_adjacent_black : ∀ (R : Nat → Bool) (s : Nat), u R s = true → u R (s + 1) = false
+u_empty_black_next_white : ∀ (s : Nat), 146 ≤ s → u empty s = true → u empty (s + 1) = false
+recon_4_odd_false : ∀ (s : Nat), recon (fun t => zrow (Psi empty) t 1) 4 (2 * s + 1) = false
+u_empty_146 : u empty 146 = true
+u_empty_gaps_step : ∀ (s : Nat),
+  146 ≤ s →
+    u empty s = true →
+      u empty (s + 1) = false ∧ u empty (s + 2) = false ∧ u empty (s + 3) = true ∨
+        u empty (s + 1) = false ∧
+          u empty (s + 2) = false ∧ u empty (s + 3) = false ∧ u empty (s + 4) = false ∧ u empty (s + 5) = true
+u_empty_gaps : u empty 146 = true ∧
+  (∀ (i : Nat), 146 ≤ i → u empty i = true → ∃ j, i < j ∧ u empty j = true) ∧
+    ∀ (i j : Nat),
+      146 ≤ i →
+        i < j →
+          u empty i = true → u empty j = true → (∀ (k : Nat), i < k → k < j → u empty k = false) → j - i = 3 ∨ j - i = 5
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_no_adjacent_black' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_black_next_white' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.recon_4_odd_false' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_146' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_gaps_step' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_gaps' depends on axioms: [propext, Quot.sound]

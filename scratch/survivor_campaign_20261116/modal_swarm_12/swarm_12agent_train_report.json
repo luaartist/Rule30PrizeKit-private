@@ -1,0 +1,346 @@
+{
+  "generated_at_utc": "2026-11-17T00:52:18.109894+00:00",
+  "elapsed_seconds": 462.09,
+  "gemma4_app": "gemma4-swarm-survivor-12",
+  "round1_gpu_usage": {
+    "elapsed_s": 19.318,
+    "cost_usd": 0.021196,
+    "usage": {
+      "batch_size": 12,
+      "prompt_tokens": 24305,
+      "completion_tokens": 13891,
+      "total_tokens": 38196
+    }
+  },
+  "lean_verdicts": {
+    "agent_01": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.0,
+      "forbidden_tokens_found": [
+        "sorry"
+      ],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {},
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_01_sideways_anf_telescoping_theorist.lean"
+    },
+    "agent_02": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.0,
+      "forbidden_tokens_found": [],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {},
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_02_sft_forbidden_word_grammarian.lean"
+    },
+    "agent_03": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.01,
+      "forbidden_tokens_found": [
+        "sorry"
+      ],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {},
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_03_diophantine_island_syzygy_prover.lean"
+    },
+    "agent_04": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.01,
+      "forbidden_tokens_found": [
+        "sorry"
+      ],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {},
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_04_problem2_balance_and_conservation_prover.lean"
+    },
+    "agent_05": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.0,
+      "forbidden_tokens_found": [
+        "sorry"
+      ],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {
+        "FrontierAgent05.rule_logic_check": []
+      },
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_05_coupled_germs_corridor_prover.lean"
+    },
+    "agent_06": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.0,
+      "forbidden_tokens_found": [],
+      "disallowed_axioms": {
+        "mortality_claim": [
+          "sorryAx"
+        ]
+      },
+      "declarations_axiom_audit": {
+        "mortality_claim": [
+          "propext",
+          "sorryAx",
+          "Quot.sound"
+        ]
+      },
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_06_survival_bridge_mortality_prover.lean"
+    },
+    "agent_07": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.0,
+      "forbidden_tokens_found": [],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {},
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_07_divided_difference_gauge_prover.lean"
+    },
+    "agent_08": {
+      "referee_passed": false,
+      "exit_code": 1,
+      "elapsed_seconds": 5.0,
+      "forbidden_tokens_found": [],
+      "disallowed_axioms": {},
+      "declarations_axiom_audit": {},
+      "local_path": "C:/Users/walla/source/repos/Rule30PrizeKit-private/scratch/survivor_campaign_20261116/modal_swarm_12/agent_08_reset_free_and_bad5_bridge_prover.lean"
+    }
+  },
+  "dsl_candidates_submitted": [
+    {
+      "name": "rule30_cofinality_trap_v1",
+      "stream": "rule30_driven_u",
+      "notes": "Avoids B1-B5 walls by utilizing cofinality-based trap exclusion and avoiding SpacingRenormalization iterations. Uses bitwise density via ones32 to detect non-periodic structures without chasing local ranking functions.",
+      "predictor": {
+        "type": "mix",
+        "mode": "logodds",
+        "members": [
+          {
+            "type": "ctx",
+            "k": 16,
+            "alpha": 0.45
+          },
+          {
+            "type": "backoff",
+            "orders": [
+              1,
+              2,
+              4,
+              8
+            ],
+            "min_visits": 5,
+            "alpha": 0.35
+          },
+          {
+            "type": "expr",
+            "expr": "max(0.1, min(0.9, (ones32 / 32.0) if run > 100 else 0.5))"
+          }
+        ],
+        "weights": [
+          0.4,
+          0.3,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "rule30_cofinality_trap_v1",
+      "stream": "rule30_driven_u",
+      "notes": "Avoids B1-B5 walls by utilizing cofinality-based trap exclusion via since1 and ones32 bitmasking.",
+      "predictor": {
+        "type": "mix",
+        "mode": "logodds",
+        "members": [
+          {
+            "type": "ctx",
+            "k": 9,
+            "alpha": 0.45
+          },
+          {
+            "type": "expr",
+            "expr": "max(0.1, min(0.9, (ones32 / 32.0) * (since1 / (t + 1.0))))"
+          },
+          {
+            "type": "backoff",
+            "orders": [
+              1,
+              3,
+              7,
+              15,
+              31
+            ],
+            "min_visits": 5,
+            "alpha": 0.2
+          }
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ]
+      }
+    },
+    {
+      "name": "rule30_cofinality_trap_avoidance",
+      "stream": "rule30_driven_u",
+      "notes": "Avoids Wall B3 by using cofinality-based gap detection via since1 and since0 instead of fixed period tracking. Uses a mix of local context and backoff to bypass B1/B2.",
+      "predictor": {
+        "type": "mix",
+        "mode": "logodds",
+        "members": [
+          {
+            "type": "ctx",
+            "k": 8,
+            "alpha": 0.45
+          },
+          {
+            "type": "expr",
+            "expr": "max(0.1, min(0.9, (since1 / (since1 + since0 + 1))) if run > 100 else 0.5)"
+          },
+          {
+            "type": "backoff",
+            "orders": [
+              1,
+              2,
+              4,
+              8
+            ],
+            "min_visits": 5,
+            "alpha": 0.3
+          }
+        ],
+        "weights": [
+          0.4,
+          0.4,
+          0.2
+        ]
+      }
+    }
+  ],
+  "dsl_rejections": [
+    {
+      "agent_id": "agent_09",
+      "name": "g4_track1_no33_no3553_u",
+      "reason": "validate:each predictor node must be an object with a 'type'"
+    },
+    {
+      "agent_id": "agent_10",
+      "name": "g4_sideways_island_mix_u",
+      "reason": "validate:each predictor node must be an object with a 'type'"
+    },
+    {
+      "agent_id": "agent_11",
+      "name": "g4_p2_center_balance_mix",
+      "reason": "validate:each predictor node must be an object with a 'type'"
+    },
+    {
+      "agent_id": "agent_12",
+      "name": "g4_p3_center_cone_xor",
+      "reason": "validate:each predictor node must be an object with a 'type'"
+    }
+  ],
+  "arena_submission_summary": {
+    "submitted": [
+      "rule30_cofinality_trap_v1",
+      "rule30_cofinality_trap_v1",
+      "rule30_cofinality_trap_avoidance"
+    ],
+    "run_stdout": [
+      "rule30_cofinality_trap_avoidance [01bc077f1da3] rule30_driven_u: val acc 0.96385 (best baseline ctx24 0.97252, paired z -9.17); gap-3/5 calls: 0.8314 vs ctx24 0.8722, always-5 0.8314",
+      "rule30_cofinality_trap_v1 [e96aa36c1ea0] rule30_driven_u: val acc 0.96385 (best baseline ctx24 0.97252, paired z -9.17); gap-3/5 calls: 0.8314 vs ctx24 0.8722, always-5 0.8314"
+    ],
+    "ledger_verify": "ok, 18 entries",
+    "leaderboard_top5": [
+      {
+        "id": "15d793bd6eae",
+        "name": "p1_driven_switch_backoff_r00_mv4",
+        "stream": "rule30_driven_u",
+        "val_acc": 0.972625,
+        "val_z_vs_coin": 189.05,
+        "logloss_bits": 0.087023,
+        "best_baseline": "ctx24",
+        "best_baseline_acc": 0.972525,
+        "paired_z_vs_best_baseline": 2.0,
+        "bonferroni_p_vs_best_baseline": 0.364002,
+        "fair_coin_control_z": 0.86,
+        "period1031_control_acc": 0.5723,
+        "decision_only_acc": 0.872363,
+        "decision_only_ctx24_acc": 0.872246,
+        "decision_only_always_gap5_acc": 0.831449,
+        "decision_only_paired_z_vs_ctx24": 1.0
+      },
+      {
+        "id": "746536113a09",
+        "name": "p3_driven_logodds_mix_r00",
+        "stream": "rule30_driven_u",
+        "val_acc": 0.972625,
+        "val_z_vs_coin": 189.05,
+        "logloss_bits": 0.090215,
+        "best_baseline": "ctx24",
+        "best_baseline_acc": 0.972525,
+        "paired_z_vs_best_baseline": 2.0,
+        "bonferroni_p_vs_best_baseline": 0.364002,
+        "fair_coin_control_z": 0.93,
+        "period1031_control_acc": 0.5723,
+        "decision_only_acc": 0.872363,
+        "decision_only_ctx24_acc": 0.872246,
+        "decision_only_always_gap5_acc": 0.831449,
+        "decision_only_paired_z_vs_ctx24": 1.0
+      },
+      {
+        "id": "b858581a2724",
+        "name": "p1_driven_switch_backoff_r01_mv6",
+        "stream": "rule30_driven_u",
+        "val_acc": 0.972625,
+        "val_z_vs_coin": 189.05,
+        "logloss_bits": 0.08698,
+        "best_baseline": "ctx24",
+        "best_baseline_acc": 0.972525,
+        "paired_z_vs_best_baseline": 2.0,
+        "bonferroni_p_vs_best_baseline": 0.364002,
+        "fair_coin_control_z": 1.06,
+        "period1031_control_acc": 0.5723,
+        "decision_only_acc": 0.872363,
+        "decision_only_ctx24_acc": 0.872246,
+        "decision_only_always_gap5_acc": 0.831449,
+        "decision_only_paired_z_vs_ctx24": 1.0
+      },
+      {
+        "id": "331a8f1b86b1",
+        "name": "p3_driven_logodds_mix_r01",
+        "stream": "rule30_driven_u",
+        "val_acc": 0.972625,
+        "val_z_vs_coin": 189.05,
+        "logloss_bits": 0.090215,
+        "best_baseline": "ctx24",
+        "best_baseline_acc": 0.972525,
+        "paired_z_vs_best_baseline": 2.0,
+        "bonferroni_p_vs_best_baseline": 0.364002,
+        "fair_coin_control_z": 0.93,
+        "period1031_control_acc": 0.5723,
+        "decision_only_acc": 0.872363,
+        "decision_only_ctx24_acc": 0.872246,
+        "decision_only_always_gap5_acc": 0.831449,
+        "decision_only_paired_z_vs_ctx24": 1.0
+      },
+      {
+        "id": "617ae2969f47",
+        "name": "g00_0_m01",
+        "stream": "rule30_driven_u",
+        "val_acc": 0.972575,
+        "val_z_vs_coin": 189.03,
+        "logloss_bits": 0.089291,
+        "best_baseline": "ctx24",
+        "best_baseline_acc": 0.972525,
+        "paired_z_vs_best_baseline": 1.414,
+        "bonferroni_p_vs_best_baseline": 1.0,
+        "fair_coin_control_z": -1.05,
+        "period1031_control_acc": 1.0,
+        "decision_only_acc": 0.872363,
+        "decision_only_ctx24_acc": 0.872246,
+        "decision_only_always_gap5_acc": 0.831449,
+        "decision_only_paired_z_vs_ctx24": 1.0
+      }
+    ]
+  }
+}

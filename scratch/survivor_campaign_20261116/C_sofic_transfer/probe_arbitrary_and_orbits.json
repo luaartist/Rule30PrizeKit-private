@@ -1,0 +1,260 @@
+{
+  "part1": {
+    "J": 500,
+    "len_L": 1002,
+    "len_row1": 1001,
+    "occ_bad5_count": 0,
+    "occ_010_count": 0,
+    "L_ones_count": 441,
+    "L_last_100": "0101100000000101100000000000000101100001001110011111100110000000010110000001001111100001011110000101",
+    "f_first_40": "0100001010000001000010110000010100000000",
+    "v_first_40": "1011110101111110111101001111101011111111"
+  },
+  "part2_zodd_InX": {
+    "0": 0,
+    "1": 0,
+    "001": 0,
+    "0001": 0,
+    "0011": 0,
+    "00001": 0,
+    "00101": 0,
+    "00111": 0,
+    "000101": 0,
+    "0000001": 5,
+    "0001001": 5,
+    "0010011": 5,
+    "0011111": 5,
+    "00010001010011": 0
+  },
+  "part3_beam": [
+    {
+      "Kstart": 0,
+      "died_at_step": 0,
+      "best_depth": 1,
+      "history_tail": []
+    },
+    {
+      "Kstart": 20,
+      "died_at_step": 7,
+      "best_depth": 55,
+      "history_tail": [
+        {
+          "step": 2,
+          "alive": 7,
+          "max_n": 32,
+          "min_n": 20
+        },
+        {
+          "step": 3,
+          "alive": 8,
+          "max_n": 34,
+          "min_n": 26
+        },
+        {
+          "step": 4,
+          "alive": 3,
+          "max_n": 40,
+          "min_n": 36
+        },
+        {
+          "step": 5,
+          "alive": 2,
+          "max_n": 50,
+          "min_n": 46
+        },
+        {
+          "step": 6,
+          "alive": 1,
+          "max_n": 56,
+          "min_n": 56
+        }
+      ]
+    },
+    {
+      "Kstart": 40,
+      "died_at_step": 15,
+      "best_depth": 123,
+      "history_tail": [
+        {
+          "step": 10,
+          "alive": 4,
+          "max_n": 92,
+          "min_n": 88
+        },
+        {
+          "step": 11,
+          "alive": 3,
+          "max_n": 98,
+          "min_n": 94
+        },
+        {
+          "step": 12,
+          "alive": 3,
+          "max_n": 108,
+          "min_n": 100
+        },
+        {
+          "step": 13,
+          "alive": 2,
+          "max_n": 114,
+          "min_n": 110
+        },
+        {
+          "step": 14,
+          "alive": 2,
+          "max_n": 124,
+          "min_n": 120
+        }
+      ]
+    },
+    {
+      "Kstart": 80,
+      "died_at_step": 34,
+      "best_depth": 251,
+      "history_tail": [
+        {
+          "step": 29,
+          "alive": 6,
+          "max_n": 234,
+          "min_n": 218
+        },
+        {
+          "step": 30,
+          "alive": 4,
+          "max_n": 240,
+          "min_n": 228
+        },
+        {
+          "step": 31,
+          "alive": 4,
+          "max_n": 246,
+          "min_n": 234
+        },
+        {
+          "step": 32,
+          "alive": 3,
+          "max_n": 252,
+          "min_n": 240
+        },
+        {
+          "step": 33,
+          "alive": 1,
+          "max_n": 246,
+          "min_n": 246
+        }
+      ]
+    },
+    {
+      "Kstart": 120,
+      "died_at_step": 34,
+      "best_depth": 265,
+      "history_tail": [
+        {
+          "step": 29,
+          "alive": 26,
+          "max_n": 250,
+          "min_n": 234
+        },
+        {
+          "step": 30,
+          "alive": 14,
+          "max_n": 260,
+          "min_n": 244
+        },
+        {
+          "step": 31,
+          "alive": 9,
+          "max_n": 262,
+          "min_n": 250
+        },
+        {
+          "step": 32,
+          "alive": 5,
+          "max_n": 260,
+          "min_n": 256
+        },
+        {
+          "step": 33,
+          "alive": 2,
+          "max_n": 266,
+          "min_n": 266
+        }
+      ]
+    },
+    {
+      "Kstart": 160,
+      "died_at_step": 43,
+      "best_depth": 327,
+      "history_tail": [
+        {
+          "step": 38,
+          "alive": 8,
+          "max_n": 308,
+          "min_n": 304
+        },
+        {
+          "step": 39,
+          "alive": 8,
+          "max_n": 314,
+          "min_n": 310
+        },
+        {
+          "step": 40,
+          "alive": 8,
+          "max_n": 320,
+          "min_n": 316
+        },
+        {
+          "step": 41,
+          "alive": 4,
+          "max_n": 322,
+          "min_n": 322
+        },
+        {
+          "step": 42,
+          "alive": 4,
+          "max_n": 328,
+          "min_n": 328
+        }
+      ]
+    },
+    {
+      "Kstart": 200,
+      "died_at_step": 43,
+      "best_depth": 359,
+      "history_tail": [
+        {
+          "step": 38,
+          "alive": 2,
+          "max_n": 332,
+          "min_n": 328
+        },
+        {
+          "step": 39,
+          "alive": 2,
+          "max_n": 338,
+          "min_n": 334
+        },
+        {
+          "step": 40,
+          "alive": 1,
+          "max_n": 340,
+          "min_n": 340
+        },
+        {
+          "step": 41,
+          "alive": 2,
+          "max_n": 350,
+          "min_n": 346
+        },
+        {
+          "step": 42,
+          "alive": 2,
+          "max_n": 360,
+          "min_n": 356
+        }
+      ]
+    }
+  ],
+  "seconds": 38.67
+}

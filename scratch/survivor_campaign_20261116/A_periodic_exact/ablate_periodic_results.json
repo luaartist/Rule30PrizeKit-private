@@ -1,0 +1,142 @@
+[
+ {
+  "family": "free_1234",
+  "alphabet": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "L_range": [
+   1,
+   11
+  ],
+  "cap": 10000000,
+  "total_words": 287,
+  "decided": 287,
+  "cap_exceeded": 0,
+  "counterexamples_count": 1,
+  "counterexamples": [
+   {
+    "word": [
+     1,
+     1,
+     2
+    ],
+    "blocks": 3,
+    "L": 4,
+    "P": 8,
+    "status": "DECIDED",
+    "transient_mu": 9,
+    "cycle_lam": 7,
+    "row1_010_per_cycle": 0,
+    "row1_first_010_in_cycle_K": null,
+    "odd_rows_without_010_in_cycle": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "all_phases_3A": false,
+    "rows_with_010_mask_hex": "0x55",
+    "cap_used": 10000000,
+    "sec": 0.0
+   }
+  ],
+  "sec": 0.02
+ },
+ {
+  "family": "gaps_ge2_2345",
+  "alphabet": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "L_range": [
+   2,
+   14
+  ],
+  "cap": 20000000,
+  "total_words": 93,
+  "decided": 93,
+  "cap_exceeded": 0,
+  "counterexamples_count": 0,
+  "counterexamples": [],
+  "sec": 0.02
+ },
+ {
+  "family": "gaps_235",
+  "alphabet": [
+   2,
+   3,
+   5
+  ],
+  "L_range": [
+   2,
+   16
+  ],
+  "cap": 20000000,
+  "total_words": 71,
+  "decided": 71,
+  "cap_exceeded": 0,
+  "counterexamples_count": 0,
+  "counterexamples": [],
+  "sec": 0.03
+ },
+ {
+  "family": "gaps_345",
+  "alphabet": [
+   3,
+   4,
+   5
+  ],
+  "L_range": [
+   3,
+   17
+  ],
+  "cap": 20000000,
+  "total_words": 33,
+  "decided": 33,
+  "cap_exceeded": 0,
+  "counterexamples_count": 0,
+  "counterexamples": [],
+  "sec": 0.06
+ },
+ {
+  "family": "gaps_34",
+  "alphabet": [
+   3,
+   4
+  ],
+  "L_range": [
+   3,
+   20
+  ],
+  "cap": 20000000,
+  "total_words": 17,
+  "decided": 15,
+  "cap_exceeded": 2,
+  "counterexamples_count": 0,
+  "counterexamples": [],
+  "sec": 0.05
+ },
+ {
+  "family": "gaps_45",
+  "alphabet": [
+   4,
+   5
+  ],
+  "L_range": [
+   4,
+   22
+  ],
+  "cap": 20000000,
+  "total_words": 11,
+  "decided": 8,
+  "cap_exceeded": 3,
+  "counterexamples_count": 0,
+  "counterexamples": [],
+  "sec": 0.04
+ }
+]

@@ -1,0 +1,30 @@
+﻿
+=== Checking CertWord3AnyPrefix.lean ===
+'CertWord3AnyPrefix.all336_converge_20' depends on axioms: [propext]
+'CertWord3AnyPrefix.cyc84_has_010_all_shifts' depends on axioms: [propext, Quot.sound]
+'CertWord3AnyPrefix.col_step_preserves_cyc84' depends on axioms: [propext, Quot.sound]
+'CertWord3AnyPrefix.word3_eventually_periodic_any_prefix_satisfies_3A' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT=0 ELAPSED=21.29s
+=== Checking CertCounterexamplesB.lean ===
+C:\Users\walla\source\repos\Rule30PrizeKit-private\scratch\survivor_campaign_20261116\A_periodic_exact\CertCounterexamplesB.lean:37:37: warning: Variable name `hT0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CertCounterexamplesB.C3_avoids_010_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertCounterexamplesB.C3_gaps_in_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertCounterexamplesB.C4_avoids_010_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertCounterexamplesB.C5_avoids_010_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertCounterexamplesB.C6_avoids_010_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0 ELAPSED=10.99s
+=== Checking CertCounterexampleFree112.lean ===
+'CertCounterexampleFree112.d112_even' depends on axioms: [propext, Quot.sound]
+'CertCounterexampleFree112.d112_periodic' depends on axioms: [propext, Quot.sound]
+'CertCounterexampleFree112.recon_d112_periodic' depends on axioms: [propext, Quot.sound]
+'CertCounterexampleFree112.pair8_16_eq_9' does not depend on any axioms
+'CertCounterexampleFree112.free112_avoids_010_forever' depends on axioms: [propext, Quot.sound]
+'CertCounterexampleFree112.free112_not_3A' depends on axioms: [propext, Quot.sound]
+EXIT=0 ELAPSED=3.97s

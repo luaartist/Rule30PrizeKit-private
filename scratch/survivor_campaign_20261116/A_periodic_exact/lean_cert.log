@@ -1,0 +1,3 @@
+'APeriodicExact.Periodic3ACertificate.word_3_cert' depends on axioms: [propext, Quot.sound]
+'APeriodicExact.Periodic3ACertificate.word_5_cert' depends on axioms: [propext, Quot.sound]
+'APeriodicExact.Periodic3ACertificate.word_3_5_cert' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,145 @@
+{
+ "rotations_0111": [
+  {
+   "v_period": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "d_period": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0
+   ],
+   "mu": 9,
+   "nu": 16,
+   "depth_period": 7,
+   "occ_up_to_nu": [],
+   "occ_tail": [],
+   "proven_eventual_avoider": true,
+   "row1_cycle": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "v_period": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "d_period": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ],
+   "mu": 9,
+   "nu": 16,
+   "depth_period": 7,
+   "occ_up_to_nu": [
+    0,
+    2,
+    7
+   ],
+   "occ_tail": [],
+   "proven_eventual_avoider": true,
+   "row1_cycle": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "v_period": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "d_period": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "mu": 9,
+   "nu": 16,
+   "depth_period": 7,
+   "occ_up_to_nu": [
+    0
+   ],
+   "occ_tail": [],
+   "proven_eventual_avoider": true,
+   "row1_cycle": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "v_period": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "d_period": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+   ],
+   "mu": 9,
+   "nu": 16,
+   "depth_period": 7,
+   "occ_up_to_nu": [],
+   "occ_tail": [],
+   "proven_eventual_avoider": true,
+   "row1_cycle": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ],
+ "ge2_22_24_total": 902,
+ "ge2_22_24_avoiders": [],
+ "seconds": 2.5
+}

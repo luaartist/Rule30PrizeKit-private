@@ -1,0 +1,253 @@
+{
+ "free": {
+  "category": "free",
+  "tested": 2538,
+  "filtered_pass": 1,
+  "hits": [
+   {
+    "M": 4,
+    "P": 8,
+    "v_period": [
+     0,
+     1,
+     1,
+     1
+    ],
+    "v_str": "0111",
+    "gap_info": {
+     "gaps": [
+      1,
+      1,
+      2
+     ],
+     "gap_alphabet": [
+      1,
+      2
+     ],
+     "first_black_s": 1,
+     "laws": [
+      "skeleton_only_free",
+      "gaps12"
+     ]
+    },
+    "cyclic": {
+     "cycled": true,
+     "k0": 9,
+     "k1": 16,
+     "period": 7,
+     "avoids_010_forever": true,
+     "K_avoid_from": 0,
+     "last_010_K": null
+    },
+    "verification": {
+     "K_verified": 2500,
+     "antidiag_vs_cyclic_mismatches": 0,
+     "packed_vs_cyclic_mismatches": 0,
+     "antidiag_period_L_mismatches": 0,
+     "antidiag_010_after_K_avoid": 0,
+     "packed_010_after_K_avoid": 0,
+     "verified_ok": true
+    }
+   },
+   {
+    "M": 4,
+    "P": 8,
+    "v_period": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "v_str": "1110",
+    "gap_info": {
+     "gaps": [
+      1,
+      1,
+      2
+     ],
+     "gap_alphabet": [
+      1,
+      2
+     ],
+     "first_black_s": 0,
+     "laws": [
+      "skeleton_only_free",
+      "gaps12"
+     ]
+    },
+    "cyclic": {
+     "cycled": true,
+     "k0": 9,
+     "k1": 16,
+     "period": 7,
+     "avoids_010_forever": true,
+     "K_avoid_from": 8,
+     "last_010_K": 7
+    },
+    "verification": {
+     "K_verified": 2500,
+     "antidiag_vs_cyclic_mismatches": 0,
+     "packed_vs_cyclic_mismatches": 0,
+     "antidiag_period_L_mismatches": 0,
+     "antidiag_010_after_K_avoid": 0,
+     "packed_010_after_K_avoid": 0,
+     "verified_ok": true
+    }
+   },
+   {
+    "M": 4,
+    "P": 8,
+    "v_period": [
+     1,
+     1,
+     0,
+     1
+    ],
+    "v_str": "1101",
+    "gap_info": {
+     "gaps": [
+      1,
+      2,
+      1
+     ],
+     "gap_alphabet": [
+      1,
+      2
+     ],
+     "first_black_s": 0,
+     "laws": [
+      "skeleton_only_free",
+      "gaps12"
+     ]
+    },
+    "cyclic": {
+     "cycled": true,
+     "k0": 9,
+     "k1": 16,
+     "period": 7,
+     "avoids_010_forever": true,
+     "K_avoid_from": 1,
+     "last_010_K": 0
+    },
+    "verification": {
+     "K_verified": 2500,
+     "antidiag_vs_cyclic_mismatches": 0,
+     "packed_vs_cyclic_mismatches": 0,
+     "antidiag_period_L_mismatches": 0,
+     "antidiag_010_after_K_avoid": 0,
+     "packed_010_after_K_avoid": 0,
+     "verified_ok": true
+    }
+   },
+   {
+    "M": 4,
+    "P": 8,
+    "v_period": [
+     1,
+     0,
+     1,
+     1
+    ],
+    "v_str": "1011",
+    "gap_info": {
+     "gaps": [
+      2,
+      1,
+      1
+     ],
+     "gap_alphabet": [
+      1,
+      2
+     ],
+     "first_black_s": 0,
+     "laws": [
+      "skeleton_only_free",
+      "gaps12"
+     ]
+    },
+    "cyclic": {
+     "cycled": true,
+     "k0": 9,
+     "k1": 16,
+     "period": 7,
+     "avoids_010_forever": true,
+     "K_avoid_from": 0,
+     "last_010_K": null
+    },
+    "verification": {
+     "K_verified": 2500,
+     "antidiag_vs_cyclic_mismatches": 0,
+     "packed_vs_cyclic_mismatches": 0,
+     "antidiag_period_L_mismatches": 0,
+     "antidiag_010_after_K_avoid": 0,
+     "packed_010_after_K_avoid": 0,
+     "verified_ok": true
+    }
+   }
+  ],
+  "seconds": 0.34
+ },
+ "ge2": {
+  "category": "ge2",
+  "tested": 927,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.14
+ },
+ "ge3": {
+  "category": "ge3",
+  "tested": 1397,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.25
+ },
+ "g235": {
+  "category": "g235",
+  "tested": 1523,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.3
+ },
+ "g345": {
+  "category": "g345",
+  "tested": 266,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.05
+ },
+ "g346": {
+  "category": "g346",
+  "tested": 188,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.04
+ },
+ "g356": {
+  "category": "g356",
+  "tested": 122,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.02
+ },
+ "g36": {
+  "category": "g36",
+  "tested": 17,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.0
+ },
+ "g456": {
+  "category": "g456",
+  "tested": 74,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.01
+ },
+ "g35": {
+  "category": "g35",
+  "tested": 27,
+  "filtered_pass": 0,
+  "hits": [],
+  "seconds": 0.01
+ }
+}

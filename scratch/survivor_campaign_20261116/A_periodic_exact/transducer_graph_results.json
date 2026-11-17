@@ -1,0 +1,576 @@
+{
+  "one_step": [
+    {
+      "word": [
+        2
+      ],
+      "in_period": 7,
+      "graph_vertices": 28,
+      "num_cycles": 2,
+      "any_cycle_avoids_010": true,
+      "cycles": [
+        {
+          "raw_len": 7,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true,
+          "min_bits_preview": "1111001"
+        },
+        {
+          "raw_len": 7,
+          "min_period": 7,
+          "occ_010": 1,
+          "avoids_010": false,
+          "min_bits_preview": "0100000"
+        }
+      ]
+    },
+    {
+      "word": [
+        4
+      ],
+      "in_period": 7,
+      "graph_vertices": 28,
+      "num_cycles": 2,
+      "any_cycle_avoids_010": true,
+      "cycles": [
+        {
+          "raw_len": 7,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true,
+          "min_bits_preview": "1111001"
+        },
+        {
+          "raw_len": 7,
+          "min_period": 7,
+          "occ_010": 1,
+          "avoids_010": false,
+          "min_bits_preview": "0100000"
+        }
+      ]
+    },
+    {
+      "word": [
+        3
+      ],
+      "in_period": 84,
+      "graph_vertices": 336,
+      "num_cycles": 1,
+      "any_cycle_avoids_010": false,
+      "cycles": [
+        {
+          "raw_len": 84,
+          "min_period": 84,
+          "occ_010": 10,
+          "avoids_010": false,
+          "min_bits_preview": "1001110001111011100110100010001110101101"
+        }
+      ]
+    },
+    {
+      "word": [
+        5
+      ],
+      "in_period": 155,
+      "graph_vertices": 620,
+      "num_cycles": 1,
+      "any_cycle_avoids_010": false,
+      "cycles": [
+        {
+          "raw_len": 155,
+          "min_period": 155,
+          "occ_010": 29,
+          "avoids_010": false,
+          "min_bits_preview": "1001001100000110011100110101010000001001"
+        }
+      ]
+    },
+    {
+      "word": [
+        3,
+        5
+      ],
+      "in_period": 325,
+      "graph_vertices": 1300,
+      "num_cycles": 1,
+      "any_cycle_avoids_010": false,
+      "cycles": [
+        {
+          "raw_len": 325,
+          "min_period": 325,
+          "occ_010": 47,
+          "avoids_010": false,
+          "min_bits_preview": "1010110101101001100010100110011110000100"
+        }
+      ]
+    },
+    {
+      "word": [
+        3,
+        3,
+        5
+      ],
+      "in_period": 13123,
+      "graph_vertices": 52492,
+      "num_cycles": 1,
+      "any_cycle_avoids_010": false,
+      "cycles": [
+        {
+          "raw_len": 13123,
+          "min_period": 13123,
+          "occ_010": 1559,
+          "avoids_010": false,
+          "min_bits_preview": "1011110000011011110011010010001100111011"
+        }
+      ]
+    },
+    {
+      "word": [
+        3,
+        5,
+        5
+      ],
+      "in_period": 2444,
+      "graph_vertices": 9776,
+      "num_cycles": 1,
+      "any_cycle_avoids_010": false,
+      "cycles": [
+        {
+          "raw_len": 2444,
+          "min_period": 2444,
+          "occ_010": 367,
+          "avoids_010": false,
+          "min_bits_preview": "1010101000000001011011100101111000001101"
+        }
+      ]
+    }
+  ],
+  "bfs_closures": [
+    {
+      "word": [
+        2
+      ],
+      "start_row": 0,
+      "root_min_period": 7,
+      "closed_exhaustively": false,
+      "total_attractors_reached": 100,
+      "avoiding_attractors_count": 15,
+      "avoiding_attractors": [
+        {
+          "depth": 0,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 1,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 2,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 4,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 8,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 10,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 12,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 15,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 15,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 18,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 20,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 23,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 26,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 28,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 28,
+          "min_period": 28,
+          "occ_010": 0,
+          "avoids_010": true
+        }
+      ],
+      "attractor_periods_sample": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          28,
+          3
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ]
+    },
+    {
+      "word": [
+        4
+      ],
+      "start_row": 0,
+      "root_min_period": 7,
+      "closed_exhaustively": false,
+      "total_attractors_reached": 100,
+      "avoiding_attractors_count": 15,
+      "avoiding_attractors": [
+        {
+          "depth": 0,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 1,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 2,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 4,
+          "min_period": 7,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 8,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 10,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 12,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 15,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 15,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 18,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 20,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 23,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 26,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 28,
+          "min_period": 14,
+          "occ_010": 0,
+          "avoids_010": true
+        },
+        {
+          "depth": 28,
+          "min_period": 28,
+          "occ_010": 0,
+          "avoids_010": true
+        }
+      ],
+      "attractor_periods_sample": [
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          28,
+          3
+        ],
+        [
+          28,
+          4
+        ],
+        [
+          28,
+          5
+        ],
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ]
+    },
+    {
+      "word": [
+        3
+      ],
+      "start_row": 0,
+      "root_min_period": 84,
+      "closed_exhaustively": true,
+      "total_attractors_reached": 1,
+      "avoiding_attractors_count": 0,
+      "avoiding_attractors": [],
+      "attractor_periods_sample": [
+        [
+          84,
+          10
+        ]
+      ]
+    },
+    {
+      "word": [
+        5
+      ],
+      "start_row": 0,
+      "root_min_period": 155,
+      "closed_exhaustively": true,
+      "total_attractors_reached": 2,
+      "avoiding_attractors_count": 0,
+      "avoiding_attractors": [],
+      "attractor_periods_sample": [
+        [
+          155,
+          19
+        ],
+        [
+          155,
+          29
+        ]
+      ]
+    },
+    {
+      "word": [
+        3,
+        5
+      ],
+      "start_row": 0,
+      "root_min_period": 325,
+      "closed_exhaustively": true,
+      "total_attractors_reached": 16,
+      "avoiding_attractors_count": 0,
+      "avoiding_attractors": [],
+      "attractor_periods_sample": [
+        [
+          325,
+          31
+        ],
+        [
+          325,
+          37
+        ],
+        [
+          325,
+          38
+        ],
+        [
+          325,
+          39
+        ],
+        [
+          325,
+          41
+        ],
+        [
+          325,
+          42
+        ],
+        [
+          325,
+          43
+        ],
+        [
+          325,
+          46
+        ],
+        [
+          325,
+          47
+        ]
+      ]
+    }
+  ],
+  "sec": 0.13
+}

@@ -1,0 +1,129 @@
+{
+ "proof_112": {
+  "v_period": [
+   1,
+   1,
+   1,
+   0
+  ],
+  "d_period": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "P": 8,
+  "mu": 9,
+  "nu": 16,
+  "depth_period": 7,
+  "row1_first_30": [
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "occ_K_up_to_nu": [
+   0,
+   2,
+   7
+  ],
+  "occ_K_in_periodic_tail": [],
+  "proven_eventual_avoider": true,
+  "last_K_ever": 7
+ },
+ "ge2_cyclic_total_p_le_17": 541,
+ "ge2_cyclic_avoiders": [],
+ "lookahead_after_u147": [
+  {
+   "law": "gaps35",
+   "horizon": 8,
+   "steps": 1500,
+   "resets": 189,
+   "first_resets": [
+    310,
+    346,
+    374,
+    386,
+    410,
+    438,
+    440,
+    442,
+    454,
+    458
+   ]
+  },
+  {
+   "law": "gaps345",
+   "horizon": 6,
+   "steps": 1500,
+   "resets": 86,
+   "first_resets": [
+    346,
+    430,
+    432,
+    456,
+    504,
+    631,
+    634,
+    640,
+    755,
+    770
+   ]
+  },
+  {
+   "law": "gaps235",
+   "horizon": 6,
+   "steps": 1500,
+   "resets": 81,
+   "first_resets": [
+    364,
+    367,
+    403,
+    426,
+    476,
+    479,
+    490,
+    547,
+    549,
+    569
+   ]
+  },
+  {
+   "law": "ge2",
+   "horizon": 6,
+   "steps": 1500,
+   "resets": 55,
+   "first_resets": [
+    346,
+    465,
+    626,
+    749,
+    853,
+    862,
+    865,
+    1008,
+    1096,
+    1112
+   ]
+  }
+ ],
+ "seconds": 5.9
+}

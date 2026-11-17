@@ -1,0 +1,142 @@
+[
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 9,
+  "L": 29,
+  "P": 58,
+  "status": "DECIDED",
+  "transient_mu": 739462190,
+  "cycle_lam": 38234631878,
+  "row1_010_per_cycle": 4779143674,
+  "row1_first_010_in_cycle_K": 739462193,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffffffff",
+  "sec": 340.243
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "DECIDED",
+  "transient_mu": 594427972,
+  "cycle_lam": 38234631878,
+  "row1_010_per_cycle": 4779143674,
+  "row1_first_010_in_cycle_K": 594427977,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffffffff",
+  "sec": 340.66
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "DECIDED",
+  "transient_mu": 98674665,
+  "cycle_lam": 1608149470,
+  "row1_010_per_cycle": 200998123,
+  "row1_first_010_in_cycle_K": 98674665,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffffffff",
+  "sec": 14.226
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "DECIDED",
+  "transient_mu": 1044283722,
+  "cycle_lam": 38234631878,
+  "row1_010_per_cycle": 4779143674,
+  "row1_first_010_in_cycle_K": 1044283726,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffffffff",
+  "sec": 341.8
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "DECIDED",
+  "transient_mu": 705497500,
+  "cycle_lam": 38234631878,
+  "row1_010_per_cycle": 4779143674,
+  "row1_first_010_in_cycle_K": 705497521,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffffffff",
+  "sec": 340.878
+ },
+ {
+  "word": [
+   3,
+   5,
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "DECIDED",
+  "transient_mu": 788379491,
+  "cycle_lam": 38234631878,
+  "row1_010_per_cycle": 4779143674,
+  "row1_first_010_in_cycle_K": 788379495,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffffffff",
+  "sec": 341.476
+ }
+]

@@ -1,0 +1,93 @@
+[push_P56_1e11] running 9 words at cap=100000000000 (elapsed=0.0s)
+{"word": [3, 3, 3, 3, 3, 3, 3, 5], "blocks": 8, "L": 26, "P": 52, "status": "DECIDED", "transient_mu": 7964485, "cycle_lam": 4321683418, "row1_010_per_cycle": 540138864, "row1_first_010_in_cycle_K": 7964491, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xfffffffffffff", "cap_used": 100000000000, "sec": 51.249}
+{"word": [3, 5, 3, 5, 5, 5], "blocks": 6, "L": 26, "P": 52, "status": "DECIDED", "transient_mu": 62288962, "cycle_lam": 4321683418, "row1_010_per_cycle": 540222796, "row1_first_010_in_cycle_K": 62288979, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xfffffffffffff", "cap_used": 100000000000, "sec": 51.406}
+{"word": [3, 3, 3, 3, 5, 5, 5], "blocks": 7, "L": 27, "P": 54, "status": "DECIDED", "transient_mu": 52120862, "cycle_lam": 5393792592, "row1_010_per_cycle": 674225218, "row1_first_010_in_cycle_K": 52120863, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0x3fffffffffffff", "cap_used": 100000000000, "sec": 58.068}
+{"word": [3, 3, 3, 5, 5, 3, 5], "blocks": 7, "L": 27, "P": 54, "status": "DECIDED", "transient_mu": 60447911, "cycle_lam": 5393792592, "row1_010_per_cycle": 674225218, "row1_first_010_in_cycle_K": 60447911, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0x3fffffffffffff", "cap_used": 100000000000, "sec": 60.063}
+{"word": [3, 3, 5, 3, 3, 5, 5], "blocks": 7, "L": 27, "P": 54, "status": "DECIDED", "transient_mu": 10578418, "cycle_lam": 8049547692, "row1_010_per_cycle": 1006181084, "row1_first_010_in_cycle_K": 10578431, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0x3fffffffffffff", "cap_used": 100000000000, "sec": 76.639}
+{"word": [3, 3, 5, 3, 5, 3, 5], "blocks": 7, "L": 27, "P": 54, "status": "DECIDED", "transient_mu": 18803689, "cycle_lam": 8049547692, "row1_010_per_cycle": 1006181084, "row1_first_010_in_cycle_K": 18803693, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0x3fffffffffffff", "cap_used": 100000000000, "sec": 77.003}
+{"word": [3, 3, 3, 5, 3, 5, 5], "blocks": 7, "L": 27, "P": 54, "status": "DECIDED", "transient_mu": 94751656, "cycle_lam": 8049547692, "row1_010_per_cycle": 1006181084, "row1_first_010_in_cycle_K": 94751661, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0x3fffffffffffff", "cap_used": 100000000000, "sec": 77.911}
+{"word": [3, 3, 3, 3, 3, 3, 5, 5], "blocks": 8, "L": 28, "P": 56, "status": "DECIDED", "transient_mu": 8589889, "cycle_lam": 15009104432, "row1_010_per_cycle": 1876177502, "row1_first_010_in_cycle_K": 8589890, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xffffffffffffff", "cap_used": 100000000000, "sec": 132.315}
+{"word": [3, 5, 5, 5, 5, 5], "blocks": 6, "L": 28, "P": 56, "status": "DECIDED", "transient_mu": 32896298, "cycle_lam": 15009104432, "row1_010_per_cycle": 1876177502, "row1_first_010_in_cycle_K": 32896300, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xffffffffffffff", "cap_used": 100000000000, "sec": 132.696}
+[push_P64_3e10] running 28 words at cap=30000000000 (elapsed=132.7s)
+{"word": [3, 3, 3, 3, 5, 3, 5, 5], "blocks": 8, "L": 30, "P": 60, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 63.018}
+{"word": [3, 5, 3, 5, 3, 5, 5], "blocks": 7, "L": 29, "P": 58, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 63.083}
+{"word": [3, 3, 3, 3, 3, 5, 5, 5], "blocks": 8, "L": 30, "P": 60, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 63.277}
+{"word": [3, 3, 3, 5, 3, 5, 3, 5], "blocks": 8, "L": 30, "P": 60, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 66.401}
+{"word": [3, 3, 3, 3, 3, 3, 3, 3, 5], "blocks": 9, "L": 29, "P": 58, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 66.655}
+{"word": [3, 3, 5, 3, 3, 5, 3, 5], "blocks": 8, "L": 30, "P": 60, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 66.902}
+{"word": [3, 3, 3, 5, 5, 5, 5], "blocks": 7, "L": 29, "P": 58, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 68.17}
+{"word": [3, 3, 5, 5, 3, 5, 5], "blocks": 7, "L": 29, "P": 58, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 79.736}
+{"word": [3, 3, 5, 5, 5, 3, 5], "blocks": 7, "L": 29, "P": 58, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 88.49}
+{"word": [3, 3, 3, 5, 3, 3, 5, 5], "blocks": 8, "L": 30, "P": 60, "status": "DECIDED", "transient_mu": 502223448, "cycle_lam": 8691522888, "row1_010_per_cycle": 1086490363, "row1_first_010_in_cycle_K": 502223453, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xfffffffffffffff", "cap_used": 30000000000, "sec": 107.836}
+{"word": [3, 3, 3, 3, 5, 5, 3, 5], "blocks": 8, "L": 30, "P": 60, "status": "DECIDED", "transient_mu": 503472031, "cycle_lam": 8691522888, "row1_010_per_cycle": 1086454666, "row1_first_010_in_cycle_K": 503472036, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xfffffffffffffff", "cap_used": 30000000000, "sec": 111.112}
+{"word": [3, 3, 3, 3, 3, 3, 5, 3, 5], "blocks": 9, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 68.626}
+{"word": [3, 3, 3, 3, 3, 5, 3, 3, 5], "blocks": 9, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 68.69}
+{"word": [3, 3, 3, 3, 3, 3, 3, 5, 5], "blocks": 9, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 68.994}
+{"word": [3, 3, 3, 3, 5, 3, 3, 3, 5], "blocks": 9, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 68.611}
+{"word": [3, 3, 5, 5, 5, 5, 5], "blocks": 7, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 70.256}
+{"word": [3, 5, 5, 3, 5, 5, 5], "blocks": 7, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 68.787}
+{"word": [3, 3, 3, 5, 5, 3, 3, 5], "blocks": 8, "L": 30, "P": 60, "status": "DECIDED", "transient_mu": 1332579664, "cycle_lam": 8691522888, "row1_010_per_cycle": 1086380610, "row1_first_010_in_cycle_K": 1332579665, "odd_rows_without_010_in_cycle": [], "all_phases_3A": true, "rows_with_010_mask_hex": "0xfffffffffffffff", "cap_used": 30000000000, "sec": 139.865}
+{"word": [3, 5, 3, 5, 5, 5, 5], "blocks": 7, "L": 31, "P": 62, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 79.624}
+{"word": [3, 3, 3, 3, 3, 3, 3, 3, 3, 5], "blocks": 10, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 75.367}
+{"word": [3, 3, 3, 3, 5, 5, 5, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 73.033}
+{"word": [3, 3, 3, 5, 3, 5, 5, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 67.787}
+{"word": [3, 3, 3, 5, 5, 3, 5, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 64.944}
+{"word": [3, 3, 3, 5, 5, 5, 3, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 60.005}
+{"word": [3, 3, 5, 3, 3, 5, 5, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 60.289}
+{"word": [3, 3, 5, 3, 5, 3, 5, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 60.4}
+{"word": [3, 3, 5, 3, 5, 5, 3, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 60.634}
+{"word": [3, 3, 5, 5, 3, 5, 3, 5], "blocks": 8, "L": 32, "P": 64, "status": "CAP_EXCEEDED", "cap": 30000000000, "sec": 59.49}
+[push_P72_1e9] running 51 words at cap=1000000000 (elapsed=329.1s)
+{"word": [3, 3, 3, 5, 3, 3, 5, 3, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.109}
+{"word": [3, 3, 3, 3, 3, 3, 3, 5, 3, 5], "blocks": 10, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.112}
+{"word": [3, 3, 3, 5, 3, 3, 3, 5, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.272}
+{"word": [3, 3, 3, 3, 5, 3, 3, 5, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.651}
+{"word": [3, 3, 3, 3, 3, 5, 5, 3, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.66}
+{"word": [3, 3, 3, 3, 3, 3, 3, 3, 5, 5], "blocks": 10, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.651}
+{"word": [3, 3, 3, 3, 3, 3, 5, 5, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.732}
+{"word": [3, 3, 3, 3, 5, 3, 5, 3, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.813}
+{"word": [3, 3, 3, 3, 3, 5, 3, 5, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.859}
+{"word": [3, 3, 3, 5, 3, 5, 3, 3, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.903}
+{"word": [3, 5, 5, 5, 5, 5, 5], "blocks": 7, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.954}
+{"word": [3, 3, 3, 3, 5, 5, 3, 3, 5], "blocks": 9, "L": 33, "P": 66, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 7.403}
+{"word": [3, 3, 3, 3, 3, 3, 5, 3, 3, 5], "blocks": 10, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.898}
+{"word": [3, 3, 3, 5, 5, 5, 5, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.004}
+{"word": [3, 3, 5, 5, 5, 5, 3, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.904}
+{"word": [3, 5, 3, 5, 5, 3, 5, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.89}
+{"word": [3, 3, 3, 3, 3, 5, 3, 3, 3, 5], "blocks": 10, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.825}
+{"word": [3, 3, 5, 3, 5, 5, 5, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.678}
+{"word": [3, 3, 5, 5, 3, 5, 5, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.649}
+{"word": [3, 3, 5, 5, 5, 3, 5, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.684}
+{"word": [3, 3, 3, 3, 3, 5, 5, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.466}
+{"word": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5], "blocks": 11, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.529}
+{"word": [3, 5, 3, 5, 3, 5, 5, 5], "blocks": 8, "L": 34, "P": 68, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 6.16}
+{"word": [3, 3, 3, 3, 5, 3, 5, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.881}
+{"word": [3, 3, 3, 3, 5, 5, 3, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.103}
+{"word": [3, 3, 3, 3, 5, 5, 5, 3, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.023}
+{"word": [3, 3, 3, 5, 5, 3, 5, 3, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.078}
+{"word": [3, 3, 3, 5, 5, 5, 3, 3, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.06}
+{"word": [3, 3, 3, 5, 5, 3, 3, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.086}
+{"word": [3, 3, 5, 3, 3, 5, 3, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.025}
+{"word": [3, 3, 5, 3, 3, 5, 5, 3, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.296}
+{"word": [3, 3, 3, 5, 3, 3, 5, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 6.304}
+{"word": [3, 3, 3, 5, 3, 5, 3, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 6.226}
+{"word": [3, 3, 3, 5, 3, 5, 5, 3, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 6.278}
+{"word": [3, 3, 5, 3, 5, 3, 3, 5, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.769}
+{"word": [3, 3, 5, 3, 5, 3, 5, 3, 5], "blocks": 9, "L": 35, "P": 70, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.801}
+{"word": [3, 3, 3, 3, 3, 3, 3, 5, 5, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.756}
+{"word": [3, 3, 3, 3, 3, 3, 5, 3, 5, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.795}
+{"word": [3, 3, 3, 3, 3, 5, 5, 3, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.02}
+{"word": [3, 3, 3, 3, 5, 3, 3, 3, 5, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.431}
+{"word": [3, 3, 3, 3, 3, 5, 3, 5, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.727}
+{"word": [3, 3, 3, 3, 3, 5, 3, 3, 5, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.85}
+{"word": [3, 3, 3, 3, 3, 3, 5, 5, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.89}
+{"word": [3, 3, 3, 3, 5, 3, 5, 3, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.716}
+{"word": [3, 3, 3, 3, 5, 3, 3, 5, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.79}
+{"word": [3, 3, 3, 5, 3, 3, 3, 5, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 5.114}
+{"word": [3, 3, 3, 3, 5, 5, 3, 3, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 6.019}
+{"word": [3, 3, 3, 5, 3, 3, 5, 3, 3, 5], "blocks": 10, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.88}
+{"word": [3, 3, 5, 5, 5, 5, 5, 5], "blocks": 8, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.795}
+{"word": [3, 5, 3, 5, 5, 5, 5, 5], "blocks": 8, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.776}
+{"word": [3, 5, 5, 3, 5, 5, 5, 5], "blocks": 8, "L": 36, "P": 72, "status": "CAP_EXCEEDED", "cap": 1000000000, "sec": 4.448}
+[push_P56_2.5e11] nothing pending
+=== push done in 355.1s: total=211, decided=40 ===

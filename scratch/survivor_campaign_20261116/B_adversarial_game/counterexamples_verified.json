@@ -1,0 +1,408 @@
+[
+ {
+  "id": "C1_free_pure_periodic",
+  "description": "Eliminates skeleton_only_free (purely periodic M=4, P=8, avoids 010 for ALL K>=0)",
+  "prefix": [],
+  "tail_period_M": 4,
+  "tail": [
+   0,
+   1,
+   1,
+   1
+  ],
+  "v_symbolic": "(0111)^infty",
+  "T0": 0,
+  "P": 8,
+  "cycle": {
+   "k0": 9,
+   "k1": 16,
+   "state_period_L": 7,
+   "row1_cycle_period": 7,
+   "row1_cycle_pattern": "1100001",
+   "all_010_K": [],
+   "K_avoid": 0
+  },
+  "verification": {
+   "K_verified": 5000,
+   "antidiag_vs_cyclic_mismatches": 0,
+   "packed_vs_cyclic_mismatches": 0,
+   "antidiag_period_L_mismatches": 0,
+   "antidiag_010_after_K_avoid": 0,
+   "packed_010_after_K_avoid": 0,
+   "verified_exact_all_paths": true
+  },
+  "laws": {
+   "first_black_s": 1,
+   "gap_prefix_sample": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "tail_gaps": [
+    1,
+    1,
+    2
+   ],
+   "gap_alphabet_from_first_black": [
+    1,
+    2
+   ],
+   "exact_laws_satisfied": [
+    "skeleton_only_free"
+   ]
+  }
+ },
+ {
+  "id": "C2_free_pure_periodic_rot",
+  "description": "Eliminates skeleton_only_free starting with v(0)=1 (purely periodic M=4, P=8, avoids 010 for ALL K>=0)",
+  "prefix": [],
+  "tail_period_M": 4,
+  "tail": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "v_symbolic": "(1011)^infty",
+  "T0": 0,
+  "P": 8,
+  "cycle": {
+   "k0": 9,
+   "k1": 16,
+   "state_period_L": 7,
+   "row1_cycle_period": 7,
+   "row1_cycle_pattern": "1011111",
+   "all_010_K": [],
+   "K_avoid": 0
+  },
+  "verification": {
+   "K_verified": 5000,
+   "antidiag_vs_cyclic_mismatches": 0,
+   "packed_vs_cyclic_mismatches": 0,
+   "antidiag_period_L_mismatches": 0,
+   "antidiag_010_after_K_avoid": 0,
+   "packed_010_after_K_avoid": 0,
+   "verified_exact_all_paths": true
+  },
+  "laws": {
+   "first_black_s": 0,
+   "gap_prefix_sample": [
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "tail_gaps": [
+    2,
+    1,
+    1
+   ],
+   "gap_alphabet_from_first_black": [
+    1,
+    2
+   ],
+   "exact_laws_satisfied": [
+    "skeleton_only_free"
+   ]
+  }
+ },
+ {
+  "id": "C3_ge2_gaps23_S0",
+  "description": "Eliminates v(s)=1=>v(s+1)=0, gaps23, and gaps235 from S=0 (eventually periodic T0=6, P=4)",
+  "prefix": [
+   1,
+   0,
+   0
+  ],
+  "tail_period_M": 2,
+  "tail": [
+   1,
+   0
+  ],
+  "v_symbolic": "100(10)^infty",
+  "T0": 6,
+  "P": 4,
+  "cycle": {
+   "k0": 11,
+   "k1": 25,
+   "state_period_L": 14,
+   "row1_cycle_period": 7,
+   "row1_cycle_pattern": "1111001",
+   "all_010_K": [
+    3,
+    7
+   ],
+   "K_avoid": 8
+  },
+  "verification": {
+   "K_verified": 5000,
+   "antidiag_vs_cyclic_mismatches": 0,
+   "packed_vs_cyclic_mismatches": 0,
+   "antidiag_period_L_mismatches": 0,
+   "antidiag_010_after_K_avoid": 0,
+   "packed_010_after_K_avoid": 0,
+   "verified_exact_all_paths": true
+  },
+  "laws": {
+   "first_black_s": 0,
+   "gap_prefix_sample": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "tail_gaps": [
+    2
+   ],
+   "gap_alphabet_from_first_black": [
+    2,
+    3
+   ],
+   "exact_laws_satisfied": [
+    "skeleton_only_free",
+    "v(s)=1 => v(s+1)=0 (S=0)"
+   ]
+  }
+ },
+ {
+  "id": "C4_ge3_S0_gap7_4",
+  "description": "Eliminates black_then_ge2_whites (gaps>=3) and v(s)=1=>v(s+1)=0 from S=0 (eventually periodic T0=14, P=8)",
+  "prefix": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "tail_period_M": 4,
+  "tail": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "v_symbolic": "1000000(1000)^infty",
+  "T0": 14,
+  "P": 8,
+  "cycle": {
+   "k0": 19,
+   "k1": 33,
+   "state_period_L": 14,
+   "row1_cycle_period": 7,
+   "row1_cycle_pattern": "1111001",
+   "all_010_K": [
+    3,
+    5,
+    7,
+    9,
+    11,
+    15
+   ],
+   "K_avoid": 16
+  },
+  "verification": {
+   "K_verified": 5000,
+   "antidiag_vs_cyclic_mismatches": 0,
+   "packed_vs_cyclic_mismatches": 0,
+   "antidiag_period_L_mismatches": 0,
+   "antidiag_010_after_K_avoid": 0,
+   "packed_010_after_K_avoid": 0,
+   "verified_exact_all_paths": true
+  },
+  "laws": {
+   "first_black_s": 0,
+   "gap_prefix_sample": [
+    7,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tail_gaps": [
+    4
+   ],
+   "gap_alphabet_from_first_black": [
+    4,
+    7
+   ],
+   "exact_laws_satisfied": [
+    "skeleton_only_free",
+    "v(s)=1 => v(s+1)=0 (S=0)",
+    "black_then_ge2_whites (S=0)"
+   ]
+  }
+ },
+ {
+  "id": "C5_gaps34_345_346_S2",
+  "description": "Eliminates black_then_ge2_whites (S=0) AND gaps34, gaps345, gaps346, gaps3456 from S=2 (eventually periodic T0=10, P=8)",
+  "prefix": [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "tail_period_M": 4,
+  "tail": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "v_symbolic": "00100(1000)^infty",
+  "T0": 10,
+  "P": 8,
+  "cycle": {
+   "k0": 12,
+   "k1": 26,
+   "state_period_L": 14,
+   "row1_cycle_period": 7,
+   "row1_cycle_pattern": "1111001",
+   "all_010_K": [
+    1,
+    4,
+    8
+   ],
+   "K_avoid": 9
+  },
+  "verification": {
+   "K_verified": 5000,
+   "antidiag_vs_cyclic_mismatches": 0,
+   "packed_vs_cyclic_mismatches": 0,
+   "antidiag_period_L_mismatches": 0,
+   "antidiag_010_after_K_avoid": 0,
+   "packed_010_after_K_avoid": 0,
+   "verified_exact_all_paths": true
+  },
+  "laws": {
+   "first_black_s": 2,
+   "gap_prefix_sample": [
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tail_gaps": [
+    4
+   ],
+   "gap_alphabet_from_first_black": [
+    3,
+    4
+   ],
+   "exact_laws_satisfied": [
+    "skeleton_only_free",
+    "v(s)=1 => v(s+1)=0 (S=0)",
+    "black_then_ge2_whites (S=0)"
+   ]
+  }
+ },
+ {
+  "id": "C6_gaps45_456_S2",
+  "description": "Eliminates black_then_ge2_whites (S=0) AND gaps45, gaps345, gaps456 from S=2 (eventually periodic T0=14, P=8)",
+  "prefix": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "tail_period_M": 4,
+  "tail": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "v_symbolic": "0010000(1000)^infty",
+  "T0": 14,
+  "P": 8,
+  "cycle": {
+   "k0": 19,
+   "k1": 33,
+   "state_period_L": 14,
+   "row1_cycle_period": 7,
+   "row1_cycle_pattern": "1111001",
+   "all_010_K": [
+    1,
+    4,
+    11,
+    15
+   ],
+   "K_avoid": 16
+  },
+  "verification": {
+   "K_verified": 5000,
+   "antidiag_vs_cyclic_mismatches": 0,
+   "packed_vs_cyclic_mismatches": 0,
+   "antidiag_period_L_mismatches": 0,
+   "antidiag_010_after_K_avoid": 0,
+   "packed_010_after_K_avoid": 0,
+   "verified_exact_all_paths": true
+  },
+  "laws": {
+   "first_black_s": 2,
+   "gap_prefix_sample": [
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tail_gaps": [
+    4
+   ],
+   "gap_alphabet_from_first_black": [
+    4,
+    5
+   ],
+   "exact_laws_satisfied": [
+    "skeleton_only_free",
+    "v(s)=1 => v(s+1)=0 (S=0)",
+    "black_then_ge2_whites (S=0)"
+   ]
+  }
+ }
+]

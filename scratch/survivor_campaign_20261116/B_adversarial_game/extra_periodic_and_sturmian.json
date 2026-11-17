@@ -1,0 +1,148 @@
+{
+ "free_lyndon_p_le_12_checked": 747,
+ "free_periodic_avoiders": [
+  {
+   "v_period": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "gap_word": [
+    1,
+    1,
+    2
+   ],
+   "p_s": 4,
+   "P_t": 8,
+   "mu": 9,
+   "nu": 16,
+   "depth_period": 7,
+   "last_K_ever": null,
+   "occ_tail": [],
+   "proven_eventual_avoider": true
+  }
+ ],
+ "g35_lyndon_13_14_checked": 1791,
+ "g35_lyndon_13_14_avoiders": [],
+ "g35_lyndon_13_14_min_last": [
+  2927,
+  [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5,
+   3,
+   3,
+   5,
+   3,
+   3,
+   5
+  ]
+ ],
+ "g35_lyndon_13_14_max_gap": [
+  105,
+  [
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5,
+   5,
+   3,
+   3,
+   5,
+   3,
+   5
+  ]
+ ],
+ "aperiodic_g35": [
+  {
+   "name": "fibonacci_35",
+   "mode": "pure_s0",
+   "K": 20000,
+   "count": 2494,
+   "last_end": 19997,
+   "max_gap": 89
+  },
+  {
+   "name": "fibonacci_35",
+   "mode": "after_u147",
+   "K": 20000,
+   "count": 2474,
+   "last_end": 19997,
+   "max_gap": 61
+  },
+  {
+   "name": "thue_morse_35",
+   "mode": "pure_s0",
+   "K": 20000,
+   "count": 2565,
+   "last_end": 19989,
+   "max_gap": 68
+  },
+  {
+   "name": "thue_morse_35",
+   "mode": "after_u147",
+   "K": 20000,
+   "count": 2535,
+   "last_end": 19991,
+   "max_gap": 61
+  },
+  {
+   "name": "period_doubling_35",
+   "mode": "pure_s0",
+   "K": 20000,
+   "count": 2454,
+   "last_end": 19999,
+   "max_gap": 64
+  },
+  {
+   "name": "period_doubling_35",
+   "mode": "after_u147",
+   "K": 20000,
+   "count": 2533,
+   "last_end": 20000,
+   "max_gap": 71
+  },
+  {
+   "name": "sturmian_inv_phi_35",
+   "mode": "pure_s0",
+   "K": 20000,
+   "count": 2388,
+   "last_end": 19995,
+   "max_gap": 72
+  },
+  {
+   "name": "sturmian_inv_phi_35",
+   "mode": "after_u147",
+   "K": 20000,
+   "count": 2535,
+   "last_end": 19999,
+   "max_gap": 51
+  },
+  {
+   "name": "sturmian_0.16_35",
+   "mode": "pure_s0",
+   "K": 20000,
+   "count": 2449,
+   "last_end": 19997,
+   "max_gap": 81
+  },
+  {
+   "name": "sturmian_0.16_35",
+   "mode": "after_u147",
+   "K": 20000,
+   "count": 2492,
+   "last_end": 19994,
+   "max_gap": 61
+  }
+ ],
+ "seconds": 5.4
+}

@@ -1,0 +1,83 @@
+[
+ {
+  "family": "all_binary_v",
+  "L_range": [
+   1,
+   16
+  ],
+  "cap": 20000000,
+  "total": 8800,
+  "decided": 8800,
+  "cap_exceeded": 0,
+  "counterexamples": [
+   {
+    "v": "0111",
+    "L": 4,
+    "P": 8,
+    "status": "DECIDED",
+    "mu": 9,
+    "lam": 7,
+    "row1_010_per_cycle": 0,
+    "odd_rows_without_010": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "all_phases_3A": false,
+    "cap_used": 20000000,
+    "sec": 0.0
+   }
+  ],
+  "sec": 3.9
+ },
+ {
+  "family": "no_adj_11_gaps_ge2",
+  "L_range": [
+   2,
+   20
+  ],
+  "cap": 50000000,
+  "total": 2169,
+  "decided": 1575,
+  "cap_exceeded": 594,
+  "counterexamples": [],
+  "sec": 10.14
+ },
+ {
+  "family": "gaps_345",
+  "alphabet": [
+   3,
+   4,
+   5
+  ],
+  "L_range": [
+   3,
+   21
+  ],
+  "cap": 50000000,
+  "total": 82,
+  "decided": 69,
+  "cap_exceeded": 13,
+  "counterexamples": [],
+  "sec": 0.54
+ },
+ {
+  "family": "gaps_357",
+  "alphabet": [
+   3,
+   5,
+   7
+  ],
+  "L_range": [
+   3,
+   24
+  ],
+  "cap": 100000000,
+  "total": 63,
+  "decided": 39,
+  "cap_exceeded": 24,
+  "counterexamples": [],
+  "sec": 0.75
+ }
+]

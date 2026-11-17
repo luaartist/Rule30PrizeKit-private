@@ -1,0 +1,131 @@
+=== w=15 Counterexample Audit ===
+t0=293, w=15, len=108: blacks=[146, 151, 154, 157, 162, 167, 172, 175, 178, 183, 188, 193, 198, 200], gaps=[5, 3, 3, 5, 5, 5, 3, 3, 5, 5, 5, 5, 2]
+t0=293 sharpness vs w=16: {"w16_closed_size": 1727, "w16_proj15_size": 978, "first_step_outside_w16_proj15": {"step": 37, "t": 330, "st15_bin": "011000101101101", "par": 0, "c": 2}}
+t0=301, w=15, len=100: blacks=[146, 151, 154, 157, 162, 167, 172, 175, 178, 183, 188, 193, 198, 200], gaps=[5, 3, 3, 5, 5, 5, 3, 3, 5, 5, 5, 5, 2]
+t0=301 sharpness vs w=16: {"w16_closed_size": 1615, "w16_proj15_size": 916, "first_step_outside_w16_proj15": {"step": 29, "t": 330, "st15_bin": "011000101101101", "par": 0, "c": 2}}
+
+=== Trap Structure Summary ===
+{
+ "t0_293": {
+  "t0": 293,
+  "closed_size": 1727,
+  "max_bfs_depth": 66,
+  "distinct_masks": 1661,
+  "distinct_mask_par": 1665,
+  "by_par": {
+   "1": 852,
+   "0": 875
+  },
+  "by_c": {
+   "0": 377,
+   "1": 386,
+   "2": 375,
+   "3": 280,
+   "4": 309
+  },
+  "num_sccs": 158,
+  "nontrivial_scc_sizes": [
+   1570
+  ],
+  "num_transient_singleton_sccs": 157,
+  "nodes_with_identical_succ0_succ1": 929,
+  "even_nodes_with_forced_col1_next": 875,
+  "even_nodes_total": 875,
+  "actual_visited_t0_to_5000": 769,
+  "actual_visited_subset_of_trap": true
+ },
+ "t0_301": {
+  "t0": 301,
+  "closed_size": 1615,
+  "max_bfs_depth": 58,
+  "distinct_masks": 1554,
+  "distinct_mask_par": 1554,
+  "by_par": {
+   "1": 799,
+   "0": 816
+  },
+  "by_c": {
+   "0": 351,
+   "1": 359,
+   "2": 350,
+   "3": 264,
+   "4": 291
+  },
+  "num_sccs": 46,
+  "nontrivial_scc_sizes": [
+   1570
+  ],
+  "num_transient_singleton_sccs": 45,
+  "nodes_with_identical_succ0_succ1": 867,
+  "even_nodes_with_forced_col1_next": 816,
+  "even_nodes_total": 816,
+  "actual_visited_t0_to_5000": 761,
+  "actual_visited_subset_of_trap": true
+ }
+}
+
+=== BFS Gap t0=293 w=1..20 ===
+{"w": 1, "t0": 293, "law": "gap", "violation": true, "explored": 5, "inflow": "0000", "sec": 0.0, "inflow_len": 4}
+{"w": 2, "t0": 293, "law": "gap", "violation": true, "explored": 8, "inflow": "0100", "sec": 0.0, "inflow_len": 4}
+{"w": 3, "t0": 293, "law": "gap", "violation": true, "explored": 30, "inflow": "0000000100", "sec": 0.0, "inflow_len": 10}
+{"w": 4, "t0": 293, "law": "gap", "violation": true, "explored": 47, "inflow": "1001001000", "sec": 0.0, "inflow_len": 10}
+{"w": 5, "t0": 293, "law": "gap", "violation": true, "explored": 66, "inflow": "00000000010000", "sec": 0.001, "inflow_len": 14}
+{"w": 6, "t0": 293, "law": "gap", "violation": true, "explored": 91, "inflow": "00000000000000", "sec": 0.0, "inflow_len": 14}
+{"w": 7, "t0": 293, "law": "gap", "violation": true, "explored": 140, "inflow": "00000000000000", "sec": 0.0, "inflow_len": 14}
+{"w": 8, "t0": 293, "law": "gap", "violation": true, "explored": 114, "inflow": "00000000000000", "sec": 0.0, "inflow_len": 14}
+{"w": 9, "t0": 293, "law": "gap", "violation": true, "explored": 348, "inflow": "0010100000010000001000000000000000000000", "sec": 0.001, "inflow_len": 40}
+{"w": 10, "t0": 293, "law": "gap", "violation": true, "explored": 544, "inflow": "1000000010000000100000000000000000000000", "sec": 0.007, "inflow_len": 40}
+{"w": 11, "t0": 293, "law": "gap", "violation": true, "explored": 700, "inflow": "000000000001000000000001001000000000000000000000000000000000000000", "sec": 0.002, "inflow_len": 66}
+{"w": 12, "t0": 293, "law": "gap", "violation": true, "explored": 1099, "inflow": "001000001100000000000000010010100000000000000000000000000000000000", "sec": 0.003, "inflow_len": 66}
+{"w": 13, "t0": 293, "law": "gap", "violation": true, "explored": 1756, "inflow": "100000010000000000000001100000000010000000000000000000000000000000", "sec": 0.006, "inflow_len": 66}
+{"w": 14, "t0": 293, "law": "gap", "violation": true, "explored": 2589, "inflow": "0010000000000000000010000000000000010000001000100100000000000000000000000000000000", "sec": 0.008, "inflow_len": 82}
+{"w": 15, "t0": 293, "law": "gap", "violation": true, "explored": 3768, "inflow": "000000000100000000000000011000010001000010000000000000010100000000000000101000000000000000000000000000000000", "sec": 0.014, "inflow_len": 108}
+{"w": 16, "t0": 293, "law": "gap", "violation": false, "closed_size": 1727, "sec": 0.006}
+{"w": 17, "t0": 293, "law": "gap", "violation": false, "closed_size": 2709, "sec": 0.012}
+{"w": 18, "t0": 293, "law": "gap", "violation": false, "closed_size": 4422, "sec": 0.019}
+{"w": 19, "t0": 293, "law": "gap", "violation": false, "closed_size": 6801, "sec": 0.022}
+{"w": 20, "t0": 293, "law": "gap", "violation": false, "closed_size": 11074, "sec": 0.043}
+
+=== BFS Gap t0=301 w=1..20 ===
+{"w": 1, "t0": 301, "law": "gap", "violation": true, "explored": 4, "inflow": "01", "sec": 0.0, "inflow_len": 2}
+{"w": 2, "t0": 301, "law": "gap", "violation": true, "explored": 5, "inflow": "10", "sec": 0.0, "inflow_len": 2}
+{"w": 3, "t0": 301, "law": "gap", "violation": true, "explored": 20, "inflow": "000100", "sec": 0.0, "inflow_len": 6}
+{"w": 4, "t0": 301, "law": "gap", "violation": true, "explored": 47, "inflow": "001001001000", "sec": 0.0, "inflow_len": 12}
+{"w": 5, "t0": 301, "law": "gap", "violation": true, "explored": 70, "inflow": "0100000000010000", "sec": 0.0, "inflow_len": 16}
+{"w": 6, "t0": 301, "law": "gap", "violation": true, "explored": 108, "inflow": "00000000000000010100000000000000", "sec": 0.0, "inflow_len": 32}
+{"w": 7, "t0": 301, "law": "gap", "violation": true, "explored": 173, "inflow": "00001000010010100000000000000000", "sec": 0.001, "inflow_len": 32}
+{"w": 8, "t0": 301, "law": "gap", "violation": true, "explored": 284, "inflow": "00000000100001010100000000000000000000", "sec": 0.001, "inflow_len": 38}
+{"w": 9, "t0": 301, "law": "gap", "violation": true, "explored": 344, "inflow": "00001011000010001000000000000000000000", "sec": 0.002, "inflow_len": 38}
+{"w": 10, "t0": 301, "law": "gap", "violation": true, "explored": 425, "inflow": "00000100000000100000000000000000000000", "sec": 0.002, "inflow_len": 38}
+{"w": 11, "t0": 301, "law": "gap", "violation": true, "explored": 667, "inflow": "1001000000000001001000000000000000000000000000000000000000", "sec": 0.001, "inflow_len": 58}
+{"w": 12, "t0": 301, "law": "gap", "violation": true, "explored": 1019, "inflow": "01000110000100110000000000000000010010100000000000000000000000000000000000", "sec": 0.005, "inflow_len": 74}
+{"w": 13, "t0": 301, "law": "gap", "violation": true, "explored": 1629, "inflow": "001010000010000001100101000000000000000001100000000010000000000000000000000000000000", "sec": 0.005, "inflow_len": 84}
+{"w": 14, "t0": 301, "law": "gap", "violation": true, "explored": 2505, "inflow": "010001000000000110001000010100000000000000000000001000100100000000000000000000000000000000", "sec": 0.016, "inflow_len": 90}
+{"w": 15, "t0": 301, "law": "gap", "violation": true, "explored": 3745, "inflow": "0100000000000000011000010001000010000000000000010100000000000000101000000000000000000000000000000000", "sec": 0.014, "inflow_len": 100}
+{"w": 16, "t0": 301, "law": "gap", "violation": false, "closed_size": 1615, "sec": 0.005}
+{"w": 17, "t0": 301, "law": "gap", "violation": false, "closed_size": 2610, "sec": 0.012}
+{"w": 18, "t0": 301, "law": "gap", "violation": false, "closed_size": 4333, "sec": 0.016}
+{"w": 19, "t0": 301, "law": "gap", "violation": false, "closed_size": 6668, "sec": 0.027}
+{"w": 20, "t0": 301, "law": "gap", "violation": false, "closed_size": 10875, "sec": 0.043}
+
+=== BFS Weak t0=293 w=1..20 ===
+{"w": 1, "t0": 293, "law": "weak", "violation": false, "closed_size": 5, "sec": 0.0}
+{"w": 2, "t0": 293, "law": "weak", "violation": false, "closed_size": 9, "sec": 0.0}
+{"w": 3, "t0": 293, "law": "weak", "violation": false, "closed_size": 16, "sec": 0.0}
+{"w": 4, "t0": 293, "law": "weak", "violation": false, "closed_size": 26, "sec": 0.0}
+{"w": 5, "t0": 293, "law": "weak", "violation": false, "closed_size": 45, "sec": 0.0}
+{"w": 6, "t0": 293, "law": "weak", "violation": false, "closed_size": 79, "sec": 0.001}
+{"w": 7, "t0": 293, "law": "weak", "violation": false, "closed_size": 137, "sec": 0.0}
+{"w": 8, "t0": 293, "law": "weak", "violation": false, "closed_size": 233, "sec": 0.001}
+{"w": 9, "t0": 293, "law": "weak", "violation": false, "closed_size": 403, "sec": 0.001}
+{"w": 10, "t0": 293, "law": "weak", "violation": false, "closed_size": 698, "sec": 0.002}
+{"w": 11, "t0": 293, "law": "weak", "violation": false, "closed_size": 1208, "sec": 0.004}
+{"w": 12, "t0": 293, "law": "weak", "violation": false, "closed_size": 1577, "sec": 0.005}
+{"w": 13, "t0": 293, "law": "weak", "violation": false, "closed_size": 2452, "sec": 0.007}
+{"w": 14, "t0": 293, "law": "weak", "violation": false, "closed_size": 4015, "sec": 0.018}
+{"w": 15, "t0": 293, "law": "weak", "violation": false, "closed_size": 6085, "sec": 0.019}
+{"w": 16, "t0": 293, "law": "weak", "violation": false, "closed_size": 1665, "sec": 0.007}
+{"w": 17, "t0": 293, "law": "weak", "violation": false, "closed_size": 2625, "sec": 0.01}
+{"w": 18, "t0": 293, "law": "weak", "violation": false, "closed_size": 4321, "sec": 0.016}
+{"w": 19, "t0": 293, "law": "weak", "violation": false, "closed_size": 6681, "sec": 0.028}
+{"w": 20, "t0": 293, "law": "weak", "violation": false, "closed_size": 10950, "sec": 0.048}

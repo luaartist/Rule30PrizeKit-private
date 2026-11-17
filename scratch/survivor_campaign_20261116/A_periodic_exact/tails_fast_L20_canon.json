@@ -1,0 +1,140 @@
+[
+ {
+  "b": 146,
+  "tail_word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "L": 20,
+  "status": "DECIDED",
+  "T0": 294,
+  "tail_mu": 47086,
+  "tail_lam": 41807380,
+  "row1_preperiod": 47086,
+  "row1_period": 41807380,
+  "row1_010_per_period": 5228890,
+  "3A": true,
+  "max_col_period": 41807380,
+  "unique_base_pers": 40,
+  "sec": 17.942
+ },
+ {
+  "b": 151,
+  "tail_word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "L": 20,
+  "status": "DECIDED",
+  "T0": 304,
+  "tail_mu": 47086,
+  "tail_lam": 41807380,
+  "row1_preperiod": 47082,
+  "row1_period": 41807380,
+  "row1_010_per_period": 5228890,
+  "3A": true,
+  "max_col_period": 41807380,
+  "unique_base_pers": 40,
+  "sec": 0.855
+ },
+ {
+  "b": 154,
+  "tail_word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "L": 20,
+  "status": "DECIDED",
+  "T0": 310,
+  "tail_mu": 47086,
+  "tail_lam": 41807380,
+  "row1_preperiod": 47080,
+  "row1_period": 41807380,
+  "row1_010_per_period": 5228890,
+  "3A": true,
+  "max_col_period": 41807380,
+  "unique_base_pers": 40,
+  "sec": 0.848
+ },
+ {
+  "b": 302,
+  "tail_word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "L": 20,
+  "status": "DECIDED",
+  "T0": 606,
+  "tail_mu": 47086,
+  "tail_lam": 41807380,
+  "row1_preperiod": 47079,
+  "row1_period": 41807380,
+  "row1_010_per_period": 5228890,
+  "3A": true,
+  "max_col_period": 41807380,
+  "unique_base_pers": 40,
+  "sec": 0.892
+ },
+ {
+  "b": 999,
+  "tail_word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "L": 20,
+  "status": "DECIDED",
+  "T0": 2000,
+  "tail_mu": 47086,
+  "tail_lam": 41807380,
+  "row1_preperiod": 47079,
+  "row1_period": 41807380,
+  "row1_010_per_period": 5228890,
+  "3A": true,
+  "max_col_period": 41807380,
+  "unique_base_pers": 40,
+  "sec": 0.963
+ },
+ {
+  "b": 3001,
+  "tail_word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "L": 20,
+  "status": "DECIDED",
+  "T0": 6004,
+  "tail_mu": 47086,
+  "tail_lam": 41807380,
+  "row1_preperiod": 47079,
+  "row1_period": 41807380,
+  "row1_010_per_period": 5228890,
+  "3A": true,
+  "max_col_period": 41807380,
+  "unique_base_pers": 40,
+  "sec": 1.24
+ }
+]

@@ -1,0 +1,176 @@
+{
+ "F": "F(x)(j) = x(j+1) xor (x(j) or x(j-1)), x(0)=0 (zrow_succ)",
+ "BAD5_row0_windows_forcing_row1_010": [
+  "00011",
+  "01101",
+  "10101",
+  "11101"
+ ],
+ "task1": {
+  "depth": 39998,
+  "F_vs_recon_row1_mismatches": 0,
+  "checked_depths": 39997,
+  "row1_010_count": 5017,
+  "row0_BAD5_count": 5017,
+  "occurrence_sets_equal": true,
+  "first_occ": [
+   3,
+   5,
+   19,
+   33,
+   50,
+   60,
+   65,
+   67,
+   79,
+   81
+  ]
+ },
+ "task2_history": [
+  {
+   "M": 0,
+   "rr_states": 3,
+   "factor_min_dfa_states": 3,
+   "words_len_1_12": [
+    2,
+    4,
+    7,
+    12,
+    21,
+    37,
+    65,
+    114,
+    200,
+    351,
+    616,
+    1081
+   ]
+  },
+  {
+   "M": 1,
+   "rr_states": 5,
+   "factor_min_dfa_states": 7,
+   "words_len_1_12": [
+    2,
+    4,
+    6,
+    9,
+    13,
+    19,
+    27,
+    38,
+    53,
+    74,
+    103,
+    143
+   ]
+  },
+  {
+   "M": 2,
+   "rr_states": 7,
+   "factor_min_dfa_states": 11,
+   "words_len_1_12": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+   ]
+  },
+  {
+   "M": 3,
+   "rr_states": 7,
+   "factor_min_dfa_states": 12,
+   "words_len_1_12": [
+    2,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "M": 4,
+   "rr_states": 7,
+   "factor_min_dfa_states": 13,
+   "words_len_1_12": [
+    2,
+    4,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ]
+  },
+  {
+   "M": 5,
+   "rr_states": 7,
+   "factor_min_dfa_states": 13,
+   "words_len_1_12": [
+    2,
+    4,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "stabilized": true
+  }
+ ],
+ "stabilized_at_M": 5,
+ "Z_graph": {
+  "0": {
+   "1": 5
+  },
+  "1": {
+   "1": 1
+  },
+  "2": {
+   "0": 0
+  },
+  "3": {
+   "0": 3
+  },
+  "4": {
+   "0": 2
+  },
+  "5": {
+   "1": 6
+  },
+  "6": {
+   "1": 4
+  }
+ },
+ "Z_periodic_words_len_le_12": [
+  "0",
+  "1",
+  "00111"
+ ],
+ "seconds": 0.3
+}

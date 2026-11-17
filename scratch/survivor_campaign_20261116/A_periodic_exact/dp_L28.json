@@ -1,0 +1,96 @@
+[
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 28,
+  "P": 56,
+  "status": "DECIDED",
+  "transient_mu": 8589889,
+  "cycle_lam": 15009104432,
+  "row1_010_per_cycle": 1876177502,
+  "row1_first_010_in_cycle_K": 8589890,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffffffffff",
+  "sec": 164.052
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 28,
+  "P": 56,
+  "status": "DECIDED",
+  "transient_mu": 196885931,
+  "cycle_lam": 363832,
+  "row1_010_per_cycle": 45577,
+  "row1_first_010_in_cycle_K": 196885944,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffffffffff",
+  "sec": 1.119
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 28,
+  "P": 56,
+  "status": "DECIDED",
+  "transient_mu": 76236138,
+  "cycle_lam": 1862906136,
+  "row1_010_per_cycle": 232839163,
+  "row1_first_010_in_cycle_K": 76236142,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffffffffff",
+  "sec": 23.017
+ },
+ {
+  "word": [
+   3,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 28,
+  "P": 56,
+  "status": "DECIDED",
+  "transient_mu": 32896298,
+  "cycle_lam": 15009104432,
+  "row1_010_per_cycle": 1876177502,
+  "row1_first_010_in_cycle_K": 32896300,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffffffffff",
+  "sec": 164.137
+ }
+]

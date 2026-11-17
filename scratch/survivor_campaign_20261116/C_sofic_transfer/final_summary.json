@@ -1,0 +1,533 @@
+{
+  "local_map_F": "F(x)(j) = x(j+1) xor (x(j) || x(j-1)) for j >= 1, x(0) = 0",
+  "BAD5": [
+    "00011",
+    "01101",
+    "10101",
+    "11101"
+  ],
+  "ground_truth_verification": {
+    "depth": 39998,
+    "F_vs_recon_row1_mismatches": 0,
+    "checked_depths": 39997,
+    "row1_010_count": 5017,
+    "row0_BAD5_count": 5017,
+    "occurrence_sets_equal": true,
+    "first_occ": [
+      3,
+      5,
+      19,
+      33,
+      50,
+      60,
+      65,
+      67,
+      79,
+      81
+    ]
+  },
+  "Y_automaton": {
+    "Y_min_trimmed_states": 7,
+    "Y_min_all_states": 7,
+    "Y_classes": {
+      "0": [
+        "0000",
+        "1000"
+      ],
+      "1": [
+        "0001"
+      ],
+      "2": [
+        "0010"
+      ],
+      "3": [
+        "0011",
+        "0101",
+        "0111",
+        "1011",
+        "1111"
+      ],
+      "4": [
+        "0100",
+        "1100"
+      ],
+      "5": [
+        "0110",
+        "1010",
+        "1110"
+      ],
+      "6": [
+        "1001"
+      ]
+    },
+    "Y_transitions": {
+      "0": {
+        "0": 0,
+        "1": 1
+      },
+      "1": {
+        "0": 2
+      },
+      "2": {
+        "0": 4,
+        "1": 3
+      },
+      "3": {
+        "0": 5,
+        "1": 3
+      },
+      "4": {
+        "0": 0,
+        "1": 6
+      },
+      "5": {
+        "0": 4
+      },
+      "6": {
+        "0": 2,
+        "1": 3
+      }
+    },
+    "walk_count": 5017,
+    "row1_010_count": 5017,
+    "exact_equal": true
+  },
+  "Z_all": {
+    "stabilized_at_S": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "rr_states": 7,
+    "factor_min_dfa_states": 13,
+    "words_len_1_20": [
+      2,
+      4,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "forcing_radius_R0": 6,
+    "forcing_window_width": 17,
+    "orbits": [
+      {
+        "word": "00111",
+        "period": 5,
+        "has_010": false,
+        "F_image": "00111",
+        "F2_image": "00111"
+      },
+      {
+        "word": "1",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      },
+      {
+        "word": "0",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      }
+    ]
+  },
+  "Z_ge1": {
+    "stabilized_at_S": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rr_states": 15,
+    "factor_min_dfa_states": 29,
+    "words_len_1_20": [
+      2,
+      4,
+      7,
+      11,
+      14,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15,
+      15
+    ],
+    "forcing_radius_R0": 7,
+    "forcing_window_width": 21,
+    "orbits": [
+      {
+        "word": "00111",
+        "period": 5,
+        "has_010": false,
+        "F_image": "00111",
+        "F2_image": "00111"
+      },
+      {
+        "word": "001",
+        "period": 3,
+        "has_010": true,
+        "F_image": "1",
+        "F2_image": "0"
+      },
+      {
+        "word": "0",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      },
+      {
+        "word": "00001",
+        "period": 5,
+        "has_010": true,
+        "F_image": "00111",
+        "F2_image": "00111"
+      },
+      {
+        "word": "1",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      }
+    ]
+  },
+  "Z_odd": {
+    "stabilized_at_S": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+    ],
+    "rr_states": 76,
+    "factor_min_dfa_states": 151,
+    "words_len_1_20": [
+      2,
+      4,
+      8,
+      14,
+      23,
+      36,
+      50,
+      61,
+      70,
+      74,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76,
+      76
+    ],
+    "forcing_radius_R0": 32,
+    "forcing_window_width": 76,
+    "finite_word_min_dfa_states": 4257,
+    "orbits": [
+      {
+        "word": "0000001",
+        "period": 7,
+        "has_010": true,
+        "F_image": "0000111",
+        "F2_image": "0010011"
+      },
+      {
+        "word": "00101",
+        "period": 5,
+        "has_010": true,
+        "F_image": "01111",
+        "F2_image": "00001"
+      },
+      {
+        "word": "0010011",
+        "period": 7,
+        "has_010": true,
+        "F_image": "0111111",
+        "F2_image": "0000001"
+      },
+      {
+        "word": "0011111",
+        "period": 7,
+        "has_010": false,
+        "F_image": "0000111",
+        "F2_image": "0010011"
+      },
+      {
+        "word": "0001001",
+        "period": 7,
+        "has_010": true,
+        "F_image": "0111111",
+        "F2_image": "0000001"
+      },
+      {
+        "word": "001",
+        "period": 3,
+        "has_010": true,
+        "F_image": "1",
+        "F2_image": "0"
+      },
+      {
+        "word": "00010001010011",
+        "period": 14,
+        "has_010": true,
+        "F_image": "0110111",
+        "F2_image": "0001001"
+      },
+      {
+        "word": "00111",
+        "period": 5,
+        "has_010": false,
+        "F_image": "00111",
+        "F2_image": "00111"
+      },
+      {
+        "word": "000101",
+        "period": 6,
+        "has_010": true,
+        "F_image": "011",
+        "F2_image": "001"
+      },
+      {
+        "word": "00001",
+        "period": 5,
+        "has_010": true,
+        "F_image": "00111",
+        "F2_image": "00111"
+      },
+      {
+        "word": "0001",
+        "period": 4,
+        "has_010": true,
+        "F_image": "0111",
+        "F2_image": "0001"
+      },
+      {
+        "word": "0011",
+        "period": 4,
+        "has_010": false,
+        "F_image": "0111",
+        "F2_image": "0001"
+      },
+      {
+        "word": "0",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      },
+      {
+        "word": "1",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      }
+    ]
+  },
+  "Z_even": {
+    "stabilized_at_S": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ],
+    "rr_states": 40,
+    "factor_min_dfa_states": 79,
+    "words_len_1_20": [
+      2,
+      4,
+      7,
+      12,
+      18,
+      24,
+      30,
+      35,
+      38,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "orbits": [
+      {
+        "word": "01111",
+        "period": 5,
+        "has_010": false,
+        "F_image": "00001",
+        "F2_image": "00111"
+      },
+      {
+        "word": "0111111",
+        "period": 7,
+        "has_010": false,
+        "F_image": "0000001",
+        "F2_image": "0000111"
+      },
+      {
+        "word": "0111",
+        "period": 4,
+        "has_010": false,
+        "F_image": "0001",
+        "F2_image": "0111"
+      },
+      {
+        "word": "0110111",
+        "period": 7,
+        "has_010": false,
+        "F_image": "0001001",
+        "F2_image": "0111111"
+      },
+      {
+        "word": "011",
+        "period": 3,
+        "has_010": false,
+        "F_image": "001",
+        "F2_image": "1"
+      },
+      {
+        "word": "0000111",
+        "period": 7,
+        "has_010": false,
+        "F_image": "0010011",
+        "F2_image": "0111111"
+      },
+      {
+        "word": "0",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      },
+      {
+        "word": "00111",
+        "period": 5,
+        "has_010": false,
+        "F_image": "00111",
+        "F2_image": "00111"
+      },
+      {
+        "word": "1",
+        "period": 1,
+        "has_010": false,
+        "F_image": "0",
+        "F2_image": "0"
+      }
+    ]
+  },
+  "f0_independent_reverification": {
+    "shift_0": {
+      "K_MAX": 2000,
+      "row0_ones_count": 289,
+      "row0_last_one": 1997,
+      "row0_010_count": 286,
+      "row0_010_last5": [
+        1968,
+        1975,
+        1982,
+        1989,
+        1996
+      ],
+      "row1_010_occurrences": []
+    },
+    "shift_1": {
+      "K_MAX": 2000,
+      "row0_ones_count": 858,
+      "row0_last_one": 1999,
+      "row0_010_count": 286,
+      "row0_010_last5": [
+        1966,
+        1973,
+        1980,
+        1987,
+        1994
+      ],
+      "row1_010_occurrences": [
+        0,
+        2,
+        7
+      ]
+    },
+    "shift_2": {
+      "K_MAX": 2000,
+      "row0_ones_count": 289,
+      "row0_last_one": 1997,
+      "row0_010_count": 287,
+      "row0_010_last5": [
+        1968,
+        1975,
+        1982,
+        1989,
+        1996
+      ],
+      "row1_010_occurrences": [
+        0
+      ]
+    },
+    "shift_3": {
+      "K_MAX": 2000,
+      "row0_ones_count": 857,
+      "row0_last_one": 1999,
+      "row0_010_count": 285,
+      "row0_010_last5": [
+        1966,
+        1973,
+        1980,
+        1987,
+        1994
+      ],
+      "row1_010_occurrences": []
+    }
+  }
+}

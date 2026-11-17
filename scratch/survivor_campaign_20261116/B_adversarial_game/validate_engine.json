@@ -1,0 +1,142 @@
+{
+ "total_depths_compared": 44925,
+ "total_mismatches": 0,
+ "all_prune_ok": true,
+ "cases": [
+  {
+   "kind": "actual",
+   "rep": 0,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 402,
+   "direct_first_010_end": 402,
+   "prune_ok": true
+  },
+  {
+   "kind": "actual",
+   "rep": 1,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 402,
+   "direct_first_010_end": 402,
+   "prune_ok": true
+  },
+  {
+   "kind": "actual",
+   "rep": 2,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 402,
+   "direct_first_010_end": 402,
+   "prune_ok": true
+  },
+  {
+   "kind": "g35",
+   "rep": 0,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 409,
+   "direct_first_010_end": 409,
+   "prune_ok": true
+  },
+  {
+   "kind": "g35",
+   "rep": 1,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 413,
+   "direct_first_010_end": 413,
+   "prune_ok": true
+  },
+  {
+   "kind": "g35",
+   "rep": 2,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 402,
+   "direct_first_010_end": 402,
+   "prune_ok": true
+  },
+  {
+   "kind": "g345",
+   "rep": 0,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 419,
+   "direct_first_010_end": 419,
+   "prune_ok": true
+  },
+  {
+   "kind": "g345",
+   "rep": 1,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 403,
+   "direct_first_010_end": 403,
+   "prune_ok": true
+  },
+  {
+   "kind": "g345",
+   "rep": 2,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 404,
+   "direct_first_010_end": 404,
+   "prune_ok": true
+  },
+  {
+   "kind": "ge2",
+   "rep": 0,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 407,
+   "direct_first_010_end": 407,
+   "prune_ok": true
+  },
+  {
+   "kind": "ge2",
+   "rep": 1,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 428,
+   "direct_first_010_end": 428,
+   "prune_ok": true
+  },
+  {
+   "kind": "ge2",
+   "rep": 2,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 416,
+   "direct_first_010_end": 416,
+   "prune_ok": true
+  },
+  {
+   "kind": "free",
+   "rep": 0,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 412,
+   "direct_first_010_end": 412,
+   "prune_ok": true
+  },
+  {
+   "kind": "free",
+   "rep": 1,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 409,
+   "direct_first_010_end": 409,
+   "prune_ok": true
+  },
+  {
+   "kind": "free",
+   "rep": 2,
+   "depths_compared": 2995,
+   "mismatches": 0,
+   "prune_stop": 408,
+   "direct_first_010_end": 408,
+   "prune_ok": true
+  }
+ ]
+}

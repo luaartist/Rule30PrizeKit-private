@@ -1,0 +1,1204 @@
+[
+ {
+  "word": [
+   3
+  ],
+  "blocks": 1,
+  "L": 3,
+  "P": 6,
+  "status": "DECIDED",
+  "transient_mu": 1,
+  "cycle_lam": 84,
+  "row1_010_per_cycle": 10,
+  "row1_first_010_in_cycle_K": 4,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3f",
+  "sec": 0.0
+ },
+ {
+  "word": [
+   5
+  ],
+  "blocks": 1,
+  "L": 5,
+  "P": 10,
+  "status": "DECIDED",
+  "transient_mu": 1,
+  "cycle_lam": 155,
+  "row1_010_per_cycle": 29,
+  "row1_first_010_in_cycle_K": 4,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ff",
+  "sec": 0.0
+ },
+ {
+  "word": [
+   3,
+   5
+  ],
+  "blocks": 2,
+  "L": 8,
+  "P": 16,
+  "status": "DECIDED",
+  "transient_mu": 39,
+  "cycle_lam": 325,
+  "row1_010_per_cycle": 42,
+  "row1_first_010_in_cycle_K": 40,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffff",
+  "sec": 0.0
+ },
+ {
+  "word": [
+   3,
+   3,
+   5
+  ],
+  "blocks": 3,
+  "L": 11,
+  "P": 22,
+  "status": "DECIDED",
+  "transient_mu": 73,
+  "cycle_lam": 13123,
+  "row1_010_per_cycle": 1559,
+  "row1_first_010_in_cycle_K": 78,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3fffff",
+  "sec": 0.001
+ },
+ {
+  "word": [
+   3,
+   5,
+   5
+  ],
+  "blocks": 3,
+  "L": 13,
+  "P": 26,
+  "status": "DECIDED",
+  "transient_mu": 2407,
+  "cycle_lam": 2444,
+  "row1_010_per_cycle": 367,
+  "row1_first_010_in_cycle_K": 2408,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffff",
+  "sec": 0.0
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 4,
+  "L": 14,
+  "P": 28,
+  "status": "DECIDED",
+  "transient_mu": 8218,
+  "cycle_lam": 363832,
+  "row1_010_per_cycle": 45577,
+  "row1_first_010_in_cycle_K": 8225,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xfffffff",
+  "sec": 0.003
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 4,
+  "L": 16,
+  "P": 32,
+  "status": "DECIDED",
+  "transient_mu": 141614,
+  "cycle_lam": 860080,
+  "row1_010_per_cycle": 108172,
+  "row1_first_010_in_cycle_K": 141627,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffff",
+  "sec": 0.009
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 5,
+  "L": 17,
+  "P": 34,
+  "status": "DECIDED",
+  "transient_mu": 101048,
+  "cycle_lam": 5224661,
+  "row1_010_per_cycle": 653000,
+  "row1_first_010_in_cycle_K": 101049,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffff",
+  "sec": 0.057
+ },
+ {
+  "word": [
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 4,
+  "L": 18,
+  "P": 36,
+  "status": "DECIDED",
+  "transient_mu": 63577,
+  "cycle_lam": 1880784,
+  "row1_010_per_cycle": 235918,
+  "row1_first_010_in_cycle_K": 63577,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xfffffffff",
+  "sec": 0.014
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 5,
+  "L": 19,
+  "P": 38,
+  "status": "DECIDED",
+  "transient_mu": 159027,
+  "cycle_lam": 11327382,
+  "row1_010_per_cycle": 1414809,
+  "row1_first_010_in_cycle_K": 159027,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3fffffffff",
+  "sec": 0.096
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 5,
+  "L": 19,
+  "P": 38,
+  "status": "DECIDED",
+  "transient_mu": 376752,
+  "cycle_lam": 1666300,
+  "row1_010_per_cycle": 208962,
+  "row1_first_010_in_cycle_K": 376752,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3fffffffff",
+  "sec": 0.018
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 6,
+  "L": 20,
+  "P": 40,
+  "status": "DECIDED",
+  "transient_mu": 47086,
+  "cycle_lam": 41807380,
+  "row1_010_per_cycle": 5228890,
+  "row1_first_010_in_cycle_K": 47087,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffffff",
+  "sec": 0.405
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 5,
+  "L": 21,
+  "P": 42,
+  "status": "DECIDED",
+  "transient_mu": 1702549,
+  "cycle_lam": 15210727,
+  "row1_010_per_cycle": 1901085,
+  "row1_first_010_in_cycle_K": 1702560,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffff",
+  "sec": 0.137
+ },
+ {
+  "word": [
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 5,
+  "L": 21,
+  "P": 42,
+  "status": "DECIDED",
+  "transient_mu": 376309,
+  "cycle_lam": 15210727,
+  "row1_010_per_cycle": 1900084,
+  "row1_first_010_in_cycle_K": 376315,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3ffffffffff",
+  "sec": 0.126
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 22,
+  "P": 44,
+  "status": "DECIDED",
+  "transient_mu": 2478802,
+  "cycle_lam": 18702068,
+  "row1_010_per_cycle": 2337275,
+  "row1_first_010_in_cycle_K": 2478804,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xfffffffffff",
+  "sec": 0.193
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 6,
+  "L": 22,
+  "P": 44,
+  "status": "DECIDED",
+  "transient_mu": 8704399,
+  "cycle_lam": 18702068,
+  "row1_010_per_cycle": 2339740,
+  "row1_first_010_in_cycle_K": 8704399,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xfffffffffff",
+  "sec": 0.192
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 23,
+  "P": 46,
+  "status": "DECIDED",
+  "transient_mu": 798116,
+  "cycle_lam": 86404238,
+  "row1_010_per_cycle": 10811628,
+  "row1_first_010_in_cycle_K": 798132,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3fffffffffff",
+  "sec": 0.86
+ },
+ {
+  "word": [
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 5,
+  "L": 23,
+  "P": 46,
+  "status": "DECIDED",
+  "transient_mu": 18001000,
+  "cycle_lam": 482504672,
+  "row1_010_per_cycle": 60306410,
+  "row1_first_010_in_cycle_K": 18001013,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0x3fffffffffff",
+  "sec": 4.509
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 24,
+  "P": 48,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.245
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 24,
+  "P": 48,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.301
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 6,
+  "L": 24,
+  "P": 48,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.316
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 25,
+  "P": 50,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.269
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 25,
+  "P": 50,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.314
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 25,
+  "P": 50,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.274
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 26,
+  "P": 52,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.29
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 26,
+  "P": 52,
+  "status": "DECIDED",
+  "transient_mu": 56233957,
+  "cycle_lam": 452150348,
+  "row1_010_per_cycle": 56520431,
+  "row1_first_010_in_cycle_K": 56233957,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xfffffffffffff",
+  "sec": 4.758
+ },
+ {
+  "word": [
+   3,
+   5,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 26,
+  "P": 52,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.763
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 27,
+  "P": 54,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.673
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 27,
+  "P": 54,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.615
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 27,
+  "P": 54,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.779
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 27,
+  "P": 54,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.69
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 27,
+  "P": 54,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.751
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 28,
+  "P": 56,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.739
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 28,
+  "P": 56,
+  "status": "DECIDED",
+  "transient_mu": 196885931,
+  "cycle_lam": 363832,
+  "row1_010_per_cycle": 45577,
+  "row1_first_010_in_cycle_K": 196885944,
+  "odd_rows_without_010_in_cycle": [],
+  "all_phases_3A": true,
+  "rows_with_010_mask_hex": "0xffffffffffffff",
+  "sec": 1.119
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 28,
+  "P": 56,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.338
+ },
+ {
+  "word": [
+   3,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 6,
+  "L": 28,
+  "P": 56,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.345
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 9,
+  "L": 29,
+  "P": 58,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.387
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.37
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.307
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.327
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.324
+ },
+ {
+  "word": [
+   3,
+   5,
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 29,
+  "P": 58,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.293
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.369
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.245
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.464
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.373
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.442
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   3,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.379
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 30,
+  "P": 60,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.43
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   5
+  ],
+  "blocks": 9,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.46
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 9,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.379
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   5
+  ],
+  "blocks": 9,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.38
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 9,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.271
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.216
+ },
+ {
+  "word": [
+   3,
+   5,
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.249
+ },
+ {
+  "word": [
+   3,
+   5,
+   5,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 7,
+  "L": 31,
+  "P": 62,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.232
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   5
+  ],
+  "blocks": 10,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.245
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.224
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.157
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.149
+ },
+ {
+  "word": [
+   3,
+   3,
+   3,
+   5,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.102
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   3,
+   5,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.144
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5,
+   3,
+   5,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.824
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.848
+ },
+ {
+  "word": [
+   3,
+   3,
+   5,
+   5,
+   3,
+   5,
+   3,
+   5
+  ],
+  "blocks": 8,
+  "L": 32,
+  "P": 64,
+  "status": "CAP_EXCEEDED",
+  "cap": 1500000000,
+  "sec": 3.9
+ }
+]

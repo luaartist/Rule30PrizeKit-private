@@ -1,0 +1,992 @@
+[
+  {
+    "w": 1,
+    "t0_293": {
+      "w": 1,
+      "t0": 293,
+      "closed": false,
+      "explored": 5,
+      "inflow_len": 4,
+      "inflow": "0000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 3,
+        "t_new": 297,
+        "s_new": 148,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 1,
+      "t0": 301,
+      "closed": false,
+      "explored": 4,
+      "inflow_len": 2,
+      "inflow": "01",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 1,
+        "t_new": 303,
+        "s_new": 151,
+        "b": 0,
+        "dist_from_last_black": 5,
+        "reason": "white at distance 5 >= 5 forces next gap >= 6"
+      }
+    },
+    "t0_311": {
+      "w": 1,
+      "t0": 311,
+      "closed": false,
+      "explored": 3,
+      "inflow_len": 2,
+      "inflow": "00",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 1,
+        "t_new": 313,
+        "s_new": 156,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 2,
+    "t0_293": {
+      "w": 2,
+      "t0": 293,
+      "closed": false,
+      "explored": 8,
+      "inflow_len": 4,
+      "inflow": "0100",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 3,
+        "t_new": 297,
+        "s_new": 148,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 2,
+      "t0": 301,
+      "closed": false,
+      "explored": 5,
+      "inflow_len": 2,
+      "inflow": "10",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 1,
+        "t_new": 303,
+        "s_new": 151,
+        "b": 0,
+        "dist_from_last_black": 5,
+        "reason": "white at distance 5 >= 5 forces next gap >= 6"
+      }
+    },
+    "t0_311": {
+      "w": 2,
+      "t0": 311,
+      "closed": false,
+      "explored": 17,
+      "inflow_len": 8,
+      "inflow": "00000000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 7,
+        "t_new": 319,
+        "s_new": 159,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 3,
+    "t0_293": {
+      "w": 3,
+      "t0": 293,
+      "closed": false,
+      "explored": 30,
+      "inflow_len": 10,
+      "inflow": "0000000100",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 9,
+        "t_new": 303,
+        "s_new": 151,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 3,
+      "t0": 301,
+      "closed": false,
+      "explored": 20,
+      "inflow_len": 6,
+      "inflow": "000100",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 5,
+        "t_new": 307,
+        "s_new": 153,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 3,
+      "t0": 311,
+      "closed": false,
+      "explored": 30,
+      "inflow_len": 8,
+      "inflow": "00000100",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 7,
+        "t_new": 319,
+        "s_new": 159,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 4,
+    "t0_293": {
+      "w": 4,
+      "t0": 293,
+      "closed": false,
+      "explored": 47,
+      "inflow_len": 10,
+      "inflow": "1001001000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 9,
+        "t_new": 303,
+        "s_new": 151,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 4,
+      "t0": 301,
+      "closed": false,
+      "explored": 47,
+      "inflow_len": 12,
+      "inflow": "001001001000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 11,
+        "t_new": 313,
+        "s_new": 156,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 4,
+      "t0": 311,
+      "closed": false,
+      "explored": 47,
+      "inflow_len": 14,
+      "inflow": "00001001001000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 13,
+        "t_new": 325,
+        "s_new": 162,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 5,
+    "t0_293": {
+      "w": 5,
+      "t0": 293,
+      "closed": false,
+      "explored": 66,
+      "inflow_len": 14,
+      "inflow": "00000000010000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 13,
+        "t_new": 307,
+        "s_new": 153,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 5,
+      "t0": 301,
+      "closed": false,
+      "explored": 70,
+      "inflow_len": 16,
+      "inflow": "0100000000010000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 15,
+        "t_new": 317,
+        "s_new": 158,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 5,
+      "t0": 311,
+      "closed": false,
+      "explored": 70,
+      "inflow_len": 18,
+      "inflow": "000100000000010000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 17,
+        "t_new": 329,
+        "s_new": 164,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 6,
+    "t0_293": {
+      "w": 6,
+      "t0": 293,
+      "closed": false,
+      "explored": 91,
+      "inflow_len": 14,
+      "inflow": "00000000000000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 13,
+        "t_new": 307,
+        "s_new": 153,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 6,
+      "t0": 301,
+      "closed": false,
+      "explored": 108,
+      "inflow_len": 32,
+      "inflow": "00000000000000010100000000000000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 31,
+        "t_new": 333,
+        "s_new": 166,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 6,
+      "t0": 311,
+      "closed": false,
+      "explored": 108,
+      "inflow_len": 28,
+      "inflow": "0000000000010100000000000000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 27,
+        "t_new": 339,
+        "s_new": 169,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 7,
+    "t0_293": {
+      "w": 7,
+      "t0": 293,
+      "closed": false,
+      "explored": 140,
+      "inflow_len": 14,
+      "inflow": "00000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 13,
+        "t_new": 307,
+        "s_new": 153,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 7,
+      "t0": 301,
+      "closed": false,
+      "explored": 173,
+      "inflow_len": 32,
+      "inflow": "00001000010010100000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 31,
+        "t_new": 333,
+        "s_new": 166,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 7,
+      "t0": 311,
+      "closed": false,
+      "explored": 173,
+      "inflow_len": 28,
+      "inflow": "0000010010100000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 27,
+        "t_new": 339,
+        "s_new": 169,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 8,
+    "t0_293": {
+      "w": 8,
+      "t0": 293,
+      "closed": false,
+      "explored": 114,
+      "inflow_len": 14,
+      "inflow": "00000000000000",
+      "sec": 0.0,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 13,
+        "t_new": 307,
+        "s_new": 153,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 8,
+      "t0": 301,
+      "closed": false,
+      "explored": 284,
+      "inflow_len": 38,
+      "inflow": "00000000100001010100000000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 37,
+        "t_new": 339,
+        "s_new": 169,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 8,
+      "t0": 311,
+      "closed": false,
+      "explored": 284,
+      "inflow_len": 38,
+      "inflow": "00101000001100010100000000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 37,
+        "t_new": 349,
+        "s_new": 174,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 9,
+    "t0_293": {
+      "w": 9,
+      "t0": 293,
+      "closed": false,
+      "explored": 348,
+      "inflow_len": 40,
+      "inflow": "0010100000010000001000000000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 39,
+        "t_new": 333,
+        "s_new": 166,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 9,
+      "t0": 301,
+      "closed": false,
+      "explored": 344,
+      "inflow_len": 38,
+      "inflow": "00001011000010001000000000000000000000",
+      "sec": 0.005,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 37,
+        "t_new": 339,
+        "s_new": 169,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 9,
+      "t0": 311,
+      "closed": false,
+      "explored": 344,
+      "inflow_len": 54,
+      "inflow": "000000000000010000000011000010001000000000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 53,
+        "t_new": 365,
+        "s_new": 182,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 10,
+    "t0_293": {
+      "w": 10,
+      "t0": 293,
+      "closed": false,
+      "explored": 544,
+      "inflow_len": 40,
+      "inflow": "1000000010000000100000000000000000000000",
+      "sec": 0.002,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 39,
+        "t_new": 333,
+        "s_new": 166,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 10,
+      "t0": 301,
+      "closed": false,
+      "explored": 425,
+      "inflow_len": 38,
+      "inflow": "00000100000000100000000000000000000000",
+      "sec": 0.001,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 37,
+        "t_new": 339,
+        "s_new": 169,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 10,
+      "t0": 311,
+      "closed": false,
+      "explored": 424,
+      "inflow_len": 54,
+      "inflow": "010101010000000000010100000000100000000000000000000000",
+      "sec": 0.005,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 53,
+        "t_new": 365,
+        "s_new": 182,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 11,
+    "t0_293": {
+      "w": 11,
+      "t0": 293,
+      "closed": false,
+      "explored": 700,
+      "inflow_len": 66,
+      "inflow": "000000000001000000000001001000000000000000000000000000000000000000",
+      "sec": 0.008,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 65,
+        "t_new": 359,
+        "s_new": 179,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 11,
+      "t0": 301,
+      "closed": false,
+      "explored": 667,
+      "inflow_len": 58,
+      "inflow": "1001000000000001001000000000000000000000000000000000000000",
+      "sec": 0.003,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 57,
+        "t_new": 359,
+        "s_new": 179,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 11,
+      "t0": 311,
+      "closed": false,
+      "explored": 664,
+      "inflow_len": 84,
+      "inflow": "000000000010010000010100001100100000000001001000000000000000000000000000000000000000",
+      "sec": 0.002,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 83,
+        "t_new": 395,
+        "s_new": 197,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 12,
+    "t0_293": {
+      "w": 12,
+      "t0": 293,
+      "closed": false,
+      "explored": 1099,
+      "inflow_len": 66,
+      "inflow": "001000001100000000000000010010100000000000000000000000000000000000",
+      "sec": 0.004,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 65,
+        "t_new": 359,
+        "s_new": 179,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 12,
+      "t0": 301,
+      "closed": false,
+      "explored": 1019,
+      "inflow_len": 74,
+      "inflow": "01000110000100110000000000000000010010100000000000000000000000000000000000",
+      "sec": 0.007,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 73,
+        "t_new": 375,
+        "s_new": 187,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 12,
+      "t0": 311,
+      "closed": false,
+      "explored": 1008,
+      "inflow_len": 84,
+      "inflow": "000000000000000000100000110000000000000000010010100000000000000000000000000000000000",
+      "sec": 0.004,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 83,
+        "t_new": 395,
+        "s_new": 197,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 13,
+    "t0_293": {
+      "w": 13,
+      "t0": 293,
+      "closed": false,
+      "explored": 1756,
+      "inflow_len": 66,
+      "inflow": "100000010000000000000001100000000010000000000000000000000000000000",
+      "sec": 0.02,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 65,
+        "t_new": 359,
+        "s_new": 179,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 13,
+      "t0": 301,
+      "closed": false,
+      "explored": 1629,
+      "inflow_len": 84,
+      "inflow": "001010000010000001100101000000000000000001100000000010000000000000000000000000000000",
+      "sec": 0.014,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 83,
+        "t_new": 385,
+        "s_new": 192,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 13,
+      "t0": 311,
+      "closed": false,
+      "explored": 1618,
+      "inflow_len": 84,
+      "inflow": "000000000001000011000001000000000000000001100000000010000000000000000000000000000000",
+      "sec": 0.019,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 83,
+        "t_new": 395,
+        "s_new": 197,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 14,
+    "t0_293": {
+      "w": 14,
+      "t0": 293,
+      "closed": false,
+      "explored": 2589,
+      "inflow_len": 82,
+      "inflow": "0010000000000000000010000000000000010000001000100100000000000000000000000000000000",
+      "sec": 0.038,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 81,
+        "t_new": 375,
+        "s_new": 187,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 14,
+      "t0": 301,
+      "closed": false,
+      "explored": 2505,
+      "inflow_len": 90,
+      "inflow": "010001000000000110001000010100000000000000000000001000100100000000000000000000000000000000",
+      "sec": 0.021,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 89,
+        "t_new": 391,
+        "s_new": 195,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 14,
+      "t0": 311,
+      "closed": false,
+      "explored": 2487,
+      "inflow_len": 94,
+      "inflow": "0010101010100010000001001100010110000000000000010000001000100100000000000000000000000000000000",
+      "sec": 0.017,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 93,
+        "t_new": 405,
+        "s_new": 202,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 15,
+    "t0_293": {
+      "w": 15,
+      "t0": 293,
+      "closed": false,
+      "explored": 3768,
+      "inflow_len": 108,
+      "inflow": "000000000100000000000000011000010001000010000000000000010100000000000000101000000000000000000000000000000000",
+      "sec": 0.02,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 107,
+        "t_new": 401,
+        "s_new": 200,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_301": {
+      "w": 15,
+      "t0": 301,
+      "closed": false,
+      "explored": 3745,
+      "inflow_len": 100,
+      "inflow": "0100000000000000011000010001000010000000000000010100000000000000101000000000000000000000000000000000",
+      "sec": 0.021,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 99,
+        "t_new": 401,
+        "s_new": 200,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    },
+    "t0_311": {
+      "w": 15,
+      "t0": 311,
+      "closed": false,
+      "explored": 3728,
+      "inflow_len": 100,
+      "inflow": "0000010001000010010100010001000010000000000000010100000000000000101000000000000000000000000000000000",
+      "sec": 0.026,
+      "verified": {
+        "verified_violation": true,
+        "at_step": 99,
+        "t_new": 411,
+        "s_new": 205,
+        "b": 1,
+        "dist_from_last_black": 2,
+        "reason": "black at distance 2 not in {3,5}"
+      }
+    }
+  },
+  {
+    "w": 16,
+    "t0_293": {
+      "w": 16,
+      "t0": 293,
+      "closed": true,
+      "closed_size": 1727,
+      "raw_size": 1665,
+      "sec": 0.013
+    },
+    "t0_301": {
+      "w": 16,
+      "t0": 301,
+      "closed": true,
+      "closed_size": 1615,
+      "raw_size": 1554,
+      "sec": 0.011
+    },
+    "t0_311": {
+      "w": 16,
+      "t0": 311,
+      "closed": true,
+      "closed_size": 1570,
+      "raw_size": 1518,
+      "sec": 0.012
+    }
+  },
+  {
+    "w": 17,
+    "t0_293": {
+      "w": 17,
+      "t0": 293,
+      "closed": true,
+      "closed_size": 2709,
+      "raw_size": 2625,
+      "sec": 0.022
+    },
+    "t0_301": {
+      "w": 17,
+      "t0": 301,
+      "closed": true,
+      "closed_size": 2610,
+      "raw_size": 2540,
+      "sec": 0.021
+    },
+    "t0_311": {
+      "w": 17,
+      "t0": 311,
+      "closed": true,
+      "closed_size": 2586,
+      "raw_size": 2518,
+      "sec": 0.016
+    }
+  },
+  {
+    "w": 18,
+    "t0_293": {
+      "w": 18,
+      "t0": 293,
+      "closed": true,
+      "closed_size": 4422,
+      "raw_size": 4321,
+      "sec": 0.034
+    },
+    "t0_301": {
+      "w": 18,
+      "t0": 301,
+      "closed": true,
+      "closed_size": 4333,
+      "raw_size": 4243,
+      "sec": 0.035
+    },
+    "t0_311": {
+      "w": 18,
+      "t0": 311,
+      "closed": true,
+      "closed_size": 4303,
+      "raw_size": 4215,
+      "sec": 0.045
+    }
+  },
+  {
+    "w": 19,
+    "t0_293": {
+      "w": 19,
+      "t0": 293,
+      "closed": true,
+      "closed_size": 6801,
+      "raw_size": 6681,
+      "sec": 0.049
+    },
+    "t0_301": {
+      "w": 19,
+      "t0": 301,
+      "closed": true,
+      "closed_size": 6668,
+      "raw_size": 6561,
+      "sec": 0.078
+    },
+    "t0_311": {
+      "w": 19,
+      "t0": 311,
+      "closed": true,
+      "closed_size": 6622,
+      "raw_size": 6515,
+      "sec": 0.045
+    }
+  },
+  {
+    "w": 20,
+    "t0_293": {
+      "w": 20,
+      "t0": 293,
+      "closed": true,
+      "closed_size": 11074,
+      "raw_size": 10950,
+      "sec": 0.038
+    },
+    "t0_301": {
+      "w": 20,
+      "t0": 301,
+      "closed": true,
+      "closed_size": 10875,
+      "raw_size": 10773,
+      "sec": 0.038
+    },
+    "t0_311": {
+      "w": 20,
+      "t0": 311,
+      "closed": true,
+      "closed_size": 10823,
+      "raw_size": 10721,
+      "sec": 0.04
+    }
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "word": [
+    1,
+    1,
+    2
+  ],
+  "satisfies_35_gap_law": false,
+  "law": "free_1234 (violates gap>=2 and {3,5} gap law)",
+  "v_period": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "P": 8,
+  "mu": 9,
+  "lam": 7,
+  "row1_cycle_bits": "1011111",
+  "row1_010_per_cycle": 0,
+  "all_odd_rows_mask_hex": "0x55",
+  "antidiag_K_check": 1500,
+  "antidiag_vs_cyclic_mismatches": 0,
+  "antidiag_all_010_K": [
+    0,
+    2,
+    7
+  ],
+  "antidiag_max_010_K": 7,
+  "actual_prefix_tail_tests": [
+    {
+      "b": 146,
+      "tail_word": [
+        1,
+        1,
+        2
+      ],
+      "row1_preperiod": 1702,
+      "row1_period": 28,
+      "row1_010_per_period": 2,
+      "3A": true
+    },
+    {
+      "b": 151,
+      "tail_word": [
+        1,
+        1,
+        2
+      ],
+      "row1_preperiod": 1807,
+      "row1_period": 28,
+      "row1_010_per_period": 2,
+      "3A": true
+    },
+    {
+      "b": 154,
+      "tail_word": [
+        1,
+        1,
+        2
+      ],
+      "row1_preperiod": 1947,
+      "row1_period": 56,
+      "row1_010_per_period": 6,
+      "3A": true
+    },
+    {
+      "b": 302,
+      "tail_word": [
+        1,
+        1,
+        2
+      ],
+      "row1_preperiod": 3543,
+      "row1_period": 56,
+      "row1_010_per_period": 10,
+      "3A": true
+    },
+    {
+      "b": 999,
+      "tail_word": [
+        1,
+        1,
+        2
+      ],
+      "row1_preperiod": 12092,
+      "row1_period": 56,
+      "row1_010_per_period": 6,
+      "3A": true
+    },
+    {
+      "b": 3001,
+      "tail_word": [
+        1,
+        1,
+        2
+      ],
+      "row1_preperiod": 38332,
+      "row1_period": 56,
+      "row1_010_per_period": 5,
+      "3A": true
+    },
+    {
+      "b": 146,
+      "tail_word": [
+        1,
+        2,
+        1
+      ],
+      "row1_preperiod": 1753,
+      "row1_period": 28,
+      "row1_010_per_period": 4,
+      "3A": true
+    },
+    {
+      "b": 151,
+      "tail_word": [
+        1,
+        2,
+        1
+      ],
+      "row1_preperiod": 1858,
+      "row1_period": 28,
+      "row1_010_per_period": 6,
+      "3A": true
+    },
+    {
+      "b": 154,
+      "tail_word": [
+        1,
+        2,
+        1
+      ],
+      "row1_preperiod": 1764,
+      "row1_period": 28,
+      "row1_010_per_period": 5,
+      "3A": true
+    },
+    {
+      "b": 302,
+      "tail_word": [
+        1,
+        2,
+        1
+      ],
+      "row1_preperiod": 3674,
+      "row1_period": 56,
+      "row1_010_per_period": 6,
+      "3A": true
+    },
+    {
+      "b": 999,
+      "tail_word": [
+        1,
+        2,
+        1
+      ],
+      "row1_preperiod": 12661,
+      "row1_period": 56,
+      "row1_010_per_period": 7,
+      "3A": true
+    },
+    {
+      "b": 3001,
+      "tail_word": [
+        1,
+        2,
+        1
+      ],
+      "row1_preperiod": 37933,
+      "row1_period": 56,
+      "row1_010_per_period": 10,
+      "3A": true
+    },
+    {
+      "b": 146,
+      "tail_word": [
+        2,
+        1,
+        1
+      ],
+      "row1_preperiod": 1571,
+      "row1_period": 28,
+      "row1_010_per_period": 7,
+      "3A": true
+    },
+    {
+      "b": 151,
+      "tail_word": [
+        2,
+        1,
+        1
+      ],
+      "row1_preperiod": 1757,
+      "row1_period": 28,
+      "row1_010_per_period": 5,
+      "3A": true
+    },
+    {
+      "b": 154,
+      "tail_word": [
+        2,
+        1,
+        1
+      ],
+      "row1_preperiod": 1879,
+      "row1_period": 28,
+      "row1_010_per_period": 4,
+      "3A": true
+    },
+    {
+      "b": 302,
+      "tail_word": [
+        2,
+        1,
+        1
+      ],
+      "row1_preperiod": 3641,
+      "row1_period": 56,
+      "row1_010_per_period": 7,
+      "3A": true
+    },
+    {
+      "b": 999,
+      "tail_word": [
+        2,
+        1,
+        1
+      ],
+      "row1_preperiod": 12472,
+      "row1_period": 56,
+      "row1_010_per_period": 4,
+      "3A": true
+    },
+    {
+      "b": 3001,
+      "tail_word": [
+        2,
+        1,
+        1
+      ],
+      "row1_preperiod": 37970,
+      "row1_period": 56,
+      "row1_010_per_period": 5,
+      "3A": true
+    }
+  ]
+}

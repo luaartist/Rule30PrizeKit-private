@@ -1,0 +1,338 @@
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:38:68: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  drv altCol R (2 * s + 2) 1
+in the target expression
+  rule true (drv altCol R (2 * (s + 1)) 1) (drv altCol R (2 * (s + 1)) 2) = false
+
+R : Nat → Bool
+s : Nat
+hs : u R s = true
+h1 : drv altCol R (2 * s + 1) 1 = true
+h2 : drv altCol R (2 * s + 2) 1 = true
+⊢ rule true (drv altCol R (2 * (s + 1)) 1) (drv altCol R (2 * (s + 1)) 2) = false
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:58:24: error: Tactic `rfl` failed: The left-hand side
+  !drv altCol empty (2 * k + 1) 1 ^^ (true || false)
+is not definitionally equal to the right-hand side
+  false
+
+case false
+s k : Nat
+r1a : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 1) = zrow (Psi empty) (2 * k + 1) 1
+r1b : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k) = zrow (Psi empty) (2 * k) 1
+r0 : recon (fun t => zrow (Psi empty) t 1) 0 (2 * k) = false
+⊢ (!drv altCol empty (2 * k + 1) 1 ^^ (true || false)) = false
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:58:24: error: Tactic `rfl` failed: The left-hand side
+  !drv altCol empty (2 * k + 1) 1 ^^ (true || false)
+is not definitionally equal to the right-hand side
+  true
+
+case true
+s k : Nat
+r1a : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 1) = zrow (Psi empty) (2 * k + 1) 1
+r1b : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k) = zrow (Psi empty) (2 * k) 1
+r0 : recon (fun t => zrow (Psi empty) t 1) 0 (2 * k) = false
+⊢ (!drv altCol empty (2 * k + 1) 1 ^^ (true || false)) = true
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:68:24: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (!drv altCol empty (2 * k + 1) 1 || false)
+is not definitionally equal to the right-hand side
+  false
+
+case false
+s : Nat
+d2e : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 2 (2 * k) = u empty k
+k : Nat
+r1a : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 2) = zrow (Psi empty) (2 * (k + 1)) 1
+r1b : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 1) = zrow (Psi empty) (2 * k + 1) 1
+r0 : recon (fun t => zrow (Psi empty) t 1) 0 (2 * k + 1) = false
+⊢ (true ^^ (!drv altCol empty (2 * k + 1) 1 || false)) = false
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:68:24: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (!drv altCol empty (2 * k + 1) 1 || false)
+is not definitionally equal to the right-hand side
+  true
+
+case true
+s : Nat
+d2e : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 2 (2 * k) = u empty k
+k : Nat
+r1a : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 2) = zrow (Psi empty) (2 * (k + 1)) 1
+r1b : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 1) = zrow (Psi empty) (2 * k + 1) 1
+r0 : recon (fun t => zrow (Psi empty) t 1) 0 (2 * k + 1) = false
+⊢ (true ^^ (!drv altCol empty (2 * k + 1) 1 || false)) = true
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:84:50: error: Tactic `rfl` failed: The left-hand side
+  false ^^ (false || !drv altCol empty (2 * k + 1) 1)
+is not definitionally equal to the right-hand side
+  !false
+
+case false.false
+s : Nat
+d2e : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 2 (2 * k) = u empty k
+d2o : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 2 (2 * k + 1) = u empty k
+d3e : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 3 (2 * k) = !u empty k
+k : Nat
+r1 : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 1) = zrow (Psi empty) (2 * k + 1) 1
+⊢ (false ^^ (false || !drv altCol empty (2 * k + 1) 1)) = !false
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:84:50: error: Tactic `rfl` failed: The left-hand side
+  true ^^ (false || !drv altCol empty (2 * k + 1) 1)
+is not definitionally equal to the right-hand side
+  !true
+
+case false.true
+s : Nat
+d2e : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 2 (2 * k) = u empty k
+d2o : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 2 (2 * k + 1) = u empty k
+d3e : ∀ (k : Nat), recon (fun t => zrow (Psi empty) t 1) 3 (2 * k) = !u empty k
+k : Nat
+r1 : recon (fun t => zrow (Psi empty) t 1) 1 (2 * k + 1) = zrow (Psi empty) (2 * k + 1) 1
+⊢ (true ^^ (false || !drv altCol empty (2 * k + 1) 1)) = !true
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:314:30: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  5 ≤ a ≤ 9
+where
+ a := ↑c
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:390:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  altCol (293 + n)
+in the target expression
+  inTrap (!false)
+      (if false = true then if drv altCol empty (293 + n + 1) 1 = true then 0 else gapCount n + 1 else gapCount n)
+      (win16 (293 + n + 1)) =
+    true
+
+case succ.false
+n : Nat
+ih : inTrap (altCol (293 + n)) (gapCount n) (win16 (293 + n)) = true
+hs :
+  have ns := win16 (293 + n + 1);
+  if false = true then
+    have b := ns.headD false;
+    have d := gapCount n + 1;
+    if b = true then (d = 3 ∨ d = 5) ∧ inTrap (!false) 0 ns = true else d < 5 ∧ inTrap (!false) d ns = true
+  else inTrap (!false) (gapCount n) ns = true
+hev : altCol (293 + (n + 1)) = !altCol (293 + n)
+hpar : altCol (293 + n) = false
+⊢ inTrap (!false)
+      (if false = true then if drv altCol empty (293 + n + 1) 1 = true then 0 else gapCount n + 1 else gapCount n)
+      (win16 (293 + n + 1)) =
+    true
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:391:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  altCol (293 + n)
+in the target expression
+  inTrap (!true)
+      (if true = true then if drv altCol empty (293 + n + 1) 1 = true then 0 else gapCount n + 1 else gapCount n)
+      (win16 (293 + n + 1)) =
+    true
+
+case succ.true
+n : Nat
+ih : inTrap (altCol (293 + n)) (gapCount n) (win16 (293 + n)) = true
+hs :
+  have ns := win16 (293 + n + 1);
+  if true = true then
+    have b := ns.headD false;
+    have d := gapCount n + 1;
+    if b = true then (d = 3 ∨ d = 5) ∧ inTrap (!true) 0 ns = true else d < 5 ∧ inTrap (!true) d ns = true
+  else inTrap (!true) (gapCount n) ns = true
+hev : altCol (293 + (n + 1)) = !altCol (293 + n)
+hpar : altCol (293 + n) = true
+⊢ inTrap (!true)
+      (if true = true then if drv altCol empty (293 + n + 1) 1 = true then 0 else gapCount n + 1 else gapCount n)
+      (win16 (293 + n + 1)) =
+    true
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:421:4: error: Tactic `rfl` failed: The left-hand side
+  if true = true then if drv altCol empty (293 + (2 * k + 1) + 1) 1 = true then 0 else gapCount (2 * k) + 1
+  else gapCount (2 * k)
+is not definitionally equal to the right-hand side
+  if drv altCol empty (293 + (2 * k + 1) + 1) 1 = true then 0
+  else
+    (match 2 * k with
+      | 0 => 0
+      | n.succ =>
+        if altCol (293 + n) = true then if drv altCol empty (293 + n + 1) 1 = true then 0 else gapCount n + 1
+        else gapCount n) +
+      1
+
+k : Nat
+hev0 : altCol (293 + 2 * k) = false
+hev1 : altCol (293 + (2 * k + 1)) = true
+hg1 : gapCount (2 * k + 1) = gapCount (2 * k)
+⊢ (if true = true then if drv altCol empty (293 + (2 * k + 1) + 1) 1 = true then 0 else gapCount (2 * k) + 1
+    else gapCount (2 * k)) =
+    if drv altCol empty (293 + (2 * k + 1) + 1) 1 = true then 0
+    else
+      (match 2 * k with
+        | 0 => 0
+        | n.succ =>
+          if altCol (293 + n) = true then if drv altCol empty (293 + n + 1) 1 = true then 0 else gapCount n + 1
+          else gapCount n) +
+        1
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:426:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  stepTail (altCol (293 + (2 * k + 1)) :: (win16 (293 + (2 * k + 1)) ++ [drv altCol empty (293 + (2 * k + 1)) 17]))
+in the target expression
+  have ns := stepTail (true :: (win16 (293 + (2 * k + 1)) ++ [drv altCol empty (293 + (2 * k + 1)) 17]));
+  if true = true then
+    have b := ns.headD false;
+    have d := gapCount (2 * k + 1) + 1;
+    if b = true then (d = 3 ∨ d = 5) ∧ inTrap (!true) 0 ns = true else d < 5 ∧ inTrap (!true) d ns = true
+  else inTrap (!true) (gapCount (2 * k + 1)) ns = true
+
+k : Nat
+hev0 : altCol (293 + 2 * k) = false
+hev1 : altCol (293 + (2 * k + 1)) = true
+hg1 : gapCount (2 * k + 1) = gapCount (2 * k)
+hg2 : gapCount (2 * (k + 1)) = if drv altCol empty (293 + (2 * k + 1) + 1) 1 = true then 0 else gapCount (2 * k) + 1
+hu : drv altCol empty (293 + (2 * k + 1) + 1) 1 = u empty (146 + k + 1)
+hs :
+  have ns := stepTail (true :: (win16 (293 + (2 * k + 1)) ++ [drv altCol empty (293 + (2 * k + 1)) 17]));
+  if true = true then
+    have b := ns.headD false;
+    have d := gapCount (2 * k + 1) + 1;
+    if b = true then (d = 3 ∨ d = 5) ∧ inTrap (!true) 0 ns = true else d < 5 ∧ inTrap (!true) d ns = true
+  else inTrap (!true) (gapCount (2 * k + 1)) ns = true
+⊢ (if u empty (146 + k + 1) = true then gapCount (2 * k) + 1 = 3 ∨ gapCount (2 * k) + 1 = 5
+    else gapCount (2 * k) + 1 < 5) ∧
+    gapCount (2 * (k + 1)) = if u empty (146 + k + 1) = true then 0 else gapCount (2 * k) + 1
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:461:43: error: unsolved goals
+k : Nat
+hs : 146 ≤ 146 + k
+hbs : u empty (146 + k) = true
+hc0 : gapCount (2 * k) = 0
+h1 :
+  (if u empty (146 + k + 1) = true then 0 + 1 = 3 ∨ 0 + 1 = 5 else 0 + 1 < 5) ∧
+    gapCount (2 * (k + 1)) = if u empty (146 + k + 1) = true then 0 else 0 + 1
+hb1 : u empty (146 + k + 1) = false
+⊢ (if false = true then 0 else 0 + 1) = 1
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:469:43: error: unsolved goals
+k : Nat
+hs : 146 ≤ 146 + k
+hbs : u empty (146 + k) = true
+hc0 : gapCount (2 * k) = 0
+h1 :
+  (if u empty (146 + k + 1) = true then 0 + 1 = 3 ∨ 0 + 1 = 5 else 0 + 1 < 5) ∧
+    gapCount (2 * (k + 1)) = if u empty (146 + k + 1) = true then 0 else 0 + 1
+hb1 : u empty (146 + k + 1) = false
+hc1 : gapCount (2 * (k + 1)) = 1
+h2 :
+  (if u empty (146 + k + 2) = true then 1 + 1 = 3 ∨ 1 + 1 = 5 else 1 + 1 < 5) ∧
+    gapCount (2 * (k + 1 + 1)) = if u empty (146 + k + 2) = true then 0 else 1 + 1
+hb2 : u empty (146 + k + 2) = false
+⊢ (if false = true then 0 else 1 + 1) = 2
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:474:28: error: Application type mismatch: The argument
+  hb3
+has type
+  u empty (146 + k + 3) = true
+but is expected to have type
+  true = true
+in the application
+  ⟨hb2, hb3⟩
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:478:45: error: unsolved goals
+k : Nat
+hs : 146 ≤ 146 + k
+hbs : u empty (146 + k) = true
+hc0 : gapCount (2 * k) = 0
+h1 :
+  (if u empty (146 + k + 1) = true then 0 + 1 = 3 ∨ 0 + 1 = 5 else 0 + 1 < 5) ∧
+    gapCount (2 * (k + 1)) = if u empty (146 + k + 1) = true then 0 else 0 + 1
+hb1 : u empty (146 + k + 1) = false
+hc1 : gapCount (2 * (k + 1)) = 1
+h2 :
+  (if u empty (146 + k + 2) = true then 1 + 1 = 3 ∨ 1 + 1 = 5 else 1 + 1 < 5) ∧
+    gapCount (2 * (k + 1 + 1)) = if u empty (146 + k + 2) = true then 0 else 1 + 1
+hb2 : u empty (146 + k + 2) = false
+hc2 : gapCount (2 * (k + 2)) = 2
+hb3 : u empty (146 + k + 3) = false
+h3 :
+  (if false = true then 2 + 1 = 3 ∨ 2 + 1 = 5 else 2 + 1 < 5) ∧
+    gapCount (2 * (k + 2 + 1)) = if false = true then 0 else 2 + 1
+⊢ (if false = true then 0 else 2 + 1) = 3
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:487:45: error: unsolved goals
+k : Nat
+hs : 146 ≤ 146 + k
+hbs : u empty (146 + k) = true
+hc0 : gapCount (2 * k) = 0
+h1 :
+  (if u empty (146 + k + 1) = true then 0 + 1 = 3 ∨ 0 + 1 = 5 else 0 + 1 < 5) ∧
+    gapCount (2 * (k + 1)) = if u empty (146 + k + 1) = true then 0 else 0 + 1
+hb1 : u empty (146 + k + 1) = false
+hc1 : gapCount (2 * (k + 1)) = 1
+h2 :
+  (if u empty (146 + k + 2) = true then 1 + 1 = 3 ∨ 1 + 1 = 5 else 1 + 1 < 5) ∧
+    gapCount (2 * (k + 1 + 1)) = if u empty (146 + k + 2) = true then 0 else 1 + 1
+hb2 : u empty (146 + k + 2) = false
+hc2 : gapCount (2 * (k + 2)) = 2
+hb3 : u empty (146 + k + 3) = false
+h3 :
+  (if false = true then 2 + 1 = 3 ∨ 2 + 1 = 5 else 2 + 1 < 5) ∧
+    gapCount (2 * (k + 2 + 1)) = if false = true then 0 else 2 + 1
+hc3 : gapCount (2 * (k + 3)) = 3
+h4 :
+  (if u empty (146 + k + 4) = true then 3 + 1 = 3 ∨ 3 + 1 = 5 else 3 + 1 < 5) ∧
+    gapCount (2 * (k + 3 + 1)) = if u empty (146 + k + 4) = true then 0 else 3 + 1
+hb4 : u empty (146 + k + 4) = false
+⊢ (if false = true then 0 else 3 + 1) = 4
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:496:28: error: Application type mismatch: The argument
+  hb3
+has type
+  u empty (146 + k + 3) = false
+but is expected to have type
+  false = false
+in the application
+  And.intro hb3
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:513:9: error: unknown tactic
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:512:29: error: unsolved goals
+i j : Nat
+hi : 146 ≤ i
+hij : i < j
+hbi : u empty i = true
+hbj : u empty j = true
+hmid : ∀ (k : Nat), i < k → k < j → u empty k = false
+h1 : u empty (i + 1) = false
+h2 : u empty (i + 2) = false
+h3 : u empty (i + 3) = true
+⊢ j = i + 3
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:512:4: error: unsolved goals
+case refine_2.inl
+i j : Nat
+hi : 146 ≤ i
+hij : i < j
+hbi : u empty i = true
+hbj : u empty j = true
+hmid : ∀ (k : Nat), i < k → k < j → u empty k = false
+h1 : u empty (i + 1) = false
+h2 : u empty (i + 2) = false
+h3 : u empty (i + 3) = true
+hj : j = i + 3
+⊢ j - i = 3 ∨ j - i = 5
+scratch\survivor_campaign_20261116\D_gap_law_local\Rule30GateTrapLocal.lean:511:2: error: unsolved goals
+case refine_2.inr
+i j : Nat
+hi : 146 ≤ i
+hij : i < j
+hbi : u empty i = true
+hbj : u empty j = true
+hmid : ∀ (k : Nat), i < k → k < j → u empty k = false
+h1 : u empty (i + 1) = false
+h2 : u empty (i + 2) = false
+h3 : u empty (i + 3) = false
+h4 : u empty (i + 4) = false
+h5 : u empty (i + 5) = true
+⊢ j - i = 3 ∨ j - i = 5
+u_no_adjacent_black : ∀ (R : Nat → Bool) (s : Nat), u R s = true → u R (s + 1) = false
+u_empty_black_next_white : ∀ (s : Nat), 146 ≤ s → u empty s = true → u empty (s + 1) = false
+recon_4_odd_false : ∀ (s : Nat), recon (fun t => zrow (Psi empty) t 1) 4 (2 * s + 1) = false
+u_empty_146 : u empty 146 = true
+u_empty_gaps_step : ∀ (s : Nat),
+  146 ≤ s →
+    u empty s = true →
+      u empty (s + 1) = false ∧ u empty (s + 2) = false ∧ u empty (s + 3) = true ∨
+        u empty (s + 1) = false ∧
+          u empty (s + 2) = false ∧ u empty (s + 3) = false ∧ u empty (s + 4) = false ∧ u empty (s + 5) = true
+u_empty_gaps : u empty 146 = true ∧
+  (∀ (i : Nat), 146 ≤ i → u empty i = true → ∃ j, i < j ∧ u empty j = true) ∧
+    ∀ (i j : Nat),
+      146 ≤ i →
+        i < j →
+          u empty i = true → u empty j = true → (∀ (k : Nat), i < k → k < j → u empty k = false) → j - i = 3 ∨ j - i = 5
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_no_adjacent_black' depends on axioms: [sorryAx]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_black_next_white' depends on axioms: [sorryAx]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.recon_4_odd_false' depends on axioms: [propext, sorryAx, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_146' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_gaps_step' depends on axioms: [propext, sorryAx, Quot.sound]
+'Ruliology.CellularAutomata.Rule30GateTrapLocal.u_empty_gaps' depends on axioms: [propext, sorryAx, Quot.sound]

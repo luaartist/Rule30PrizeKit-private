@@ -1,0 +1,13 @@
+{
+  "family": "gaps_23",
+  "L_range": [
+    17,
+    24
+  ],
+  "cap": 50000000,
+  "total": 139,
+  "decided": 47,
+  "cap_exceeded": 92,
+  "counterexamples": [],
+  "sec": 0.85
+}

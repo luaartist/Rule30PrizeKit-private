@@ -1,0 +1,25 @@
+u_next_false_of_true_all : ∀ (R : Nat → Bool) (s : Nat), u R s = true → u R (s + 1) = false
+u_empty_146 : u empty 146 = true
+u_empty_gaps : ∀ (s : Nat),
+  146 ≤ s →
+    u empty s = true →
+      u empty (s + 1) = false ∧ u empty (s + 2) = false ∧ u empty (s + 3) = true ∨
+        u empty (s + 1) = false ∧
+          u empty (s + 2) = false ∧ u empty (s + 3) = false ∧ u empty (s + 4) = false ∧ u empty (s + 5) = true
+u_empty_weak_spacing : ∀ (s : Nat), 146 ≤ s → u empty s = true → u empty (s + 1) = false
+u_empty_spacing_two : ∀ (s : Nat), 146 ≤ s → u empty s = true → u empty (s + 1) = false ∧ u empty (s + 2) = false
+u_empty_consecutive_gap_3_or_5 : ∀ (s1 s2 : Nat),
+  146 ≤ s1 →
+    s1 < s2 →
+      u empty s1 = true →
+        u empty s2 = true → (∀ (k : Nat), s1 < k → k < s2 → u empty k = false) → s2 - s1 = 3 ∨ s2 - s1 = 5
+u_empty_black_after : ∀ (n : Nat), ∃ s, 146 + n ≤ s ∧ u empty s = true
+recon_4_odd_false_unconditional : ∀ (s : Nat), 146 ≤ s → recon (fun t => zrow (Psi empty) t 1) 4 (2 * s + 1) = false
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_next_false_of_true_all' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_146' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_gaps' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_weak_spacing' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_spacing_two' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_consecutive_gap_3_or_5' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_black_after' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Rule30UAllGaps35.recon_4_odd_false_unconditional' depends on axioms: [propext, Quot.sound]

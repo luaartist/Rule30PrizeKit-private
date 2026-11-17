@@ -1,0 +1,2 @@
+recon_4_odd_false_hookup : ∀ (s : Nat), 146 ≤ s → recon survivorDriver 4 (2 * s + 1) = false
+'Rule30RecurrenceHookup.recon_4_odd_false_hookup' depends on axioms: [propext, Quot.sound]

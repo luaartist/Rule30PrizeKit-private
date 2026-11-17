@@ -1,0 +1,17 @@
+'Ruliology.CellularAutomata.SoficTransfer.local_010_iff_inBAD5' does not depend on any axioms
+'Ruliology.CellularAutomata.SoficTransfer.zrow_succ_010_iff_BAD5' does not depend on any axioms
+'Ruliology.CellularAutomata.SoficTransfer.zrow_row1_010_iff_BAD5_pos' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.recon_alt_row1_010_iff_BAD5' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.Theta_f1000_eq' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.f1000_avoids_010_row1_everywhere' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.f1000_all_shifts_avoid_010_from_9' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.zodd13_popcount_check' depends on axioms: [propext]
+'Ruliology.CellularAutomata.SoficTransfer.finite_horizon_collapse_Z_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.theta_shifts_collapse_Z_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.SoficTransfer.theta_shifts_collapse_Z_odd_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

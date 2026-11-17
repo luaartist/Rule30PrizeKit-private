@@ -1,0 +1,162 @@
+[
+ {
+  "w": 1,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 5,
+  "sec": 0.0
+ },
+ {
+  "w": 2,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 9,
+  "sec": 0.0
+ },
+ {
+  "w": 3,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 16,
+  "sec": 0.0
+ },
+ {
+  "w": 4,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 26,
+  "sec": 0.0
+ },
+ {
+  "w": 5,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 45,
+  "sec": 0.0
+ },
+ {
+  "w": 6,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 79,
+  "sec": 0.001
+ },
+ {
+  "w": 7,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 137,
+  "sec": 0.0
+ },
+ {
+  "w": 8,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 233,
+  "sec": 0.001
+ },
+ {
+  "w": 9,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 403,
+  "sec": 0.001
+ },
+ {
+  "w": 10,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 698,
+  "sec": 0.002
+ },
+ {
+  "w": 11,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 1208,
+  "sec": 0.004
+ },
+ {
+  "w": 12,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 1577,
+  "sec": 0.005
+ },
+ {
+  "w": 13,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 2452,
+  "sec": 0.007
+ },
+ {
+  "w": 14,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 4015,
+  "sec": 0.018
+ },
+ {
+  "w": 15,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 6085,
+  "sec": 0.019
+ },
+ {
+  "w": 16,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 1665,
+  "sec": 0.007
+ },
+ {
+  "w": 17,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 2625,
+  "sec": 0.01
+ },
+ {
+  "w": 18,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 4321,
+  "sec": 0.016
+ },
+ {
+  "w": 19,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 6681,
+  "sec": 0.028
+ },
+ {
+  "w": 20,
+  "t0": 293,
+  "law": "weak",
+  "violation": false,
+  "closed_size": 10950,
+  "sec": 0.048
+ }
+]
