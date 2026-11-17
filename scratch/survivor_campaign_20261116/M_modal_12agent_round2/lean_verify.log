@@ -1,0 +1,38 @@
+'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_155_false' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_157' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_gaps_155' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_no_gap33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_no_gap3553' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.recon_translate_8' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.finite_transfer_8' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.sinkGate_spaced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.sinkGate_no33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.sinkGate_no3553' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.eventuallyAllBlack_imp_rowZeroFinite_shift' depends on axioms: [propext,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_not_rowZeroFinite_sinkGate' depends on axioms: [propext,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unboundedRow1Black_sinkGate' depends on axioms: [propext,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unbounded010_sinkGate' depends on axioms: [propext,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unboundedRow1Black_transform_sinkGate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unbounded010_transform_sinkGate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT=0 ELAPSED=19.38s

@@ -1,0 +1,89 @@
+{
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.36",
+  "all_passed": true,
+  "results": {
+    "Sink1570RenormBridge.lean": {
+      "filename": "Sink1570RenormBridge.lean",
+      "sha256": "ad0e6a1c2feb8936c230f7183b762a81b1f48040b8edad6381ed4c1cc6d5eea5",
+      "use_lake": true,
+      "cwd": "/workspace/Rule30PrizeKit-private/lean",
+      "referee_passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 24.02,
+      "forbidden_tokens_found": [],
+      "custom_axioms_found": [],
+      "declarations_axiom_audit": {
+        "Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_155_false": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_157": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Sink1570RenormBridge.recon_translate_8": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Sink1570RenormBridge.finite_transfer_8": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "disallowed_axioms": {},
+      "stdout": "'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_155_false' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_157' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_gaps_155' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_no_gap33' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.u_empty_no_gap3553' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.recon_translate_8' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.finite_transfer_8' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.sinkGate_spaced' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.sinkGate_no33' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.sinkGate_no3553' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.eventuallyAllBlack_imp_rowZeroFinite_shift' depends on axioms: [propext,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_not_rowZeroFinite_sinkGate' depends on axioms: [propext,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unboundedRow1Black_sinkGate' depends on axioms: [propext,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unbounded010_sinkGate' depends on axioms: [propext,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unboundedRow1Black_transform_sinkGate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Ruliology.CellularAutomata.Sink1570RenormBridge.CQ01Empty_of_unbounded010_transform_sinkGate' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    },
+    "UAllGaps35.lean": {
+      "filename": "UAllGaps35.lean",
+      "sha256": "e46cfe89629c3153f44aa1514f6f83c2ba226842669ea3313f2957e71b03a103",
+      "use_lake": true,
+      "cwd": "/workspace/Rule30PrizeKit-private/lean",
+      "referee_passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 4.0,
+      "forbidden_tokens_found": [],
+      "custom_axioms_found": [],
+      "declarations_axiom_audit": {
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_next_false_of_true_all": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_146": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_gaps": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_weak_spacing": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_spacing_two": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_consecutive_gap_3_or_5": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_black_after": [
+          "propext",
+          "Quot.sound"
+        ],
+        "Ruliology.CellularAutomata.Rule30UAllGaps35.recon_4_odd_false_unconditional": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "disallowed_axioms": {},
+      "stdout": "u_next_false_of_true_all : \u2200 (R : Nat \u2192 Bool) (s : Nat), u R s = true \u2192 u R (s + 1) = false\nu_empty_146 : u empty 146 = true\nu_empty_gaps : \u2200 (s : Nat),\n  146 \u2264 s \u2192\n    u empty s = true \u2192\n      u empty (s + 1) = false \u2227 u empty (s + 2) = false \u2227 u empty (s + 3) = true \u2228\n        u empty (s + 1) = false \u2227\n          u empty (s + 2) = false \u2227 u empty (s + 3) = false \u2227 u empty (s + 4) = false \u2227 u empty (s + 5) = true\nu_empty_weak_spacing : \u2200 (s : Nat), 146 \u2264 s \u2192 u empty s = true \u2192 u empty (s + 1) = false\nu_empty_spacing_two : \u2200 (s : Nat), 146 \u2264 s \u2192 u empty s = true \u2192 u empty (s + 1) = false \u2227 u empty (s + 2) = false\nu_empty_consecutive_gap_3_or_5 : \u2200 (s1 s2 : Nat),\n  146 \u2264 s1 \u2192\n    s1 < s2 \u2192\n      u empty s1 = true \u2192\n        u empty s2 = true \u2192 (\u2200 (k : Nat), s1 < k \u2192 k < s2 \u2192 u empty k = false) \u2192 s2 - s1 = 3 \u2228 s2 - s1 = 5\nu_empty_black_after : \u2200 (n : Nat), \u2203 s, 146 + n \u2264 s \u2227 u empty s = true\nrecon_4_odd_false_unconditional : \u2200 (s : Nat), 146 \u2264 s \u2192 recon (fun t => zrow (Psi empty) t 1) 4 (2 * s + 1) = false\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_next_false_of_true_all' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_146' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_gaps' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_weak_spacing' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_spacing_two' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_consecutive_gap_3_or_5' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.u_empty_black_after' depends on axioms: [propext, Quot.sound]\n'Ruliology.CellularAutomata.Rule30UAllGaps35.recon_4_odd_false_unconditional' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  }
+}
